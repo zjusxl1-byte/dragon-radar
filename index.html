@@ -2,572 +2,498 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>寻龙雷达 | 2026-03-02</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>寻龙雷达 - 杭州未来"六小龙"发现系统</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#667eea',
+                        secondary: '#764ba2',
+                        accent: '#FF6B35'
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.3s ease-out forwards',
+                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(8px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; 
-            max-width: 800px; 
-            margin: 0 auto; 
-            padding: 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", STHeiti, sans-serif;
+            /* 适配移动端点击高亮，禁用默认的半透明遮罩 */
+            -webkit-tap-highlight-color: transparent; 
         }
-        .container {
-            background: white;
-            border-radius: 16px;
-            padding: 30px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        /* 隐藏滚动条但保持可滚动 */
+        ::-webkit-scrollbar {
+            display: none;
         }
-        .header { 
-            text-align: center; 
-            padding: 30px 0; 
-            border-bottom: 3px solid #FF6B35;
-            margin-bottom: 30px;
-        }
-        .header h1 { 
-            color: #FF6B35; 
-            font-size: 32px; 
-            margin-bottom: 10px;
-        }
-        .header p { color: #666; font-size: 16px; }
-        .header .date { color: #999; font-size: 14px; margin-top: 5px; }
-        .stats {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            margin-top: 15px;
-        }
-        .stat-item {
-            text-align: center;
-        }
-        .stat-number {
-            font-size: 24px;
-            font-weight: bold;
-            color: #FF6B35;
-        }
-        .stat-label {
-            font-size: 13px;
-            color: #999;
-        }
-        .source-badge {
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 500;
-            margin-right: 8px;
-        }
-        .source-wechat { background: #07c160; color: white; }
-        .source-36kr { background: #ff6b35; color: white; }
-        .source-huxiu { background: #0066cc; color: white; }
-        .source-tmt { background: #9c27b0; color: white; }
-        .observation {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 25px;
-            border-radius: 12px;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-        }
-        .observation h2 {
-            font-size: 20px;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .observation .content {
-            line-height: 1.8;
-            font-size: 15px;
-        }
-        .observation .tags {
-            margin-top: 15px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .observation .tag {
-            background: rgba(255,255,255,0.2);
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 13px;
-        }
-        .card {
-            border: 1px solid #e0e0e0;
-            border-radius: 12px;
-            padding: 25px;
-            margin-bottom: 25px;
-            transition: all 0.3s ease;
-            background: #fafafa;
-        }
-        .card:hover {
-            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-            transform: translateY(-2px);
-        }
-        .card-header {
-            display: flex;
-            align-items: flex-start;
-            gap: 15px;
-            margin-bottom: 15px;
-        }
-        .card-number {
-            background: #FF6B35;
-            color: white;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            flex-shrink: 0;
-        }
-        .card-title {
-            font-size: 18px;
-            color: #1a1a1a;
-            line-height: 1.5;
-            flex: 1;
-        }
-        .company-info {
-            background: white;
-            border: 2px dashed #667eea;
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 15px;
-        }
-        .company-name {
-            font-size: 16px;
-            font-weight: bold;
+        .nav-item.active {
             color: #667eea;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
-        .search-link {
-            display: inline-block;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 8px 16px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 500;
-            margin-bottom: 12px;
-            transition: all 0.3s ease;
-        }
-        .search-link:hover {
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
-            transform: translateY(-1px);
-        }
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 12px;
-        }
-        .info-item {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-        .info-label {
-            font-size: 12px;
-            color: #999;
-            text-transform: uppercase;
-        }
-        .info-value {
-            font-size: 14px;
-            color: #333;
-            font-weight: 500;
-        }
-        .card-content {
-            line-height: 1.8;
-            color: #444;
-            font-size: 14px;
-            margin-bottom: 15px;
-        }
-        .card-content ul {
-            margin-left: 20px;
-            margin-top: 10px;
-        }
-        .card-content li {
-            margin-bottom: 8px;
-        }
-        .publish-time {
-            font-size: 12px;
-            color: #999;
-            margin-top: 5px;
-            display: inline-block;
-        }
-        .card-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: 15px;
-            border-top: 1px solid #e0e0e0;
-            font-size: 13px;
-            color: #666;
-        }
-        .card-meta a {
-            color: #667eea;
-            text-decoration: none;
-            font-weight: 500;
-        }
-        .card-meta a:hover {
-            text-decoration: underline;
-        }
-        .footer { 
-            text-align: center; 
-            margin-top: 40px; 
-            padding-top: 25px; 
-            border-top: 2px solid #f0f0f0; 
-            color: #999; 
-            font-size: 14px;
-        }
-        .footer p { margin: 5px 0; }
-        @media (max-width: 600px) {
-            body { padding: 10px; }
-            .container { padding: 20px; }
-            .header h1 { font-size: 24px; }
-            .info-grid { grid-template-columns: 1fr; }
-            .stats { gap: 15px; }
+        .nav-item.active .nav-icon {
+            transform: scale(1.15);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
     </style>
 </head>
-<body>
-    <div class="container">
-        <div class="header">
-            <h1>🐉 寻龙雷达</h1>
-            <p>杭州企业动态追踪</p>
-            <p class="date">2026 年 03 月 02 日</p>
-            <div class="stats">
-                <div class="stat-item">
-                    <div class="stat-number">5</div>
-                    <div class="stat-label">今日发现</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">3</div>
-                    <div class="stat-label">微信公众号</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">2</div>
-                    <div class="stat-label">公开 RSS</div>
-                </div>
+<body class="bg-[#F4F5F7] text-gray-800 antialiased relative min-h-screen pb-[calc(3.5rem+env(safe-area-inset-bottom))]">
+
+    <header class="bg-gradient-to-r from-primary to-secondary text-white sticky top-0 z-40 shadow-sm pt-[env(safe-area-inset-top)]">
+        <div class="max-w-lg mx-auto px-4 h-12 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <span class="text-xl">🐉</span>
+                <span class="font-extrabold tracking-wide">寻龙雷达</span>
+            </div>
+            <div class="text-[10px] bg-white/20 px-2 py-1 rounded-full backdrop-blur-sm">发现“六小龙”</div>
+        </div>
+    </header>
+
+    <main class="max-w-lg mx-auto px-4 py-4 min-h-[70vh]">
+        <div id="app-content">
+            <div class="animate-pulse-fast space-y-4 py-4">
+                <div class="h-24 bg-gray-200 rounded-2xl"></div>
+                <div class="h-40 bg-white rounded-2xl shadow-sm"></div>
+                <div class="h-40 bg-white rounded-2xl shadow-sm"></div>
             </div>
         </div>
         
-        <!-- 今日观察 -->
-        <div class="observation">
-            <h2>📊 今日观察</h2>
-            <div class="content">
-                <p><strong>今日发现 5 条杭州企业动态</strong>，涵盖 AI 硬件、机器人、光电芯片、医疗影像、创业园区五大领域。</p>
-                <p style="margin-top: 10px;"><strong>资本动向：</strong>秩联光子、心影医疗、千寻智能均获大额融资，显示硬科技和医疗赛道持续受资本青睐。</p>
-                <p style="margin-top: 10px;"><strong>区域集聚：</strong>企业集中落户萧山、余杭，杭州各区县形成差异化产业布局——萧山主攻硬科技、余杭集聚浙大系。</p>
-                <p style="margin-top: 10px;"><strong>人才特征：</strong>创始人均为高学历人才（北邮博导、浙大博士），体现杭州"人才 + 资本 + 产业"的正向循环。</p>
-                <p style="margin-top: 10px;"><strong>大厂动态：</strong>阿里千问进军 AI 硬件，杭州数字经济龙头布局新赛道。</p>
-            </div>
-            <div class="tags">
-                <span class="tag">🔥 硬科技</span>
-                <span class="tag">💊 医疗健康</span>
-                <span class="tag">💰 天使轮</span>
-                <span class="tag">🎓 浙大系</span>
-                <span class="tag">🔬 博士创业</span>
-                <span class="tag">🤖 AI 硬件</span>
-                <span class="tag">👓 AI 眼镜</span>
-            </div>
+        <footer class="text-center py-8 text-gray-400 text-[10px]">
+            <p>小贾 🤖 提供数据洞察支持</p>
+            <p class="mt-1 opacity-60">杭州专精特新企业培育系统</p>
+        </footer>
+    </main>
+
+    <nav class="fixed bottom-0 w-full bg-white/95 backdrop-blur-md border-t border-gray-100 z-50 pb-[env(safe-area-inset-bottom)]">
+        <div class="max-w-lg mx-auto flex justify-around items-center h-14">
+            <a href="#/" data-route="/" class="nav-item flex flex-col items-center justify-center w-full h-full text-gray-400 active:bg-gray-50 transition-colors">
+                <span class="nav-icon text-xl mb-0.5 origin-bottom">🏠</span>
+                <span class="text-[10px] font-medium">主页</span>
+            </a>
+            <a href="#/today" data-route="/today" class="nav-item flex flex-col items-center justify-center w-full h-full text-gray-400 active:bg-gray-50 transition-colors">
+                <span class="nav-icon text-xl mb-0.5 origin-bottom">📰</span>
+                <span class="text-[10px] font-medium">今日</span>
+            </a>
+            <a href="#/calendar" data-route="/calendar" class="nav-item flex flex-col items-center justify-center w-full h-full text-gray-400 active:bg-gray-50 transition-colors">
+                <span class="nav-icon text-xl mb-0.5 origin-bottom">📅</span>
+                <span class="text-[10px] font-medium">周历</span>
+            </a>
+            <a href="#/weekly" data-route="/weekly" class="nav-item flex flex-col items-center justify-center w-full h-full text-gray-400 active:bg-gray-50 transition-colors">
+                <span class="nav-icon text-xl mb-0.5 origin-bottom">📊</span>
+                <span class="text-[10px] font-medium">周报</span>
+            </a>
         </div>
-        
-        <!-- 企业卡片 1 - RSS 源 -->
-        <div class="card">
-            <div class="card-header">
-                <div class="card-number">1</div>
-                <h2 class="card-title">千问将发布 AI 眼镜、耳机、指环，巨头抢占 AI 新入口</h2>
-            </div>
+    </nav>
+
+    <script>
+        // ============================================
+        // 全局状态
+        // ============================================
+        window.RadarData = {
+            manifest: null,
+            loaded: false,
+            error: null
+        };
+
+        // ============================================
+        // 工具函数
+        // ============================================
+        function getScoreColor(score) {
+            if (!score) return 'text-gray-400';
+            if (score >= 80) return 'text-red-500';
+            if (score >= 50) return 'text-orange-500';
+            return 'text-gray-400';
+        }
+
+        function getScoreBadge(score) {
+            if (!score) return 'bg-gray-300 text-gray-600 border-gray-100';
+            if (score >= 80) return 'bg-gradient-to-br from-red-500 to-red-600 text-white border-red-200';
+            if (score >= 50) return 'bg-gradient-to-br from-orange-400 to-orange-500 text-white border-orange-200';
+            return 'bg-gray-300 text-gray-600';
+        }
+
+        function getEventTagStyle(eventType) {
+            if (!eventType) return 'bg-gray-100 text-gray-500';
+            var styles = {
+                '融资': 'bg-rose-50 text-rose-600 border border-rose-100',
+                'IPO': 'bg-amber-50 text-amber-600 border border-amber-100',
+                '搬迁': 'bg-cyan-50 text-cyan-600 border border-cyan-100',
+                '扩张': 'bg-emerald-50 text-emerald-600 border border-emerald-100'
+            };
+            return styles[eventType] || 'bg-gray-100 text-gray-500 border border-gray-200';
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '';
+            var date = new Date(dateStr.replace(/-/g, '/'));
+            var today = new Date();
+            var yesterday = new Date(today);
+            yesterday.setDate(yesterday.getDate() - 1);
             
-            <div class="company-info">
-                <div class="company-name">🏢 阿里巴巴（杭州）</div>
-                <div class="info-grid">
-                    <div class="info-item">
-                        <span class="info-label">企业名</span>
-                        <span class="info-value">阿里巴巴</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">区域</span>
-                        <span class="info-value">杭州</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">领域</span>
-                        <span class="info-value">AI 硬件/大模型</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">产品</span>
-                        <span class="info-value">AI 眼镜/耳机/指环</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">赛道</span>
-                        <span class="info-value">AI 硬件</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">状态</span>
-                        <span class="info-value">即将发布</span>
-                    </div>
-                </div>
-            </div>
+            if (date.toDateString() === today.toDateString()) return '今日';
+            if (date.toDateString() === yesterday.toDateString()) return '昨日';
+            return (date.getMonth() + 1) + '月' + date.getDate() + '日';
+        }
+
+        // ============================================
+        // 企业卡片组件 (移动端重构版)
+        // ============================================
+        function renderCompanyCard(company, index) {
+            var scoreColor = getScoreBadge(company.score || 50);
+            var eventStyle = getEventTagStyle(company.event_type);
+            var companyName = company.company || '未知企业';
+            var sector = company.sector || '未知赛道';
+            var location = company.location || '未知区域';
+            var financing = company.financing || '';
+            var source = company.source || '未知信源';
+            var summary = company.summary || '';
+            var link = company.link || '';
+            var date = company.date || '';
             
-            <div class="card-content">
-                <p><span class="source-badge source-36kr">36 氪</span></p>
-                <p style="margin-top: 10px;"><strong>核心信息：</strong></p>
-                <ul>
-                    <li>阿里旗下个人 AI 助手"千问"将进入 AI 硬件领域</li>
-                    <li>2026 年规划：AI 眼镜、AI 耳机、AI 指环，面向全球市场</li>
-                    <li>AI 眼镜将在 MWC（世界移动通信大会）发布，3 月 2 日开启预约</li>
-                    <li>千问 APP 的外卖、打车等功能将无缝迁移到硬件设备</li>
-                </ul>
-                <p style="margin-top: 15px;"><strong>💡 小贾点评：</strong></p>
-                <p>这是杭州数字经济龙头的重磅布局。阿里有通义大模型 + 阿里云 + 平头哥芯片，生态优势明显。AI 硬件是 2026 年必争之地，Meta、OpenAI、字节都在抢滩。眼镜/耳机/指环这些可穿戴设备，可能成为继手机之后的下一个 AI 入口。杭州在 AI 硬件产业链上有优势，值得关注后续动态。</p>
-            </div>
+            var rankBadge = '';
+            if (index !== null && index !== undefined) {
+                rankBadge = '<div class="absolute -top-2.5 -left-2.5 w-7 h-7 rounded-full ' + scoreColor + ' flex items-center justify-center text-xs font-black shadow-sm border-2">' + index + '</div>';
+            }
             
-            <div class="card-meta">
-                <div>
-                    <span>📰 来源：36 氪</span>
-                    <div class="publish-time">🕐 发布时间：2026-02-28 15:09</div>
-                </div>
-                <a href="https://36kr.com/p/3702628151751046" target="_blank">阅读原文 →</a>
-            </div>
-        </div>
-        
-        <!-- 企业卡片 2 - RSS 源 -->
-        <div class="card">
-            <div class="card-header">
-                <div class="card-number">2</div>
-                <h2 class="card-title">机器人企业大额融资频现，产业化进程全面提速</h2>
-            </div>
+            var aiqichaUrl = 'https://aiqicha.baidu.com/s?q=' + encodeURIComponent(companyName);
+            var cardAction = link ? 'onclick="window.open(\'' + link + '\', \'_blank\')"' : '';
+            var cursorStyle = link ? 'cursor-pointer active:scale-[0.98] active:bg-gray-50' : '';
             
-            <div class="company-info">
-                <div class="company-name">🏢 千寻智能（杭州）科技有限公司</div>
-                <a href="https://aiqicha.baidu.com/s?q=千寻智能" target="_blank" class="search-link">🔍 爱企查查询</a>
-                <div class="info-grid">
-                    <div class="info-item">
-                        <span class="info-label">企业名</span>
-                        <span class="info-value">千寻智能</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">区域</span>
-                        <span class="info-value">杭州</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">领域</span>
-                        <span class="info-value">具身智能/机器人"大脑"</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">融资</span>
-                        <span class="info-value">数亿元</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">投资方</span>
-                        <span class="info-value">红杉中国</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">赛道</span>
-                        <span class="info-value">具身智能</span>
-                    </div>
-                </div>
-            </div>
+            return '<div class="relative bg-white rounded-2xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] p-4 mb-4 transition-all duration-200 ' + cursorStyle + '" ' + cardAction + '>' +
+                rankBadge +
+                
+                // 头部：标题与快捷操作
+                '<div class="flex justify-between items-start mb-2.5 gap-2 ml-2">' +
+                    '<h3 class="text-[17px] font-extrabold text-gray-800 leading-snug tracking-tight">' + companyName + '</h3>' +
+                    // 阻止冒泡，独立点击查工商
+                    '<button onclick="event.stopPropagation(); window.open(\'' + aiqichaUrl + '\', \'_blank\')" class="shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-indigo-50 text-indigo-500 active:bg-indigo-100 transition-colors" title="查工商">🏢</button>' +
+                '</div>' +
+                
+                // 标签区
+                '<div class="flex flex-wrap gap-1.5 mb-3">' +
+                    (company.event_type ? '<span class="px-2 py-0.5 text-[10px] font-semibold rounded ' + eventStyle + '">' + company.event_type + '</span>' : '') +
+                    '<span class="px-2 py-0.5 text-[10px] font-medium rounded bg-[#F4F6FB] text-[#4A6495]">' + sector + '</span>' +
+                    '<span class="px-2 py-0.5 text-[10px] font-medium rounded bg-gray-50 text-gray-500">📍 ' + location + '</span>' +
+                '</div>' +
+                
+                // 核心数据区 (分数 & 融资，灰色底座强化对比)
+                '<div class="flex items-center justify-between bg-gray-50/80 rounded-xl p-3 mb-3 border border-gray-100">' +
+                    '<div class="flex flex-col">' +
+                        '<span class="text-[10px] text-gray-400 mb-0.5 font-medium">雷达评分</span>' +
+                        '<div class="flex items-baseline gap-0.5"><span class="text-2xl font-black leading-none tracking-tighter ' + getScoreColor(company.score) + '">' + (company.score || 50) + '</span><span class="text-xs text-gray-400 font-bold">分</span></div>' +
+                    '</div>' +
+                    '<div class="w-px h-8 bg-gray-200"></div>' +
+                    '<div class="flex flex-col text-right">' +
+                        '<span class="text-[10px] text-gray-400 mb-0.5 font-medium">融资动态</span>' +
+                        '<span class="text-[13px] font-bold text-gray-700">' + (financing && financing !== '-' ? financing : '未披露') + '</span>' +
+                    '</div>' +
+                '</div>' +
+                
+                // 洞察区
+                (summary ? '<div class="mb-3 p-2.5 bg-blue-50/50 rounded-lg"><div class="flex items-center gap-1.5 mb-1"><span class="text-[11px]">💡</span><span class="text-[11px] font-bold text-blue-700">小贾分析</span></div><p class="text-xs text-gray-600 leading-relaxed line-clamp-2">' + summary + '</p></div>' : '') +
+                
+                // 底部信息
+                '<div class="flex justify-between items-center text-[10px] text-gray-400 mt-1">' +
+                    '<span class="flex items-center gap-1">📰 ' + source + '</span>' +
+                    '<span>' + (date ? '📅 ' + formatDate(date) : '') + (link ? ' · 读原文 ↗' : '') + '</span>' +
+                '</div>' +
+            '</div>';
+        }
+
+        // ============================================
+        // 视图渲染器 (全面增加 animate-fade-in)
+        // ============================================
+        var Views = {
+            home: function(data) {
+                var todaySummary = data.summary.today;
+                var top3 = todaySummary.top3 || [];
+                
+                return '<div class="animate-fade-in">' +
+                    // 顶部数据卡片
+                    '<div class="bg-gradient-to-br from-[#FF6B35] to-[#FF8C61] rounded-2xl p-5 text-white mb-5 shadow-md">' +
+                        '<div class="flex items-center justify-between mb-3"><div class="flex items-center gap-1.5"><span class="text-lg">📅</span><span class="text-sm font-medium opacity-90">今日情报</span></div><div class="text-sm font-bold bg-white/20 px-2 py-0.5 rounded-md">' + data.today + '</div></div>' +
+                        '<div class="grid grid-cols-3 gap-4 mt-4">' +
+                            '<div class="text-center"><div class="text-3xl font-black">' + todaySummary.total_companies + '</div><div class="text-[11px] font-medium opacity-80 mt-1">发现企业</div></div>' +
+                            '<div class="text-center"><div class="text-3xl font-black">' + (todaySummary.negative_count || 0) + '</div><div class="text-[11px] font-medium opacity-80 mt-1">负面预警</div></div>' +
+                            '<div class="text-center"><div class="text-3xl font-black">' + todaySummary.financing_count + '</div><div class="text-[11px] font-medium opacity-80 mt-1">融资事件</div></div>' +
+                        '</div>' +
+                    '</div>' +
+                    
+                    // 快捷入口
+                    (todaySummary.total_companies > 0 ? '<button onclick="Router.navigate(\'/today\')" class="w-full py-3.5 mb-6 bg-white text-primary font-bold rounded-xl shadow-sm border border-gray-100 active:bg-gray-50 active:scale-[0.98] transition-all flex items-center justify-center gap-2"><span class="text-lg">⚡️</span><span>查看今日全部 ' + todaySummary.total_companies + ' 家标的</span><span class="opacity-50">→</span></button>' : '') +
+                    
+                    // Top 3 列表
+                    '<div class="mb-6"><div class="flex items-center justify-between mb-3 px-1"><h2 class="text-base font-extrabold text-gray-800 tracking-tight">🏆 今日高分推荐</h2></div>' +
+                    (top3.length > 0 ? top3.map(function(company, index) { return renderCompanyCard(company, index + 1); }).join('') :
+                        '<div class="text-center py-10 bg-white rounded-2xl shadow-sm"><span class="text-4xl mb-3 block opacity-50">😴</span><p class="text-gray-400 text-sm font-medium">今日暂无高分企业</p></div>') +
+                    '</div>' +
+                '</div>';
+            },
             
-            <div class="card-content">
-                <p><span class="source-badge source-36kr">36 氪</span></p>
-                <p style="margin-top: 10px;"><strong>核心信息：</strong></p>
-                <ul>
-                    <li>机器人行业大额融资频繁出现</li>
-                    <li>产业化进程全面提速</li>
-                    <li><strong>千寻智能（杭州）科技有限公司</strong>：获红杉中国数亿元投资</li>
-                    <li>核心产品：具身智能"大脑"系统</li>
-                    <li>下游客户：<strong>宇树科技</strong>（杭州四足机器人头部公司）</li>
-                    <li>杭州机器人产业链：千寻智能（大脑）+ 宇树科技（本体）</li>
-                </ul>
-                <p style="margin-top: 15px;"><strong>💡 小贾点评：</strong></p>
-                <p>机器人是杭州重点布局赛道。本次融资主角<strong>千寻智能</strong>是典型的"幕后英雄"——不做机器人本体，专做具身智能"大脑"系统。其下游客户包括<strong>宇树科技</strong>（杭州四足机器人龙头）。这体现了杭州机器人产业链的完整布局：千寻智能（大脑/算法）+ 宇树科技（本体/硬件）+ 云深处（行业应用）。红杉数亿元投资说明资本看好这个方向，2026 年可能是机器人产业化元年。建议持续跟踪杭州机器人产业链公司。</p>
-            </div>
+            today: function(data, date) {
+                var targetDate = date || data.today;
+                var companies = data.targets || [];
+                companies.sort(function(a, b) { return (b.score || 0) - (a.score || 0); });
+                
+                return '<div class="animate-fade-in">' +
+                    '<div class="flex items-center justify-between mb-4 px-1">' +
+                        '<div><h2 class="text-xl font-extrabold text-gray-800 tracking-tight">📰 详情列表</h2><p class="text-[11px] text-gray-500 font-medium mt-0.5">' + targetDate + ' · 共扫描 ' + companies.length + ' 家</p></div>' +
+                    '</div>' +
+                    '<div class="space-y-4">' +
+                    (companies.length > 0 ? companies.map(function(company, index) { return renderCompanyCard(company, index + 1); }).join('') :
+                        '<div class="text-center py-12 bg-white rounded-2xl shadow-sm"><span class="text-4xl mb-3 block opacity-50">📭</span><p class="text-gray-400 text-sm font-medium">该日暂无企业数据</p></div>') +
+                    '</div>' +
+                '</div>';
+            },
             
-            <div class="card-meta">
-                <div>
-                    <span>📰 来源：36 氪</span>
-                    <div class="publish-time">🕐 发布时间：2026-03-01</div>
-                </div>
-                <a href="https://36kr.com/newsflashes/3705010352959621" target="_blank">阅读原文 →</a>
-            </div>
-        </div>
-        
-        <!-- 企业卡片 3 - 微信公众号 -->
-        <div class="card">
-            <div class="card-header">
-                <div class="card-number">3</div>
-                <h2 class="card-title">疑似是全余杭风水第二好的创业园区</h2>
-            </div>
+            calendar: function(data) {
+                var availableDates = data.available_dates || [];
+                var today = data.today;
+                var now = new Date(today.replace(/-/g, '/'));
+                var year = now.getFullYear();
+                var month = now.getMonth();
+                var firstDay = new Date(year, month, 1);
+                var lastDay = new Date(year, month + 1, 0);
+                var startDay = firstDay.getDay();
+                startDay = startDay === 0 ? 7 : startDay;
+                
+                var dateMap = {};
+                for (var i = 0; i < availableDates.length; i++) {
+                    dateMap[availableDates[i].date] = availableDates[i];
+                }
+                
+                var calendarDays = [];
+                for (var j = 1; j < startDay; j++) { calendarDays.push({ type: 'empty' }); }
+                for (var day = 1; day <= lastDay.getDate(); day++) {
+                    var dateStr = year + '-' + String(month + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+                    var dateInfo = dateMap[dateStr];
+                    calendarDays.push({
+                        type: 'day', day: day, date: dateStr,
+                        hasData: !!dateInfo, count: dateInfo ? dateInfo.count : 0,
+                        hasHighScore: dateInfo ? dateInfo.has_high_score : false,
+                        isToday: dateStr === today
+                    });
+                }
+                
+                var weekDays = ['一', '二', '三', '四', '五', '六', '日'];
+                var monthPrefix = year + '-' + String(month + 1).padStart(2, '0');
+                var monthDays = 0, monthCompanies = 0;
+                for (var k = 0; k < availableDates.length; k++) {
+                    if (availableDates[k].date.indexOf(monthPrefix) === 0) {
+                        monthDays++; monthCompanies += availableDates[k].count;
+                    }
+                }
+                
+                return '<div class="animate-fade-in">' +
+                    '<div class="mb-4 px-1"><h2 class="text-xl font-extrabold text-gray-800 tracking-tight">🗓️ 发现日历</h2><p class="text-[11px] text-gray-500 font-medium mt-0.5">' + year + '年' + (month + 1) + '月</p></div>' +
+                    '<div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 mb-5">' +
+                        '<div class="grid grid-cols-7 gap-1 mb-2">' + weekDays.map(function(d) { return '<div class="text-center text-[11px] font-bold text-gray-400 py-1">' + d + '</div>'; }).join('') + '</div>' +
+                        '<div class="grid grid-cols-7 gap-1.5">' + calendarDays.map(function(cell) {
+                            if (cell.type === 'empty') return '<div class="aspect-square"></div>';
+                            var cellClass = 'aspect-square rounded-xl flex flex-col items-center justify-center text-sm transition-all active:scale-[0.85] ';
+                            if (cell.isToday) cellClass += 'bg-gradient-to-br from-orange-400 to-orange-500 text-white font-bold shadow-sm ';
+                            else if (cell.hasData) cellClass += cell.hasHighScore ? 'bg-red-50 text-red-600 font-bold border border-red-200 ' : 'bg-blue-50 text-blue-600 border border-blue-100 ';
+                            else cellClass += 'bg-gray-50 text-gray-400 ';
+                            return '<button onclick="Router.navigate(\'/today?date=' + cell.date + '\')" class="' + cellClass + '">' +
+                                '<span class="text-[15px]">' + cell.day + '</span>' +
+                                (cell.hasData ? '<span class="text-[9px] mt-0.5 font-medium">' + cell.count + '家</span>' : '') +
+                            '</button>';
+                        }).join('') + '</div>' +
+                    '</div>' +
+                    
+                    '<div class="grid grid-cols-2 gap-3 mb-4">' +
+                        '<div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-purple-50 flex items-center justify-center text-purple-600 text-lg">📈</div><div><div class="text-xl font-black text-gray-800">' + monthDays + '<span class="text-xs font-normal text-gray-400 ml-1">天</span></div><div class="text-[10px] text-gray-500 font-medium">本月收录天数</div></div></div>' +
+                        '<div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-pink-50 flex items-center justify-center text-pink-600 text-lg">🏢</div><div><div class="text-xl font-black text-gray-800">' + monthCompanies + '<span class="text-xs font-normal text-gray-400 ml-1">家</span></div><div class="text-[10px] text-gray-500 font-medium">本月扫描总数</div></div></div>' +
+                    '</div>' +
+                '</div>';
+            },
             
-            <div class="company-info">
-                <div class="company-name">🏢 浙大校友企业总部经济园</div>
-                <a href="https://aiqicha.baidu.com/s?q=浙大校友企业总部经济园" target="_blank" class="search-link">🔍 爱企查查询</a>
-                <div class="info-grid">
-                    <div class="info-item">
-                        <span class="info-label">区域</span>
-                        <span class="info-value">杭州余杭区</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">类型</span>
-                        <span class="info-value">创业园区</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">定位</span>
-                        <span class="info-value">浙大系企业集聚</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">特色</span>
-                        <span class="info-value">校友企业总部经济</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">代表企业</span>
-                        <span class="info-value">心影医疗等</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">区域</span>
-                        <span class="info-value">余杭区</span>
-                    </div>
-                </div>
-            </div>
+            weekly: function(data) {
+                var weekSummary = data.summary.week;
+                var top10 = data.weekly_top10 || [];
+                var topSectors = weekSummary.top_sectors || [];
+                var colors = ['from-red-400 to-orange-500', 'from-blue-400 to-cyan-500', 'from-green-400 to-emerald-500'];
+                
+                return '<div class="animate-fade-in">' +
+                    '<div class="mb-4 px-1"><h2 class="text-xl font-extrabold text-gray-800 tracking-tight">📊 周期财报</h2><p class="text-[11px] text-gray-500 font-medium mt-0.5">档案号: ' + weekSummary.week_id + '</p></div>' +
+                    
+                    '<div class="bg-gradient-to-br from-[#764ba2] to-[#667eea] rounded-2xl p-5 text-white mb-5 shadow-md">' +
+                        '<div class="text-[11px] font-medium opacity-80 mb-4 tracking-wider">WEEKLY SUMMARY</div>' +
+                        '<div class="grid grid-cols-4 gap-2">' +
+                            '<div class="flex flex-col items-center"><div class="text-2xl font-black">' + weekSummary.total_companies + '</div><div class="text-[10px] opacity-80 mt-1">扫描企业</div></div>' +
+                            '<div class="flex flex-col items-center"><div class="text-2xl font-black">' + weekSummary.total_days + '</div><div class="text-[10px] opacity-80 mt-1">监控天数</div></div>' +
+                            '<div class="flex flex-col items-center"><div class="text-2xl font-black">' + weekSummary.financing_count + '</div><div class="text-[10px] opacity-80 mt-1">融资事件</div></div>' +
+                            '<div class="flex flex-col items-center"><div class="text-2xl font-black">' + weekSummary.ipo_count + '</div><div class="text-[10px] opacity-80 mt-1">冲刺IPO</div></div>' +
+                        '</div>' +
+                    '</div>' +
+                    
+                    (topSectors.length > 0 ? '<div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 mb-5"><h3 class="text-[13px] font-extrabold text-gray-800 mb-4 flex items-center gap-1.5"><span class="text-base">🏷️</span> 活跃赛道</h3><div class="space-y-3.5">' +
+                        topSectors.map(function(sector, index) {
+                            var percentage = Math.round((sector.count / weekSummary.total_companies) * 100) || 0;
+                            var barColor = colors[index] || 'from-gray-300 to-gray-400';
+                            return '<div><div class="flex items-center justify-between mb-1.5"><span class="text-xs font-bold text-gray-700">' + (index + 1) + '. ' + sector.sector + '</span><span class="text-[10px] text-gray-500">' + sector.count + '家 (' + percentage + '%)</span></div>' +
+                                '<div class="h-1.5 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r ' + barColor + ' rounded-full" style="width: ' + percentage + '%"></div></div></div>';
+                        }).join('') + '</div></div>' : '') +
+                        
+                    '<div class="mb-6"><div class="flex items-center justify-between mb-3 px-1"><h3 class="text-base font-extrabold text-gray-800 tracking-tight">🎖️ 本周雷达榜单</h3></div>' +
+                    (top10.length > 0 ? top10.map(function(company, index) { return renderCompanyCard(company, index + 1); }).join('') :
+                        '<div class="text-center py-10 bg-white rounded-2xl shadow-sm"><span class="text-4xl mb-3 block opacity-50">📭</span><p class="text-gray-400 text-sm font-medium">本周暂无榜单数据</p></div>') +
+                    '</div>' +
+                '</div>';
+            },
             
-            <div class="card-content">
-                <p><span class="source-badge source-wechat">湖畔自留田</span></p>
-                <p style="margin-top: 10px;">文章介绍了余杭区某创业园区，重点提及<strong>浙大校友企业总部经济园</strong>。该园区是浙大系初创企业的首选落户地，已形成明显的集聚效应。</p>
-                <p style="margin-top: 10px;"><strong>代表企业：</strong>心影医疗（从滨江搬迁至此）等浙大系公司。</p>
-            </div>
+            loading: function() {
+                return '<div class="animate-fade-in flex flex-col items-center justify-center py-20"><div class="w-10 h-10 border-4 border-indigo-100 border-t-indigo-500 rounded-full animate-spin mb-3"></div><p class="text-gray-400 text-[11px] font-medium tracking-widest">LOADING</p></div>';
+            },
             
-            <div class="card-meta">
-                <div>
-                    <span>📰 来源：湖畔自留田</span>
-                    <div class="publish-time">🕐 发布时间：2026-03-01</div>
-                </div>
-                <a href="https://mp.weixin.qq.com/s/Ybk6i3wZU6SxFpOPGPGBmw" target="_blank">阅读原文 →</a>
-            </div>
-        </div>
-        
-        <!-- 企业卡片 4 - 微信公众号 -->
-        <div class="card">
-            <div class="card-header">
-                <div class="card-number">4</div>
-                <h2 class="card-title">超强光电公司搬到了杭州萧山，创始人为北邮博导</h2>
-            </div>
+            error: function(msg) {
+                return '<div class="animate-fade-in text-center py-12 bg-red-50 rounded-2xl border border-red-100"><span class="text-4xl mb-3 block">⚠️</span><h2 class="text-base font-bold text-red-600 mb-2">数据同步失败</h2><p class="text-red-400 text-xs mb-5 px-4">' + msg + '</p><button onclick="location.reload()" class="px-5 py-2 bg-red-500 text-white text-xs font-bold rounded-full active:scale-95 transition-transform">重试</button></div>';
+            }
+        };
+
+        // ============================================
+        // 路由管理器
+        // ============================================
+        var Router = {
+            getRoute: function() {
+                var hash = window.location.hash.slice(1) || '/';
+                return hash.split('?')[0];
+            },
+            getQueryParams: function() {
+                var hash = window.location.hash || '';
+                var parts = hash.split('?');
+                var queryString = parts[1] || '';
+                var params = {};
+                if (queryString) {
+                    var pairs = queryString.split('&');
+                    for (var i = 0; i < pairs.length; i++) {
+                        var pair = pairs[i].split('=');
+                        params[decodeURIComponent(pair[0])] = decodeURIComponent(pair[1] || '');
+                    }
+                }
+                return params;
+            },
+            updateNavActive: function() {
+                var route = this.getRoute();
+                var navItems = document.querySelectorAll('.nav-item');
+                for (var i = 0; i < navItems.length; i++) {
+                    var item = navItems[i];
+                    var itemRoute = item.getAttribute('data-route');
+                    if (itemRoute === route || (route === '' && itemRoute === '/')) {
+                        item.classList.add('active');
+                        item.classList.remove('text-gray-400');
+                    } else {
+                        item.classList.remove('active');
+                        item.classList.add('text-gray-400');
+                    }
+                }
+            },
+            navigate: function(route) {
+                window.location.hash = route;
+            }
+        };
+
+        // ============================================
+        // 异步加载每日数据
+        // ============================================
+        function loadDailyData(date) {
+            return new Promise(function(resolve, reject) {
+                fetch('./data/daily/' + date + '.json')
+                    .then(function(response) {
+                        if (!response.ok) throw new Error('未能获取 ' + date + ' 的雷达扫描数据');
+                        return response.json();
+                    })
+                    .then(function(data) { resolve(data); })
+                    .catch(function(error) { reject(error); });
+            });
+        }
+
+        // ============================================
+        // 主渲染函数
+        // ============================================
+        function renderPage() {
+            var appContent = document.getElementById('app-content');
+            Router.updateNavActive();
             
-            <div class="company-info">
-                <div class="company-name">🏢 秩联光子（杭州）科技有限公司</div>
-                <a href="https://aiqicha.baidu.com/s?q=秩联光子" target="_blank" class="search-link">🔍 爱企查查询</a>
-                <div class="info-grid">
-                    <div class="info-item">
-                        <span class="info-label">企业名</span>
-                        <span class="info-value">秩联光子</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">区域</span>
-                        <span class="info-value">杭州萧山区</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">领域</span>
-                        <span class="info-value">光电芯片/AI 算力</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">产品</span>
-                        <span class="info-value">AWGR 光交换芯片</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">融资</span>
-                        <span class="info-value">数千万元天使轮</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">创始人</span>
-                        <span class="info-value">薛旭伟（北邮博导）</span>
-                    </div>
-                </div>
-            </div>
+            // 每次切换路由，回到页面顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
             
-            <div class="card-content">
-                <p><span class="source-badge source-wechat">湖畔自留田</span></p>
-                <p style="margin-top: 10px;"><strong>核心业务：</strong>聚焦光电混合互连领域，以阵列波导光栅路由器（AWGR）快速光交换技术为核心，为 AI 算力中心提供低功耗、高密度的光互连基础设施。</p>
-                <p style="margin-top: 10px;"><strong>技术优势：</strong>掌握 AWGR 芯片核心设计与制备工艺，实现纳秒级快速交换，可满足 AI 训练中 GPU 间实时通信需求。已完成全球首批适配 DWDM 标准的光交换芯片 Demo 验证。</p>
-                <p style="margin-top: 10px;"><strong>融资情况：</strong>2026 年 2 月完成数千万元天使轮融资，由杭州滨江区中赢创投领投。</p>
-                <p style="margin-top: 10px;"><strong>搬迁动态：</strong>2026 年 1 月从北京迁至杭州萧山宁围街道，原名北京汇胜合科技，现名秩联光子（杭州）科技。</p>
-            </div>
+            if (!window.RadarData.loaded) {
+                appContent.innerHTML = Views.loading();
+                return;
+            }
+            if (window.RadarData.error) {
+                appContent.innerHTML = Views.error(window.RadarData.error.message);
+                return;
+            }
             
-            <div class="card-meta">
-                <div>
-                    <span>📰 来源：湖畔自留田</span>
-                    <div class="publish-time">🕐 发布时间：2026-03-01</div>
-                </div>
-                <a href="https://mp.weixin.qq.com/s/1S4YZHiHy70TKRP0ZS9Rkg" target="_blank">阅读原文 →</a>
-            </div>
-        </div>
-        
-        <!-- 企业卡片 5 - 微信公众号 -->
-        <div class="card">
-            <div class="card-header">
-                <div class="card-number">5</div>
-                <h2 class="card-title">浙大系初创医疗公司，刚刚拿到一笔天使轮</h2>
-            </div>
+            var route = Router.getRoute();
+            var params = Router.getQueryParams();
+            var manifest = window.RadarData.manifest;
             
-            <div class="company-info">
-                <div class="company-name">🏢 杭州心影医疗科技有限公司</div>
-                <a href="https://aiqicha.baidu.com/s?q=杭州心影医疗" target="_blank" class="search-link">🔍 爱企查查询</a>
-                <div class="info-grid">
-                    <div class="info-item">
-                        <span class="info-label">企业名</span>
-                        <span class="info-value">心影医疗</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">区域</span>
-                        <span class="info-value">杭州余杭区</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">领域</span>
-                        <span class="info-value">医疗器械/医学影像</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">产品</span>
-                        <span class="info-value">3D/4D 心腔内超声</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">融资</span>
-                        <span class="info-value">天使轮（赤子基金）</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">创始人</span>
-                        <span class="info-value">王志华（浙大博士）</span>
-                    </div>
-                </div>
-            </div>
+            switch (route) {
+                case '/':
+                    appContent.innerHTML = Views.home(manifest);
+                    break;
+                case '/today':
+                    var targetDate = params.date || manifest.today;
+                    appContent.innerHTML = Views.loading();
+                    loadDailyData(targetDate).then(function(dailyData) {
+                        appContent.innerHTML = Views.today(dailyData, targetDate);
+                    }).catch(function(error) {
+                        appContent.innerHTML = Views.error(error.message);
+                    });
+                    break;
+                case '/calendar':
+                    appContent.innerHTML = Views.calendar(manifest);
+                    break;
+                case '/weekly':
+                    appContent.innerHTML = Views.weekly(manifest);
+                    break;
+                default:
+                    appContent.innerHTML = Views.error('页面未找到');
+            }
+        }
+
+        // ============================================
+        // 应用初始化
+        // ============================================
+        function initApp() {
+            console.log('🚀 寻龙雷达启动...');
+            var appContent = document.getElementById('app-content');
             
-            <div class="card-content">
-                <p><span class="source-badge source-wechat">湖畔自留田</span></p>
-                <p style="margin-top: 10px;"><strong>核心业务：</strong>聚焦 3D/4D 心腔内超声导管与成像系统研发，为心脏介入手术提供"纯超声智能引导"完整解决方案。</p>
-                <p style="margin-top: 10px;"><strong>技术突破：</strong>世界首创双层 3D ICE 导管，实现 90°×360°全视野成像，配备 AI 闭环智能导航系统。2D ICE 产品 ZenithEcho 7 做到 7Fr 全球最细管径。</p>
-                <p style="margin-top: 10px;"><strong>市场前景：</strong>国内 ICE 导管市场规模潜力超 100 亿元，目前被强生垄断（86.57% 份额），国产替代空间巨大。</p>
-                <p style="margin-top: 10px;"><strong>融资动态：</strong>2026 年 2 月 27 日完成天使轮融资，投资方为赤子基金。公司从滨江搬迁至余杭浙大校友企业总部经济园。</p>
-            </div>
-            
-            <div class="card-meta">
-                <div>
-                    <span>📰 来源：湖畔自留田</span>
-                    <div class="publish-time">🕐 发布时间：2026-02-27</div>
-                </div>
-                <a href="https://mp.weixin.qq.com/s/7gldHxQOFlhiEJbZyBMwzg" target="_blank">阅读原文 →</a>
-            </div>
-        </div>
-        
-        <div class="footer">
-            <p><strong>—— 寻龙雷达 🐉 | 小贾 🤖</strong></p>
-            <p style="margin-top: 10px;">发现下一个好苗子</p>
-            <p style="margin-top: 15px; font-size: 13px; color: #bbb;">点击右上角 [...] 分享到朋友圈</p>
-        </div>
-    </div>
+            fetch('./data/manifest.json?t=' + Date.now())
+                .then(function(response) {
+                    if (!response.ok) throw new Error('配置清单加载失败');
+                    return response.json();
+                })
+                .then(function(data) {
+                    window.RadarData.manifest = data;
+                    window.RadarData.loaded = true;
+                    console.log('✅ 系统初始化完成:', data.today);
+                    window.addEventListener('hashchange', renderPage);
+                    renderPage();
+                })
+                .catch(function(error) {
+                    window.RadarData.error = error;
+                    appContent.innerHTML = Views.error(error.message);
+                });
+        }
+
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
 </body>
 </html>
