@@ -1269,6 +1269,88 @@
       "event_headline": "SpaceX据报道自5月起向Anthropic、谷歌等出租算力",
       "event_signal": "material",
       "discovery_status": "update"
+    },
+    {
+      "date": "2026-11-29",
+      "title": "据文章，美国联邦通信委员会于当地时间11月25日附条件批准SpaceX组建Starmind太空数据中心星座，最多部署100万颗卫星，运行轨道高度为500至1002公里。授权要求2033年11月前启动部署，2035年、2038年前分别完成10万颗、50万颗，2040年11月前完成全部部署。文章介绍，配套AI1卫星单颗常规输出120千瓦、峰值150千瓦，综合算力大致相当于地面一个现代AI服务器机架；首批单元计划于2027年底发射。",
+      "article_title": "马斯克，送出1200亿",
+      "event_type": "资质获批",
+      "link": "https://mp.weixin.qq.com/s/eCFPjPX0IGJBmodgCLD6AA",
+      "sector": "商业航天／太空算力",
+      "location": "US / Texas / Starbase",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "foreign",
+        "display_location": "US / Texas / Starbase",
+        "located_status": "subject_confirmed",
+        "display_basis": [
+          "geo-697384d43ce6757b0ec982ab"
+        ],
+        "subject_evidence_ids": [
+          "geo-697384d43ce6757b0ec982ab"
+        ],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "SpaceX",
+        "subject_locality": {
+          "status": "confirmed",
+          "classification": "foreign",
+          "country": "US",
+          "province": "Texas",
+          "city": "Starbase",
+          "basis_roles": [
+            "hq"
+          ],
+          "evidence_ids": [
+            "geo-697384d43ce6757b0ec982ab"
+          ]
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-697384d43ce6757b0ec982ab",
+            "source_url": "https://gov.texas.gov/news/post/governor-abbott-announces-spacex-expansion-in-grimes-county",
+            "checked_at": "2026-10-20T01:38:05.868493+00:00",
+            "subject": "SpaceX",
+            "role": "hq",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "US",
+              "province": "Texas",
+              "city": "Starbase"
+            }
+          }
+        ]
+      },
+      "article_location": "美国得克萨斯州Starbase（已审名录所载总部）",
+      "source": "36 氪",
+      "kind": "event",
+      "canonical_name": "SpaceX",
+      "company_entity_id": "dr-u-e78bdebae031095bebcf",
+      "company_raw_name": "SpaceX",
+      "identity_status": "confirmed",
+      "identity_mentions": [
+        {
+          "name": "Starmind（星脑）",
+          "relation": "product",
+          "evidence": "美国联邦通信委员会（FCC）附条件批准SpaceX组建名为“Starmind（星脑）”的太空数据中心星座"
+        }
+      ],
+      "score": 70,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "当前证据支持全球正面产业对标，但未提供已审全国标杆资格依据；媒体所称首项许可和规划规模不能单独授予全国标杆标签。",
+        "evidence_ids": [
+          "article:f321019ec158b1ff",
+          "geo-697384d43ce6757b0ec982ab"
+        ]
+      },
+      "published_date": "2026-11-27",
+      "insight": "这项许可对应的是SpaceX从通信卫星向在轨计算基础设施延伸的路径：卫星不仅传输数据，也拟承载计算任务。许可及部署时间表构成监管节点，实际计算服务能力仍取决于后续卫星发射与在轨运行。",
+      "financing": "",
+      "event_date": "2026-11-25",
+      "discovery_status": "update"
     }
   ],
   "灵心巧手": [
@@ -3393,6 +3475,172 @@
       "event_date": "",
       "event_headline": "无界方舟于今年9月初推出并开源35B手机端模型",
       "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
+  ],
+  "Astera": [
+    {
+      "date": "2026-11-29",
+      "title": "正文披露，Trainium3第一代交换机托盘采用160通道Astera Scorpio X交换芯片，以双交换平面连接机架内32颗芯片；第二代架构Trainium3n采用320通道Astera Scorpio X交换芯片，通过8颗交换芯片构成统一交换平面，使机架内任意两颗芯片之间的通信仅需一次交换机跳转。报道测试显示，第二代整体架构的All-to-All通信带宽达到第一代的2.8倍，UltraServer级All-Reduce和Reduce-Scatter耗时缩短约20%—25%。",
+      "article_title": "AWS这颗芯片，太强了！",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/tz0ppXZR7kEAIyPXwpiI2Q",
+      "sector": "AI服务器互连与交换芯片",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "Astera",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "半导体行业观察",
+      "kind": "event",
+      "canonical_name": "Astera",
+      "company_entity_id": "dr-u-30b3b396bc7bd153a708",
+      "company_raw_name": "Astera",
+      "identity_status": "unresolved",
+      "score": 35,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "具体客户系统应用已获正文支持，但单一应用案例不足以建立本主体的全国标杆资格。",
+        "evidence_ids": [
+          "article:51a042e4b7b55fa9"
+        ]
+      },
+      "published_date": "2026-11-28",
+      "insight": "Astera在本文中的实质贡献是提供更高通道数的交换芯片，让机架互连由双平面转向单平面，减少部分芯片通信所需的跳转。对需要频繁交换专家计算数据的混合专家模型，这类互连能力具有直接应用价值；文中的性能增益属于整套架构测试结果，不能全部归因于交换芯片单项升级。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "Astera 320通道交换芯片支撑Trainium3n单平面互连",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
+  ],
+  "杭州杰毅生物技术有限公司": [
+    {
+      "date": "2026-11-29",
+      "title": "杭州杰毅生物技术有限公司自主研发的mNGS呼吸道病原微生物检测试剂盒（可逆末端终止测序法）近日获得国家三类医疗器械注册证。据原文，这是国内病原宏基因组高通量测序（mNGS）自动化建库试剂品类的首张注册证。企业围绕自动化与PCR-free建库路线，推进试剂、仪器、耗材和软件形成可验证闭环。原文介绍，其自动化流程将建库由手工操作的7至8小时压缩至90分钟，生信分析由约2小时缩短至不到10分钟，可完成一张芯片审核。创始人、CEO王珺表示，获批试剂盒不依赖培养技术，可将原先需3至4天的病原学诊断用时缩短至10小时。",
+      "article_title": "余杭“小巨人”拿下国内首证！感染诊断更快更准了",
+      "event_type": "资质获批",
+      "link": "https://mp.weixin.qq.com/s/hN-Ys0T_VKrfMgXPASHe4w",
+      "sector": "医疗器械与感染病原分子诊断",
+      "location": "地点线索：杭州市余杭区良渚生命科技小镇（原文明确企业所在地，未区分注册地与总部地）",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "杭州杰毅生物技术有限公司",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "杭州市余杭区良渚生命科技小镇（原文明确企业所在地，未区分注册地与总部地）",
+      "source": "余杭发布",
+      "kind": "event",
+      "canonical_name": "杭州杰毅生物技术有限公司",
+      "company_entity_id": "dr-u-9e2f9e75abe2a8685b90",
+      "company_raw_name": "杭州杰毅生物技术有限公司",
+      "identity_status": "unresolved",
+      "identity_mentions": [
+        {
+          "name": "杰毅生物",
+          "relation": "same_entity",
+          "evidence": "“过去，感染性疾病的治疗，非常依赖病原学的确定，这往往需要3—4天时间。我们获批的试剂盒，不再依赖培养技术，把原先需要3—4天的时间缩短到10小时，就可以给临床提供一个非常精准的病原学诊断依据，既降低了治疗费用，还大大提高了治疗精准率。”杰毅生物创始人、CEO王珺说。"
+        }
+      ],
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "报道支持特定产品品类首证及自动化流程进展，但未建立本主体作为全国企业标杆的充分行业地位和独立可比依据；保留产品事件不自动升级标杆标签。",
+        "evidence_ids": [
+          "article:babb91553d832e88"
+        ]
+      },
+      "published_date": "2026-11-27",
+      "insight": "此次获证使杰毅生物面向医院提供的病原测序方案补上自动化建库试剂这一监管环节：建库负责把样本核酸处理成可供测序的材料，其自动化与后续分析提速相结合，有助于医院更稳定地在院内开展检测。值得关注的变化不是单纯“测得更快”，而是检测交付从依赖手工经验，进一步转向持证试剂与配套设备、软件支撑的标准化流程。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "杰毅生物呼吸道病原mNGS自动化建库试剂获三类注册证",
+      "event_signal": "major",
+      "discovery_status": "first_seen"
+    }
+  ],
+  "垣信卫星": [
+    {
+      "date": "2026-11-29",
+      "title": "文章称，垣信卫星B轮融资于文中所述8月正式落定，融资规模70亿元。此前市场流传的投前估值约为400亿至500亿元，专项基金争取份额较为激烈，部分拟参与机构未能获得额度。文章未披露最终成交估值、具体投资方及资金用途。",
+      "article_title": "“我把钱退给LP了”",
+      "event_type": "融资",
+      "link": "https://mp.weixin.qq.com/s/ziADbnR940Zv1SlIeN6J2A",
+      "sector": "卫星产业",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "垣信卫星",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "投资界",
+      "kind": "event",
+      "canonical_name": "垣信卫星",
+      "company_entity_id": "dr-u-bab5b39f188256e4df95",
+      "company_raw_name": "垣信卫星",
+      "identity_status": "unresolved",
+      "score": 15,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "当前证据支持商业航天企业融资进展，但没有建立具体技术产品、行业地位及可供杭州对标的独立能力依据，不能由融资规模自动授予全国标杆资格。",
+        "evidence_ids": [
+          "article:b864b9ecae5e0a9a"
+        ]
+      },
+      "published_date": "2026-11-27",
+      "insight": "这笔融资是值得研究的资本成长节点，份额争夺说明投资机构的参与需求较强。下一步应围绕融资对应的卫星项目和建设任务补充企业披露，判断新增资本将支持哪个产业环节。",
+      "financing": "B轮融资70亿元，据报道已落定；400亿至500亿元为此前市场流传的投前估值区间，非文中确认的最终成交估值。",
+      "event_date": "",
+      "event_headline": "垣信卫星据报道于文中所述8月完成70亿元B轮融资",
+      "event_signal": "major",
       "discovery_status": "first_seen"
     }
   ]
