@@ -3978,5 +3978,58 @@
       "event_signal": "material",
       "discovery_status": "first_seen"
     }
+  ],
+  "MK1": [
+    {
+      "date": "2026-11-29",
+      "title": "原文称，AMD收购MK1，其Flywheel推理引擎曾在AMD MI300X上运行百万上下文Llama3-70B模型，并称推理表现对标甚至超过英伟达H100。正文未说明上下文长度单位、模型配置、GPU数量、精度、吞吐量或延迟等对比条件。",
+      "article_title": "围攻英伟达",
+      "event_type": "并购",
+      "link": "https://mp.weixin.qq.com/s/F9A1ZBaN9LQM5OCpjqUaNg",
+      "sector": "大模型推理基础软件",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "MK1",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "半导体行业观察",
+      "kind": "event",
+      "canonical_name": "MK1",
+      "company_entity_id": "dr-u-473f6912be49b75f4fe0",
+      "company_raw_name": "MK1",
+      "identity_status": "unresolved",
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "当前材料支持具体推理产品与收购线索，但缺少可复核的性能对比、应用规模或行业地位依据，尚不能建立全国标杆资格。",
+        "evidence_ids": [
+          "article:b52b9004346618ab"
+        ]
+      },
+      "published_date": "2026-11-28",
+      "insight": "长上下文模型的运行效率取决于推理引擎与硬件的配合，MK1所处的是把芯片能力转化为实际模型服务的环节。文中没有对齐测试条件，因此可以识别技术方向，但不能据此排列MI300X与H100的性能高低。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "据报道，MK1被AMD收购并提供Flywheel推理引擎",
+      "event_signal": "major",
+      "discovery_status": "first_seen"
+    }
   ]
 }
