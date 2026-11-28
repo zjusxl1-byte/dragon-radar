@@ -1548,5 +1548,58 @@
       "event_signal": "major",
       "discovery_status": "first_seen"
     }
+  ],
+  "AWS": [
+    {
+      "date": "2026-11-29",
+      "title": "据正文援引的SemiAnalysis测试，Trainium3采用PDS与vLLM组合，在回放真实编程智能体会话的AgentX测试中，按总体拥有成本与P90交互性能衡量，表现优于除Vera Rubin外的其他参测加速器，但部分P90首Token生成时间落后于GB300。正文列示Trainium3单芯片配备8个NeuronCore、144GB HBM，内存带宽为4.9 TB/s，理论FP4算力为2,517 TFLOPS；GB300对应内存带宽为8.0 TB/s，理论FP4算力为15,000 TFLOPS。Prefill阶段将模型层划分为16个流水线阶段，主要并行通信限制在单芯片内；Decode阶段由16颗芯片的128个核心共同参与计算。在P90交互速度为135 Token/s/用户、采用三年期租赁价格、Z.ai公开Token定价及60%集群利用率的假设下，文中测算Trainium3与vLLM组合的利润率为73.5%，GB300与SGLang组合为53%。另据测试，采用第二代交换机托盘的Trainium3n，其All-to-All通信带宽达到第一代架构的2.8倍，UltraServer级All-Reduce和Reduce-Scatter耗时缩短约20%—25%。",
+      "article_title": "AWS这颗芯片，太强了！",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/tz0ppXZR7kEAIyPXwpiI2Q",
+      "sector": "人工智能计算芯片与云计算基础设施",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "AWS",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "半导体行业观察",
+      "kind": "event",
+      "canonical_name": "AWS",
+      "company_entity_id": "dr-u-7d1507284a5757cac6b6",
+      "company_raw_name": "AWS",
+      "identity_status": "unresolved",
+      "score": 35,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本文足以支持特定工作负载下的全球技术对标，但尚未建立本主体的全国标杆资格，不从单次评测自动授予标签。",
+        "evidence_ids": [
+          "article:51a042e4b7b55fa9"
+        ]
+      },
+      "published_date": "2026-11-28",
+      "insight": "Trainium3的竞争力不只来自峰值算力，而是让软件布局适应内存与互连拓扑：预填充减少跨芯片数据交换，解码利用内存带宽支撑持续生成，从而在文中智能体任务及成本假设下取得较好的单位成本表现。部分首Token延迟仍落后，说明低成本持续生成与快速响应长提示词是不同的产品能力，不能据此认定其全面替代GPU。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "AWS Trainium3在智能体推理测试中展现成本竞争力",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
   ]
 }
