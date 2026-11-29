@@ -2990,16 +2990,18 @@
       "event_type": "其他",
       "link": "https://mp.weixin.qq.com/s/2_yW2jloh2_q3dREMMN_ow",
       "sector": "智能装备／包装自动化／工业软件",
-      "location": "地点线索：总部：浙江省杭州市临安区，原文进一步指向青山湖科技城；其他业务布局：武汉大型智造基地、东莞硬件研发与样机试制。",
+      "location": "浙江省 / 杭州市 / 临安区 / 青山湖科技城",
       "geography": {
-        "geography_status": "unknown",
-        "classification": "unknown",
-        "display_location": "地点待核",
-        "located_status": "unknown",
-        "display_basis": [],
+        "geography_status": "confirmed",
+        "classification": "hangzhou",
+        "display_location": "浙江省 / 杭州市 / 临安区 / 青山湖科技城",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-307166fd9affa3c9385b6d50"
+        ],
         "subject_evidence_ids": [],
-        "needs_review": true,
-        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "needs_review": false,
+        "next_action": null,
         "subject": "中科天工技术有限公司",
         "subject_locality": {
           "status": "unknown",
@@ -3007,7 +3009,34 @@
           "basis_roles": [],
           "evidence_ids": []
         },
-        "basis": []
+        "basis": [
+          {
+            "evidence_id": "geo-307166fd9affa3c9385b6d50",
+            "source_url": "https://mp.weixin.qq.com/s/2_yW2jloh2_q3dREMMN_ow",
+            "checked_at": "2026-11-29T18:47:33.109052+00:00",
+            "subject": "中科天工技术有限公司",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "浙江省",
+              "city": "杭州市",
+              "district": "临安区",
+              "address": "青山湖科技城"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "hangzhou",
+          "country": "CN",
+          "province": "浙江省",
+          "city": "杭州市",
+          "district": "临安区",
+          "evidence_ids": [
+            "geo-307166fd9affa3c9385b6d50"
+          ]
+        }
       },
       "article_location": "总部：浙江省杭州市临安区，原文进一步指向青山湖科技城；其他业务布局：武汉大型智造基地、东莞硬件研发与样机试制。",
       "source": "湖畔自留田",

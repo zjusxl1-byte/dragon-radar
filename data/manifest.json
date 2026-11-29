@@ -6520,7 +6520,7 @@
     "2026-11-29": "ccee307c23760b0ae548010ac018404a6020ed2649112cc036b03c7379868695"
   },
   "approved_history_supplement_version": "0649d297db996e743d75b8aa907a4b34ab14695a9cb7b6c0e3462c85c987ce30",
-  "geography_version": "46912d79d30ef1b668f08c474ed9b3ee856d7d0c19e22f85bbe8e0974954fdb5",
+  "geography_version": "b2c32e6a0f88f1e845a3dd54afecab1eb2ff6766dd4525c7a5bc7ca306c551e1",
   "company_geographies": {
     "dr-u-00070cc8a41d994e884f": {
       "geography_status": "unknown",
@@ -42001,10 +42001,51 @@
       }
     },
     "dr-u-efab77fc328d5928f777": {
-      "geography_status": "unknown",
-      "classification": "unknown",
-      "display_location": "地点待核",
-      "located_status": "unknown"
+      "geography_status": "confirmed",
+      "classification": "hangzhou",
+      "display_location": "浙江省 / 杭州市 / 临安区 / 青山湖科技城",
+      "located_status": "discovery_confirmed",
+      "display_basis": [
+        "geo-307166fd9affa3c9385b6d50"
+      ],
+      "subject_evidence_ids": [],
+      "needs_review": false,
+      "next_action": null,
+      "subject": "中科天工技术有限公司",
+      "subject_locality": {
+        "status": "unknown",
+        "classification": "unknown",
+        "basis_roles": [],
+        "evidence_ids": []
+      },
+      "basis": [
+        {
+          "evidence_id": "geo-307166fd9affa3c9385b6d50",
+          "source_url": "https://mp.weixin.qq.com/s/2_yW2jloh2_q3dREMMN_ow",
+          "checked_at": "2026-11-29T18:47:33.109052+00:00",
+          "subject": "中科天工技术有限公司",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "浙江省",
+            "city": "杭州市",
+            "district": "临安区",
+            "address": "青山湖科技城"
+          }
+        }
+      ],
+      "discovery_locality": {
+        "status": "confirmed",
+        "classification": "hangzhou",
+        "country": "CN",
+        "province": "浙江省",
+        "city": "杭州市",
+        "district": "临安区",
+        "evidence_ids": [
+          "geo-307166fd9affa3c9385b6d50"
+        ]
+      }
     },
     "dr-u-efcebf61573081308377": {
       "geography_status": "unknown",
@@ -73222,11 +73263,11 @@
     ]
   },
   "briefing_aliases": {},
-  "history_version": "16be0eb711873d4e2f4f0bfa09be949f1432c7ce63547c759acee004262636fb",
+  "history_version": "0b4c701adaca94df469d5b176f5b783768fe7a967042b257555a27bd0120c0d2",
   "company_history_buckets": {
     "00": "aecbd28bd4dfbc54a3e6699bf8eaa613171a539f7b71c5eb6c51075faf22ff2a",
     "01": "46cf8b4fa0ca0dd78c502134eeb02111d0ff3119a2c111bc11f03eac00241d10",
-    "02": "edaad7c7df25d4bc2f962c12caa960eab68d9ce00f362aae0134b91d3527b053",
+    "02": "ad7e9f8f75542d73ce56b43f4e13056a1cba394f3823fff1b226abc0cb4bcbe9",
     "03": "33f17f00bb53df98934754b464641e831f2baf6615199b15f36e8f9fa32a9771",
     "04": "ccce776b5e9539c0af196b8bf3c6ec37dca371c1a657ab23c49bdb975415d20e",
     "05": "2d585e246fe1d3f6c35cbc6435d3f3b1d2c5b588c638ab74feab12503145136c",
@@ -73289,7 +73330,7 @@
     "3e": "e5a027914117182e358a9aa4c3441913e8af8a6701132f88d329495270633bcc",
     "3f": "cb07c9ba9b05a3c34410dc642b7f03da2374b1f80d41b53849366a0b371ef52f"
   },
-  "history_search_version": "f56904d123f0a0865c0916f4e58612d84737e4eb0371960c2e348a233688cac5",
+  "history_search_version": "09916eed0e0e88604b2d69b608515c9c14d229b19d0c47e6f8dde558d751acb0",
   "company_interpretations": {
     "强脑科技": {
       "source_version": "08f05b48e6ad2138376f46021d67e1cf1c851f1b1a4b1238a110afc1760efa37",
