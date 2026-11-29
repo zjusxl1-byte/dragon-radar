@@ -195284,16 +195284,19 @@
       "event_type": "其他",
       "link": "https://mp.weixin.qq.com/s/EA3v-utTs55ZtokA0DtlTw",
       "sector": "机器人零部件与情感交互",
-      "location": "地点线索：杭州市（正文明确创办及落地地点，未明确注册地或总部地）",
+      "location": "浙江省 / 杭州市",
       "geography": {
-        "geography_status": "unknown",
-        "classification": "unknown",
-        "display_location": "地点待核",
-        "located_status": "unknown",
-        "display_basis": [],
+        "geography_status": "confirmed",
+        "classification": "hangzhou",
+        "display_location": "浙江省 / 杭州市",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-3b802303bc3a2c14fa1617ee",
+          "geo-4da9666720f417997d5d6677"
+        ],
         "subject_evidence_ids": [],
-        "needs_review": true,
-        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "needs_review": false,
+        "next_action": null,
         "subject": "灵颜科技",
         "subject_locality": {
           "status": "unknown",
@@ -195301,7 +195304,45 @@
           "basis_roles": [],
           "evidence_ids": []
         },
-        "basis": []
+        "basis": [
+          {
+            "evidence_id": "geo-3b802303bc3a2c14fa1617ee",
+            "source_url": "https://mp.weixin.qq.com/s/EA3v-utTs55ZtokA0DtlTw",
+            "checked_at": "2026-11-29T08:18:57.381083+00:00",
+            "subject": "灵颜科技",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "浙江省",
+              "city": "杭州市"
+            }
+          },
+          {
+            "evidence_id": "geo-4da9666720f417997d5d6677",
+            "source_url": "https://mp.weixin.qq.com/s/EA3v-utTs55ZtokA0DtlTw",
+            "checked_at": "2026-11-29T08:18:57.381083+00:00",
+            "subject": "灵颜科技",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "浙江省",
+              "city": "杭州市"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "hangzhou",
+          "country": "CN",
+          "province": "浙江省",
+          "city": "杭州市",
+          "evidence_ids": [
+            "geo-3b802303bc3a2c14fa1617ee",
+            "geo-4da9666720f417997d5d6677"
+          ]
+        }
       },
       "article_location": "杭州市（正文明确创办及落地地点，未明确注册地或总部地）",
       "source": "铅笔道",
