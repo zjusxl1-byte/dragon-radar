@@ -6520,7 +6520,7 @@
     "2026-11-29": "ccee307c23760b0ae548010ac018404a6020ed2649112cc036b03c7379868695"
   },
   "approved_history_supplement_version": "0649d297db996e743d75b8aa907a4b34ab14695a9cb7b6c0e3462c85c987ce30",
-  "geography_version": "cd280e2cae05f062c7fa75b3bf68b82efb499ed48fd3f7707b64989c6f729fdf",
+  "geography_version": "9a66ab7204ab68a784cda4b814c9275596c658f0d282b2255a6e9134a825db14",
   "company_geographies": {
     "dr-u-00070cc8a41d994e884f": {
       "geography_status": "unknown",
@@ -39752,10 +39752,50 @@
       }
     },
     "dr-u-e0cffbe9b9852332fcbb": {
-      "geography_status": "unknown",
-      "classification": "unknown",
-      "display_location": "地点待核",
-      "located_status": "unknown"
+      "geography_status": "confirmed",
+      "classification": "hangzhou",
+      "display_location": "浙江省 / 杭州市 / 临平区",
+      "located_status": "discovery_confirmed",
+      "display_basis": [
+        "geo-a37c3ce21affcb9c5c479ec2"
+      ],
+      "subject_evidence_ids": [],
+      "needs_review": false,
+      "next_action": null,
+      "subject": "金羽新能",
+      "subject_locality": {
+        "status": "unknown",
+        "classification": "unknown",
+        "basis_roles": [],
+        "evidence_ids": []
+      },
+      "basis": [
+        {
+          "evidence_id": "geo-a37c3ce21affcb9c5c479ec2",
+          "source_url": "https://mp.weixin.qq.com/s/GGYpH4CgP8Vo5yRXNiqVCg",
+          "checked_at": "2026-11-29T01:48:15.568201+00:00",
+          "subject": "金羽新能",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "浙江省",
+            "city": "杭州市",
+            "district": "临平区"
+          }
+        }
+      ],
+      "discovery_locality": {
+        "status": "confirmed",
+        "classification": "hangzhou",
+        "country": "CN",
+        "province": "浙江省",
+        "city": "杭州市",
+        "district": "临平区",
+        "evidence_ids": [
+          "geo-a37c3ce21affcb9c5c479ec2"
+        ]
+      }
     },
     "dr-u-e0d75999d109d78ba973": {
       "geography_status": "unknown",
@@ -73144,7 +73184,7 @@
     ]
   },
   "briefing_aliases": {},
-  "history_version": "58ace540d4ccba2f78bcf38ffaf7ceaf65cdd639845add9bce3947b339ba8483",
+  "history_version": "0d9a81c708334056cee8d8f3daf91b7608bb643c3206e030fff19010f4a91e97",
   "company_history_buckets": {
     "00": "aecbd28bd4dfbc54a3e6699bf8eaa613171a539f7b71c5eb6c51075faf22ff2a",
     "01": "46cf8b4fa0ca0dd78c502134eeb02111d0ff3119a2c111bc11f03eac00241d10",
@@ -73171,7 +73211,7 @@
     "16": "c1ee9a60f781acd1bd4ed345d0e3665d260334879842e516ea257d9ba02deb91",
     "17": "b6b10625450ec76742eeadaa547fb7bab00fc4e634d43e95e2cff8e842c719e7",
     "18": "4371a117915103f650a682de6d6534beaaf3936cf4ba5c80dc3ae40159a3ae90",
-    "19": "878e4362d32e8379aad5e661c74a2786e742e6fc90f2f22306bb19f5521453a4",
+    "19": "3f4d74fe6de23cc46e7406a5b4ee58c9507f6ea6402418783c0381148d8eb5e7",
     "1a": "4ca7b20bc1514ac82704f3dab08d1f80ad49e893e9f7e2c3ee6c9a73fd3eb257",
     "1b": "4131946c8b41cb9a4c2e5361b240c5dd76a47b65c9046a2b018a074d8be032fb",
     "1c": "15eb98721f61e0af65e50a9bb2eb7e505db7c20f01a1ecdaf03dde856f478b54",
@@ -73211,7 +73251,7 @@
     "3e": "e5a027914117182e358a9aa4c3441913e8af8a6701132f88d329495270633bcc",
     "3f": "cb07c9ba9b05a3c34410dc642b7f03da2374b1f80d41b53849366a0b371ef52f"
   },
-  "history_search_version": "f3ffc32e22fc6bb9fda69260130a8a152d134f1916118c853a67b3cc7e16b9b2",
+  "history_search_version": "1f82490c8626c5ce766ae3b0c6818505f92df40ce252fb823ec9b8f01c352245",
   "company_interpretations": {
     "强脑科技": {
       "source_version": "08f05b48e6ad2138376f46021d67e1cf1c851f1b1a4b1238a110afc1760efa37",
