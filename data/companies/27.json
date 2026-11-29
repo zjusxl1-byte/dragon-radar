@@ -3022,16 +3022,18 @@
       "event_type": "其他",
       "link": "https://mp.weixin.qq.com/s/KPc378z0d0SgV7BayAyMHg",
       "sector": "医疗人工智能与心脑血管诊疗",
-      "location": "地点线索：浙江省杭州市滨江区；原文将其作为本地创业企业案例介绍，未明确注册地或主要总部",
+      "location": "浙江省杭州市滨江区西兴街道阡陌路459号C座C1-501室",
       "geography": {
-        "geography_status": "unknown",
-        "classification": "unknown",
-        "display_location": "地点待核",
-        "located_status": "unknown",
-        "display_basis": [],
+        "geography_status": "confirmed",
+        "classification": "hangzhou",
+        "display_location": "浙江省杭州市滨江区西兴街道阡陌路459号C座C1-501室",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-38c71e1439a286f695dd1fee"
+        ],
         "subject_evidence_ids": [],
-        "needs_review": true,
-        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "needs_review": false,
+        "next_action": null,
         "subject": "脉流科技",
         "subject_locality": {
           "status": "unknown",
@@ -3039,7 +3041,34 @@
           "basis_roles": [],
           "evidence_ids": []
         },
-        "basis": []
+        "basis": [
+          {
+            "evidence_id": "geo-38c71e1439a286f695dd1fee",
+            "source_url": "https://www.vbdata.cn/companyDetail/ceb9f5be5990ca9c00e183a2499de5c9",
+            "checked_at": "2026-11-29T04:18:02.316613+00:00",
+            "subject": "脉流科技",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "浙江省",
+              "city": "杭州市",
+              "district": "滨江区",
+              "address": "浙江省杭州市滨江区西兴街道阡陌路459号C座C1-501室"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "hangzhou",
+          "country": "CN",
+          "province": "浙江省",
+          "city": "杭州市",
+          "district": "滨江区",
+          "evidence_ids": [
+            "geo-38c71e1439a286f695dd1fee"
+          ]
+        }
       },
       "article_location": "浙江省杭州市滨江区；原文将其作为本地创业企业案例介绍，未明确注册地或主要总部",
       "source": "滨江发布",
