@@ -193619,16 +193619,18 @@
       "event_type": "重磅发布",
       "link": "https://mp.weixin.qq.com/s/1OiLmG7mdHrrMyCzZuSSTw",
       "sector": "脑机接口与神经调控医疗器械",
-      "location": "地点待核",
+      "location": "浙江省 / 杭州市 / 杭州未来科技城研发高地",
       "geography": {
-        "geography_status": "unknown",
-        "classification": "unknown",
-        "display_location": "地点待核",
-        "located_status": "unknown",
-        "display_basis": [],
+        "geography_status": "confirmed",
+        "classification": "hangzhou",
+        "display_location": "浙江省 / 杭州市 / 杭州未来科技城研发高地",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-a753d918d17e2f99e43fda5c"
+        ],
         "subject_evidence_ids": [],
-        "needs_review": true,
-        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "needs_review": false,
+        "next_action": null,
         "subject": "杭州青石永隽医疗设备有限公司",
         "subject_locality": {
           "status": "unknown",
@@ -193636,7 +193638,32 @@
           "basis_roles": [],
           "evidence_ids": []
         },
-        "basis": []
+        "basis": [
+          {
+            "evidence_id": "geo-a753d918d17e2f99e43fda5c",
+            "source_url": "https://www.liepin.com/company/21205873/",
+            "checked_at": "2026-11-29T04:51:51.334209+00:00",
+            "subject": "杭州青石永隽医疗设备有限公司",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "浙江省",
+              "city": "杭州市",
+              "address": "杭州未来科技城研发高地"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "hangzhou",
+          "country": "CN",
+          "province": "浙江省",
+          "city": "杭州市",
+          "evidence_ids": [
+            "geo-a753d918d17e2f99e43fda5c"
+          ]
+        }
       },
       "article_location": "",
       "source": "浙商杂志",
