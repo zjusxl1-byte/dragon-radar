@@ -6520,7 +6520,7 @@
     "2026-11-29": "ccee307c23760b0ae548010ac018404a6020ed2649112cc036b03c7379868695"
   },
   "approved_history_supplement_version": "0649d297db996e743d75b8aa907a4b34ab14695a9cb7b6c0e3462c85c987ce30",
-  "geography_version": "c1f055af605039600cde8e7cf441fc2cd44a76e1cba53f43fe84a6670bda62a1",
+  "geography_version": "cd280e2cae05f062c7fa75b3bf68b82efb499ed48fd3f7707b64989c6f729fdf",
   "company_geographies": {
     "dr-u-00070cc8a41d994e884f": {
       "geography_status": "unknown",
@@ -36456,10 +36456,48 @@
       }
     },
     "dr-u-c8dac6ec256f9aa01d76": {
-      "geography_status": "unknown",
-      "classification": "unknown",
-      "display_location": "地点待核",
-      "located_status": "unknown"
+      "geography_status": "confirmed",
+      "classification": "domestic_non_hangzhou",
+      "display_location": "广东省 / 惠州市",
+      "located_status": "discovery_confirmed",
+      "display_basis": [
+        "geo-8d6dc1cf2cbbb8c14222dc94"
+      ],
+      "subject_evidence_ids": [],
+      "needs_review": false,
+      "next_action": null,
+      "subject": "德赛西威",
+      "subject_locality": {
+        "status": "unknown",
+        "classification": "unknown",
+        "basis_roles": [],
+        "evidence_ids": []
+      },
+      "basis": [
+        {
+          "evidence_id": "geo-8d6dc1cf2cbbb8c14222dc94",
+          "source_url": "https://mp.weixin.qq.com/s/exsZCR5bZWqYKVwf02y7NQ",
+          "checked_at": "2026-11-26T12:46:04+00:00",
+          "subject": "德赛西威",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "广东省",
+            "city": "惠州市"
+          }
+        }
+      ],
+      "discovery_locality": {
+        "status": "confirmed",
+        "classification": "domestic_non_hangzhou",
+        "country": "CN",
+        "province": "广东省",
+        "city": "惠州市",
+        "evidence_ids": [
+          "geo-8d6dc1cf2cbbb8c14222dc94"
+        ]
+      }
     },
     "dr-u-c90188493ea9ee387ceb": {
       "geography_status": "unknown",
@@ -73106,7 +73144,7 @@
     ]
   },
   "briefing_aliases": {},
-  "history_version": "7459ad7bdc120aa785a94bfc29ea266813e294300b9f31e3e9aeb653e765f6e7",
+  "history_version": "58ace540d4ccba2f78bcf38ffaf7ceaf65cdd639845add9bce3947b339ba8483",
   "company_history_buckets": {
     "00": "aecbd28bd4dfbc54a3e6699bf8eaa613171a539f7b71c5eb6c51075faf22ff2a",
     "01": "46cf8b4fa0ca0dd78c502134eeb02111d0ff3119a2c111bc11f03eac00241d10",
@@ -73146,7 +73184,7 @@
     "23": "46e0b1e559fd9ebf0f8e8e8bd449f0dc6acd7630a3f9428e4f185a6bfaefa0c6",
     "24": "645748bd51fa509e18ead838fb6edb3e3a78f53e27f20261cd7cb1cdeb23305b",
     "25": "0a78e87dadac1b6070d5c9795489fc908ae243ba01a34e3fff0db934f1cb3b35",
-    "26": "d3584bec2a2d25882c1a8af76bb93ae0db67eaeae93ec4d976fbfc3eaf8ebee8",
+    "26": "3941a145b3346bfae2c411c4766b7ddada49c76d5f76057e863229b163e9fd38",
     "27": "25609f9d63049a240e4b8c2a679dbf1311f66106a06871a72797da2c4531fc93",
     "28": "9bca3ba5c68a75a3661462cb70214b54ed0ace279871ad5a6a5b9c55a9604376",
     "29": "3f13c7915ca0390ebd99c1f47ed0e96535d5b3bff0931be65c793851446ae602",
@@ -73173,7 +73211,7 @@
     "3e": "e5a027914117182e358a9aa4c3441913e8af8a6701132f88d329495270633bcc",
     "3f": "cb07c9ba9b05a3c34410dc642b7f03da2374b1f80d41b53849366a0b371ef52f"
   },
-  "history_search_version": "2fc82b9cc69b6339dde2728546328603df99907ed075eddf1e6561b933f66ac3",
+  "history_search_version": "f3ffc32e22fc6bb9fda69260130a8a152d134f1916118c853a67b3cc7e16b9b2",
   "company_interpretations": {
     "强脑科技": {
       "source_version": "08f05b48e6ad2138376f46021d67e1cf1c851f1b1a4b1238a110afc1760efa37",
