@@ -6476,7 +6476,7 @@
     "2026-11-29": "ccee307c23760b0ae548010ac018404a6020ed2649112cc036b03c7379868695"
   },
   "approved_history_supplement_version": "0649d297db996e743d75b8aa907a4b34ab14695a9cb7b6c0e3462c85c987ce30",
-  "geography_version": "17b9bb0b39f7d18d28cb550f672ae17df62ccd3a0810eced47e899b77dae9cf5",
+  "geography_version": "5b89329fc613142f69c7c6afb983fb16b1eeea7e3a56ffd3e92a6d937a197b01",
   "company_geographies": {
     "dr-u-00070cc8a41d994e884f": {
       "geography_status": "unknown",
@@ -25150,10 +25150,63 @@
       "located_status": "unknown"
     },
     "dr-u-7f01dd9fcc2a3af05927": {
-      "geography_status": "unknown",
-      "classification": "unknown",
-      "display_location": "地点待核",
-      "located_status": "unknown"
+      "geography_status": "confirmed",
+      "classification": "hangzhou",
+      "display_location": "浙江省 / 杭州市",
+      "located_status": "discovery_confirmed",
+      "display_basis": [
+        "geo-3b802303bc3a2c14fa1617ee",
+        "geo-4da9666720f417997d5d6677"
+      ],
+      "subject_evidence_ids": [],
+      "needs_review": false,
+      "next_action": null,
+      "subject": "灵颜科技",
+      "subject_locality": {
+        "status": "unknown",
+        "classification": "unknown",
+        "basis_roles": [],
+        "evidence_ids": []
+      },
+      "basis": [
+        {
+          "evidence_id": "geo-3b802303bc3a2c14fa1617ee",
+          "source_url": "https://mp.weixin.qq.com/s/EA3v-utTs55ZtokA0DtlTw",
+          "checked_at": "2026-11-29T08:18:57.381083+00:00",
+          "subject": "灵颜科技",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "浙江省",
+            "city": "杭州市"
+          }
+        },
+        {
+          "evidence_id": "geo-4da9666720f417997d5d6677",
+          "source_url": "https://mp.weixin.qq.com/s/EA3v-utTs55ZtokA0DtlTw",
+          "checked_at": "2026-11-29T08:18:57.381083+00:00",
+          "subject": "灵颜科技",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "浙江省",
+            "city": "杭州市"
+          }
+        }
+      ],
+      "discovery_locality": {
+        "status": "confirmed",
+        "classification": "hangzhou",
+        "country": "CN",
+        "province": "浙江省",
+        "city": "杭州市",
+        "evidence_ids": [
+          "geo-3b802303bc3a2c14fa1617ee",
+          "geo-4da9666720f417997d5d6677"
+        ]
+      }
     },
     "dr-u-7f199a54be9bc67029ac": {
       "geography_status": "unknown",
@@ -72968,7 +73021,7 @@
     ]
   },
   "briefing_aliases": {},
-  "history_version": "8236fde2748ca4695ff2547c1d1695e3e252140067978dcf4e7209b43de34977",
+  "history_version": "fd806485bf037bffbdb5ea6d0f8218095952b0e6dc51d8488d623653700f665d",
   "company_history_buckets": {
     "00": "aecbd28bd4dfbc54a3e6699bf8eaa613171a539f7b71c5eb6c51075faf22ff2a",
     "01": "46cf8b4fa0ca0dd78c502134eeb02111d0ff3119a2c111bc11f03eac00241d10",
@@ -72992,7 +73045,7 @@
     "13": "a5343fda3f674d3cbe9898633d1e78d40a737b2f03a721e3fab71fd429f32cc2",
     "14": "bc36d7c424452f72b54ce14e2da2012a523d14a650131ab55392f26da6c94fa5",
     "15": "10a34036ebf7dd0366c3ca3c87649fb30d23df01c69a0613314cbe169b8ccd63",
-    "16": "2c3bfa1e464a721791d34b1801c5b9ffd6c86c7bec3718c82379862f7a3bf2ff",
+    "16": "c1ee9a60f781acd1bd4ed345d0e3665d260334879842e516ea257d9ba02deb91",
     "17": "b6b10625450ec76742eeadaa547fb7bab00fc4e634d43e95e2cff8e842c719e7",
     "18": "4371a117915103f650a682de6d6534beaaf3936cf4ba5c80dc3ae40159a3ae90",
     "19": "878e4362d32e8379aad5e661c74a2786e742e6fc90f2f22306bb19f5521453a4",
@@ -73035,7 +73088,7 @@
     "3e": "e5a027914117182e358a9aa4c3441913e8af8a6701132f88d329495270633bcc",
     "3f": "cb07c9ba9b05a3c34410dc642b7f03da2374b1f80d41b53849366a0b371ef52f"
   },
-  "history_search_version": "3c29a4b64d5fe54eaf6ede828f4304d6aaa2d0236ab3bd4b4e6d0d7e74e3f0b3",
+  "history_search_version": "bdca5a33e2117f0f6f56d84b1a9a420ccdc03f90810c214e2a32b1113f71a408",
   "company_interpretations": {
     "强脑科技": {
       "source_version": "08f05b48e6ad2138376f46021d67e1cf1c851f1b1a4b1238a110afc1760efa37",
