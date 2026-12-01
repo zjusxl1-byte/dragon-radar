@@ -3372,5 +3372,65 @@
       "event_signal": "context",
       "discovery_status": "first_seen"
     }
+  ],
+  "芯问科技": [
+    {
+      "date": "2026-12-02",
+      "title": "芯问科技披露并开放使用芯片设计智能体平台ChipBuddy实施的40nm芯片后端项目，提供项目文件、脚本和复现指引，资料通过联系公司获取。项目采用SMIC 40nm工艺平台，以一款已量产的端侧与边缘AIoT存算一体推理协处理器为基础，对比范围为从逻辑综合到签核检查的一次后端流程。据公司项目记录，传统流程由一名有8年经验的后端工程师用20个工作日完成，人力成本约10万元；ChipBuddy流程由一名有3年经验的后端工程师用2天完成，模型调用与人力成本合计约1万元。公司披露，该次实施最高工作频率提高23.1%、总功耗降低20%、版图单元面积减少26.1%。ChipBuddy将领域模型、多智能体编排与电子设计自动化工具链连接，可生成并执行脚本、解析日志与报告；现场演示了调用静态时序分析工具筛查新增及未收敛违例，结合工程变更后的网表、时序报告和约束定位根因，执行修复并回归验证，迭代未收敛时回退改动，由工程师决定下一步。围绕项目开放，公司推出免费后端设计或免费流片支持。",
+      "article_title": "用AI设计40nm芯片，这个项目开源了",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/HZzfVYyBu2yiJRWPHs0hYA",
+      "sector": "半导体／AI辅助芯片设计／EDA智能体",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "芯问科技",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "半导体行业观察",
+      "kind": "event",
+      "canonical_name": "芯问科技",
+      "company_entity_id": "dr-u-70e50f02fd6056efdb69",
+      "company_raw_name": "芯问科技",
+      "identity_status": "unresolved",
+      "identity_mentions": [
+        {
+          "name": "ChipBuddy",
+          "relation": "product",
+          "evidence": "ChipBuddy是芯问科技自研的芯片设计智能体平台。"
+        }
+      ],
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "当前证据支持具备具体工程流程和复现入口的产品应用案例，但尚未建立企业行业地位、跨客户验证或足以授予全国标杆资格的独立依据。",
+        "evidence_ids": [
+          "article:8354beb7a1459b3e"
+        ]
+      },
+      "published_date": "2026-11-30",
+      "insight": "芯问科技把芯片设计智能体的展示推进到可供外部团队复现的后端工程案例：平台不仅生成脚本，还连接工具执行、违例定位、修复验证与回退，价值在于减少工程师跨工具反复操作，并保留人工对约束和签核的决策。此次对比展示了特定项目的提效潜力，但两组工程师经验不同；下一步最有辨别力的是用已交付模块沿用原约束和验收标准复现，判断收益能否迁移到其他设计。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "芯问科技开放ChipBuddy的40nm后端项目与复现资料",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
   ]
 }
