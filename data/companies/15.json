@@ -904,6 +904,58 @@
       "event_headline": "Cerebras于5月14日纳斯达克上市，募资约55.5亿美元",
       "event_signal": "major",
       "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Cerebras Systems宣布与NVIDIA开展多年战略合作。初始方案由NVIDIA GB300 NVL72处理提示词预填充，Cerebras CS-3负责token生成，NVIDIA Dynamo协调工作负载。Cerebras KVPortal运行于NVIDIA GPU上，通过RoCE远程直接内存访问实现两类系统间的KV缓存传输。Cerebras正在其云平台实施该参考设计，客户数据中心的部署也已开始；初始方案预计于原文所称的“今年”通过Cerebras Cloud提供。双方称方案旨在提高推理速度和每兆瓦吞吐量，正文未披露量化测试结果。",
+      "article_title": "英伟达官宣：携手Cerebras！",
+      "event_type": "战略合作",
+      "link": "https://mp.weixin.qq.com/s/yIveHctvt7oct8f9OEQmzw",
+      "sector": "人工智能算力与推理基础设施",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "Cerebras Systems Inc.",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "半导体行业观察",
+      "kind": "event",
+      "canonical_name": "Cerebras Systems Inc.",
+      "company_entity_id": "dr-u-3f3dcdd09e7d46016eb9",
+      "company_raw_name": "Cerebras Systems",
+      "identity_status": "confirmed",
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "当前证据足以证明具体系统合作与实施进展，但IPO及合作本身不能独立建立行业领先地位，尚不足以授予全国标杆标签。",
+        "evidence_ids": [
+          "article:01a85499d935e59d",
+          "accepted_history:655b36a9bd9fc4bf"
+        ]
+      },
+      "published_date": "2026-12-01",
+      "insight": "Cerebras正在把晶圆级推理系统接入GPU集群：由GPU处理输入上下文、CS-3承担逐步生成，并通过缓存传输衔接两个阶段。这使其能够以解码计算环节的提供方参与混合算力部署，而不只提供独立系统；实际收益取决于计算分工带来的加速能否覆盖跨系统传输开销。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "Cerebras携手英伟达部署分离式推理方案",
+      "event_signal": "material",
+      "discovery_status": "update"
     }
   ],
   "重庆绮算法科技有限公司": [
