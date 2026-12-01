@@ -1769,6 +1769,82 @@
       "event_headline": "台积电发布AI设计套件，首个支持节点为A14",
       "event_signal": "material",
       "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "据文章介绍，台积电在专利申请US20250372527A1及其后续分案申请US20260334261A1中，提出将具有有源器件的Active LSI（主动式局部硅互连）芯片嵌入中介层。该芯片可集成I/O接口、内存控制器及HBM PHY（高带宽内存物理层接口），通过TSV（硅通孔）与RDL（重布线层）连接主计算芯片和多个HBM芯片。相关实施例包括双排HBM布局、利用BEOL（后端制程）金属层替代部分传统金属层连接结构，以及HBM PHY、UCIe PHY等接口配置。方案旨在将部分内存控制和接口功能从主计算芯片转移至封装内部，为SoC释放部分面积并扩展HBM桥接能力，目前处于专利披露阶段。",
+      "article_title": "HBM集成，新方法！",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/81Sb2QiGxBzO_EQo-BJVyg",
+      "sector": "半导体先进封装与高带宽内存互连",
+      "location": "TW / 新竹市 / 新竹科学园区力行六路8号",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "foreign",
+        "display_location": "TW / 新竹市 / 新竹科学园区力行六路8号",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-28a1d8bb9a543314b90c8131"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "台积电",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-28a1d8bb9a543314b90c8131",
+            "source_url": "https://www.sipa.gov.tw/home.jsp?serno=201002010011&mserno=201002010011&menudata=chinesemenu&contlink=ap%2Fmanufacturers_1_3_view.jsp&level2=Y&dataserno=A0098&stype=C&qsipa=01",
+            "checked_at": "2026-10-20T02:23:25.943729+00:00",
+            "subject": "台积电",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "TW",
+              "city": "新竹市",
+              "address": "新竹科学园区力行六路8号"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "foreign",
+          "country": "TW",
+          "city": "新竹市",
+          "evidence_ids": [
+            "geo-28a1d8bb9a543314b90c8131"
+          ]
+        }
+      },
+      "article_location": "",
+      "source": "半导体行业观察",
+      "kind": "event",
+      "canonical_name": "台积电",
+      "company_entity_id": "dr-u-7ad9114a6ee73402a554",
+      "company_raw_name": "台积电",
+      "identity_status": "unresolved",
+      "score": 35,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本条足以建立具体先进封装技术对标价值，但专利未证明产品采用、制造成效或可据以独立授予全国标杆资格的行业比较结论；国际技术观察资格不等于全国标杆标签。",
+        "evidence_ids": [
+          "article:b0a171fe26657289"
+        ]
+      },
+      "published_date": "2026-11-30",
+      "insight": "这项方案把封装从连接通道进一步变为承载部分内存控制和接口功能的平台：通过重新分配主计算芯片与封装内部芯片的任务，为主芯片面积安排及更多HBM的连接提供设计空间。其产业价值在于系统集成路径的变化，实际优势仍取决于具体实现中的性能、成本和制造效果。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "台积电披露主动式硅互连专利，探索双排HBM集成",
+      "event_signal": "material",
+      "discovery_status": "update"
     }
   ],
   "赛昉科技（SiFive）": [
