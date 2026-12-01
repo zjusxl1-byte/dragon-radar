@@ -5,12 +5,12 @@
   "start_date": "2026-11-30",
   "end_date": "2026-12-06",
   "summary": {
-    "total_companies": 85,
-    "financing_events": 11,
+    "total_companies": 124,
+    "financing_events": 15,
     "ipo_events": 1,
-    "milestone_events": 25,
+    "milestone_events": 37,
     "negative_events": 0,
-    "active_days": 2
+    "active_days": 3
   },
   "top10": [
     {
@@ -747,6 +747,408 @@
           "reason": "现有证据支持具体产品及监管进展，未建立全国行业地位、比较优势或可授予全国标杆资格的独立依据。",
           "evidence_ids": [
             "article:a71875c01c536298"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "乐其集团Leqee",
+      "identity_mentions": [
+        {
+          "name": "乐其集团Leqee",
+          "relation": "same_entity",
+          "evidence": "乐其集团Leqee与视频生成模型公司Video Rebirth宣布战略合作"
+        },
+        {
+          "name": "FreeTV",
+          "relation": "product",
+          "evidence": "乐其集团CTO吕伟亮介绍，自研AI视频工作台FreeTV能组织每次制作所需的资料与工具，同时记录生产过程中的信息与决策反馈。"
+        }
+      ],
+      "title": "从「能生成」到「会进化」，企业级AI视频的下一站",
+      "company": "乐其集团",
+      "score": 100,
+      "sector": "智能零售／企业级AI视频",
+      "financing": "",
+      "source": "36 氪",
+      "location": "浙江省 / 杭州市",
+      "article_location": "",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "hangzhou",
+        "display_location": "浙江省 / 杭州市",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-5a5749eaa2b477a6148d12a0"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "乐其集团",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-5a5749eaa2b477a6148d12a0",
+            "source_url": "https://www.leqee.com/about/",
+            "checked_at": "2026-10-29T00:33:24.903295+00:00",
+            "subject": "乐其集团",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "浙江省",
+              "city": "杭州市"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "hangzhou",
+          "country": "CN",
+          "province": "浙江省",
+          "city": "杭州市",
+          "evidence_ids": [
+            "geo-5a5749eaa2b477a6148d12a0"
+          ]
+        }
+      },
+      "company_entity_id": "dr-u-d2f032c5605c0b024a87",
+      "company_canonical_name": "乐其集团",
+      "identity_status": "unresolved",
+      "event_type": "战略合作",
+      "link": "https://mp.weixin.qq.com/s/3E5YPjr0hfi6uz7KjnG27g",
+      "article_title": "从「能生成」到「会进化」，企业级AI视频的下一站",
+      "event_desc": "11月27日，在36氪WISE2026商业之王大会上，乐其集团Leqee与Video Rebirth宣布战略合作，共建全栈企业级AI视频能力。乐其负责提供真实零售服务场景、行业Harness和业务反馈，将模型接入视频生产流程；双方从共建评测集入手，按商品还原、材质表达、动作合理性等维度分别评价生成结果，再由Video Rebirth开展定制模型的后训练与调优，新版本返回乐其业务场景接受验收。乐其自研FreeTV工作台组织商品资料、工具和品牌规范，记录制作过程、决策及投放反馈；流程与提示词问题在业务侧改进，模型能力问题进入共同评测和后训练流程。作为已有应用基础，今年双11，乐其在一家头部美妆品牌的内容电商服务中使用FreeTV贯通制作与投放反馈。据乐其提供的数据，该品牌大促期间内容生产量同比增长119%，爆款数量增长57%，素材跑出量增长30%，成交额同比增长38%，转化率提升29%，投放消耗增加21%，整体ROI提升14%。上述为品牌项目表现，原文未将这些变化单独归因于本次合作或定制模型。双方合作仍处早期，乐其提出将TVC级内容生产周期从按周推进压缩至按天，并将验证后的流程复用至更多项目。",
+      "insight": "乐其正从调用视频模型的零售服务商，进一步参与模型的评价和定制：商品审核经验被拆成分项标准，制作记录与投放反馈则帮助区分流程问题和模型问题。其能力变化在于让品牌要求进入模型迭代，而不仅是增加视频生成工具；这种跨品牌复用能否减少重复交付工作，仍需后续项目验证。",
+      "event_headline": "乐其集团与Video Rebirth合作，将零售反馈接入模型定制",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "recent_event",
+        "description": "事件日期在最近7个自然日内: 2026-11-27",
+        "event_date": "2026-11-27",
+        "observed_date": "2026-11-30",
+        "review_required": true
+      },
+      "published_date": "2026-11-30",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "完整正文明确乐其集团Leqee是合作主体，FreeTV是其自研工作台，Video Rebirth为独立模型合作方；乐其承担零售场景、行业Harness、评测标准和业务反馈，模型后训练与调优由Video Rebirth承担，不能将合作方模型技术归为乐其自研。新闻发布于2026年11月30日，符合本轮最近7天窗口；合作于11月27日宣布，仍处早期。新增事实是双方将商品验收标准、制作记录与投放反馈接入定制模型评测和迭代，已超出历史FreeTV视频生成案例及FreeAI体系介绍，具有独立日报价值。双11项目数据属于乐其自述的既有应用表现，不证明本次合作已带来同等收益，也不能将GMV视为乐其收入。官网证据支持杭州经营网络和正面发现归属，不证明集团注册地或主要总部在杭州；身份名录未完善不影响本条原文已明确的主体角色。",
+      "event_headline_source": "078084c83b6c472707500f36f93c7705c9cdc087fb450997cdbaac19af9919fc",
+      "location_status": "discovery_confirmed",
+      "location_basis": [
+        {
+          "evidence_id": "geo-5a5749eaa2b477a6148d12a0",
+          "source_url": "https://www.leqee.com/about/",
+          "checked_at": "2026-10-29T00:33:24.903295+00:00",
+          "subject": "乐其集团",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "浙江省",
+            "city": "杭州市"
+          }
+        }
+      ],
+      "location_next_action": null,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "现有证据支持乐其的零售AI应用及模型定制协作进展，但尚不足以独立确立其全国行业标杆地位。合作方Video Rebirth的模型排名不能转授给乐其，品牌项目GMV和交付数量也不能单独证明全国标杆资格。",
+        "evidence_ids": [
+          "article:456197ecb89beeb6"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "6ee1d36e8330074893eb3cc4ccbd89812625b78af2a2bed89692c74a4ea216e2",
+        "input_row_sha256": "ab3a9db5840140a1e75c70531ae9f63d45ad3988a1b10c83a0774145e4bf8c5f",
+        "reason": "完整正文明确乐其集团Leqee是合作主体，FreeTV是其自研工作台，Video Rebirth为独立模型合作方；乐其承担零售场景、行业Harness、评测标准和业务反馈，模型后训练与调优由Video Rebirth承担，不能将合作方模型技术归为乐其自研。新闻发布于2026年11月30日，符合本轮最近7天窗口；合作于11月27日宣布，仍处早期。新增事实是双方将商品验收标准、制作记录与投放反馈接入定制模型评测和迭代，已超出历史FreeTV视频生成案例及FreeAI体系介绍，具有独立日报价值。双11项目数据属于乐其自述的既有应用表现，不证明本次合作已带来同等收益，也不能将GMV视为乐其收入。官网证据支持杭州经营网络和正面发现归属，不证明集团注册地或主要总部在杭州；身份名录未完善不影响本条原文已明确的主体角色。",
+        "scope": {
+          "technology_evidence": "乐其与Video Rebirth共建商品还原、材质表达、动作合理性等分项评测标准；FreeTV组织商品资料、工具及品牌规范，记录制作决策与投放反馈。流程问题在业务侧改进，模型能力问题进入合作方的后训练与调优，再返回业务场景验收。",
+          "value_reason": "本条揭示零售服务商如何把品牌验收经验转化为模型定制的工程输入，并给出评测、生产记录、后训练和业务验收之间的具体分工。相比单纯使用视频生成工具，这为研究行业定制能否减少返工、复用交付经验提供了可追踪的新合作机制；成本下降和跨品牌规模化尚未得到结果证明。"
+        },
+        "stage": {
+          "status": "已宣布战略合作并开展早期评测与定制协作；既有FreeTV应用已发生",
+          "reason": "正文明确11月27日宣布合作，介绍双方从共建评测集入手的研发协作，同时明确合作仍在早期。双11FreeTV制作与投放闭环是已有应用基础；TVC生产周期从按周压缩至按天及更多项目复用属于目标，不能写成已实现成果。"
+        },
+        "history": {
+          "result": "new_progress",
+          "evidence_ids": [
+            "accepted_history:a2d76b716f926328",
+            "prior_decision:d129486efc4d9ced",
+            "prior_decision:d0c0aa0d9e16ed65",
+            "prior_decision:db49fc5aebc93a38",
+            "prior_decision:419d5c06828fbd30",
+            "prior_decision:9069bb1057314e02",
+            "prior_decision:3230452e836f356b",
+            "prior_decision:cd6287114d68d38b",
+            "history_lookup:be0a9dbaf308df66"
+          ],
+          "accepted_history_comparison": [
+            {
+              "evidence_id": "accepted_history:a2d76b716f926328",
+              "comparison": "new_progress",
+              "reason": "10月28日已收录FreeReach营销与FreeTV视频生成的具体应用；本次延续FreeTV产品，但新增11月27日与Video Rebirth合作、共建分项评测及定制模型迭代机制，不是重刊既有产品介绍。"
+            }
+          ],
+          "prior_decisions": [
+            {
+              "evidence_id": "prior_decision:d129486efc4d9ced",
+              "comparison": "different_event",
+              "reason": "旧项是11月14日嘉宾官宣中的FreeAI体系及客户覆盖概述，因缺乏具体任务和新增采用事实被排。本次是11月27日发生的独立合作，并明确视频生产任务与技术分工，不改变旧项排除结论。"
+            },
+            {
+              "evidence_id": "prior_decision:d0c0aa0d9e16ed65",
+              "comparison": "different_event",
+              "reason": "旧裁决针对同一嘉宾官宣材料，认为体系名称和客户数量不足以另刊；当前合作提供评测集、后训练和业务验收机制，属于另一事件，不以换来源重置旧裁决。"
+            },
+            {
+              "evidence_id": "prior_decision:db49fc5aebc93a38",
+              "comparison": "different_event",
+              "reason": "旧项只有FreeAI体系及概括性应用口径，未证明新能力或交付变化；当前明确双方共同建立评测与定制反馈流程，事件和实质信息均不同，旧项无需改判。"
+            },
+            {
+              "evidence_id": "prior_decision:419d5c06828fbd30",
+              "comparison": "different_event",
+              "reason": "旧项未说明客户采用何种服务、解决何种任务；本次具体针对商品还原、材质和动作等零售视频验收问题，披露独立合作安排，不是旧体系介绍的重复包装。"
+            },
+            {
+              "evidence_id": "prior_decision:9069bb1057314e02",
+              "comparison": "different_event",
+              "reason": "11月17日旧裁决排除的是嘉宾履历和业务背景介绍，并非这次合作。所附来源闭包验证未报读取错误，旧业务价值不足的理由仍适用于旧项，但不适用于本次有明确任务和实施分工的合作。"
+            },
+            {
+              "evidence_id": "prior_decision:3230452e836f356b",
+              "comparison": "different_event",
+              "reason": "11月30日旧裁决针对11月29日大会综述中的尤里卡基座、六类FreeAI场景及协同交付总述，未落实到具体零售任务。本次完整正文明确另一合作事项及评测、生产、调优、验收安排；旧文排除理由仍成立，不因本次采信而追溯改判。"
+            },
+            {
+              "evidence_id": "prior_decision:cd6287114d68d38b",
+              "comparison": "new_progress",
+              "reason": "旧keep确认FreeReach及FreeTV的具体产品应用；当前FreeTV并非首次发现，但与模型公司的共同评测、定制后训练和生产反馈衔接是实质增量，保留旧采信并记录本次进展。"
+            }
+          ],
+          "change_reason": "相对已刊FreeTV应用，新增的是11月27日战略合作及零售业务参与模型评测和定制的具体机制；相对旧FreeAI背景介绍，本条有独立事件、明确任务与双方实施分工。保留本条不意味着推翻此前背景材料的排除裁决，也不宣称首次发现乐其或FreeTV。",
+          "new_evidence_ids": [
+            "article:456197ecb89beeb6"
+          ]
+        },
+        "evidence_ids": [
+          "article:456197ecb89beeb6",
+          "geo-5a5749eaa2b477a6148d12a0",
+          "accepted_history:a2d76b716f926328",
+          "prior_decision:d129486efc4d9ced",
+          "prior_decision:d0c0aa0d9e16ed65",
+          "prior_decision:db49fc5aebc93a38",
+          "prior_decision:419d5c06828fbd30",
+          "prior_decision:9069bb1057314e02",
+          "prior_decision:3230452e836f356b",
+          "prior_decision:cd6287114d68d38b",
+          "history_lookup:be0a9dbaf308df66"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "现有证据支持乐其的零售AI应用及模型定制协作进展，但尚不足以独立确立其全国行业标杆地位。合作方Video Rebirth的模型排名不能转授给乐其，品牌项目GMV和交付数量也不能单独证明全国标杆资格。",
+          "evidence_ids": [
+            "article:456197ecb89beeb6"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "浙江春风动力股份有限公司",
+      "title": "最新名单公布！临平两家！",
+      "company": "浙江春风动力股份有限公司",
+      "score": 95,
+      "sector": "智能制造／供应链协同",
+      "financing": "",
+      "source": "临平发布",
+      "location": "浙江省 / 杭州市 / 临平区",
+      "article_location": "临平",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "hangzhou",
+        "display_location": "浙江省 / 杭州市 / 临平区",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-fe7e0fd38112d911e3b70d19"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "浙江春风动力股份有限公司",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-fe7e0fd38112d911e3b70d19",
+            "source_url": "https://mp.weixin.qq.com/s/wmhcxSXU2xcvgOFnrSEsQA",
+            "checked_at": "2026-11-21T18:27:51.672678+00:00",
+            "subject": "浙江春风动力股份有限公司",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "浙江省",
+              "city": "杭州市",
+              "district": "临平区"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "hangzhou",
+          "country": "CN",
+          "province": "浙江省",
+          "city": "杭州市",
+          "district": "临平区",
+          "evidence_ids": [
+            "geo-fe7e0fd38112d911e3b70d19"
+          ]
+        }
+      },
+      "company_entity_id": "dr-u-34edbe693663e5f6e192",
+      "company_canonical_name": "浙江春风动力股份有限公司",
+      "identity_status": "unresolved",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/2WzhUdKVGCe76tgho7RDXQ",
+      "article_title": "最新名单公布！临平两家！",
+      "event_desc": "浙江春风动力股份有限公司入围2026年浙江省“人工智能+制造”场景“揭榜挂帅”场景攻坚类项目，攻关多品种小批量柔性智造与全球供应链协同智能体。攻关内容包括打通订单、产能、库存、供应商交期及物流数据，形成动态排产、缺料预测、补货建议和履约风险预警能力，提升订单交付与供应链响应效率。原文未披露项目验收或应用成效数据。",
+      "insight": "该项目把AI应用问题从单个生产工序延伸到订单履约：多品种小批量生产的排产不仅取决于工厂产能，还受物料和供应商交期约束，因此同时连接这些数据具有明确的协同价值。此次新增事实是项目入围及攻关方向明确，后续值得研究的是这些数据能否实际联动并支持排产调整。",
+      "event_headline": "春风动力柔性智造与供应链智能体项目入围省级攻关名单",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-01",
+        "event_date": null,
+        "observed_date": "2026-12-01",
+        "review_required": true
+      },
+      "published_date": "2026-12-01",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已读临平发布所供完整正文及对应来源URL，原文以公司全称明确春风动力入围省级场景攻坚类项目，并独立说明其柔性制造与全球供应链协同智能体攻关内容。具体数据连接范围和排产、缺料预测等任务，使本条不止于名单荣誉。新闻发布于2026年12月1日，符合最近7天窗口；具体入围日期未知。实际阶段为项目入围及开展攻关，不能将拟形成的能力写成已验收效果。逐项对照两条历史收录和五条旧裁决，本次项目既非总部合作签约重复报道，也非前三季度出口统计，属于另一独立事件。原文及已核经营地证据支持杭州临平正面发现归属，但未补足注册地或现有主要总部证据，不授予杭州负面预警资格。身份名录未归档不影响原文清晰的主体归属。",
+      "event_headline_source": "1e9d24039eb0106d58193ea00cbeacb329e9b2e001f981822315cd785b2bc741",
+      "location_status": "discovery_confirmed",
+      "location_basis": [
+        {
+          "evidence_id": "geo-fe7e0fd38112d911e3b70d19",
+          "source_url": "https://mp.weixin.qq.com/s/wmhcxSXU2xcvgOFnrSEsQA",
+          "checked_at": "2026-11-21T18:27:51.672678+00:00",
+          "subject": "浙江春风动力股份有限公司",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "浙江省",
+            "city": "杭州市",
+            "district": "临平区"
+          }
+        }
+      ],
+      "location_next_action": null,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本次项目入围及历史出口数据支持产业研究价值，但所供证据未建立该主体在柔性制造或供应链智能体方面的全国领先地位；不能以企业规模或省级入围自动授予全国标杆资格。",
+        "evidence_ids": [
+          "article:10e7370516a496f5",
+          "accepted_history:635dae7052980da3"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "fe6dde4f4cd14f74c1b93c6aaf727a6b21fa239746b7b5d51ba94512f03b770e",
+        "input_row_sha256": "de431e36bc63e0b9552ea52373b691a361ae36e549bf89b9222ca717e28e09ba",
+        "reason": "已读临平发布所供完整正文及对应来源URL，原文以公司全称明确春风动力入围省级场景攻坚类项目，并独立说明其柔性制造与全球供应链协同智能体攻关内容。具体数据连接范围和排产、缺料预测等任务，使本条不止于名单荣誉。新闻发布于2026年12月1日，符合最近7天窗口；具体入围日期未知。实际阶段为项目入围及开展攻关，不能将拟形成的能力写成已验收效果。逐项对照两条历史收录和五条旧裁决，本次项目既非总部合作签约重复报道，也非前三季度出口统计，属于另一独立事件。原文及已核经营地证据支持杭州临平正面发现归属，但未补足注册地或现有主要总部证据，不授予杭州负面预警资格。身份名录未归档不影响原文清晰的主体归属。",
+        "scope": {
+          "technology_evidence": "春风动力攻关多品种小批量柔性智造与全球供应链协同智能体，连接订单、产能、库存、供应商交期和物流数据，目标包括动态排产、缺料预测、补货建议及履约风险预警。",
+          "value_reason": "该项目将柔性制造的产能安排与跨供应商物料交期共同纳入订单履约问题，明确了制造智能体的业务边界和数据依赖，可为杭州制造企业选择协同改造场景提供参照。当前值得采信的是入围及具体攻关方向，而非尚未披露的效率收益。"
+        },
+        "stage": {
+          "status": "省级场景攻坚项目已入围，处于攻关阶段",
+          "reason": "正文使用“入围名单”“攻关”等表述，并提出推动场景加快落地；未提供验收、部署规模或成效数据。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "accepted_history:b96c920a282a95e6",
+            "accepted_history:635dae7052980da3",
+            "prior_decision:f487ea5849205ea4",
+            "prior_decision:187cda201fd850b8",
+            "prior_decision:6a72ed609f546920",
+            "prior_decision:1d16f8b344887300",
+            "prior_decision:a393d5085f03a49b",
+            "history_lookup:be0a9dbaf308df66"
+          ],
+          "prior_decisions": [
+            {
+              "evidence_id": "prior_decision:f487ea5849205ea4",
+              "comparison": "different_event",
+              "reason": "旧keep对应临平战略合作签约及拟建全球总部和三大中心；当前为省级柔性智造与供应链智能体项目入围，未见同一事件依据。"
+            },
+            {
+              "evidence_id": "prior_decision:187cda201fd850b8",
+              "comparison": "different_event",
+              "reason": "旧reject针对总部升级签约拆卡重复，并非对企业或全部研发事项的排除；本次独立项目入围不在该重复事件内。"
+            },
+            {
+              "evidence_id": "prior_decision:6a72ed609f546920",
+              "comparison": "different_event",
+              "reason": "该旧keep同样对应总部战略合作协议，不能据其批准本次项目，也不构成本次项目重复收录。"
+            },
+            {
+              "evidence_id": "prior_decision:1d16f8b344887300",
+              "comparison": "different_event",
+              "reason": "旧reject认定11月24日报道的合作签约与11月14日已收录总部协议相同；当前正文明确另一项省级场景攻关入围事实，并非换URL重报总部协议。"
+            },
+            {
+              "evidence_id": "prior_decision:a393d5085f03a49b",
+              "comparison": "different_event",
+              "reason": "旧keep对应2026年前三季度全地形车出口数量及增长，本次涉及制造和供应链智能体攻关，统计对象、阶段与事件事实均不同。"
+            }
+          ],
+          "change_reason": "两条accepted_history分别为总部合作签约和全地形车出口统计，全部旧裁决也围绕这两类事件。本次新增原文直接证明省级AI制造项目入围及具体攻关任务，按另一事件保留，不改写旧去重裁决。旧来源闭包验证无报错，仅支持历史比较，不代替本次价值判断。",
+          "new_evidence_ids": [
+            "article:10e7370516a496f5"
+          ]
+        },
+        "evidence_ids": [
+          "article:10e7370516a496f5",
+          "geo-fe7e0fd38112d911e3b70d19",
+          "accepted_history:b96c920a282a95e6",
+          "accepted_history:635dae7052980da3",
+          "prior_decision:f487ea5849205ea4",
+          "prior_decision:187cda201fd850b8",
+          "prior_decision:6a72ed609f546920",
+          "prior_decision:1d16f8b344887300",
+          "prior_decision:a393d5085f03a49b",
+          "history_lookup:be0a9dbaf308df66"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "本次项目入围及历史出口数据支持产业研究价值，但所供证据未建立该主体在柔性制造或供应链智能体方面的全国领先地位；不能以企业规模或省级入围自动授予全国标杆资格。",
+          "evidence_ids": [
+            "article:10e7370516a496f5",
+            "accepted_history:635dae7052980da3"
           ]
         }
       }
@@ -1583,279 +1985,96 @@
       }
     },
     {
-      "company_raw_name": "语用科技",
-      "title": "入职5个月登上GPT-5发布会，华人AI天才的下一站是机器人",
-      "company": "语用科技",
-      "score": 70,
-      "sector": "AI智能体与物理AI",
-      "financing": "据报道完成新一轮数千万美元融资，估值50亿美元；新晋投资方为华业天成资本、鼎晖投资、吉利汽车。首轮融资及其估值另列背景。",
+      "company_raw_name": "优必选",
+      "title": "SK海力士员工，人均全年奖金或近400万元；月之暗面开发者关系负责人自曝离职；张朝阳：庆幸搜狐没做大模型，集中资源在社交领域丨邦早报",
+      "company": "优必选",
+      "score": 80,
+      "sector": "工业人形机器人",
+      "financing": "",
       "source": "创业邦",
-      "location": "上海市",
-      "article_location": "上海市（复用已审经营地证据，不代表注册地或主要总部）",
+      "location": "广东省 / 深圳市南山区学苑大道1001号南山智园C1栋22楼",
+      "article_location": "广东省深圳市南山区学苑大道1001号南山智园C1栋22楼（已提供地点证据：总部）",
       "geography": {
         "geography_status": "confirmed",
         "classification": "domestic_non_hangzhou",
-        "display_location": "上海市",
-        "located_status": "discovery_confirmed",
+        "display_location": "广东省 / 深圳市南山区学苑大道1001号南山智园C1栋22楼",
+        "located_status": "subject_confirmed",
         "display_basis": [
-          "geo-8aced1db6f03d59dd8126151"
+          "geo-aee8c3637f67abdd033643dd"
         ],
-        "subject_evidence_ids": [],
+        "subject_evidence_ids": [
+          "geo-aee8c3637f67abdd033643dd"
+        ],
         "needs_review": false,
         "next_action": null,
-        "subject": "语用科技",
+        "subject": "优必选科技",
         "subject_locality": {
-          "status": "unknown",
-          "classification": "unknown",
-          "basis_roles": [],
-          "evidence_ids": []
-        },
-        "basis": [
-          {
-            "evidence_id": "geo-8aced1db6f03d59dd8126151",
-            "source_url": "https://www.36kr.com/p/3935688781855872",
-            "checked_at": "2026-10-27T00:32:55.753823+00:00",
-            "subject": "语用科技",
-            "role": "business",
-            "subject_relation": "same_subject",
-            "place": {
-              "country": "CN",
-              "province": "上海市",
-              "city": "上海市"
-            }
-          }
-        ],
-        "discovery_locality": {
           "status": "confirmed",
           "classification": "domestic_non_hangzhou",
           "country": "CN",
-          "province": "上海市",
-          "city": "上海市",
-          "evidence_ids": [
-            "geo-8aced1db6f03d59dd8126151"
-          ]
-        }
-      },
-      "company_entity_id": "dr-u-0ad05ad5d57850ce09d0",
-      "company_canonical_name": "语用科技",
-      "identity_status": "confirmed",
-      "event_type": "融资",
-      "link": "https://mp.weixin.qq.com/s/Vgap12R4V4FA5D4BEXek1Q",
-      "article_title": "入职5个月登上GPT-5发布会，华人AI天才的下一站是机器人",
-      "event_desc": "正文援引11月20日彭博社报道，语用科技已完成新一轮数千万美元融资，华业天成资本、鼎晖投资、吉利汽车成为新晋投资方，公司估值升至50亿美元。公司研发横跨数字世界和物理世界的下一代AI智能体，正文未披露本轮资金用途。",
-      "insight": "本轮融资使语用科技的资本成长进入新节点，吉利汽车加入投资方也增加了产业资本参与。其业务明确连接数字与物理世界，但股权投资本身未披露汽车应用、联合研发或客户交付关系。",
-      "event_headline": "语用科技据报道完成数千万美元融资，估值升至50亿美元",
-      "event_signal": "major",
-      "is_national_star": false,
-      "event_time_evidence": {
-        "status": "date_unknown_recent_report",
-        "description": "事件日期未明确；报道日为 2026-11-30",
-        "event_date": null,
-        "observed_date": "2026-11-30",
-        "review_required": true
-      },
-      "published_date": "2026-11-30",
-      "publication_basis": "采集源保留的发布时间",
-      "selection_recommendation": "keep",
-      "selection_reason": "已读当前完整正文。语用科技是文中林俊旸创办的AI智能体企业及融资接受方，正文援引11月20日彭博社报道，披露数千万美元新融资、50亿美元估值及三家新增投资方，构成区别于历史天使轮的资本成长节点。当前文章发布于2026年11月30日，符合七日窗口；11月20日是被引报道日期，不能冒充融资完成日。历史已有同轮待核记录，故不是首次发现，也没有证明本轮融资在本篇再次推进。此前关键障碍是两个竞争主体ID的绑定冲突；本包当前稳定身份与registry均确认为同一ID，未再提供竞争主体或当前冲突，且创始人、企业名称及融资事实相互对应，因此不继续机械沿用旧待核。按现有确认身份补回同一融资事件，不新建另一轮。上海仅作为已核创业经营地，不推定注册地或总部；不把吉利参投扩展为汽车应用、联合研发或客户关系。",
-      "event_headline_source": "853cebf2688530e09dd52e206ef12c202f6aed10bf6c4755c0a9b1b754477fe9",
-      "location_status": "discovery_confirmed",
-      "location_basis": [
-        {
-          "evidence_id": "geo-8aced1db6f03d59dd8126151",
-          "source_url": "https://www.36kr.com/p/3935688781855872",
-          "checked_at": "2026-10-27T00:32:55.753823+00:00",
-          "subject": "语用科技",
-          "role": "business",
-          "subject_relation": "same_subject",
-          "place": {
-            "country": "CN",
-            "province": "上海市",
-            "city": "上海市"
-          }
-        }
-      ],
-      "location_next_action": null,
-      "benchmark_review": {
-        "status": "not_qualified",
-        "eligible": false,
-        "reason": "融资和估值证明资本成长，但当前材料未建立产品能力、客户应用或行业领先地位的独立依据，不能由高估值和创始人履历自动授予标杆资格。",
-        "evidence_ids": [
-          "article:036e85f5eb362da2"
-        ]
-      },
-      "quality_review": {
-        "schema_version": "dragon-overnight-review.v2",
-        "decision": "keep",
-        "reviewer": "quality_inspector Agent",
-        "candidate_id": "7c7d550a6b48cccf2cb46a149ac47f31cb151fb69eef4e50017601db14287c36",
-        "input_row_sha256": "b142d927ee29a6cfe7aed57ca7d20d6d46a09c9ae5dd03c63cf52cd721a12e05",
-        "reason": "已读当前完整正文。语用科技是文中林俊旸创办的AI智能体企业及融资接受方，正文援引11月20日彭博社报道，披露数千万美元新融资、50亿美元估值及三家新增投资方，构成区别于历史天使轮的资本成长节点。当前文章发布于2026年11月30日，符合七日窗口；11月20日是被引报道日期，不能冒充融资完成日。历史已有同轮待核记录，故不是首次发现，也没有证明本轮融资在本篇再次推进。此前关键障碍是两个竞争主体ID的绑定冲突；本包当前稳定身份与registry均确认为同一ID，未再提供竞争主体或当前冲突，且创始人、企业名称及融资事实相互对应，因此不继续机械沿用旧待核。按现有确认身份补回同一融资事件，不新建另一轮。上海仅作为已核创业经营地，不推定注册地或总部；不把吉利参投扩展为汽车应用、联合研发或客户关系。",
-        "scope": {
-          "technology_evidence": "正文明确公司研发横跨数字世界和物理世界的下一代AI智能体，并披露其完成新一轮数千万美元融资及新增投资者。",
-          "value_reason": "具备明确AI技术业务的创业企业获得新一轮资本支持，估值及投资者结构发生可识别变化，是独立资本成长事实；不要求先有收入或披露资金用途，也不据融资推断产品成熟。"
-        },
-        "stage": {
-          "status": "reported_completed_financing",
-          "reason": "正文称已完成新一轮融资，属于媒体转述的已完成资本事件；实际完成日期未知，11月20日仅为被引报道日。"
-        },
-        "history": {
-          "result": "new_progress",
-          "evidence_ids": [
-            "accepted_history:3749b3a1360abe8e",
-            "prior_decision:39306477d90f2af6",
-            "prior_decision:8ffc251c713072e3",
-            "prior_decision:26ab929281038a96",
-            "prior_decision:340917725ea485df",
-            "prior_decision:8529da459742fe45",
-            "prior_decision:3e1bfe844cab145f",
-            "history_lookup:04cd59f958b2b586"
-          ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:39306477d90f2af6",
-              "comparison": "new_progress",
-              "reason": "旧项为2.2亿美元天使轮、20亿美元估值及腾讯入股；本项为后续新融资。旧身份和地点缺口须按当前材料判断，不能直接继承。"
-            },
-            {
-              "evidence_id": "prior_decision:8ffc251c713072e3",
-              "comparison": "new_progress",
-              "reason": "旧排除针对天使轮转载无增量；本条新轮次、50亿美元估值及新增投资者不在该旧事件范围内。"
-            },
-            {
-              "evidence_id": "prior_decision:26ab929281038a96",
-              "comparison": "new_progress",
-              "reason": "旧排除针对只重述上海创业背景；本条有独立融资事实，不沿用背景去重裁决。"
-            },
-            {
-              "evidence_id": "prior_decision:340917725ea485df",
-              "comparison": "same_event",
-              "reason": "同为数千万美元融资、50亿美元估值及三家新增投资方。旧记录虽标reject，但明确为身份冲突导致的待续审、非业务最终排除；当前身份确认一致，按同事件补回，不称新融资进展。"
-            },
-            {
-              "evidence_id": "prior_decision:8529da459742fe45",
-              "comparison": "same_event",
-              "reason": "与本条是同一融资，未新增金额或投资方。旧待核依赖当时的双主体冲突；当前registry不再列该冲突，不因换URL重新发现，也不因旧状态永久搁置。"
-            },
-            {
-              "evidence_id": "prior_decision:3e1bfe844cab145f",
-              "comparison": "new_progress",
-              "reason": "已批准的天使轮是历史资本节点，本次后续融资可独立保留；本条不据新文章重写天使轮投资方争议。"
-            }
-          ],
-          "change_reason": "相对已刊天使轮，本次有新轮次、50亿美元估值和新增投资者，属于资本成长新进展；相对11月21日和24日同轮待核，没有新融资事实，而是当前稳定身份与registry一致后对既有事件的补回。历史首次出现该轮线索为2026年11月21日，不把11月30日写成首次发现。",
-          "new_evidence_ids": [
-            "article:036e85f5eb362da2",
-            "identity_registry:2dcd4f408df25406"
-          ]
-        },
-        "evidence_ids": [
-          "article:036e85f5eb362da2",
-          "identity_registry:2dcd4f408df25406",
-          "geo-8aced1db6f03d59dd8126151"
-        ],
-        "benchmark_review": {
-          "status": "not_qualified",
-          "eligible": false,
-          "reason": "融资和估值证明资本成长，但当前材料未建立产品能力、客户应用或行业领先地位的独立依据，不能由高估值和创始人履历自动授予标杆资格。",
-          "evidence_ids": [
-            "article:036e85f5eb362da2"
-          ]
-        }
-      }
-    },
-    {
-      "company_raw_name": "宇树科技股份有限公司",
-      "title": "中国石油、宇树科技新设合营企业，获批",
-      "company": "宇树科技股份有限公司",
-      "score": 65,
-      "sector": "合营业务所属赛道未披露",
-      "financing": "",
-      "source": "浙商杂志",
-      "location": "浙江省 / 杭州市滨江区东流路88号峰达创意园1号楼3楼",
-      "article_location": "浙江省杭州市滨江区东流路88号峰达创意园1号楼3楼",
-      "geography": {
-        "geography_status": "confirmed",
-        "classification": "hangzhou",
-        "display_location": "浙江省 / 杭州市滨江区东流路88号峰达创意园1号楼3楼",
-        "located_status": "subject_confirmed",
-        "display_basis": [
-          "geo-13a3a18a9bf559ad8bfbeaac"
-        ],
-        "subject_evidence_ids": [
-          "geo-13a3a18a9bf559ad8bfbeaac"
-        ],
-        "needs_review": false,
-        "next_action": null,
-        "subject": "宇树科技股份有限公司",
-        "subject_locality": {
-          "status": "confirmed",
-          "classification": "hangzhou",
-          "country": "CN",
-          "province": "浙江省",
-          "city": "杭州市",
+          "province": "广东省",
+          "city": "深圳市",
           "basis_roles": [
             "hq"
           ],
           "evidence_ids": [
-            "geo-13a3a18a9bf559ad8bfbeaac"
+            "geo-aee8c3637f67abdd033643dd"
           ]
         },
         "basis": [
           {
-            "evidence_id": "geo-13a3a18a9bf559ad8bfbeaac",
-            "source_url": "https://www.unitree.com/cn/contact",
-            "checked_at": "2026-10-12T18:25:09.025885+00:00",
-            "subject": "宇树科技股份有限公司",
+            "evidence_id": "geo-aee8c3637f67abdd033643dd",
+            "source_url": "https://www.ubtrobot.com/cn/about/company-profile",
+            "checked_at": "2026-10-10T18:56:46.010107+00:00",
+            "subject": "优必选科技",
             "role": "hq",
             "subject_relation": "same_subject",
             "place": {
               "country": "CN",
-              "province": "浙江省",
-              "city": "杭州市",
-              "address": "杭州市滨江区东流路88号峰达创意园1号楼3楼"
+              "province": "广东省",
+              "city": "深圳市",
+              "address": "深圳市南山区学苑大道1001号南山智园C1栋22楼"
             }
           }
         ]
       },
-      "company_entity_id": "dr-u-35826112ed957325dfd4",
-      "company_canonical_name": "宇树科技股份有限公司",
+      "company_entity_id": "dr-u-a5fd2cd80cbb189f6a90",
+      "company_canonical_name": "优必选科技",
       "identity_status": "confirmed",
-      "event_type": "经营者集中审查获批",
-      "link": "https://mp.weixin.qq.com/s/ARxUQm3RNCjiaRk09VvmiA",
-      "article_title": "中国石油、宇树科技新设合营企业，获批",
-      "event_desc": "市场监管总局发布的2026年11月16日至11月22日无条件批准经营者集中案件列表，包含中国石油集团昆仑制造有限公司与宇树科技股份有限公司等经营者新设合营企业案。正文未披露合营企业名称、业务范围、出资比例及各方分工。",
-      "insight": "此前进入公示的工业具身智能机器人合营安排，现已取得经营者集中审查无条件批准，合作推进跨过了明确监管环节。应将其作为原合营事件的阶段更新，而非新增一笔合作。当前尚未披露工商设立、实际出资或客户项目，下一项具有决策价值的证据是合营载体是否设立及首个具体工业解决方案实施安排。",
-      "event_headline": "宇树科技参与新设合营企业案获无条件批准",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/23zjmHtBEVdes2ivx8X9PQ",
+      "article_title": "SK海力士员工，人均全年奖金或近400万元；月之暗面开发者关系负责人自曝离职；张朝阳：庆幸搜狐没做大模型，集中资源在社交领域丨邦早报",
+      "event_desc": "11月29日，优必选发布新一代工业人形机器人Walker S3。产品融合VLA大模型、ThinkerRSI自进化机制和CoAgent群脑网络3.0，并采用纯视觉空间智能方案；本体使用新的髋关节结构，采用高度模块化、国产化工程设计。报道将其描述为智能、感知与本体工程能力的综合升级，并称所用纯视觉空间智能方案为全球首个工业人形机器人同类方案。",
+      "insight": "Walker S3的变化不是只增加一个模型，而是同时调整任务理解、视觉空间感知和髋关节结构，尝试把智能决策与工业动作执行连起来。其实际价值应看这些组合能否改善具体工位任务，本文尚未给出任务测试或交付数据。",
+      "event_headline": "优必选发布Walker S3工业人形机器人",
       "event_signal": "material",
       "is_national_star": false,
       "event_time_evidence": {
-        "status": "reported_approval_period",
-        "event_date": null,
-        "event_period": "2026-11-16至2026-11-22",
+        "status": "recent_event",
+        "description": "事件日期在最近7个自然日内: 2026-11-29",
+        "event_date": "2026-11-29",
         "observed_date": "2026-11-30",
-        "description": "正文列示无条件批准案件所属期间，未给个案精确批准日；新闻原始发布时间为2026-11-30T11:45:00Z，不以新闻日或期间端点代替批准日。",
-        "review_required": false
+        "review_required": true
       },
       "published_date": "2026-11-30",
       "publication_basis": "采集源保留的发布时间",
       "selection_recommendation": "keep",
-      "selection_reason": "已读浙商杂志提供的完整正文，明确中国石油集团昆仑制造有限公司与宇树科技股份有限公司等经营者新设合营企业案进入无条件批准列表。宇树是合营参与方，中国石油集团不是可直接替代昆仑制造的签约主体。11月9日已收录同组合工业具身智能机器人合营安排进入公示，本次从公示推进到经营者集中审查无条件批准，属于实质程序增量，不能按重复报道排除。产业联系可由该同事件历史中明确的工业具身智能机器人解决方案业务复用，但当前正文没有新增披露名称、比例或分工，不把历史拟持股20%写成最终落地比例。新闻原始发布时间为2026年11月30日，符合七日窗口；批准案件列表覆盖11月16日至22日，个案批准日未知。杭州总部复用同主体官网证据，批准不等于合营公司已设立、交易已完成或已有客户交付。",
-      "event_headline_source": "a9625ddadff37c038df84234c1b52dc00ce54938bcb717636ee7c1ad750bea60",
+      "selection_reason": "已读该URL对应的完整早报，正文明确优必选发布Walker S3，优必选为机器人提供方，Walker S3及相关模型、机制和网络均不是独立企业。报道不仅点名新品，还说明采用纯视觉空间智能方案、融合VLA等软件体系，并调整髋关节结构和模块化工程设计，足以形成工业人形机器人感知与本体协同迭代的独立产品观察。新闻发布于2026年11月30日，满足七日窗口；11月29日为正文所述发布消息节点，不以新闻日替代产品事件日。已供历史的收购、U1订单交付、一汽大众合作、世界模型评测及年度分部收入均非Walker S3此次发布。按公司发布经媒体转述的产品进展保留，不认定已量产交付、工位效果或全球领先；深圳总部不影响正面日报资格。",
+      "event_headline_source": "5ed12768f62aa51ad84493aeb9fc65537da8e0dcaae691c8adf67e2481a48821",
       "location_status": "subject_confirmed",
       "location_basis": [
         {
-          "evidence_id": "geo-13a3a18a9bf559ad8bfbeaac",
-          "source_url": "https://www.unitree.com/cn/contact",
-          "checked_at": "2026-10-12T18:25:09.025885+00:00",
-          "subject": "宇树科技股份有限公司",
+          "evidence_id": "geo-aee8c3637f67abdd033643dd",
+          "source_url": "https://www.ubtrobot.com/cn/about/company-profile",
+          "checked_at": "2026-10-10T18:56:46.010107+00:00",
+          "subject": "优必选科技",
           "role": "hq",
           "subject_relation": "same_subject",
           "place": {
             "country": "CN",
-            "province": "浙江省",
-            "city": "杭州市",
-            "address": "杭州市滨江区东流路88号峰达创意园1号楼3楼"
+            "province": "广东省",
+            "city": "深圳市",
+            "address": "深圳市南山区学苑大道1001号南山智园C1栋22楼"
           }
         }
       ],
@@ -1863,228 +2082,64 @@
       "benchmark_review": {
         "status": "not_qualified",
         "eligible": false,
-        "reason": "本次证明具体合作监管进展，不提供独立行业领先或可比较技术优势依据；杭州总部及既有知名度不能自动授予全国标杆标签。",
+        "reason": "现有材料支持具体产品升级及既有商业化活动，但不足以独立核定全国标杆地位。正文“全球首个”是发布口径，缺少可复核的同类比较，不据此授予标杆或领导简报资格。",
         "evidence_ids": [
-          "article:c5d3cbea6b1706d7",
-          "accepted_history:b7f17ef3d779e386"
+          "article:581e8d50ba7e4922",
+          "accepted_history:4b8de027ba12dd8f",
+          "accepted_history:f29ea6a400c4df02"
         ]
       },
       "quality_review": {
         "schema_version": "dragon-overnight-review.v2",
         "decision": "keep",
         "reviewer": "quality_inspector Agent",
-        "candidate_id": "09c1450e4cc75fc3632fd2fbc67c08f7c0e2041507424893cc158ac8c526aea9",
-        "input_row_sha256": "e3b79365de24f67ad4358f6e79bcec959562df1136ea9472f003946206f0e528",
-        "reason": "已读浙商杂志提供的完整正文，明确中国石油集团昆仑制造有限公司与宇树科技股份有限公司等经营者新设合营企业案进入无条件批准列表。宇树是合营参与方，中国石油集团不是可直接替代昆仑制造的签约主体。11月9日已收录同组合工业具身智能机器人合营安排进入公示，本次从公示推进到经营者集中审查无条件批准，属于实质程序增量，不能按重复报道排除。产业联系可由该同事件历史中明确的工业具身智能机器人解决方案业务复用，但当前正文没有新增披露名称、比例或分工，不把历史拟持股20%写成最终落地比例。新闻原始发布时间为2026年11月30日，符合七日窗口；批准案件列表覆盖11月16日至22日，个案批准日未知。杭州总部复用同主体官网证据，批准不等于合营公司已设立、交易已完成或已有客户交付。",
+        "candidate_id": "a441a0551c2eef3f07d17e8a086ae6a4e9302f88a9546ec78034139e98eefdf0",
+        "input_row_sha256": "5cd4d5c62d0ed7c9c56c26529d93df736e3ae62a56308342046305cdec77e1a6",
+        "reason": "已读该URL对应的完整早报，正文明确优必选发布Walker S3，优必选为机器人提供方，Walker S3及相关模型、机制和网络均不是独立企业。报道不仅点名新品，还说明采用纯视觉空间智能方案、融合VLA等软件体系，并调整髋关节结构和模块化工程设计，足以形成工业人形机器人感知与本体协同迭代的独立产品观察。新闻发布于2026年11月30日，满足七日窗口；11月29日为正文所述发布消息节点，不以新闻日替代产品事件日。已供历史的收购、U1订单交付、一汽大众合作、世界模型评测及年度分部收入均非Walker S3此次发布。按公司发布经媒体转述的产品进展保留，不认定已量产交付、工位效果或全球领先；深圳总部不影响正面日报资格。",
         "scope": {
-          "technology_evidence": "当前完整正文证明宇树参与的新设合营企业案获无条件批准；同事件已收历史明确拟设载体从事工业具身智能机器人解决方案。",
-          "value_reason": "工业机器人解决方案合营安排跨过经营者集中审查这一明确监管环节，比此前公示阶段有实质推进，可观察机器人企业与工业合作方建立业务载体的进度，不虚构订单或应用落地。"
+          "technology_evidence": "Walker S3融合VLA大模型、ThinkerRSI自进化机制与CoAgent群脑网络3.0，采用纯视觉空间智能方案及新的髋关节结构，包含高度模块化国产化工程设计。",
+          "value_reason": "提供了工业人形机器人从任务智能、视觉感知到关节结构的具体产品组合变化，可供杭州企业比较感知方案与本体工程如何共同支撑工业作业，而非只有发布名称或赛道标签。"
         },
         "stage": {
-          "status": "unconditional_merger_control_approval",
-          "reason": "已经发生的是经营者集中审查无条件批准；个案批准日未给出，不能据此认定工商设立、出资交割或工业部署完成。"
-        },
-        "history": {
-          "result": "new_progress",
-          "evidence_ids": [
-            "accepted_history:b7f17ef3d779e386",
-            "prior_decision:4d2284d4f3e6e3f1",
-            "accepted_history:fcf7fa438de5721c",
-            "accepted_history:6a639e0f763467e4",
-            "accepted_history:f9bc1298bd50aa20",
-            "accepted_history:d4dbd4121063bc97",
-            "accepted_history:a37fe767d308ef12",
-            "prior_decision:e7972ca26fc649dd",
-            "prior_decision:50a1ddce1e52eee4",
-            "prior_decision:cb7044947db13b9a",
-            "prior_decision:a28bb8fc265254f6",
-            "prior_decision:710f3a761425dd6c",
-            "prior_decision:584dcae82d9d7587",
-            "prior_decision:dc6a2b9dbc1f2af6",
-            "prior_decision:6b8d7a72b4139272",
-            "prior_decision:a7148ff36991542e",
-            "prior_decision:8d6c9c76c2eccbe1",
-            "prior_decision:40dee8ae1e84932c",
-            "prior_decision:0c7afd1b52276202",
-            "prior_decision:80e72a5951108852",
-            "prior_decision:fe259507e1f1c2bb",
-            "prior_decision:235ed3817d0f457f",
-            "prior_decision:946bbcee8f87f0f4",
-            "prior_decision:67b9b5c008d2b42f",
-            "prior_decision:3f2db638b568809e",
-            "prior_decision:445bad547ad8bdca",
-            "prior_decision:02beb43fa41f81b1",
-            "history_lookup:04cd59f958b2b586"
-          ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:584dcae82d9d7587",
-              "comparison": "different_event",
-              "reason": "旧项仅涉及上市行情背景及不能归给宇树的数据采购风险，与本次合营审批无关。"
-            },
-            {
-              "evidence_id": "prior_decision:8d6c9c76c2eccbe1",
-              "comparison": "different_event",
-              "reason": "旧项为GD01产品发布回顾重复，不适用于工业合营的监管进展。"
-            },
-            {
-              "evidence_id": "prior_decision:40dee8ae1e84932c",
-              "comparison": "different_event",
-              "reason": "旧项是首台算力背包交付的供需双方合并呈现，不是昆仑制造等参与的合营审批。"
-            },
-            {
-              "evidence_id": "prior_decision:0c7afd1b52276202",
-              "comparison": "different_event",
-              "reason": "旧项重复回顾8月挂牌，本次不涉及上市或发行进展。"
-            },
-            {
-              "evidence_id": "prior_decision:80e72a5951108852",
-              "comparison": "different_event",
-              "reason": "旧项为同一三季报报道及原始财报缺口，尽管decision标为reject，其实际留待核的业务范围不包括合营审批。"
-            },
-            {
-              "evidence_id": "prior_decision:fe259507e1f1c2bb",
-              "comparison": "different_event",
-              "reason": "旧项为杉宇·创计划成立回顾，无新增投资事实；与本次工业合营是不同合作载体。"
-            },
-            {
-              "evidence_id": "prior_decision:235ed3817d0f457f",
-              "comparison": "different_event",
-              "reason": "旧项为2025年度销量和财务口径待核，不影响本次明确的审批事实。"
-            },
-            {
-              "evidence_id": "prior_decision:3f2db638b568809e",
-              "comparison": "different_event",
-              "reason": "旧项重复泰山赛事成绩，本次不是机器人测试或赛事事件。"
-            },
-            {
-              "evidence_id": "prior_decision:445bad547ad8bdca",
-              "comparison": "different_event",
-              "reason": "旧项仅有展台产品轮番演示、缺独立价值，本次有明确合营审查结果。"
-            },
-            {
-              "evidence_id": "prior_decision:02beb43fa41f81b1",
-              "comparison": "different_event",
-              "reason": "旧项是同篇文章绘画下棋与宇树预演的人工编选取舍，不形成宇树其他事件的排除限制。"
-            }
-          ],
-          "change_reason": "同事件原记录仅证明拟设工业具身智能合营及进入11月4日至13日公示，当前完整正文新增无条件批准。其余历史分别为产品、模型、门店、展示中心、资本、财报、赛事及其他合作，均不构成本审批增量的重复。当前历史读取无错误，不延续旧合营记录当时的来源缺失，但不据此批准其他待核事项；沿用原合营事件身份记录阶段推进，不另计一笔新合作。",
-          "new_evidence_ids": [
-            "article:c5d3cbea6b1706d7"
-          ]
-        },
-        "evidence_ids": [
-          "article:c5d3cbea6b1706d7",
-          "accepted_history:b7f17ef3d779e386",
-          "prior_decision:4d2284d4f3e6e3f1",
-          "geo-13a3a18a9bf559ad8bfbeaac"
-        ],
-        "benchmark_review": {
-          "status": "not_qualified",
-          "eligible": false,
-          "reason": "本次证明具体合作监管进展，不提供独立行业领先或可比较技术优势依据；杭州总部及既有知名度不能自动授予全国标杆标签。",
-          "evidence_ids": [
-            "article:c5d3cbea6b1706d7",
-            "accepted_history:b7f17ef3d779e386"
-          ]
-        }
-      }
-    },
-    {
-      "company_raw_name": "新空纪元",
-      "title": "航天投资人更谨慎了",
-      "company": "新空纪元",
-      "score": 60,
-      "sector": "低空经济／个人电动垂直起降飞行器",
-      "financing": "",
-      "source": "投资界",
-      "location": "地点待核",
-      "article_location": "",
-      "geography": {
-        "geography_status": "unknown",
-        "classification": "unknown",
-        "display_location": "地点待核",
-        "located_status": "unknown",
-        "display_basis": [],
-        "subject_evidence_ids": [],
-        "needs_review": true,
-        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
-        "subject": "新空纪元",
-        "subject_locality": {
-          "status": "unknown",
-          "classification": "unknown",
-          "basis_roles": [],
-          "evidence_ids": []
-        },
-        "basis": []
-      },
-      "company_entity_id": "dr-u-d4c04c088a96083586ea",
-      "company_canonical_name": "新空纪元",
-      "identity_status": "unresolved",
-      "event_type": "产品验证",
-      "link": "https://mp.weixin.qq.com/s/21lwLXnRVVJdVxuN7pHe3A",
-      "article_title": "航天投资人更谨慎了",
-      "event_desc": "公司专注个人电动垂直起降飞行器（eVTOL）整机研发，聚焦航空运动与城市空中交通，采用“单机出海+国内低空游乐”模式。目前团队已完成倾转构型验证机倾转飞行，以及个人eVTOL的360度空翻特技飞行；国内低空游乐业务主打飞行竞速体验。",
-      "insight": "完成倾转飞行和特技飞行，为其个人飞行器的构型与操控能力提供了具体演示。公司选择以航空运动和飞行竞速体验切入市场，产品路径区别于直接面向城市载客交通的飞行器。",
-      "event_headline": "新空纪元完成倾转验证机飞行及个人飞行器空翻",
-      "event_signal": "material",
-      "is_national_star": false,
-      "event_time_evidence": {
-        "status": "date_unknown_recent_report",
-        "description": "事件日期未明确；报道日为 2026-11-30",
-        "event_date": null,
-        "observed_date": "2026-11-30",
-        "review_required": true
-      },
-      "published_date": "2026-11-30",
-      "publication_basis": "采集源保留的发布时间",
-      "selection_recommendation": "keep",
-      "selection_reason": "已读所供完整正文，文章在新空纪元介绍段明确记载团队已完成倾转构型验证机倾转飞行，以及个人eVTOL的360度空翻特技飞行，技术动作与企业归属清楚，不能因身份名录未登记而转为待核。两项具体飞行验证结合航空运动和低空游乐切入路径，足以形成独立产品进展线索，不是仅凭路演参会或赛道热度入选。报道发布于2026年11月30日，符合最近7天窗口；11月27日是路演日期，两项飞行完成日期未知，不将其写为当日突破。历史检索未返回同事件记录，按检索范围作为新事件采信，不宣称首次实现。飞行演示不证明适航、安全性达标、载客运营或形成订单，企业属地仍未知。",
-      "event_headline_source": "7921e0d2ac37caf7510e4f6d4dbbe666e68a9d60bd40a2d43508eb82139e1e2a",
-      "location_status": "unknown",
-      "location_basis": [],
-      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
-      "benchmark_review": {
-        "status": "not_qualified",
-        "eligible": false,
-        "reason": "两项飞行演示及业务路径具备研究价值，但缺少建立行业领先地位、可靠性或规模化应用优势的独立依据。",
-        "evidence_ids": [
-          "article:2955b372d095fe15"
-        ]
-      },
-      "quality_review": {
-        "schema_version": "dragon-overnight-review.v2",
-        "decision": "keep",
-        "reviewer": "quality_inspector Agent",
-        "candidate_id": "9a32b8f2cdbdafe60c3e3638ee28e91794a7ac785a7c4df2cd6ea599761c8ee3",
-        "input_row_sha256": "15d4b712151a4bac10f2559948b02653550001b7834f2172225513ca8d10d47a",
-        "reason": "已读所供完整正文，文章在新空纪元介绍段明确记载团队已完成倾转构型验证机倾转飞行，以及个人eVTOL的360度空翻特技飞行，技术动作与企业归属清楚，不能因身份名录未登记而转为待核。两项具体飞行验证结合航空运动和低空游乐切入路径，足以形成独立产品进展线索，不是仅凭路演参会或赛道热度入选。报道发布于2026年11月30日，符合最近7天窗口；11月27日是路演日期，两项飞行完成日期未知，不将其写为当日突破。历史检索未返回同事件记录，按检索范围作为新事件采信，不宣称首次实现。飞行演示不证明适航、安全性达标、载客运营或形成订单，企业属地仍未知。",
-        "scope": {
-          "technology_evidence": "企业专注个人eVTOL整机研发，团队已完成倾转构型验证机倾转飞行及个人eVTOL的360度空翻特技飞行，采用单机出海与国内低空游乐的业务路径。",
-          "value_reason": "具体飞行动作提供构型转换及操控演示层面的产品信息，航空运动与飞行竞速体验的切入方式也为个人飞行器商业化路径提供可研究对象；不能据此证明商业模式已经兑现或产品达到运营条件。"
-        },
-        "stage": {
-          "status": "报道记载已完成验证及特技飞行",
-          "reason": "原文使用已完成措辞，但未披露独立测试报告、适航证据或飞行完成日期；11月27日仅能确定路演活动时间。"
+          "status": "company_reported_product_release",
+          "reason": "正文明确产品已经发布；能力描述来自发布消息，未给出独立任务测试、客户验收、量产或交付证据。"
         },
         "history": {
           "result": "new_event",
           "evidence_ids": [
-            "history_lookup:04cd59f958b2b586"
+            "accepted_history:f9525ed1f5cbc913",
+            "accepted_history:8bf8d1e9d4008c03",
+            "accepted_history:77fc372027cf5798",
+            "accepted_history:4b8de027ba12dd8f",
+            "accepted_history:f29ea6a400c4df02",
+            "prior_decision:dd3b28088a2f52be",
+            "history_lookup:be0a9dbaf308df66"
           ],
-          "prior_decisions": [],
-          "change_reason": "本候选历史检索未返回同主体同事件收录或旧裁决，按当前检索范围作为新事件处理；不将报道日期当作飞行发生日期，也不宣称首次披露或首次完成。",
-          "new_evidence_ids": []
+          "prior_decisions": [
+            {
+              "evidence_id": "prior_decision:dd3b28088a2f52be",
+              "comparison": "different_event",
+              "reason": "旧keep针对2025年人形机器人分部收入；本次是Walker S3产品发布，不借旧收入证明新品订单或商业化效果。"
+            }
+          ],
+          "change_reason": "五项已收录历史分别涉及控股权收购、U1及既有工业订单、物流场景合作、Thinker-WM评测和年度收入，没有覆盖Walker S3此次产品发布；所供历史无匹配旧排除，不宣称全局首次。",
+          "new_evidence_ids": [
+            "article:581e8d50ba7e4922"
+          ]
         },
         "evidence_ids": [
-          "article:2955b372d095fe15"
+          "article:581e8d50ba7e4922",
+          "geo-aee8c3637f67abdd033643dd",
+          "history_lookup:be0a9dbaf308df66"
         ],
         "benchmark_review": {
           "status": "not_qualified",
           "eligible": false,
-          "reason": "两项飞行演示及业务路径具备研究价值，但缺少建立行业领先地位、可靠性或规模化应用优势的独立依据。",
+          "reason": "现有材料支持具体产品升级及既有商业化活动，但不足以独立核定全国标杆地位。正文“全球首个”是发布口径，缺少可复核的同类比较，不据此授予标杆或领导简报资格。",
           "evidence_ids": [
-            "article:2955b372d095fe15"
+            "article:581e8d50ba7e4922",
+            "accepted_history:4b8de027ba12dd8f",
+            "accepted_history:f29ea6a400c4df02"
           ]
         }
       }
@@ -2172,7 +2227,43 @@
     "人形机器人与精密制造": 1,
     "AI算力基础设施": 1,
     "无线通信与频谱基础设施": 1,
-    "智能手机": 1
+    "智能手机": 1,
+    "XR眼镜与工业AI可穿戴设备": 1,
+    "人工智能算力与推理基础设施": 1,
+    "AI编程与软件开发工具": 1,
+    "人工智能／代码生成／交互内容生成": 1,
+    "具身智能／机器人模型服务": 1,
+    "具身智能／机器人模型与边缘计算服务": 1,
+    "人工智能／大模型训练与优化": 1,
+    "人工智能 / 人形机器人": 1,
+    "农业机器人／茶叶采收分选装备": 1,
+    "农业机器人／水产养殖智能监测": 1,
+    "智能制造／供应链协同": 1,
+    "半导体设备—量测与检测": 1,
+    "人工智能基础模型与AI安全": 1,
+    "人工智能算力与数据中心GPU": 1,
+    "具身智能与机器人": 1,
+    "智能零售／企业级AI视频": 1,
+    "视频生成大模型／企业级AI模型服务": 1,
+    "游戏人工智能／智能体": 1,
+    "AI原生游戏／交互内容生成": 1,
+    "AI原生游戏／互动叙事": 1,
+    "文体旅装备与系统集成": 1,
+    "互联网视频与数字内容平台": 1,
+    "半导体／端侧AI芯片": 1,
+    "光计算／AI基础设施": 1,
+    "物理AI／具身智能": 1,
+    "人工智能／音频创作": 1,
+    "智慧养殖／农业人工智能应用": 1,
+    "半导体／AI辅助芯片设计／EDA智能体": 1,
+    "半导体先进封装与高带宽内存互连": 1,
+    "半导体材料／CMP材料": 1,
+    "半导体材料／高端CMP研磨粒子": 2,
+    "光通信／化合物半导体": 2,
+    "化合物半导体材料": 2,
+    "人工智能／软件工程智能体": 1,
+    "创新药": 1,
+    "工业人形机器人": 1
   },
   "daily_details": {
     "2026-11-30": {
@@ -2182,7 +2273,11 @@
     "2026-12-01": {
       "count": 38,
       "negatives": 0
+    },
+    "2026-12-02": {
+      "count": 39,
+      "negatives": 0
     }
   },
-  "created": "2026-12-01 02:46:18"
+  "created": "2026-12-02 03:18:47"
 }
