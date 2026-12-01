@@ -2353,6 +2353,83 @@
       "event_headline": "据报道，Meta在10月披露Muse超千万用户完成助理设置",
       "event_signal": "material",
       "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "据报道，Meta旗下FAIR团队发布《Universal Scaling Law》研究，将主要预测训练终点损失的缩放规律扩展到完整训练轨迹。在固定TPP及相应超参数配置下，不同训练进度的缩放关系共享算力指数，通过联合拟合中间检查点估计轨迹；方法结合Scaling Collapse、Convex Dominance理论、学习率调度及初期训练进度和损失偏移，并提出峰值学习率与权重衰减随总训练步数采用1/√T缩放。团队使用1.18B至4.16B参数模型的训练轨迹，预测未参与拟合的7B参数Qwen3-MoE架构模型，验证损失相对误差全程低于0.5%，平均为0.16%。对微软已公开的MAI-Base-2模型数据，该模型总参数2.8万亿、激活参数80B、训练数据50T Token，团队使用公开的小模型Scaling Ladder数据及其前23%训练进度内的3个检查点进行拟合；报道称，在跨越130倍训练算力规模的外推验证中，92个验证检查点平均相对误差为0.34%、最大不超过0.68%，最终损失预测误差低于0.3%。研究还将框架用于下游评测、模型参数范数，以及总参数最高14B、激活参数8B的Transfusion原生多模态训练，覆盖文本预测、图像流匹配生成及相关评测指标；并使用AllenAI DataDecide项目中25个预训练数据集、10种模型尺寸、11项困惑度指标组成的2750条轨迹、约2万个检查点开展元学习验证。",
+      "article_title": "刚刚，Meta爆改升级Scaling Law",
+      "event_type": "技术突破",
+      "link": "https://mp.weixin.qq.com/s/GOzQYGxMyrOKyt2fPyPHbQ",
+      "sector": "人工智能／大模型训练与优化",
+      "location": "US / California / 1 Meta Way, Menlo Park, CA 94025",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "foreign",
+        "display_location": "US / California / 1 Meta Way, Menlo Park, CA 94025",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-74faadd1a99eddef49797655"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "Meta",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-74faadd1a99eddef49797655",
+            "source_url": "https://data.sec.gov/submissions/CIK0001326801.json",
+            "checked_at": "2026-10-12T03:46:26.733000+00:00",
+            "subject": "Meta",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "US",
+              "province": "California",
+              "city": "Menlo Park",
+              "address": "1 Meta Way, Menlo Park, CA 94025"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "foreign",
+          "country": "US",
+          "evidence_ids": [
+            "geo-74faadd1a99eddef49797655"
+          ]
+        }
+      },
+      "article_location": "美国加利福尼亚州Menlo Park，1 Meta Way（复用已审经营／办公地证据）",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "Meta",
+      "company_entity_id": "dr-u-ea3bd73e2b506e005272",
+      "company_raw_name": "Meta",
+      "identity_status": "confirmed",
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本条建立了可供杭州模型企业参考的全球训练工程研究线索，但未建立全国标杆资格；研究结果和已核美国经营地址不自动授予该标签。",
+        "evidence_ids": [
+          "article:7709efb58922de8c",
+          "geo-74faadd1a99eddef49797655"
+        ]
+      },
+      "published_date": "2026-12-01",
+      "insight": "这项研究把小模型实验及少量大模型早期检查点转化为后续训练路径的预测依据，使训练团队不仅能估计最终效果，还能比较实际过程是否偏离预期。其产业价值在于为训练监测和算力计划增加量化参照；关键适用条件是训练配置、超参数缩放与轨迹拟合能否在目标任务上保持成立，而非已经证明任意训练都可准确预测。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "Meta发布通用缩放规律研究，预测大模型完整训练轨迹",
+      "event_signal": "material",
+      "discovery_status": "update"
     }
   ],
   "中瓷电子": [
