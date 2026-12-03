@@ -5621,6 +5621,57 @@
       "event_headline": "小鹏披露A868全倾转飞行汽车完成倾转过渡试飞",
       "event_signal": "major",
       "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "据报道，小鹏在年度科技日发布升级版驾驶世界模型X-World 1.6，将静态结构重建与动态视频生成分离，用于自动驾驶闭环评测、策略训练和数据生成。静态部分支持点云、3DGS（三维高斯场景表示）及单张或多张参考图像；动态部分采用DiT视频扩散主干，可独立控制自车与他车运动、车道几何、天气光照，并将红绿灯位置与颜色、路面标线纳入控制接口，持续生成七路相机画面。报道所述实验中，1.6相较1.0的平均轨迹终点误差下降20.9%；固定驾驶模型和测试条件的旧问题复现实验中，19%的案例复现更优、77.4%相近、3.6%变差。训练侧采用四步因果生成器、Connected Self Forcing及长时序后训练，并在强化学习阶段结合视觉偏好和自车运动一致性奖励；推理侧采用X-Cache计算复用及算子、数据布局优化，12个并发闭环会话下块复用率为45.22%。相同配置下，累计优化后的总吞吐达到基线的2.05倍；交互演示在四张GPU上持续输出七路12帧/秒画面，操控输入至对应首帧的中位延迟为426毫秒。",
+      "article_title": "小鹏用世界模型搭建了一座虚拟城市：有时空记忆",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/TNB4gOsoLGCpzY5_U-SYGA",
+      "sector": "物理AI／智能驾驶仿真",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "小鹏",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "小鹏",
+      "company_entity_id": "dr-u-42edb14400710c2df5b9",
+      "company_raw_name": "小鹏",
+      "identity_status": "unresolved",
+      "score": 60,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "正文提供研发工具性能及部分公开评测领先的报道，但本候选主要验证对象为X-World 1.6，尚未形成独立、已审的主体行业地位与全国标杆资格依据；不将WorldGPT榜单成绩自动转为主体标签。",
+        "evidence_ids": [
+          "article:e19b848708744aa5"
+        ]
+      },
+      "published_date": "2026-12-03",
+      "insight": "小鹏此次升级的关键，是让驾驶仿真从生成相似路况，进一步转向保留真实地点布局、独立改变交通条件，使不同驾驶策略能够在更一致的环境中反复比较。旧问题复现结果与吞吐提升共同支持其研发工具价值，但这与辅助驾驶在真实道路上的安全提升仍是不同评价对象。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "小鹏发布X-World 1.6，以真实场景约束驾驶仿真",
+      "event_signal": "material",
+      "discovery_status": "update"
     }
   ],
   "深圳市宇灵无限科技有限公司": [
