@@ -1,0 +1,2929 @@
+{
+  "date": "2026-12-04",
+  "targets": [
+    {
+      "company_raw_name": "小鹏",
+      "title": "小鹏用世界模型搭建了一座虚拟城市：有时空记忆",
+      "company": "小鹏",
+      "score": 60,
+      "sector": "物理AI／智能驾驶仿真",
+      "financing": "",
+      "source": "量子位",
+      "location": "地点待核",
+      "article_location": "",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "小鹏",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-42edb14400710c2df5b9",
+      "company_canonical_name": "小鹏",
+      "identity_status": "unresolved",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/TNB4gOsoLGCpzY5_U-SYGA",
+      "article_title": "小鹏用世界模型搭建了一座虚拟城市：有时空记忆",
+      "event_desc": "据报道，小鹏在年度科技日发布升级版驾驶世界模型X-World 1.6，将静态结构重建与动态视频生成分离，用于自动驾驶闭环评测、策略训练和数据生成。静态部分支持点云、3DGS（三维高斯场景表示）及单张或多张参考图像；动态部分采用DiT视频扩散主干，可独立控制自车与他车运动、车道几何、天气光照，并将红绿灯位置与颜色、路面标线纳入控制接口，持续生成七路相机画面。报道所述实验中，1.6相较1.0的平均轨迹终点误差下降20.9%；固定驾驶模型和测试条件的旧问题复现实验中，19%的案例复现更优、77.4%相近、3.6%变差。训练侧采用四步因果生成器、Connected Self Forcing及长时序后训练，并在强化学习阶段结合视觉偏好和自车运动一致性奖励；推理侧采用X-Cache计算复用及算子、数据布局优化，12个并发闭环会话下块复用率为45.22%。相同配置下，累计优化后的总吞吐达到基线的2.05倍；交互演示在四张GPU上持续输出七路12帧/秒画面，操控输入至对应首帧的中位延迟为426毫秒。",
+      "insight": "小鹏此次升级的关键，是让驾驶仿真从生成相似路况，进一步转向保留真实地点布局、独立改变交通条件，使不同驾驶策略能够在更一致的环境中反复比较。旧问题复现结果与吞吐提升共同支持其研发工具价值，但这与辅助驾驶在真实道路上的安全提升仍是不同评价对象。",
+      "event_headline": "小鹏发布X-World 1.6，以真实场景约束驾驶仿真",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-03",
+        "event_date": null,
+        "observed_date": "2026-12-03",
+        "review_required": true
+      },
+      "published_date": "2026-12-03",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已读本候选完整正文，原文明确小鹏为X-World 1.6发布及研发主体，披露真实场景约束、多视角动态生成、旧问题复现和推理优化等具体事实，足以独立支持驾驶仿真研发工具进展。采集证据明确新闻发布于2026-12-03，符合七日窗口，上游所称发布时间缺失已不成立；精确发布日仍未知。历史智驾订阅、CEA合作、图灵具身架构发布和A868试飞均不等于本次模型升级，不因共享科技日背景而合并或继承排除。地点继续待核，不影响全球正面日报资格，也不授予杭州属地或领导简报资格。",
+      "event_headline_source": "9f27f1b6495dac4181b4619211d383f89316ba926e819191dd874266cab0c6c4",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "正文提供研发工具性能及部分公开评测领先的报道，但本候选主要验证对象为X-World 1.6，尚未形成独立、已审的主体行业地位与全国标杆资格依据；不将WorldGPT榜单成绩自动转为主体标签。",
+        "evidence_ids": [
+          "article:e19b848708744aa5"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "6b3ec9e8ca3cfd6901720b62362e2c5c2914b65c6337b2a3c606f0e57884ea7f",
+        "input_row_sha256": "93cbcfd85c560e0af11a3a0c3699ced3ad3c01b80de050fa62789c36248ca746",
+        "reason": "已读本候选完整正文，原文明确小鹏为X-World 1.6发布及研发主体，披露真实场景约束、多视角动态生成、旧问题复现和推理优化等具体事实，足以独立支持驾驶仿真研发工具进展。采集证据明确新闻发布于2026-12-03，符合七日窗口，上游所称发布时间缺失已不成立；精确发布日仍未知。历史智驾订阅、CEA合作、图灵具身架构发布和A868试飞均不等于本次模型升级，不因共享科技日背景而合并或继承排除。地点继续待核，不影响全球正面日报资格，也不授予杭州属地或领导简报资格。",
+        "scope": {
+          "technology_evidence": "X-World 1.6将静态结构重建与动态生成分开，以点云、3DGS或参考图像约束真实场景，并独立控制交通及天气条件；报道给出平均轨迹终点误差较1.0下降20.9%、同配置累计优化吞吐达到基线2.05倍等实验结果。",
+          "value_reason": "真实地点布局保持稳定后，可在同一环境中反复比较驾驶策略，减少场景漂移对闭环评测的干扰；推理优化则支持扩大评测及训练规模。价值在于仿真工具的可控性与使用效率，不等同于已证明真实道路安全提升。"
+        },
+        "stage": {
+          "status": "已发布升级模型并披露实验与交互演示",
+          "reason": "正文明确称发布X-World 1.6，提供版本对比及四张GPU输出七路画面的演示数据；未据此认定模型已对外商业交付，亦不将旧版已应用事实全部移作新版部署成果。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "accepted_history:285e29a0272b8a7d",
+            "accepted_history:58fb2c084421210e",
+            "prior_decision:a3f8b4121a83b4fa",
+            "prior_decision:4462c5b0e9a8cf37",
+            "prior_decision:9ae57deab9b5e842",
+            "prior_decision:7c0d936c2fe4934a",
+            "prior_decision:ef2074d3933225ed",
+            "prior_decision:e04230a488312158",
+            "history_lookup:c4bc6cc72316fc1e"
+          ],
+          "accepted_history_comparisons": [
+            {
+              "evidence_id": "accepted_history:285e29a0272b8a7d",
+              "comparison": "different_event",
+              "reason": "历史收录为2027年第二季度拟实施的智驾订阅及用户权益安排，本条为X-World 1.6仿真模型升级。"
+            },
+            {
+              "evidence_id": "accepted_history:58fb2c084421210e",
+              "comparison": "different_event",
+              "reason": "历史收录为A868倾转过渡试飞，本条涉及驾驶仿真模型，不是飞行器试飞的换源报道。"
+            }
+          ],
+          "prior_decisions": [
+            {
+              "evidence_id": "prior_decision:a3f8b4121a83b4fa",
+              "comparison": "different_event",
+              "reason": "该keep裁决针对智驾订阅商业安排，与模型升级具有不同事实及价值。"
+            },
+            {
+              "evidence_id": "prior_decision:4462c5b0e9a8cf37",
+              "comparison": "different_event",
+              "reason": "旧reject针对CEA合作仅作既有背景、缺少本期独立节点；本条明确披露X-World 1.6功能及实验，不继承该排除。旧来源闭包无报错不改变CEA业务裁决。"
+            },
+            {
+              "evidence_id": "prior_decision:9ae57deab9b5e842",
+              "comparison": "different_event",
+              "reason": "旧reject针对图灵具身智能架构及来源正文不完整。本候选完整正文虽回顾该架构，但独立保留的是X-World 1.6升级；旧来源验证无报错不能证明旧正文已补齐，不撤销旧裁决。"
+            },
+            {
+              "evidence_id": "prior_decision:7c0d936c2fe4934a",
+              "comparison": "different_event",
+              "reason": "旧reject为同次图灵具身智能架构发布的重复来源；本次模型场景控制与性能实验不是该架构概述的简单改写。闭包验证不自动批准旧事件。"
+            },
+            {
+              "evidence_id": "prior_decision:ef2074d3933225ed",
+              "comparison": "different_event",
+              "reason": "旧reject涉及图灵架构分工、IRON互动及旧正文完整性缺口；本条不重发这些内容，而保留具有独立实验依据的驾驶仿真升级。当前完整模型报道不等于旧候选来源闭包已补齐。"
+            },
+            {
+              "evidence_id": "prior_decision:e04230a488312158",
+              "comparison": "different_event",
+              "reason": "该keep裁决针对A868试飞及认证表述边界，与X-World 1.6无同事件关系。"
+            }
+          ],
+          "change_reason": "不是对旧排除事件改判。当前完整正文提供模型升级的独立功能、版本比较及推理实验；所供历史未见该模型升级的同事件裁决，不宣称项目首次收录。",
+          "new_evidence_ids": [
+            "article:e19b848708744aa5"
+          ]
+        },
+        "evidence_ids": [
+          "article:e19b848708744aa5"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "正文提供研发工具性能及部分公开评测领先的报道，但本候选主要验证对象为X-World 1.6，尚未形成独立、已审的主体行业地位与全国标杆资格依据；不将WorldGPT榜单成绩自动转为主体标签。",
+          "evidence_ids": [
+            "article:e19b848708744aa5"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "PICO",
+      "title": "PICO，「逆行」四年",
+      "company": "PICO",
+      "score": 50,
+      "sector": "虚拟现实与混合现实、空间计算",
+      "financing": "",
+      "source": "36 氪",
+      "location": "地点待核",
+      "article_location": "",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "PICO",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-9ea2483b344bb5c59f34",
+      "company_canonical_name": "PICO",
+      "identity_status": "unresolved",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/iljfX3Cy_ybs2bCVSC8N9Q",
+      "article_title": "PICO，「逆行」四年",
+      "event_desc": "正文在2026年叙述语境下称，PICO于12月2日正式发布Space Pro。16GB+256GB版本中国市场售价15999元，首销前5天每天限量1000台、售价13499元；报道援引消息称发布会首日限量设备已售罄。产品搭载历时四年自研的Luna芯片，采用边采集、边处理、边显示的流式成像架构，通过摄像头、图像处理和显示的硬件同步，将视频透视端到端延迟压缩至10毫秒以内，并以独立片内数据通路减少系统内存带宽争用。眼动对焦透视系统结合自研眼动追踪、Luna芯片及两颗透视摄像头中的仿生变焦镜片，报道给出的单次镜片对焦时间为1毫秒，整个对焦及成像链路耗时小于40毫秒，镜片设计要求为承受10亿次以上来回对焦。产品采用头显与外置计算盒分体设计，头显配有13颗摄像头及两块4K级屏幕，通过带宽上限100Gbps的定制光纤和配套数据聚合、压缩及高速传输系统连接。搭载的PICO OS 6采用统一渲染架构的PICO空间引擎，支持2D/3D应用混合多任务，并将感知到的环境光照统一提供给应用。豆包作为常驻AI助手，可在用户授权下理解用户所见内容并依据意图执行操作。36氪作者报告，持续佩戴至设备电池耗尽期间未出现过重、过热等不适体验。",
+      "insight": "Space Pro的变化不只是提高显示参数，而是把现实画面的低延迟处理、随视线对焦和头部计算负担转移结合起来，改善用户戴着设备看清现场、持续交互的基础条件。统一渲染与已接入的AI助手进一步提供了连接空间感知和应用操作的入口，但文中的家装设计流程仍是未来设想，不能视为已落地场景。",
+      "event_headline": "PICO发布Space Pro，以自研芯片和分体设计升级混合现实体验",
+      "event_signal": "major",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "recent_event",
+        "description": "事件日期在最近7个自然日内: 2026-12-02",
+        "event_date": "2026-12-02",
+        "observed_date": "2026-12-03",
+        "review_required": true
+      },
+      "published_date": "2026-12-03",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已读本候选完整正文，PICO是原文明确的产品业务与研发品牌，Space Pro为产品，Luna为芯片，豆包为接入的AI助手，不将这些主体或字节跳动工商身份合并。2026-12-02发布新旗舰及芯片、眼动对焦、分体传输、统一渲染集成具有独立技术产品价值，不以价格或限量售罄作为采信理由。采集证据明确2026-12-03发布新闻，符合七日窗口；历史检索未提供同事件匹配。工商全称及城市未归档不阻断正面日报，地点保留待核，不推定杭州属地。",
+      "event_headline_source": "f383dd7def7c86aac7a421d16f8525577ee0ef44c0f7f5ffe3d88f6847cbdf60",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "完整正文足以支持旗舰发布及系统工程对标价值，但单篇产品报道、体验和口径未明的业务增长描述，不足以独立确立主体全国标杆地位。",
+        "evidence_ids": [
+          "article:a98da59228f8f239"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "c43c06a0d6946b52a558e153e8c29c4a8d4e735d0e192047346ed1c4ec326018",
+        "input_row_sha256": "63520179c283ee83273a517a572b11c98038a64bef2350d0b21f7fb47ba3c120",
+        "reason": "已读本候选完整正文，PICO是原文明确的产品业务与研发品牌，Space Pro为产品，Luna为芯片，豆包为接入的AI助手，不将这些主体或字节跳动工商身份合并。2026-12-02发布新旗舰及芯片、眼动对焦、分体传输、统一渲染集成具有独立技术产品价值，不以价格或限量售罄作为采信理由。采集证据明确2026-12-03发布新闻，符合七日窗口；历史检索未提供同事件匹配。工商全称及城市未归档不阻断正面日报，地点保留待核，不推定杭州属地。",
+        "scope": {
+          "technology_evidence": "Space Pro搭载自研Luna芯片，以流式成像和硬件同步处理视频透视，结合眼动对焦系统、100Gbps定制光纤分体连接及PICO OS 6统一渲染架构；正文分别报告视频透视端到端延迟小于10毫秒、对焦及成像链路小于40毫秒。",
+          "value_reason": "该产品将低延迟现实成像、随视线对焦、头部计算负担转移与系统级空间渲染集成，直接回应混合现实设备看清现场和持续交互的使用瓶颈，具有杭州空间计算企业可研究的系统工程价值，不只是产品类别或参数标价背景。"
+        },
+        "stage": {
+          "status": "产品已发布并开启首销，技术效果据报道披露",
+          "reason": "正文在2026年语境中明确12月2日正式发布，并有作者设备体验及现有AI助手功能描述；家装场景明确为未来设想，不认定已交付，首日限量售罄也不外推持续需求。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:c4bc6cc72316fc1e"
+          ],
+          "prior_decisions": [],
+          "change_reason": "本候选同主体已收录及旧裁决列表为空，所供检索未见Space Pro发布的匹配记录；按当前可见历史认定新事件，不宣称全库首次发现。",
+          "new_evidence_ids": [
+            "article:a98da59228f8f239"
+          ]
+        },
+        "evidence_ids": [
+          "article:a98da59228f8f239"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "完整正文足以支持旗舰发布及系统工程对标价值，但单篇产品报道、体验和口径未明的业务增长描述，不足以独立确立主体全国标杆地位。",
+          "evidence_ids": [
+            "article:a98da59228f8f239"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "QuixiAI",
+      "title": "亏贼！Gemini Neon“破解”英伟达闭源驱动，9年老卡V100带宽多榨26%",
+      "company": "QuixiAI",
+      "score": 50,
+      "sector": "AI基础软件与GPU驱动",
+      "financing": "",
+      "source": "量子位",
+      "location": "地点待核",
+      "article_location": "",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "QuixiAI",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-3f70efe1c8a0b986044d",
+      "company_canonical_name": "QuixiAI",
+      "identity_status": "unresolved",
+      "event_type": "技术突破",
+      "link": "https://mp.weixin.qq.com/s/k3qXNr5iQCnQiJaQFis2Dg",
+      "article_title": "亏贼！Gemini Neon“破解”英伟达闭源驱动，9年老卡V100带宽多榨26%",
+      "event_desc": "独立AI实验室QuixiAI创始人Eric Hartford在GitHub发布nvdriver项目，利用AI和逆向工具链，以Rust重新实现英伟达Linux内核驱动，主要验证环境为其8卡V100机器。项目通过反编译分析、模拟器逐项比对及真卡运行轨迹回放验证实现，使用VFIO将显卡直通隔离虚拟机进行测试。据项目公布的V100同卡、同虚拟机自测，替代驱动通过77项CUDA兼容性检查，PyTorch、NCCL、llama.cpp等已测工作负载输出与官方驱动一致；HBM2显存频率由877.5 MHz提高至1107 MHz，单卡显存带宽由821.85 GB/s提高至1040.75 GB/s，报告增幅26.6%，八卡实测合计约8.33 TB/s；FP16矩阵计算性能由97.69 TFLOPS提高至106.82 TFLOPS，报告增幅9.3%；llama.cpp提示词处理速度由每秒31067个token提高至35162个，报告增幅13.2%。报道还称项目可绕过部分P2P多卡直连、视频并发编码、虚拟化授权及算力限制。社区正在修补显存管理、多卡通信问题，其他显卡架构兼容性仍在推进；Eric计划扩大实机测试并继续优化GPU计算内核。",
+      "insight": "nvdriver展示了一条保留现有CUDA应用、替换底层驱动以延长旧GPU使用价值的路径；已测兼容性和提频后的性能变化，是这条路径的具体依据。提升来自包含显存提频的整体配置，后续辨别力在于更多机器的长期稳定性，以及不同架构能否复现，而不是将带宽增幅直接等同于所有AI任务的加速。",
+      "event_headline": "QuixiAI创始人开源替代驱动，自测提升V100带宽",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-03",
+        "event_date": null,
+        "observed_date": "2026-12-03",
+        "review_required": true
+      },
+      "published_date": "2026-12-03",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已读本候选完整正文，实际发布者是QuixiAI创始人Eric Hartford，nvdriver为开源项目，英伟达为被替换驱动及硬件的提供方，不将个人项目扩写为实验室商业产品，也不将其改列英伟达负面预警。正文具体描述Rust内核驱动重实现、隔离验证流程及V100上的兼容性与性能自测，具有独立基础软件观察价值。新闻采集发布时间为2026-12-03，符合七日窗口；项目精确发布日期未知不单独阻断采信。所供历史未见匹配，地点未知继续保留。",
+      "event_headline_source": "6ba3c14eb84ed90f5a5d3a33b3b0ace744ee7607166032dde4c21e75606d8f94",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "现有依据是创始人开源项目、有限硬件覆盖和性能自测，足以构成技术线索，但不能据此确认QuixiAI的全国标杆地位或规模化产业应用能力。",
+        "evidence_ids": [
+          "article:7cd76e01d3572a1f"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "28d04a2937c34a1dc18309503838e7a44f14d1efbbe9c7a802153a56bbe0b478",
+        "input_row_sha256": "f0ec0fb681af5ac70e0a9398c66f2ad1255776ea9155fa65a053f54192cd5282",
+        "reason": "已读本候选完整正文，实际发布者是QuixiAI创始人Eric Hartford，nvdriver为开源项目，英伟达为被替换驱动及硬件的提供方，不将个人项目扩写为实验室商业产品，也不将其改列英伟达负面预警。正文具体描述Rust内核驱动重实现、隔离验证流程及V100上的兼容性与性能自测，具有独立基础软件观察价值。新闻采集发布时间为2026-12-03，符合七日窗口；项目精确发布日期未知不单独阻断采信。所供历史未见匹配，地点未知继续保留。",
+        "scope": {
+          "technology_evidence": "nvdriver替换Linux内核驱动，保留原有CUDA用户态软件路径；项目报告在其V100同卡、同虚拟机配置下通过77项CUDA兼容性检查，并披露包含显存提频的性能变化。正文同时交代模拟器比对、真卡轨迹回放及VFIO隔离测试方法。",
+          "value_reason": "项目提供了AI辅助底层软件重实现和延长存量GPU使用价值的具体案例，关键不只是提速百分比，而是既有AI工作负载能否在替代驱动上运行及可重复验证的方法。结果限于已测配置，不能推为所有架构、全部任务或长期生产稳定性已成立。"
+        },
+        "stage": {
+          "status": "开源项目已发布，处于自测及社区扩展验证阶段",
+          "reason": "正文称仓库已经公布并能在V100运行实际工作负载，同时显存管理、多卡通信问题仍在修补，其他架构支持仍推进。性能为项目公布的自测，净室实现存在争议，不认定法律合规已获确认或英伟达软件护城河已被攻破。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:c4bc6cc72316fc1e"
+          ],
+          "prior_decisions": [],
+          "change_reason": "本候选同主体已收录及旧裁决列表为空，所供检索未见nvdriver发布的同事件记录；按可见历史作为新事件保留，不宣称首次收录。",
+          "new_evidence_ids": [
+            "article:7cd76e01d3572a1f"
+          ]
+        },
+        "evidence_ids": [
+          "article:7cd76e01d3572a1f"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "现有依据是创始人开源项目、有限硬件覆盖和性能自测，足以构成技术线索，但不能据此确认QuixiAI的全国标杆地位或规模化产业应用能力。",
+          "evidence_ids": [
+            "article:7cd76e01d3572a1f"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "意法半导体",
+      "title": "刚刚，ST宣布收购，发力硅光",
+      "company": "STMicroelectronics N.V",
+      "score": 50,
+      "sector": "半导体／硅光子与数据中心光互连",
+      "financing": "",
+      "source": "半导体行业观察",
+      "location": "地点待核",
+      "article_location": "",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "STMicroelectronics N.V",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-85faf1b2cd6d4902958a",
+      "company_canonical_name": "STMicroelectronics N.V",
+      "identity_status": "unresolved",
+      "event_type": "并购",
+      "link": "https://mp.weixin.qq.com/s/GhNgO-aeFczBwE7jYBEVXQ",
+      "article_title": "刚刚，ST宣布收购，发力硅光",
+      "event_desc": "意法半导体已达成收购葡萄牙PICadvanced的协议，交易仍需满足惯例成交条件，预计于2026年底前完成。拟纳入的能力包括光子集成电路（PIC）与电子集成电路（EIC）设计、光学封装、电光验证、测试、光学实验室资源及快速原型制作，与ST现有硅光子、BiCMOS、先进封装和大批量制造能力结合，服务人工智能基础设施和数据中心光连接平台。客户合作方式涵盖纯代工至完整专用集成电路（ASIC）解决方案。",
+      "insight": "此次拟收购补充的重点不是新增一种光器件，而是把客户设计转化为可验证原型的工程服务能力，与ST现有制造和封装平台衔接。其产业意义在于补齐光引擎从设计到量产的服务链条；开发提速的实际效果尚需整合后的项目体现。",
+      "event_headline": "意法半导体拟收购PICadvanced，补强硅光设计验证能力",
+      "event_signal": "major",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-03",
+        "event_date": null,
+        "observed_date": "2026-12-03",
+        "review_required": true
+      },
+      "published_date": "2026-12-03",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已读所供完整中英文正文。正文直接对应意法半导体、ST与STMicroelectronics N.V，明确其为收购方，PICadvanced为标的，不据此修改尚未归档的身份字段。已达成收购协议是可独立采信的资本与能力整合节点：拟补入PIC/EIC设计、电光验证、实验室及快速原型能力，衔接现有硅光、BiCMOS、封装与制造平台，具有光互连产业对标观察价值。采集证据确认新闻于2026-12-03发布，符合最近7天窗口，消除了上游所称发布时间缺失；协议具体签署日未知不阻断采信。历史工业业务增长、调价及STM32平台发布均非本次收购事件，相关旧排除不适用于本条。保留为全球正面日报，不认定已交割、整合见效或取得杭州及领导简报资格。",
+      "event_headline_source": "07cc47130be1d156b5abb45b68e572afca2d803daf3ba3a202a4309188e64819",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "现有正文足以支持境外企业的具体产业对标观察，但未建立全国标杆资格所需的主体范围及独立行业地位依据；成熟度、制造平台和收购事件不自动授予该标签。",
+        "evidence_ids": [
+          "article:354cfb08de9b0513"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "f25cdfd7f5a5da39b21a4f00d97789410fac64d8feb4272c5f5eef969fbde7eb",
+        "input_row_sha256": "55cd007c2bbfbdf4079685bd007c2770ff910cdea595ea3a12e92619eac1a9e6",
+        "reason": "已读所供完整中英文正文。正文直接对应意法半导体、ST与STMicroelectronics N.V，明确其为收购方，PICadvanced为标的，不据此修改尚未归档的身份字段。已达成收购协议是可独立采信的资本与能力整合节点：拟补入PIC/EIC设计、电光验证、实验室及快速原型能力，衔接现有硅光、BiCMOS、封装与制造平台，具有光互连产业对标观察价值。采集证据确认新闻于2026-12-03发布，符合最近7天窗口，消除了上游所称发布时间缺失；协议具体签署日未知不阻断采信。历史工业业务增长、调价及STM32平台发布均非本次收购事件，相关旧排除不适用于本条。保留为全球正面日报，不认定已交割、整合见效或取得杭州及领导简报资格。",
+        "scope": {
+          "technology_evidence": "正文披露ST拟收购具备PIC与EIC设计、电光验证和原型制作能力的PICadvanced，并说明其与ST现有硅光子、BiCMOS、先进封装和大批量制造能力的互补关系。",
+          "value_reason": "该协议呈现光引擎供应商通过并购补齐设计到验证、原型及制造衔接能力的具体路径，可供杭州光互连企业研究工程服务与制造平台的组合方式；尚不能证明开发周期已缩短或客户收入已增加。"
+        },
+        "stage": {
+          "status": "acquisition_agreement_signed_pending_closing",
+          "reason": "双方已达成收购协议，交割仍受惯例成交条件约束，预计2026年底前完成；完成时间属于未来安排。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "accepted_history:20d5586e2a65fdb5",
+            "accepted_history:252df77bd5bebe71",
+            "prior_decision:2d03b5e1f7b4c6b6",
+            "prior_decision:db0395f711a633a4",
+            "prior_decision:d9ebaa581ad4c290",
+            "prior_decision:9a473341783eed21",
+            "prior_decision:20b49643544909d0",
+            "prior_decision:61b115bfdbedd8bb",
+            "prior_decision:babcae40a91ff120",
+            "prior_decision:3c528bfecca9d095",
+            "prior_decision:b6d6420653a5f7ff",
+            "history_lookup:c4bc6cc72316fc1e"
+          ],
+          "prior_decisions": [
+            {
+              "evidence_id": "prior_decision:2d03b5e1f7b4c6b6",
+              "comparison": "different_event",
+              "reason": "旧裁决采信第三季度工业业务增长与部分产品调价，不涉及PICadvanced收购。"
+            },
+            {
+              "evidence_id": "prior_decision:db0395f711a633a4",
+              "comparison": "different_event",
+              "reason": "该条同样对应旧工业业务与调价事实，与本次收购协议不同。"
+            },
+            {
+              "evidence_id": "prior_decision:d9ebaa581ad4c290",
+              "comparison": "different_event",
+              "reason": "该条采信的是工业芯片需求及定价变化，非本次硅光能力并购。"
+            },
+            {
+              "evidence_id": "prior_decision:9a473341783eed21",
+              "comparison": "different_event",
+              "reason": "旧事件的产品需求与调价信息不能覆盖新收购协议。"
+            },
+            {
+              "evidence_id": "prior_decision:20b49643544909d0",
+              "comparison": "different_event",
+              "reason": "旧裁决针对工业业务经营披露，本条针对收购PICadvanced。"
+            },
+            {
+              "evidence_id": "prior_decision:61b115bfdbedd8bb",
+              "comparison": "different_event",
+              "reason": "旧采信内容仍为工业业务增长与调价，与本次交易不是同一事件。"
+            },
+            {
+              "evidence_id": "prior_decision:babcae40a91ff120",
+              "comparison": "different_event",
+              "reason": "旧排除只针对重复报送工业业务及调价事实，不构成对该企业其他事件的排除。"
+            },
+            {
+              "evidence_id": "prior_decision:3c528bfecca9d095",
+              "comparison": "different_event",
+              "reason": "旧采信为统一STM32平台发布及汽车系列送样，与PICadvanced收购不同。"
+            },
+            {
+              "evidence_id": "prior_decision:b6d6420653a5f7ff",
+              "comparison": "different_event",
+              "reason": "旧排除针对换来源重复披露部分芯片提价，本条提供独立收购协议事实，不受该去重裁决约束。"
+            }
+          ],
+          "change_reason": "逐项对照两条已收录事件及全部旧裁决，未见本次收购的匹配记录。本条是另一事件，不撤销或改判旧调价事件的排除；与PICadvanced候选共享同一收购事件身份，不能计为两起交易。不宣称全库首次收录。",
+          "new_evidence_ids": [
+            "article:354cfb08de9b0513"
+          ]
+        },
+        "evidence_ids": [
+          "article:354cfb08de9b0513"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "现有正文足以支持境外企业的具体产业对标观察，但未建立全国标杆资格所需的主体范围及独立行业地位依据；成熟度、制造平台和收购事件不自动授予该标签。",
+          "evidence_ids": [
+            "article:354cfb08de9b0513"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "太一量生",
+      "title": "2027什么值得选择？一线投资人、上市公司与独角兽创始人12月9日北京开聊",
+      "company": "太一量生",
+      "score": 60,
+      "sector": "量子计算",
+      "financing": "原文称成立8个多月完成3轮融资，未披露各轮金额、投资方和资金用途；另使用“中性原子量子计算首家破10亿元独角兽”的表述，未说明该金额的具体口径。",
+      "source": "创业邦",
+      "location": "地点待核",
+      "article_location": "",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "太一量生",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-08575401e00092df0fc5",
+      "company_canonical_name": "太一量生",
+      "identity_status": "confirmed",
+      "event_type": "研发进展",
+      "link": "https://mp.weixin.qq.com/s/ZFG8j7CQ2xmumKKgeZ_FDg",
+      "article_title": "2027什么值得选择？一线投资人、上市公司与独角兽创始人12月9日北京开聊",
+      "event_desc": "创业邦在嘉宾介绍中称，太一量生于2026年1月创立，处于中性原子量子计算赛道，其团队用6个月完成首台整机集成。整机完成日期、运行指标及交付情况未披露；成立8个多月融资3轮作为背景，不据此认定新增融资。",
+      "insight": "太一量生披露的实质节点是首台整机完成集成，研究对象由单项技术路线推进到了系统工程。整机是否能够稳定运行并执行计算任务，是区分集成完成与可用计算能力的关键，原文尚未给出这一层面的指标。",
+      "event_headline": "太一量生披露用6个月完成首台整机集成",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-03",
+        "event_date": null,
+        "observed_date": "2026-12-03",
+        "review_required": true
+      },
+      "published_date": "2026-12-03",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "完整正文将太一量生、创始人方正浩及其团队的首台整机集成明确关联，提供了用6个月完成首台整机集成的具体工程事实，不只是参会或量子计算企业标签。2026年12月3日新闻在窗口内，整机完成日期未知，不据创立时间推算。历史收录及旧keep主要证明融资、量子纠错、开源编译器和场景验证，未记载本次整机集成节点，可保留该工程信息增量，而不将既有融资再次作为新事件。城市及注册、总部未知如实保留，不妨碍普通正面日报采信，也不授予杭州或全国标杆资格。",
+      "event_headline_source": "64b2a2cb9e39f21fa669a042c1a44cb3cad89d9a550b13e7678f9cffea589202",
+      "event_identity": {
+        "canonical_id": "原文称，太一量生于2026年1月创立，团队包含原微软量子首席架构师团队成员，用6个月完成首台中性原子量子计算整机集成；成立8个多月完成3轮融资。文章未披露整机完成的具体日期、量子比特数量、运行指标及交付情况。"
+      },
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "首台整机集成支持工程进展，但缺少可比较的计算性能、可靠性或客户应用成果；“首家破10亿元独角兽”口径不明，不能据此建立全国标杆资格。",
+        "evidence_ids": [
+          "article:7c5ea788f1348d04"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "f1f844e1e1f47ccace46b0a57eac599c86c3bbe2e70ce4c873ea9504a18b4702",
+        "input_row_sha256": "06511f99eafdacddb018eafd92670e61cd0b208357c7bc317f8f1479aa6cb43b",
+        "reason": "完整正文将太一量生、创始人方正浩及其团队的首台整机集成明确关联，提供了用6个月完成首台整机集成的具体工程事实，不只是参会或量子计算企业标签。2026年12月3日新闻在窗口内，整机完成日期未知，不据创立时间推算。历史收录及旧keep主要证明融资、量子纠错、开源编译器和场景验证，未记载本次整机集成节点，可保留该工程信息增量，而不将既有融资再次作为新事件。城市及注册、总部未知如实保留，不妨碍普通正面日报采信，也不授予杭州或全国标杆资格。",
+        "scope": {
+          "technology_evidence": "正文介绍太一量生处于中性原子量子计算赛道，并明确其团队用6个月完成首台整机集成。",
+          "value_reason": "首台整机集成体现从技术路线与软件、场景探索向系统工程实物集成推进，能够补充既有融资及开源编译器记录，具有独立的量子计算工程化观察价值；不能由此推定已实现稳定计算、性能领先或商业交付。"
+        },
+        "stage": {
+          "status": "报道回顾首台整机已完成集成",
+          "reason": "原文明确“用6个月完成首台整机集成”，但没有完成日期、运行指标、验收或交付证据；不认定为计算性能突破或已交付。"
+        },
+        "history": {
+          "result": "new_progress",
+          "evidence_ids": [
+            "accepted_history:f717f51797775c33",
+            "prior_decision:026222bef9cf035b",
+            "history_lookup:c4bc6cc72316fc1e"
+          ],
+          "accepted_history_comparisons": [
+            {
+              "evidence_id": "accepted_history:f717f51797775c33",
+              "comparison": "new_progress",
+              "reason": "历史记录涵盖新一轮融资、累计融资超10亿元、五领域研究及POC、洛书编译器开源，未包含首台整机完成集成。当前成立8个多月融资3轮属于相关资本背景，不据此认定另有一轮融资。"
+            }
+          ],
+          "prior_decisions": [
+            {
+              "evidence_id": "prior_decision:026222bef9cf035b",
+              "comparison": "new_progress",
+              "reason": "旧keep针对融资与量子纠错、开源编译器及技术验证；当前增加首台整机集成这一独立工程事实，不推翻原裁决。旧来源闭包验证仅用于确认历史材料可比较，不充当本事件批准。"
+            }
+          ],
+          "change_reason": "相较已供历史，新增的是首台整机完成集成及其6个月工程周期，不是报道日期更新，也不是将历史累计融资金额重新包装为单笔融资；只确认相对现有记录的信息增量，不宣称全球首次披露。",
+          "new_evidence_ids": [
+            "article:7c5ea788f1348d04"
+          ]
+        },
+        "evidence_ids": [
+          "article:7c5ea788f1348d04",
+          "accepted_history:f717f51797775c33",
+          "prior_decision:026222bef9cf035b"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "首台整机集成支持工程进展，但缺少可比较的计算性能、可靠性或客户应用成果；“首家破10亿元独角兽”口径不明，不能据此建立全国标杆资格。",
+          "evidence_ids": [
+            "article:7c5ea788f1348d04"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "微元合成",
+      "title": "2027什么值得选择？一线投资人、上市公司与独角兽创始人12月9日北京开聊",
+      "company": "微元合成",
+      "score": 60,
+      "sector": "合成生物与生物制造",
+      "financing": "",
+      "source": "创业邦",
+      "location": "地点待核",
+      "article_location": "",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "微元合成",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-bffeb028ec638ee44b6d",
+      "company_canonical_name": "微元合成",
+      "identity_status": "unresolved",
+      "event_type": "并购",
+      "link": "https://mp.weixin.qq.com/s/ZFG8j7CQ2xmumKKgeZ_FDg",
+      "article_title": "2027什么值得选择？一线投资人、上市公司与独角兽创始人12月9日北京开聊",
+      "event_desc": "原文称，微元合成已并购木糖醇企业豫鑫糖醇，并将后者描述为全球第二大木糖醇企业；未披露交易金额、收购比例及具体日期。文章同时回顾微元合成创办四年、形成从研发到万吨生产的链路，取得阿洛酮糖一步发酵法批文，并与嘉吉建立合作，但未说明合作内容。",
+      "insight": "并购豫鑫糖醇使微元合成的成长路径不只依靠自身发酵工艺研发，也延伸到既有糖醇制造业务。阿洛酮糖工艺获批与木糖醇企业并购分别对应产品准入和产业整合，两者可以共同说明能力边界扩展，但原文没有证明两种产品已经共用工艺或产线。",
+      "event_headline": "微元合成披露并购豫鑫糖醇，延伸生物制造产业链",
+      "event_signal": "major",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-03",
+        "event_date": null,
+        "observed_date": "2026-12-03",
+        "review_required": true
+      },
+      "published_date": "2026-12-03",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "完整正文明确刘波为微元合成创始人，微元合成为并购豫鑫糖醇的实施主体；嘉吉仅为被提及的合作方，豫鑫糖醇为并购标的，不与微元合成合并身份。正文同时给出合成生物研发到万吨生产链路及阿洛酮糖一步发酵法批文，使并购与生物制造能力扩展形成具体联系，足以作为独立产业整合线索。新闻于2026年12月3日发布，满足窗口；交易发生日期、金额及比例未知，不写成当日完成。历史检索未返回该主体已收录或旧裁决，不宣称首次披露。registry尚未归档及城市未知不构成原文主体关系歧义，不据此搁置正面事件。",
+      "event_headline_source": "aaf09770d9227f397bf8473dd389c55d5f5120b4ae0d0f9611769282bcdcb90b",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "并购及发酵工艺获批支持企业研究价值，但“全球第二大”描述针对并购标的，且正文无排名口径或行业比较依据，不能直接赋予收购方全国标杆资格。",
+        "evidence_ids": [
+          "article:7c5ea788f1348d04"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "aeb112a26c167e8f45f3a29fffed177eb14ba20e642c46121b4ca0cd5b168269",
+        "input_row_sha256": "20c60a065b07ef30360c7544ee4a3690abf9532d64b092aa2785d3946f9eab45",
+        "reason": "完整正文明确刘波为微元合成创始人，微元合成为并购豫鑫糖醇的实施主体；嘉吉仅为被提及的合作方，豫鑫糖醇为并购标的，不与微元合成合并身份。正文同时给出合成生物研发到万吨生产链路及阿洛酮糖一步发酵法批文，使并购与生物制造能力扩展形成具体联系，足以作为独立产业整合线索。新闻于2026年12月3日发布，满足窗口；交易发生日期、金额及比例未知，不写成当日完成。历史检索未返回该主体已收录或旧裁决，不宣称首次披露。registry尚未归档及城市未知不构成原文主体关系歧义，不据此搁置正面事件。",
+        "scope": {
+          "technology_evidence": "原文称微元合成形成从底层研发到万吨生产的链路，取得阿洛酮糖一步发酵法批文，并购木糖醇企业豫鑫糖醇。",
+          "value_reason": "该事件呈现合成生物企业通过并购进入既有糖醇制造业务的成长方式，连接研发、产品准入与制造资产整合，具有具体产业培育和对标价值；不推定阿洛酮糖与木糖醇已经共线生产、技术协同兑现或产生新增收入。"
+        },
+        "stage": {
+          "status": "报道回顾已发生并购，交易细节未披露",
+          "reason": "正文使用“并购”作为既有成就描述，而非拟收购或参会计划；未提供交易日期、持股比例、交割文件或整合成果，只保留报道所述并购事实，不扩写法律交割状态。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:c4bc6cc72316fc1e"
+          ],
+          "prior_decisions": [],
+          "change_reason": "已供检索结果中没有微元合成的已收录事件或旧排除裁决，本轮按未匹配历史的并购线索保留；该结论不等于确认交易近期发生或此前从未报道。",
+          "new_evidence_ids": [
+            "article:7c5ea788f1348d04"
+          ]
+        },
+        "evidence_ids": [
+          "article:7c5ea788f1348d04",
+          "history_lookup:c4bc6cc72316fc1e"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "并购及发酵工艺获批支持企业研究价值，但“全球第二大”描述针对并购标的，且正文无排名口径或行业比较依据，不能直接赋予收购方全国标杆资格。",
+          "evidence_ids": [
+            "article:7c5ea788f1348d04"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "EulerVertex",
+      "title": "一个年轻数学家的自白：瘫坐、投怀、反击，人类还剩什么？",
+      "company": "EulerVertex",
+      "score": 35,
+      "sector": "AI数学／科研知识管理",
+      "financing": "",
+      "source": "晚点 LatePost",
+      "location": "地点待核",
+      "article_location": "北美（原文对创业公司的区域描述，未区分注册地、总部或办公地）",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "EulerVertex",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-3263892d5ad64b5983d0",
+      "company_canonical_name": "EulerVertex",
+      "identity_status": "unresolved",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/9FK58xkGWq9szD6KRBx5xg",
+      "article_title": "一个年轻数学家的自白：瘫坐、投怀、反击，人类还剩什么？",
+      "event_desc": "王小康表示正在开展EulerVertex创业项目，希望将人类数学知识组织到大型知识图谱中，未来可能扩展至数学以外的知识。其设想是在图谱中持续加入新节点并由人逐步审阅，区分AI已探索但人类尚未理解的知识，支持专家理解证明、讨论证明简化及跨领域用途。正文未披露产品发布或部署情况。",
+      "insight": "EulerVertex瞄准的是AI产出数学结果后，如何组织知识并让人理解和使用的问题，而非单纯增加证明数量。其知识图谱与人工审阅构想，把研究重心延伸到理论之间的联系及后续用途，当前披露的是创业方向，尚非已交付的产品能力。",
+      "event_headline": "EulerVertex开展数学知识图谱创业，探索AI理论治理",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-03",
+        "event_date": null,
+        "observed_date": "2026-12-03",
+        "review_required": true
+      },
+      "published_date": "2026-12-03",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "完整正文由项目参与者王小康明确介绍EulerVertex正在开展的数学知识图谱创业，具体说明知识组织、持续加入节点和人工审阅的实施构想，足以作为AI科研知识治理方向的正面发现线索，而非仅有企业名称或赛道标签。仅采信创业项目及其方向，不将其描述为已上线产品，也不采信文中转述的黎曼猜想已获证明等说法。采集证据明确新闻发表于2026-12-03，符合最近7天窗口，上游所称发布时间缺失不再成立。注册地和总部未确认，不影响全球正面线索收录；不授予杭州属地或领导简报资格。",
+      "event_headline_source": "5a123442aa2f814c4c41f737f1da265d85ae33085566a73dc262f623e0fa6dd2",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "location_candidates": [
+        {
+          "value": "北美（原文对创业公司的区域描述，未区分注册地、总部或办公地）",
+          "status": "article_candidate_only",
+          "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
+        }
+      ],
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "现有材料支持创业方向，未建立行业领先地位、可验证的产品成效或可供杭州企业对标的成熟实践。",
+        "evidence_ids": [
+          "article:f55e87700ab10eec"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "8b0fde0ee15e2b1a681d3d1ac20cf986b570f7823c45df5f3cec027e109370cd",
+        "input_row_sha256": "88960e1d27573ea41f084b91fb703270100fee9b8bb6505248c70329e44aa4bf",
+        "reason": "完整正文由项目参与者王小康明确介绍EulerVertex正在开展的数学知识图谱创业，具体说明知识组织、持续加入节点和人工审阅的实施构想，足以作为AI科研知识治理方向的正面发现线索，而非仅有企业名称或赛道标签。仅采信创业项目及其方向，不将其描述为已上线产品，也不采信文中转述的黎曼猜想已获证明等说法。采集证据明确新闻发表于2026-12-03，符合最近7天窗口，上游所称发布时间缺失不再成立。注册地和总部未确认，不影响全球正面线索收录；不授予杭州属地或领导简报资格。",
+        "scope": {
+          "technology_evidence": "王小康表示正在开展EulerVertex创业项目，拟将数学知识组织到大型知识图谱中，通过不断增加节点及人工审阅，辨识机器已探索但人类尚未理解的理论。",
+          "value_reason": "其具体切入点是AI生成理论后的关联组织、理解与审阅，而非继续增加证明数量，为科研工具研究提供了可独立识别的创业方向；当前价值在于发现知识治理方案，不在于证明其产品已经有效或商业化。"
+        },
+        "stage": {
+          "status": "创业项目开展中，产品方案构想阶段",
+          "reason": "原文明确“现在在做一个创业项目”，但知识图谱的持续审阅机制主要以希望和设想表述，未披露产品上线、部署或客户使用。新闻日为2026-12-03，项目启动日期及本轮首次收录时间未知。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:c4bc6cc72316fc1e"
+          ],
+          "prior_decisions": [],
+          "change_reason": "提供的历史检索未返回已收录事件或旧裁决，按本轮未匹配历史的独立事件处理，不据此宣称全球首次披露或首次发现。",
+          "new_evidence_ids": [
+            "article:f55e87700ab10eec"
+          ]
+        },
+        "evidence_ids": [
+          "article:f55e87700ab10eec"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "现有材料支持创业方向，未建立行业领先地位、可验证的产品成效或可供杭州企业对标的成熟实践。",
+          "evidence_ids": [
+            "article:f55e87700ab10eec"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "始途科技（杭州）有限公司（以下简称“始途科技”）",
+      "identity_mentions": [
+        {
+          "name": "始途科技",
+          "relation": "same_entity",
+          "evidence": "这里是始途科技（杭州）有限公司（以下简称“始途科技”）的测试实验室。"
+        }
+      ],
+      "title": "这台“滨江造”，把充电桩开到了你面前",
+      "company": "始途科技（杭州）有限公司",
+      "score": 35,
+      "sector": "移动储能与充电机器人",
+      "financing": "",
+      "source": "滨江发布",
+      "location": "地点待核",
+      "article_location": "浙江省杭州市高新区（滨江）物联网产业园，原文明确为企业测试实验室所在地。",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "始途科技(杭州)有限公司",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-3d05777e7fa204bde5f7",
+      "company_canonical_name": "始途科技(杭州)有限公司",
+      "identity_status": "unresolved",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/U2FZj-AF-BJXtISLHieIfQ",
+      "article_title": "这台“滨江造”，把充电桩开到了你面前",
+      "event_desc": "始途科技的移动充电机器人经过多轮迭代，在高新区（滨江）物联网产业园测试实验室的现场体验中，已展示扫码召唤、自主驶至普通车位及机械臂自动插拔充电枪的流程。产品采用机器人本体直接对车供电的方案，企业自研EDS能源分配系统和L4级低速路径规划算法，用于地下停车场等环境中的能源分配与自主移动。报道以搭载81kWh电池、支持60kW—120kW充电功率的版本为例，称其回基站充电一小时后可依次为3至4辆普通家用新能源车充满电，但未列明车辆电池容量和初始电量。企业还可提供面向大型装备应急补能的超大容量版本。产品已落地国内多地高速服务区、社区、商业综合体和写字楼，并在英国、德国、韩国、马来西亚等国实现场景落地和批量交付；原文未明确这些交付是否均包含自动插拔枪功能。企业近期将上市一款新产品，进一步解决两车间空间狭窄时的自动插拔枪问题。",
+      "insight": "始途科技把充电服务从固定桩位延伸到普通停车位，并在测试场景中将人工插枪环节交给机械臂，产品能力由移动供电进一步延伸至自动连接车辆。海外批量交付说明移动补能已有实际应用，但自动插拔枪版本的交付范围仍是判断这项新增能力落地程度的关键。",
+      "event_headline": "始途科技展示移动充电机器人自动插拔枪，现有产品已海外批量交付",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-03",
+        "event_date": null,
+        "observed_date": "2026-12-03",
+        "review_required": true
+      },
+      "published_date": "2026-12-03",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "完整正文直接确认始途科技全称与简称关系，并在其滨江测试实验室记录机器人扫码召唤、自主到车及机械臂自动插拔枪流程，另披露现有移动充电产品的国内应用和海外批量交付，具有独立的产品与商业化价值。自动插拔枪的现场能力、现有产品海外交付和狭窄车位新产品待上市必须分开表述，不能合成为自动插拔枪版本已海外批量交付。新闻发表于2026-12-03，符合发布窗口；未披露进展精确发生日不构成排除理由。原文足以确认滨江经营场所，但不足以确认注册地或主要总部。",
+      "event_headline_source": "cbb502593ba45577b81fc643e663b64385071278cbeab5315e48fc1f3149d763",
+      "location_basis": [],
+      "geography_evidence": [
+        {
+          "evidence_id": "article:e2da9c5e6021e40c",
+          "role": "business",
+          "location": "杭州高新区（滨江）物联网产业园",
+          "quote": "这里是始途科技（杭州）有限公司（以下简称“始途科技”）的测试实验室。"
+        }
+      ],
+      "location_status": "unknown",
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "location_candidates": [
+        {
+          "value": "浙江省杭州市高新区（滨江）物联网产业园，原文明确为企业测试实验室所在地。",
+          "status": "article_candidate_only",
+          "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
+        }
+      ],
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "材料证明具体产品能力与海外交付，但没有足够的行业比较、市场地位或领先性证据，不能据此授予全国标杆资格。",
+        "evidence_ids": [
+          "article:e2da9c5e6021e40c"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "a38f5a153927f646c1a7bce1aacbbc2ae501ca595d800733cd108e45d7cee2d5",
+        "input_row_sha256": "184c0604abb4a09f29851cca515bbb85affcb2b98886712c0a2d6ed68f338cae",
+        "reason": "完整正文直接确认始途科技全称与简称关系，并在其滨江测试实验室记录机器人扫码召唤、自主到车及机械臂自动插拔枪流程，另披露现有移动充电产品的国内应用和海外批量交付，具有独立的产品与商业化价值。自动插拔枪的现场能力、现有产品海外交付和狭窄车位新产品待上市必须分开表述，不能合成为自动插拔枪版本已海外批量交付。新闻发表于2026-12-03，符合发布窗口；未披露进展精确发生日不构成排除理由。原文足以确认滨江经营场所，但不足以确认注册地或主要总部。",
+        "scope": {
+          "technology_evidence": "企业自研EDS能源分配系统和L4级低速路径规划算法，移动充电机器人在地下停车场测试场景展示自主移动及机械臂自动插拔枪；现有产品在国内多类场景应用，并在英国、德国、韩国、马来西亚等国落地和批量交付。",
+          "value_reason": "该企业将储能、自主移动和车辆自动连接结合，把补能服务延伸到普通车位；海外批量交付提供了不同于单次演示的商业化信息，可用于观察杭州机器人与能源交叉产品的场景拓展。"
+        },
+        "stage": {
+          "status": "自动插拔枪现场演示，现有产品已交付，狭窄车位新产品待上市",
+          "reason": "记者现场体验证明测试场景中的自动连接流程；报道明确现有移动充电产品海外批量交付，但未明确交付版本是否包含自动插拔枪。狭窄车位适配新产品为“近期将上市”，巡检和清洁仍为未来拓展方向。新闻日为2026-12-03，各项进展精确发生日及首次收录时间未知。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:c4bc6cc72316fc1e"
+          ],
+          "prior_decisions": [],
+          "change_reason": "提供的检索未返回同主体已收录事件或旧裁决，无已知同事件可判重复；本轮作为独立报道事件收录，不宣称相关能力或交付首次发生。",
+          "new_evidence_ids": [
+            "article:e2da9c5e6021e40c"
+          ]
+        },
+        "evidence_ids": [
+          "article:e2da9c5e6021e40c"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "材料证明具体产品能力与海外交付，但没有足够的行业比较、市场地位或领先性证据，不能据此授予全国标杆资格。",
+          "evidence_ids": [
+            "article:e2da9c5e6021e40c"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "四川芸基农业发展有限公司",
+      "title": "年产187万吨柑橘的浙江，“老大哥”还坐得稳吗？",
+      "company": "四川芸基农业发展有限公司",
+      "score": 0,
+      "sector": "农业科技／柑橘品种推广与栽培",
+      "financing": "",
+      "source": "涌金楼",
+      "location": "地点待核",
+      "article_location": "",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "四川芸基农业发展有限公司",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-4a5e3448a44a60eafd40",
+      "company_canonical_name": "四川芸基农业发展有限公司",
+      "identity_status": "unresolved",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/0X7U8hdv6Uzezm7GyJwtVQ",
+      "article_title": "年产187万吨柑橘的浙江，“老大哥”还坐得稳吗？",
+      "event_desc": "四川芸基农业发展有限公司董事长梁卫介绍，其近两年带着川津1号、金柠果、黛绿1号、峨冠、小奶柑1号五个品种在浙江开展区域试种，联手本地产研主体筛选适合当地种植的品种。相关品种还需经过连续几年观察、打样，摸清优缺点和种植难点，形成标准化种植模式后才向所有种植户推广。首批金柠果今年以“金柠月亮橘”名称进入高端商超和品牌水果店，报道价格为28元一斤。",
+      "insight": "这次试种把新品种推广从单纯寻找销售渠道，推进到品种与浙江栽培方法的适配。其价值在于先通过多年观察形成可推广的种植模式，而非仅凭鲜果售价判断品种潜力。",
+      "event_headline": "四川芸基农业携五个柑橘品种在浙江开展区域试种",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-03",
+        "event_date": null,
+        "observed_date": "2026-12-03",
+        "review_required": true
+      },
+      "published_date": "2026-12-03",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "原文明确四川芸基农业及董事长梁卫的主体角色，具体披露其携五个柑橘品种在浙江开展区域试种、联合本地产研主体进行适应性筛选，并在形成标准化种植模式后才全面推广。这是已开展的农业技术应用与品种推广活动，不只是鲜果标价或渠道销售背景。无需额外要求企业自研育种、订单或收入才可作为正面日报线索，但不能把报道中其他主体的AI育种成果归给该企业。新闻发表于2026-12-03，符合发布窗口；浙江是试种项目地，企业注册地和总部仍未知。",
+      "event_headline_source": "aa90b703a8fbf28f3d974e917fab61e1624218e3be181f2e172bfbb9f3640367",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "现有证据证明具体区域试种与推广安排，未建立该企业的自主育种归属、行业领先地位或全国标杆实践。",
+        "evidence_ids": [
+          "article:b56d6c07e5ebd149"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "76370648d2f48db478292c356b930bd28d967113788d51106612f2eef6dc57d1",
+        "input_row_sha256": "deccc2eca275a08802f506a47641af5f455c842fecb2de7c47b41d7caa1b4873",
+        "reason": "原文明确四川芸基农业及董事长梁卫的主体角色，具体披露其携五个柑橘品种在浙江开展区域试种、联合本地产研主体进行适应性筛选，并在形成标准化种植模式后才全面推广。这是已开展的农业技术应用与品种推广活动，不只是鲜果标价或渠道销售背景。无需额外要求企业自研育种、订单或收入才可作为正面日报线索，但不能把报道中其他主体的AI育种成果归给该企业。新闻发表于2026-12-03，符合发布窗口；浙江是试种项目地，企业注册地和总部仍未知。",
+        "scope": {
+          "technology_evidence": "企业近两年将川津1号、金柠果、黛绿1号、峨冠、小奶柑1号引入浙江区域试种，与本地产研主体筛选当地表现好的品种，并通过连续观察、打样识别种植难点，拟形成标准化栽培模式。",
+          "value_reason": "具体品种的跨区域适应性验证和栽培模式配套，是将新品种转化为可推广农业产品的实质环节。该事件提供了先验证再推广的实施路径，独立价值不依赖28元一斤的售价，也不依赖未经证明的自主育种或AI技术归属。"
+        },
+        "stage": {
+          "status": "区域试种已开展，标准化验证及全面推广尚未完成",
+          "reason": "原文称近两年已在浙江区域试种，并说明还需连续几年观察、打样和形成标准化种植模式，之后才向所有种植户推广；首批金柠果今年进入部分销售渠道，不等于五个品种均已完成推广。新闻日为2026-12-03，试种精确启动日及首次收录时间未知。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:c4bc6cc72316fc1e"
+          ],
+          "prior_decisions": [],
+          "change_reason": "提供的历史检索未返回同主体已收录或被排事件，无已知重复或旧裁决需要改判；按本轮独立线索收录，不将持续两年的试种描述为当天新启动或首次披露。",
+          "new_evidence_ids": [
+            "article:b56d6c07e5ebd149"
+          ]
+        },
+        "evidence_ids": [
+          "article:b56d6c07e5ebd149"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "现有证据证明具体区域试种与推广安排，未建立该企业的自主育种归属、行业领先地位或全国标杆实践。",
+          "evidence_ids": [
+            "article:b56d6c07e5ebd149"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "台州一罐食品",
+      "title": "年产187万吨柑橘的浙江，“老大哥”还坐得稳吗？",
+      "company": "台州一罐食品",
+      "score": 25,
+      "sector": "食品智能制造／柑橘深加工",
+      "financing": "",
+      "source": "涌金楼",
+      "location": "地点待核",
+      "article_location": "浙江台州（正文语境所指加工经营地）",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "台州一罐食品",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-95eb62c732fd1d84d054",
+      "company_canonical_name": "台州一罐食品",
+      "identity_status": "unresolved",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/0X7U8hdv6Uzezm7GyJwtVQ",
+      "article_title": "年产187万吨柑橘的浙江，“老大哥”还坐得稳吗？",
+      "event_desc": "台州一罐食品今年新购3台原料分级机，按大小筛选分类。报道披露，智能化产业链跑通后，日产量从300吨提高到470吨，一线用工减少50%以上，出口量约占全国橘子罐头出口量的八分之一。",
+      "insight": "企业披露的变化是整条加工链同时实现提产和减少一线用工，为传统农产品加工的智能化改造提供了具体案例。原料分级是其中一个环节，不能将全部改善单独归因于新增的3台设备。",
+      "event_headline": "台州一罐食品跑通智能化加工链，日产量提升至470吨",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-03",
+        "event_date": null,
+        "observed_date": "2026-12-03",
+        "review_required": true
+      },
+      "published_date": "2026-12-03",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "完整正文直接将新增分级设备、智能化加工链及日产量和一线用工变化归于台州一罐食品，足以独立支持制造技术应用线索，而非仅有食品企业背景。保留原文简称与稳定主体ID，不补工商全称。正文支持台州加工经营地语境，不证明注册地或总部。发布证据为2026年12月3日，在最近7天内；改造的具体完成日期未知。历史检索未提供匹配事项或旧裁决，不能宣称首次发现。该项可进入正面日报，不自动取得杭州主体或领导简报资格。",
+      "event_headline_source": "168133a9610e19c88710ee15f1754b6e3e266fc8b0db494e6be852b8580b0c74",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "location_candidates": [
+        {
+          "value": "浙江台州（正文语境所指加工经营地）",
+          "status": "article_candidate_only",
+          "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
+        }
+      ],
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "报道虽称其为全球单厂产能最大的橘子罐头加工厂，但未给比较范围和统计时点，出口占比也未提供统计依据；本轮足以保留制造改造事件，尚不足以确立全国标杆资格。",
+        "evidence_ids": [
+          "article:b56d6c07e5ebd149"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "766e523ed1533c0444a9bafb58d9b16bdcea967c82c969551605e6b2470919f2",
+        "input_row_sha256": "3675d77ba44141962e8f1a8149e652e2cc34a3a69715499a485b7248528fc44d",
+        "reason": "完整正文直接将新增分级设备、智能化加工链及日产量和一线用工变化归于台州一罐食品，足以独立支持制造技术应用线索，而非仅有食品企业背景。保留原文简称与稳定主体ID，不补工商全称。正文支持台州加工经营地语境，不证明注册地或总部。发布证据为2026年12月3日，在最近7天内；改造的具体完成日期未知。历史检索未提供匹配事项或旧裁决，不能宣称首次发现。该项可进入正面日报，不自动取得杭州主体或领导简报资格。",
+        "scope": {
+          "technology_evidence": "正文披露今年新购3台原料分级机；智能化产业链跑通后，日产量由300吨提高到470吨，一线用工减少50%以上。",
+          "value_reason": "同一加工企业同时披露产出和用工变化，为农产品加工的分级与整链智能化改造提供可独立研究的实施案例。改善属于整链运行结果，不能全部归因于新增3台设备，也不能据此推算利润。"
+        },
+        "stage": {
+          "status": "智能化加工链已运行并披露运行成效",
+          "reason": "正文使用“新购”“跑通后”及已经发生的日产量、用工变化，并非拟建计划；事件精确日期未披露。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:c4bc6cc72316fc1e"
+          ],
+          "prior_decisions": [],
+          "change_reason": "所供同主体历史与旧裁决均为空，检索未提供同事件匹配；按当前可见记录作为新增收录事项处理，不将其表述为企业首次改造或全库首次发现。",
+          "new_evidence_ids": [
+            "article:b56d6c07e5ebd149"
+          ]
+        },
+        "evidence_ids": [
+          "article:b56d6c07e5ebd149"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "报道虽称其为全球单厂产能最大的橘子罐头加工厂，但未给比较范围和统计时点，出口占比也未提供统计依据；本轮足以保留制造改造事件，尚不足以确立全国标杆资格。",
+          "evidence_ids": [
+            "article:b56d6c07e5ebd149"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "金明生物",
+      "title": "年产187万吨柑橘的浙江，“老大哥”还坐得稳吗？",
+      "company": "金明生物",
+      "score": 25,
+      "sector": "食品智能制造／饮料原料加工",
+      "financing": "",
+      "source": "涌金楼",
+      "location": "地点待核",
+      "article_location": "浙江衢州（正文明确的企业属地，未细分注册地或总部）",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "金明生物",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-d01f9bc0d8ab78bd4b1c",
+      "company_canonical_name": "金明生物",
+      "identity_status": "unresolved",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/0X7U8hdv6Uzezm7GyJwtVQ",
+      "article_title": "年产187万吨柑橘的浙江，“老大哥”还坐得稳吗？",
+      "event_desc": "报道披露，衢州柑橘加工企业金明生物不久前投产一条日产120吨的柑橘囊胞智能化生产线，并称其为全球首条。柑橘囊胞是柑橘果肉中一粒粒的汁胞，可作为含果粒饮品的原料。",
+      "insight": "这条生产线将柑橘加工落实为可供饮品使用的果粒原料生产能力，使企业处于鲜果与饮料制造之间的加工环节。日产120吨体现报道披露的生产线能力，不能进一步推算实际销量或收入。",
+      "event_headline": "金明生物投产日产120吨柑橘囊胞智能化生产线",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-03",
+        "event_date": null,
+        "observed_date": "2026-12-03",
+        "review_required": true
+      },
+      "published_date": "2026-12-03",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "完整正文明确将柑橘囊胞智能化生产线投产归于金明生物，产品、加工方式及日产能力构成独立制造进展，与同文其他企业的改造和供货事实不同。正文“衢州两家”支持正面发现中的衢州企业归属，不等于注册地或总部证明；工商全称未归档不影响本条明确的技术业务归属。2026年12月3日发布，满足新闻窗口；投产只知“不久前”，不补具体日期。“全球首条”保留为报道说法，不作为已独立核实的领先结论。所供历史无匹配或旧裁决，允许新增收录但不宣称首次发现。",
+      "event_headline_source": "da199b50517aa797fb4783b327eb04c18871d93c9efd6b4e955e26a181a56c5d",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "location_candidates": [
+        {
+          "value": "浙江衢州（正文明确的企业属地，未细分注册地或总部）",
+          "status": "article_candidate_only",
+          "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
+        }
+      ],
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "单条报道的“全球首条”未给技术比较边界和独立核验依据；日产能力支持投产事件，但尚不足以建立本主体行业地位及全国标杆资格。",
+        "evidence_ids": [
+          "article:b56d6c07e5ebd149"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "67472da3f0d95803d64a472e7d9e8288f04d1f0b4e0a44fd7fc1ef558bcab795",
+        "input_row_sha256": "b06b849ead5d94f03575238d079b442d33b3fc1812b77ea09661bbb5d81083af",
+        "reason": "完整正文明确将柑橘囊胞智能化生产线投产归于金明生物，产品、加工方式及日产能力构成独立制造进展，与同文其他企业的改造和供货事实不同。正文“衢州两家”支持正面发现中的衢州企业归属，不等于注册地或总部证明；工商全称未归档不影响本条明确的技术业务归属。2026年12月3日发布，满足新闻窗口；投产只知“不久前”，不补具体日期。“全球首条”保留为报道说法，不作为已独立核实的领先结论。所供历史无匹配或旧裁决，允许新增收录但不宣称首次发现。",
+        "scope": {
+          "technology_evidence": "正文披露金明生物已投产日产120吨的柑橘囊胞智能化生产线，明确其属于柑橘果肉汁胞加工。",
+          "value_reason": "投产事实说明企业新增了连接鲜果加工与饮料果粒原料供应的具体生产能力，足以单列产业线索；日产能力不能替代实际产量、销量、订单或收入。"
+        },
+        "stage": {
+          "status": "生产线已投产",
+          "reason": "原文明确写“不久前金明生物投产”，不是签约、拟建或试验；未披露达产情况和精确投产日期。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:c4bc6cc72316fc1e"
+          ],
+          "prior_decisions": [],
+          "change_reason": "所供同主体历史与旧裁决均为空，未检出可比较的既有投产事项。本条为独立生产线投产，不与同文天子股份的既有技术供货事实合并。",
+          "new_evidence_ids": [
+            "article:b56d6c07e5ebd149"
+          ]
+        },
+        "evidence_ids": [
+          "article:b56d6c07e5ebd149"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "单条报道的“全球首条”未给技术比较边界和独立核验依据；日产能力支持投产事件，但尚不足以建立本主体行业地位及全国标杆资格。",
+          "evidence_ids": [
+            "article:b56d6c07e5ebd149"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "天子股份",
+      "title": "年产187万吨柑橘的浙江，“老大哥”还坐得稳吗？",
+      "company": "天子股份",
+      "score": 15,
+      "sector": "食品加工技术／饮料原料供应",
+      "financing": "",
+      "source": "涌金楼",
+      "location": "地点待核",
+      "article_location": "浙江衢州（正文明确的企业属地，未细分注册地或总部）",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "天子股份",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-09e5fe26ac9c79a7a984",
+      "company_canonical_name": "天子股份",
+      "identity_status": "unresolved",
+      "event_type": "技术应用与商业化",
+      "link": "https://mp.weixin.qq.com/s/0X7U8hdv6Uzezm7GyJwtVQ",
+      "article_title": "年产187万吨柑橘的浙江，“老大哥”还坐得稳吗？",
+      "event_desc": "报道披露，衢州柑橘加工企业天子股份攻克无菌保鲜，自主研发柑橘囊胞生产技术，为可口可乐、康师傅、喜茶等供货，并称其目前占据国内80%的市场份额。原文未给出该市场份额的统计期间及细分口径。",
+      "insight": "无菌保鲜解决的是柑橘果粒成为工业原料后的保存问题，自研加工技术与已披露供货关系共同呈现其饮料供应链位置。企业值得研究的能力是原料加工与保鲜，而非将报道中的市场份额直接当作技术领先程度。",
+      "event_headline": "天子股份以自研柑橘囊胞技术供货饮料与茶饮企业",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-03",
+        "event_date": null,
+        "observed_date": "2026-12-03",
+        "review_required": true
+      },
+      "published_date": "2026-12-03",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "完整正文直接将无菌保鲜、自研柑橘囊胞生产技术和向饮料、茶饮客户供货归于天子股份，技术功能与商业应用相互支撑，超过企业背景或客户点名，具有独立日报价值。可口可乐、康师傅、喜茶为客户，不并入本主体。正文支持其衢州企业归属，未证明注册地或总部。2026年12月3日发布，满足新闻窗口，但技术形成和开始供货的日期未知，应作为报道披露的既有能力与供货状态，不包装为当日突破或新增订单。80%市场份额缺统计口径，不作为本次采信及领先判断的必要依据。所供历史无匹配或旧裁决，不宣称首次发现。",
+      "event_headline_source": "408124dd017ee3d5d4656f1a0b985a669095d6633b281ec610b72c8be7c89e03",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "location_candidates": [
+        {
+          "value": "浙江衢州（正文明确的企业属地，未细分注册地或总部）",
+          "status": "article_candidate_only",
+          "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
+        }
+      ],
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "技术与客户供货足以支持事件保留，但国内80%市场份额未给细分市场、期间和统计来源，尚不足以据此确立全国标杆地位。",
+        "evidence_ids": [
+          "article:b56d6c07e5ebd149"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "3aeaf04c4a30cffe5a4e78734ece915f7ac850587d94ade1d13ad74ae0fcb64c",
+        "input_row_sha256": "44225f8672b0d84154fb93c600fc5f8ee733286f75496e1b561f13b56b032fd1",
+        "reason": "完整正文直接将无菌保鲜、自研柑橘囊胞生产技术和向饮料、茶饮客户供货归于天子股份，技术功能与商业应用相互支撑，超过企业背景或客户点名，具有独立日报价值。可口可乐、康师傅、喜茶为客户，不并入本主体。正文支持其衢州企业归属，未证明注册地或总部。2026年12月3日发布，满足新闻窗口，但技术形成和开始供货的日期未知，应作为报道披露的既有能力与供货状态，不包装为当日突破或新增订单。80%市场份额缺统计口径，不作为本次采信及领先判断的必要依据。所供历史无匹配或旧裁决，不宣称首次发现。",
+        "scope": {
+          "technology_evidence": "正文披露天子股份攻克无菌保鲜、自主研发柑橘囊胞生产技术，并为可口可乐、康师傅、喜茶等供货。",
+          "value_reason": "原料保鲜加工能力与实际客户供货共同揭示企业在饮料供应链中的具体作用，可独立研究其加工技术如何承接工业原料需求；不以未明口径的市场份额替代技术评价，也不推断客户订单规模。"
+        },
+        "stage": {
+          "status": "既有自研加工能力及实际供货状态",
+          "reason": "原文陈述技术已形成且正在供货，但未说明近期新突破、新签客户或新增订单，不能沿用“技术突破”标签制造当期进展。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:c4bc6cc72316fc1e"
+          ],
+          "prior_decisions": [],
+          "change_reason": "所供同主体历史与旧裁决均为空，未提供相同技术供货事项的既有收录。按当前可见记录新增收录既有能力案例，而非认定本期首次突破；与同文金明生物投产属于不同主体的不同事实。",
+          "new_evidence_ids": [
+            "article:b56d6c07e5ebd149"
+          ]
+        },
+        "evidence_ids": [
+          "article:b56d6c07e5ebd149"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "技术与客户供货足以支持事件保留，但国内80%市场份额未给细分市场、期间和统计来源，尚不足以据此确立全国标杆地位。",
+          "evidence_ids": [
+            "article:b56d6c07e5ebd149"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "Ayar Labs",
+      "title": "台积电光芯片，关键节点",
+      "company": "Ayar Labs",
+      "score": 50,
+      "sector": "硅光子与AI数据中心光互连",
+      "financing": "",
+      "source": "半导体行业观察",
+      "location": "US / California / 695 River Oaks Parkway, San Jose, CA 95134",
+      "article_location": "美国加利福尼亚州圣何塞（复用输入中的已审总部证据）",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "foreign",
+        "display_location": "US / California / 695 River Oaks Parkway, San Jose, CA 95134",
+        "located_status": "subject_confirmed",
+        "display_basis": [
+          "geo-26046bdd5abe4a044a7d60ee"
+        ],
+        "subject_evidence_ids": [
+          "geo-26046bdd5abe4a044a7d60ee"
+        ],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "Ayar Labs",
+        "subject_locality": {
+          "status": "confirmed",
+          "classification": "foreign",
+          "country": "US",
+          "province": "California",
+          "city": "San Jose",
+          "basis_roles": [
+            "hq"
+          ],
+          "evidence_ids": [
+            "geo-26046bdd5abe4a044a7d60ee"
+          ]
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-26046bdd5abe4a044a7d60ee",
+            "source_url": "https://ayarlabs.com/contact/",
+            "checked_at": "2026-10-31T00:31:50.228663+00:00",
+            "subject": "Ayar Labs",
+            "role": "hq",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "US",
+              "province": "California",
+              "city": "San Jose",
+              "address": "695 River Oaks Parkway, San Jose, CA 95134"
+            }
+          }
+        ]
+      },
+      "company_entity_id": "dr-u-22389189b08cb05c186a",
+      "company_canonical_name": "Ayar Labs",
+      "identity_status": "confirmed",
+      "event_type": "产品研发进展",
+      "link": "https://mp.weixin.qq.com/s/ygbtsFoeMhFsf7-6K76qAw",
+      "article_title": "台积电光芯片，关键节点",
+      "event_desc": "正文称，Ayar Labs与联发科于12月2日宣布，合作开发的三款光引擎已基于台积电COUPE光电集成平台完成流片，覆盖近封装光学（NPO）和共封装光学（CPO），面向定制AI XPU及数据中心高端交换芯片。三款设计分别为符合OCI-MSA标准、面向低功耗和高交换端口密度应用的方案，支持更高性能SerDes高速电接口的第二代方案，以及支持每波长200Gbps粗波分复用（CWDM）的方案。COUPE通过先进封装集成电子芯片与光子芯片。",
+      "insight": "这次进展把Ayar Labs的光互连能力落实到面向不同芯片接口和封装位置的三款流片设计。粗波分复用通过让多个波长共用光纤提高带宽密度，而采用开放接口标准，为光引擎适配更多定制芯片提供了路径。",
+      "event_headline": "Ayar Labs与联发科合作的三款光引擎完成流片",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "announcement_date_known_completion_date_unknown",
+        "description": "2026年12月3日发布的正文记载12月2日宣布已完成流片；结合当期语境对应2026年12月2日宣布，实际流片完成日未披露，不以宣布日替代完成日。",
+        "event_date": null,
+        "observed_date": "2026-12-03",
+        "review_required": false
+      },
+      "published_date": "2026-12-03",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "完整正文明确Ayar Labs与联发科共同开发的三款光引擎基于台积电COUPE平台完成流片，覆盖NPO和CPO，服务定制AI XPU及高端交换芯片，Ayar Labs具有明确共同开发角色。开放接口、不同SerDes方案与每波长200Gbps CWDM设计构成具体产品进展，可供杭州光互连产业研究对照，但流片不等于验证通过、量产或客户交付。2026年12月3日发布记录满足窗口，正文12月2日为宣布时间，不强行作为实际流片完成日。历史融资及其watch、keep裁决均属于另一事件，不能据此去重或继承旧待核结论。复用已审美国圣何塞总部证据，不赋予杭州资格。",
+      "event_headline_source": "28d50d3e03dc96f74d1315cc9fbcd41c5504ebd60758cdcaddfb6a9c02e4ef70",
+      "location_status": "subject_confirmed",
+      "location_basis": [
+        {
+          "evidence_id": "geo-26046bdd5abe4a044a7d60ee",
+          "source_url": "https://ayarlabs.com/contact/",
+          "checked_at": "2026-10-31T00:31:50.228663+00:00",
+          "subject": "Ayar Labs",
+          "role": "hq",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "US",
+            "province": "California",
+            "city": "San Jose",
+            "address": "695 River Oaks Parkway, San Jose, CA 95134"
+          }
+        }
+      ],
+      "location_next_action": null,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "当前证据支持具体光互连产品进展与研究对照价值，但未充分建立企业行业领先地位或经验证的独立标杆能力；海外总部和战略投资者不构成自动授标依据。",
+        "evidence_ids": [
+          "article:a58ff9e73f46dc57"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "bdb67add6f935828ad945e10ec44402ad13e83e817bca5a0962e424ad44f6088",
+        "input_row_sha256": "26e3a419889f10e5d137c4c7ad38ccb212d56837d004c0619f68433247dd158f",
+        "reason": "完整正文明确Ayar Labs与联发科共同开发的三款光引擎基于台积电COUPE平台完成流片，覆盖NPO和CPO，服务定制AI XPU及高端交换芯片，Ayar Labs具有明确共同开发角色。开放接口、不同SerDes方案与每波长200Gbps CWDM设计构成具体产品进展，可供杭州光互连产业研究对照，但流片不等于验证通过、量产或客户交付。2026年12月3日发布记录满足窗口，正文12月2日为宣布时间，不强行作为实际流片完成日。历史融资及其watch、keep裁决均属于另一事件，不能据此去重或继承旧待核结论。复用已审美国圣何塞总部证据，不赋予杭州资格。",
+        "scope": {
+          "technology_evidence": "三款共同开发的光引擎完成COUPE平台流片，分别涉及OCI-MSA标准、更高性能SerDes及每波长200Gbps CWDM，覆盖近封装与共封装光学方案。",
+          "value_reason": "将光互连技术落实到面向AI计算和交换芯片的多规格流片设计，为比较接口适配、封装位置及带宽密度路线提供了具体依据，超出泛称技术展示。"
+        },
+        "stage": {
+          "status": "已宣布完成流片，尚未证明量产",
+          "reason": "正文称12月2日宣布已经完成流片；未给出流片完成的具体日期或证明产品验证通过。产能与客户量产时间包含市场预测，不能当作已实现事实。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "accepted_history:90c3ce64147d5fb1",
+            "prior_decision:1bd197255c34d186",
+            "prior_decision:5e1c65bf57b5975e",
+            "history_lookup:c4bc6cc72316fc1e"
+          ],
+          "prior_decisions": [
+            {
+              "evidence_id": "prior_decision:1bd197255c34d186",
+              "comparison": "different_event",
+              "reason": "旧watch针对2026年9月宣布的年内融资扩大及当时地点缺证，不是三款光引擎流片。当前旧来源闭包验证未报告错误，且已有官网总部证据；旧地点待核理由不能沿用到本次事件，融资口径仍不改写。"
+            },
+            {
+              "evidence_id": "prior_decision:5e1c65bf57b5975e",
+              "comparison": "different_event",
+              "reason": "旧keep采信年内融资扩大至6.5亿美元的资本成长事实，本次是共同开发产品的流片进展；既不是同笔融资复述，也不能用旧keep替代本次事实与价值审查。"
+            }
+          ],
+          "change_reason": "已收录记录仅涉及年内融资及制造准备；本轮新增三款光引擎完成流片的独立产品事件，并与联发科候选共享同一合作事件，不计为两次流片里程碑。",
+          "new_evidence_ids": [
+            "article:a58ff9e73f46dc57"
+          ]
+        },
+        "evidence_ids": [
+          "article:a58ff9e73f46dc57",
+          "geo-26046bdd5abe4a044a7d60ee",
+          "accepted_history:90c3ce64147d5fb1",
+          "prior_decision:1bd197255c34d186",
+          "prior_decision:5e1c65bf57b5975e",
+          "history_lookup:c4bc6cc72316fc1e"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "当前证据支持具体光互连产品进展与研究对照价值，但未充分建立企业行业领先地位或经验证的独立标杆能力；海外总部和战略投资者不构成自动授标依据。",
+          "evidence_ids": [
+            "article:a58ff9e73f46dc57"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "Wiwynn",
+      "title": "台积电光芯片，关键节点",
+      "company": "Wiwynn",
+      "score": 35,
+      "sector": "AI服务器与光互连系统集成",
+      "financing": "",
+      "source": "半导体行业观察",
+      "location": "地点待核",
+      "article_location": "",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "Wiwynn",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-5f7df9b32651a87fb0a0",
+      "company_canonical_name": "Wiwynn",
+      "identity_status": "unresolved",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/ygbtsFoeMhFsf7-6K76qAw",
+      "article_title": "台积电光芯片，关键节点",
+      "event_desc": "正文回顾，Ayar Labs与Wiwynn联合开发的AI服务器参考设计于11月10日获得台积电2026年北美技术论坛年度最佳展示奖。该系统采用两颗AI加速器，每颗集成8个TeraPHY光引擎，正文称单颗加速器带宽超过100Tbps，并由SuperNova外置光源提供光信号。正文未拆分Wiwynn承担的具体设计模块，也未披露该参考设计的客户部署情况。",
+      "insight": "联合参考设计把AI加速器、TeraPHY光引擎和SuperNova外置光源组合为服务器系统案例，提供光互连进入服务器架构的具体观察。正文仅确认Wiwynn参与联合开发，未拆分其负责模块，不能归因全部系统集成或推定客户部署。",
+      "event_headline": "Wiwynn联合开发采用光引擎互连的AI服务器参考设计",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "historical",
+        "event_date": null,
+        "observed_date": "2026-12-03",
+        "description": "正文回顾11月10日参考设计获奖，并称奖项为台积电2026年北美技术论坛年度最佳展示奖；11月10日处未直接注明年份，保留月日，不补精确事件日期。参考设计完成及首次展示日期未知。",
+        "review_required": false
+      },
+      "published_date": "2026-12-03",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "完整正文直接确认Wiwynn与Ayar Labs联合开发AI服务器参考设计，并给出双加速器、每颗集成8个TeraPHY光引擎及SuperNova外置光源的具体系统组成，不是只有获奖列名或泛称演示。其独立价值是将光互连落实到服务器参考架构，不能据此认定Wiwynn自研光引擎、独立完成全部系统模块或获得客户部署。新闻于2026年12月3日发布，符合窗口；正文回顾11月10日获奖，不能写为本周新发布或新交付。所供同主体历史及旧裁决为空，检索未见匹配，但不宣称首次发现。城市及工商身份归档未知不阻断该全球正面技术线索，也不授予杭州或全国标杆资格。",
+      "event_headline_source": "3e93a123f69e64a9c1fc8cb085bb0cd3c4471eb94593a29548ed382328cfafec",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "联合服务器参考设计支持具体技术应用观察，但未建立Wiwynn的独立行业领先地位或全国标杆资格。",
+        "evidence_ids": [
+          "article:a58ff9e73f46dc57"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "988d11f42db8f32d60c666ff68ef4855e6eae6e8fff2e52be4aa54cfc00e24d2",
+        "input_row_sha256": "290fcdd273e3cbd9f3c4cd5e38a35fc3276faa4c086cb3cdc78369d0ae34d109",
+        "reason": "完整正文直接确认Wiwynn与Ayar Labs联合开发AI服务器参考设计，并给出双加速器、每颗集成8个TeraPHY光引擎及SuperNova外置光源的具体系统组成，不是只有获奖列名或泛称演示。其独立价值是将光互连落实到服务器参考架构，不能据此认定Wiwynn自研光引擎、独立完成全部系统模块或获得客户部署。新闻于2026年12月3日发布，符合窗口；正文回顾11月10日获奖，不能写为本周新发布或新交付。所供同主体历史及旧裁决为空，检索未见匹配，但不宣称首次发现。城市及工商身份归档未知不阻断该全球正面技术线索，也不授予杭州或全国标杆资格。",
+        "scope": {
+          "technology_evidence": "正文明确Wiwynn参与联合开发AI服务器参考设计；系统采用两颗AI加速器，每颗集成8个TeraPHY光引擎，并使用SuperNova外置光源。",
+          "value_reason": "参考设计提供了光引擎、AI加速器与外置光源在服务器层面的具体组合方式，构成不同于台积电COUPE平台流片的系统应用观察。价值来自明确系统实现内容，而非奖项或服务器行业身份。"
+        },
+        "stage": {
+          "status": "已联合开发并展示的参考设计，近期报道回顾",
+          "reason": "正文以此前案例回顾联合参考设计及11月10日获奖，未披露客户部署、量产交付或本次新增发布。获奖日期为11月10日，年份未在该日期处直接写明，设计完成日未知；带宽数值仅按媒体原述，不认定为独立实测。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:c4bc6cc72316fc1e"
+          ],
+          "prior_decisions": [],
+          "change_reason": "所供Wiwynn收录历史及旧裁决均为空，检索未返回同一服务器参考设计；未见已收录且无增量的去重依据。当前是对既有系统设计的近期发现，不宣称事件刚发生或全库首次发现。与同篇台积电客户流片项分别对应服务器参考设计和平台制造节点，不合并主体或事件。",
+          "new_evidence_ids": [
+            "article:a58ff9e73f46dc57"
+          ]
+        },
+        "evidence_ids": [
+          "article:a58ff9e73f46dc57"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "联合服务器参考设计支持具体技术应用观察，但未建立Wiwynn的独立行业领先地位或全国标杆资格。",
+          "evidence_ids": [
+            "article:a58ff9e73f46dc57"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "药明生物",
+      "title": "千亿药企超级加码杭州",
+      "company": "药明生物",
+      "score": 40,
+      "sector": "生物医药研发与生产服务",
+      "financing": "",
+      "source": "湖畔自留田",
+      "location": "地点待核",
+      "article_location": "杭州（拟收购基地项目地；正文未明确集团注册地或主要总部）",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "药明生物",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-8d4909280cd11ee78492",
+      "company_canonical_name": "药明生物",
+      "identity_status": "unresolved",
+      "event_type": "并购",
+      "link": "https://mp.weixin.qq.com/s/lsitn1L-SeVn_QXOjs5UTQ",
+      "article_title": "千亿药企超级加码杭州",
+      "event_desc": "药明生物12月2日宣布拟收购杭州一处占地近7万平方米的生物药生产基地。新基地规划建设三个生物药原液生产设施，总产能约9万升，并配备三条无菌制剂生产线，覆盖卡式瓶、预充针、液体及冻干西林瓶等剂型。基地投产后，其全球原液规划总产能将提升约20%、超过60万升，全球制剂生产厂将增加至21个；基地还计划建设药明生物全球首个高活性生物药商业化生产设施及全球首条卡式瓶制剂生产线。首个临床原液设施和两条无菌制剂生产线计划于2027年投产。卖方名称尚未披露。",
+      "insight": "此次布局不仅增加原液规划产能，还拟补入高活性生物药商业化生产和卡式瓶灌装能力，拓宽药明生物可承接的药物及制剂类型。杭州基地由此有望在其全球生产网络中承担更丰富的制造任务，新增能力的落地节点是计划于2027年投产的首批设施。",
+      "event_headline": "药明生物拟收购杭州生产基地，扩充原液及制剂能力",
+      "event_signal": "major",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "recent_event",
+        "description": "事件日期在最近7个自然日内: 2026-12-02",
+        "event_date": "2026-12-02",
+        "observed_date": "2026-12-03",
+        "review_required": true
+      },
+      "published_date": "2026-12-03",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "完整正文明确药明生物为拟收购方，杭州为拟收购生产基地项目地。原文具体披露原液设施、无菌制剂生产线、高活性生物药商业化生产及卡式瓶制剂能力规划，构成有制造内容的并购与产能布局线索，非仅一般资本交易。宣布拟收购发生于12月2日，新闻采集时间对应北京时间12月3日，符合七日窗口。收购未证明交割，2027年仅为首批设施计划投产时间。卖方未披露，不采信文章关于健新原力资产的相似性猜测，也不把此前其他资产收购当作本次交易已完成的证明。所供同主体历史无匹配，不宣称首次发现。杭州项目及既有经营布局不等于集团注册地或主要总部在杭州；该属地缺口不阻断正面产业项目收录。",
+      "event_headline_source": "a3cdeef4d3a86c6c27381b89e3452872a775ec6588febaf960ba6cd2a00881d2",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "location_candidates": [
+        {
+          "value": "杭州（拟收购基地项目地；正文未明确集团注册地或主要总部）",
+          "status": "article_candidate_only",
+          "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
+        }
+      ],
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本条具体证明生产基地拟收购及能力规划；文中全球巨头等评价及网络规模不足以独立完成全国标杆资格审定，不自动授予标签。",
+        "evidence_ids": [
+          "article:21626b588066c77a"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "6e97ebcd02a06280694a75c53a7b2b15a8a9d56aec6f89b1f92897b43c4ec049",
+        "input_row_sha256": "c8eed1e9a5f50138b96dcaa76c3f93b3768e1763e20a65acfd9b25a3e92ff974",
+        "reason": "完整正文明确药明生物为拟收购方，杭州为拟收购生产基地项目地。原文具体披露原液设施、无菌制剂生产线、高活性生物药商业化生产及卡式瓶制剂能力规划，构成有制造内容的并购与产能布局线索，非仅一般资本交易。宣布拟收购发生于12月2日，新闻采集时间对应北京时间12月3日，符合七日窗口。收购未证明交割，2027年仅为首批设施计划投产时间。卖方未披露，不采信文章关于健新原力资产的相似性猜测，也不把此前其他资产收购当作本次交易已完成的证明。所供同主体历史无匹配，不宣称首次发现。杭州项目及既有经营布局不等于集团注册地或主要总部在杭州；该属地缺口不阻断正面产业项目收录。",
+        "scope": {
+          "technology_evidence": "拟收购杭州近7万平方米生物药生产基地，规划三个原液生产设施及三条无菌制剂生产线，并建设高活性生物药商业化生产设施和卡式瓶制剂生产线；首个临床原液设施及两条制剂线计划2027年投产。",
+          "value_reason": "该计划不仅扩充厂房和规划产能，还将不同原液及制剂制造环节接入药明生物全球生产网络，为杭州生物药生产服务能力提供具体项目线索。后续能否落地取决于交易推进及设施投产，当前不推定订单、收入或现有产能增加。"
+        },
+        "stage": {
+          "status": "已宣布拟收购，新增设施及投产安排为upcoming",
+          "reason": "正文使用拟收购、规划建设及2027年投产措辞，未确认本次交易交割或设施已投产；已发生事实为收购计划的公开宣布。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:c4bc6cc72316fc1e"
+          ],
+          "prior_decisions": [],
+          "change_reason": "所供药明生物收录历史及旧裁决均为空，检索未见本次近7万平方米基地拟收购事项。正文回顾的2021年辉瑞基地收购及2026年杭州奕安济世资产交割，是不同交易，不能用其完成状态替代本次拟收购阶段；未发现匹配不等于已证明首次发现。",
+          "new_evidence_ids": [
+            "article:21626b588066c77a"
+          ]
+        },
+        "evidence_ids": [
+          "article:21626b588066c77a"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "本条具体证明生产基地拟收购及能力规划；文中全球巨头等评价及网络规模不足以独立完成全国标杆资格审定，不自动授予标签。",
+          "evidence_ids": [
+            "article:21626b588066c77a"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "Kioxia（铠侠）",
+      "identity_mentions": [
+        {
+          "name": "Kioxia",
+          "relation": "same_entity",
+          "evidence": "Kioxia（铠侠）"
+        }
+      ],
+      "title": "五巨头，罕见联手，剑指千层NAND",
+      "company": "铠侠",
+      "score": 50,
+      "sector": "半导体／NAND闪存",
+      "financing": "",
+      "source": "半导体行业观察",
+      "location": "地点待核",
+      "article_location": "",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "铠侠",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-48005867253cebac990f",
+      "company_canonical_name": "铠侠",
+      "identity_status": "unresolved",
+      "event_type": "技术突破",
+      "link": "https://mp.weixin.qq.com/s/45BXY5iunndve12zf__xyQ",
+      "article_title": "五巨头，罕见联手，剑指千层NAND",
+      "event_desc": "铠侠与三星、SK海力士、美光、SanDisk及imec共同研发面向3D NAND外围电路的高耐压FinFET，已完成器件试制及电气测试。器件采用20nm鳍宽、40nm厚氧化硅栅介质及多晶硅栅电极；工艺优化后，关断击穿电压超过30V，在相同接合条件和器件占用面积下，导通电流超过传统平面晶体管。报道还称，向衬底施加25V电压时，阈值电压变化幅度减少约2V，但未交代该项比较的具体基准；测试范围内鳍宽变化对关断耐压影响不明显。研究处于器件级验证阶段，未披露导通电流提升比例或实际电路面积缩减幅度，计划于2026年12月16日在IEDM 2026发表。",
+      "insight": "铠侠参与的这项研究，把高层NAND的扩展问题从存储阵列推进到外围字线开关：相同面积下提高驱动电流，有望缓解字线数量增加与外围电路空间有限之间的矛盾。器件结果尚不能直接对应整芯片提速或面积收益，下一项有辨别力的证据是真实字线负载下的充电时间与可靠性。",
+      "event_headline": "铠侠等五家NAND厂商与imec联合验证高耐压FinFET",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-03",
+        "event_date": null,
+        "observed_date": "2026-12-03",
+        "review_required": true
+      },
+      "published_date": "2026-12-03",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "完整正文明确Kioxia即铠侠，并将其列为五家NAND厂商与imec联合研发的参与方。试制器件超过30V的关断耐压及同面积导通电流比较，构成具体器件研发进展，具有观察高层NAND外围电路升级的价值。本条作为该联合事件的合并展示代表保留，须同时保留其他参与方关系，不能写成铠侠独家成果；三星及SK海力士候选没有独立于这一共同成果的新增事实，不另行重复刊发。采集发布证据为2026年12月3日，符合七天窗口；正文所述12月2日是成果曝光时间，不是试制完成日期，首次收录时间未知。现有铠侠合同待核裁决属于另一事件，不阻断本条。身份名录未完成归档及城市未知，不影响正文已经明确的正面技术归属，也不赋予杭州属地或领导简报资格。",
+      "event_headline_source": "1ad2768c9dd19f2913bb7dd256016c6c1bb83603bb40e83880b02ae92871e0c8",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "正文足以支持联合器件研究的技术对标价值，但未提供本主体独立研发贡献、经审核的领先地位或既有标杆裁决，不能据参与共同研究直接授予全国标杆资格。",
+        "evidence_ids": [
+          "article:2b2377e572727f1d"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "17b615cfb8d9e96ec56336232f5e31c4b959c168cc43d51e7c09838a31ccdb85",
+        "input_row_sha256": "5d1886c4e88f09e9fc796e60f6cc51c59f9ef1e21fdb5ebdb5f13bca551892ad",
+        "reason": "完整正文明确Kioxia即铠侠，并将其列为五家NAND厂商与imec联合研发的参与方。试制器件超过30V的关断耐压及同面积导通电流比较，构成具体器件研发进展，具有观察高层NAND外围电路升级的价值。本条作为该联合事件的合并展示代表保留，须同时保留其他参与方关系，不能写成铠侠独家成果；三星及SK海力士候选没有独立于这一共同成果的新增事实，不另行重复刊发。采集发布证据为2026年12月3日，符合七天窗口；正文所述12月2日是成果曝光时间，不是试制完成日期，首次收录时间未知。现有铠侠合同待核裁决属于另一事件，不阻断本条。身份名录未完成归档及城市未知，不影响正文已经明确的正面技术归属，也不赋予杭州属地或领导简报资格。",
+        "scope": {
+          "technology_evidence": "五家NAND厂商与imec共同试制面向3D NAND外围电路的高耐压FinFET；正文披露20nm鳍宽、40nm氧化硅栅介质、超过30V的关断击穿电压，以及相同接合条件和器件面积下高于平面晶体管的导通电流。",
+          "value_reason": "该结果针对字线数量增长与外围电路面积受限之间的具体矛盾，提供通过三维晶体管结构提高单位面积驱动能力的研究依据。值得关注的是外围开关器件路线，而非把千层NAND目标当成已经实现；真实字线负载、集成可靠性及面积收益仍未验证。"
+        },
+        "stage": {
+          "status": "器件级试制及电气验证已完成，会议发表尚属计划",
+          "reason": "正文明确已成功试制并完成相关电气测试，同时指出尚需真实NAND外围电路验证；2026年12月16日IEDM发表在审核日之后，不认定已发表、已导入产品或已量产。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "prior_decision:3d63ac17ba8db5eb",
+            "history_lookup:c4bc6cc72316fc1e"
+          ],
+          "prior_decisions": [
+            {
+              "evidence_id": "prior_decision:3d63ac17ba8db5eb",
+              "comparison": "different_event",
+              "reason": "旧watch涉及铠侠与云厂商长期闪存合同，其原始报道时间、合同依据和地点缺口不能由本次器件研究正文补齐，原待核理由保持；本次联合FinFET试制并非该合同的新报道或改判。"
+            }
+          ],
+          "change_reason": "所供历史未见本次联合高耐压FinFET试制事件。旧裁决提及的长期合同及千层阵列路线与外围开关器件研究不同；不宣称全库首次发现，也不将正文回顾的阵列键合成果另算本次新增。",
+          "new_evidence_ids": [
+            "article:2b2377e572727f1d"
+          ]
+        },
+        "evidence_ids": [
+          "article:2b2377e572727f1d"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "正文足以支持联合器件研究的技术对标价值，但未提供本主体独立研发贡献、经审核的领先地位或既有标杆裁决，不能据参与共同研究直接授予全国标杆资格。",
+          "evidence_ids": [
+            "article:2b2377e572727f1d"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "美光",
+      "title": "五巨头，罕见联手，剑指千层NAND",
+      "company": "美光",
+      "score": 50,
+      "sector": "半导体／NAND闪存",
+      "financing": "",
+      "source": "半导体行业观察",
+      "location": "US / Idaho / Boise",
+      "article_location": "",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "foreign",
+        "display_location": "US / Idaho / Boise",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-8acd27f5cc241a60a80c2984"
+        ],
+        "subject_evidence_ids": [
+          "geo-8acd27f5cc241a60a80c2984"
+        ],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "美光",
+        "subject_locality": {
+          "status": "confirmed",
+          "classification": "foreign",
+          "country": "US",
+          "province": "Idaho",
+          "city": "Boise",
+          "basis_roles": [
+            "hq"
+          ],
+          "evidence_ids": [
+            "geo-8acd27f5cc241a60a80c2984"
+          ]
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-8acd27f5cc241a60a80c2984",
+            "source_url": "https://www.micron.com/us-expansion/id",
+            "checked_at": "2026-11-06T00:31:43.552442+00:00",
+            "subject": "美光",
+            "role": "hq",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "US",
+              "province": "Idaho",
+              "city": "Boise"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "foreign",
+          "country": "US",
+          "province": "Idaho",
+          "city": "Boise",
+          "evidence_ids": [
+            "geo-8acd27f5cc241a60a80c2984"
+          ]
+        }
+      },
+      "company_entity_id": "dr-u-6c7575a43005188aa402",
+      "company_canonical_name": "美光",
+      "identity_status": "unresolved",
+      "event_type": "技术突破",
+      "link": "https://mp.weixin.qq.com/s/45BXY5iunndve12zf__xyQ",
+      "article_title": "五巨头，罕见联手，剑指千层NAND",
+      "event_desc": "美光与铠侠、三星、SK海力士、SanDisk及imec共同研发面向3D NAND外围电路的高耐压FinFET。试制器件采用20nm鳍宽、40nm厚氧化硅栅介质及多晶硅栅电极，优化后关断击穿电压超过30V；在相同接合条件和器件占用面积下，导通电流超过传统平面晶体管。报道还披露，衬底施加25V电压时阈值电压变化幅度减少约2V，未明确该项比较基准；测试范围内鳍宽变化对关断耐压影响不明显。研究处于器件级验证阶段，未提供电流提升比例、实际电路面积收益或美光具体产品采用情况，拟于2026年12月16日在IEDM 2026发表。",
+      "insight": "美光参与的联合研究提供了一条改善高层NAND外围电路面积与驱动能力权衡的器件路径，但文章没有披露其自身的千层架构方案。值得观察的是这一器件结构能否进入实际外围电路，而非由参与合作推导美光已具备千层产品。",
+      "event_headline": "美光参与NAND外围FinFET研发，联合器件耐压超过30V",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-03",
+        "event_date": null,
+        "observed_date": "2026-12-03",
+        "review_required": true
+      },
+      "published_date": "2026-12-03",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已读本候选对应完整正文。原文明示美光为五家企业与imec联合研发的参与方，并披露试制器件超过30V关断耐压及同面积导通电流优于平面器件的结果，具有具体存储器件技术价值，不是仅被行业名单提及。成果归联合团队，不能认定美光独立完成、已用于其产品或已实现千层NAND。与SanDisk候选属于同一联合研发事件，保留各自参与关系，不计为两项独立突破。原始新闻2026年12月3日发布，满足七日窗口；12月2日是正文所述曝光时间，不是试制完成日，12月16日会议发表仍属计划。既有美光建设、收购、DRAM路线及业务调整记录均非本事件。美国总部证据可复用，本条仅取得全球正面日报观察资格。",
+      "event_headline_source": "518f7d5efe3e335b125b4d30c976205c95bf92cf918e118b9da4cea34f3d31f4",
+      "location_status": "discovery_confirmed",
+      "location_basis": [
+        {
+          "evidence_id": "geo-8acd27f5cc241a60a80c2984",
+          "source_url": "https://www.micron.com/us-expansion/id",
+          "checked_at": "2026-11-06T00:31:43.552442+00:00",
+          "subject": "美光",
+          "role": "hq",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "US",
+            "province": "Idaho",
+            "city": "Boise"
+          }
+        }
+      ],
+      "location_next_action": null,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "正文支持全球主要NAND厂商参与联合研究的技术观察价值，但未提供美光在本项成果中的独立贡献或本项目已审全国标杆资格依据；不能由参与者地位自动授予标签。",
+        "evidence_ids": [
+          "article:2b2377e572727f1d",
+          "geo-8acd27f5cc241a60a80c2984"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "19379e3b50040f271004109719af678989d08297dfd48f42065e31b7bb9a7ed7",
+        "input_row_sha256": "41f0bb5b194c5e99492c756d383c5f4589dd348f574637fdcc038a4212a95e96",
+        "reason": "已读本候选对应完整正文。原文明示美光为五家企业与imec联合研发的参与方，并披露试制器件超过30V关断耐压及同面积导通电流优于平面器件的结果，具有具体存储器件技术价值，不是仅被行业名单提及。成果归联合团队，不能认定美光独立完成、已用于其产品或已实现千层NAND。与SanDisk候选属于同一联合研发事件，保留各自参与关系，不计为两项独立突破。原始新闻2026年12月3日发布，满足七日窗口；12月2日是正文所述曝光时间，不是试制完成日，12月16日会议发表仍属计划。既有美光建设、收购、DRAM路线及业务调整记录均非本事件。美国总部证据可复用，本条仅取得全球正面日报观察资格。",
+        "scope": {
+          "technology_evidence": "联合团队试制面向3D NAND外围电路的高耐压FinFET，采用20nm鳍宽、40nm氧化硅栅介质及多晶硅栅；优化后关断击穿电压超过30V，相同接合条件和器件面积下导通电流超过传统平面晶体管。",
+          "value_reason": "高层NAND需要在受限外围电路面积内控制更多字线，本次器件试验针对耐压、驱动电流与面积的具体权衡提供了可对标路径；尚不能据此计算电路面积收益或认定量产可行。"
+        },
+        "stage": {
+          "status": "器件级试制与测试已披露，会议发表为upcoming",
+          "reason": "正文明确研究仍属器件级验证，实际外围电路的充电时间、可靠性和集成表现尚待验证；拟于2026年12月16日发表，不是已经完成会议发布或量产导入。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "accepted_history:b398e184f13d3146",
+            "accepted_history:0c0f503fcc674dcd",
+            "accepted_history:c5c619c1b4b6cecc",
+            "accepted_history:7f508293103cc8db",
+            "accepted_history:ba028960973577c9",
+            "accepted_history:dc398dc192bce485",
+            "accepted_history:78160da1fa975979",
+            "accepted_history:96bdb9a7f988f019",
+            "prior_decision:7f35641dd6dfec7f",
+            "prior_decision:adb902d988d41698",
+            "prior_decision:d345ee04225c85ae",
+            "prior_decision:8422ae05356d8269",
+            "prior_decision:50fd14d6c235147e",
+            "prior_decision:e8cdb7b367daae91",
+            "prior_decision:69bafac83f727320",
+            "prior_decision:fcad68a3a167c9b9",
+            "prior_decision:7d08d56638438a7a",
+            "prior_decision:186532ccb7d1b1b1",
+            "history_lookup:c4bc6cc72316fc1e"
+          ],
+          "prior_decisions": [
+            {
+              "evidence_id": "prior_decision:7f35641dd6dfec7f",
+              "comparison": "different_event",
+              "reason": "旧watch针对桃园工厂据报停建，并含当时主体属地缺证。当前官网总部证据已消除属地未知，但不证明项目复工或停建报道获公司确认；来源闭包无读取错误也不批准业务事实。旧事件不能阻断本次联合器件研究。"
+            },
+            {
+              "evidence_id": "prior_decision:adb902d988d41698",
+              "comparison": "different_event",
+              "reason": "旧reject针对DDR3、DDR4供给争议诉讼，按非杭州主体排除公开负面预警；本次是具体联合研发成果，不是诉讼新进展或借正面栏目重发旧风险。"
+            },
+            {
+              "evidence_id": "prior_decision:d345ee04225c85ae",
+              "comparison": "different_event",
+              "reason": "旧keep为爱达荷州两座DRAM工厂建设与预计出片安排，不覆盖NAND外围FinFET研究。"
+            },
+            {
+              "evidence_id": "prior_decision:8422ae05356d8269",
+              "comparison": "different_event",
+              "reason": "旧keep为纽约州DRAM工厂建设及2030年出片计划，与本次器件试验不同。"
+            },
+            {
+              "evidence_id": "prior_decision:50fd14d6c235147e",
+              "comparison": "different_event",
+              "reason": "旧keep为广岛新洁净室及DRAM、HBM制造用途，不是本次联合研发。"
+            },
+            {
+              "evidence_id": "prior_decision:e8cdb7b367daae91",
+              "comparison": "different_event",
+              "reason": "旧keep为新加坡HBM先进封装产能计划，技术环节和事件对象均不同。"
+            },
+            {
+              "evidence_id": "prior_decision:69bafac83f727320",
+              "comparison": "different_event",
+              "reason": "旧keep为新加坡NAND新厂及新增洁净室安排；同属NAND不能据此认定与本次外围器件研究重复。"
+            },
+            {
+              "evidence_id": "prior_decision:fcad68a3a167c9b9",
+              "comparison": "different_event",
+              "reason": "旧keep为铜锣晶圆厂收购和扩建安排，不包含本次FinFET试制事实。"
+            },
+            {
+              "evidence_id": "prior_decision:7d08d56638438a7a",
+              "comparison": "different_event",
+              "reason": "旧keep为DRAM延续6F²、晶圆键合及3D DRAM路线，本次为3D NAND外围晶体管，不能因共同涉及三维存储而合并。"
+            },
+            {
+              "evidence_id": "prior_decision:186532ccb7d1b1b1",
+              "comparison": "different_event",
+              "reason": "旧keep为基本退出移动NAND、转向数据中心SSD及客户安排，未披露本次联合FinFET测试。"
+            }
+          ],
+          "change_reason": "逐项核对八条已收录记录：爱达荷DRAM厂、纽约DRAM厂、广岛洁净室、新加坡HBM封装、新加坡NAND新厂、铜锣收购、DRAM技术路线和移动NAND业务调整均为另一事件。所供历史未见本次联合FinFET研究的同事件收录或裁决，因此按当前检索范围认定新事件，不宣称全局首次发现，也不改判旧项目或诉讼。",
+          "new_evidence_ids": [
+            "article:2b2377e572727f1d"
+          ]
+        },
+        "evidence_ids": [
+          "article:2b2377e572727f1d",
+          "geo-8acd27f5cc241a60a80c2984"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "正文支持全球主要NAND厂商参与联合研究的技术观察价值，但未提供美光在本项成果中的独立贡献或本项目已审全国标杆资格依据；不能由参与者地位自动授予标签。",
+          "evidence_ids": [
+            "article:2b2377e572727f1d",
+            "geo-8acd27f5cc241a60a80c2984"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "波司登",
+      "title": "一件好羽绒服，藏着多少看不见的功夫？",
+      "company": "波司登",
+      "score": 35,
+      "sector": "功能性服装与纺织智能制造",
+      "financing": "",
+      "source": "36 氪",
+      "location": "地点待核",
+      "article_location": "常熟（智能制造生产基地）；哈尔滨（羽绒加工基地）。原文未明确企业注册地或主要总部。",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "波司登",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-e29961da3eced349686b",
+      "company_canonical_name": "波司登",
+      "identity_status": "unresolved",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/zbiYQ-Er6TBzj111SMblAA",
+      "article_title": "一件好羽绒服，藏着多少看不见的功夫？",
+      "event_desc": "在已收录的原料品控、分区充绒和批次检验信息之外，本篇披露波司登通过充绒赋码管理，将生产信息与操作人员、所用羽绒包关联；成衣检验发现疵点后实时录入系统，不合格品经智能吊挂系统返回返工，复检合格后才能包装。科研技术中心设有包括极地环境模拟验证实验室在内的六大研究区域，可模拟低温、强风及雨雪环境，验证相关产品的保暖和防护性能。上述内容为既有能力的新披露，首次投用时间未明确。",
+      "insight": "波司登展示的制造能力，是把分区保暖设计转化为可执行、可追溯的生产要求：充绒设备控制各分区用绒，赋码关联原料与操作环节，检验和返工承接异常处理。其产业对标价值在于功能性服装如何管理批量制造的一致性，而不只是比较填充物参数。",
+      "event_headline": "波司登披露充绒赋码追溯、智能返工与环境验证细节",
+      "event_signal": "context",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-02",
+        "event_date": null,
+        "observed_date": "2026-12-02",
+        "review_required": true
+      },
+      "published_date": "2026-12-02",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已阅读所供完整正文，并逐项对照12月3日已收录记录及对应keep裁决。原料处理、0.01克级分区充绒和防钻绒测试等属于已收录内容，不重复作为本次发现。本篇新增可独立采信的实施细节：充绒赋码关联操作人员和羽绒包，疵点实时录入后通过智能吊挂系统返工、复检，及六大研究区域中的复杂环境模拟验证。这些信息把制造一致性的追溯、异常处理和性能验证连接起来，超出旧记录的笼统批次检验描述，按同一能力主题的实质信息增量保留，而不是换来源重新收录整篇画像。波司登是制造应用主体，设备及算法是否自研未获证明。新闻发布于2026年12月2日，符合窗口；能力首次投用时间未知，不称新建或新突破。注册地、总部仍未核定，不影响普通正面产业观察资格。",
+      "event_headline_source": "9023df07b8edc34934c89c24b6d24130d66c53ea7840ffa6fdd7615968b9e7a5",
+      "event_identity": {
+        "canonical_id": "文章介绍波司登现有制造与质量控制能力：智能充绒设备将充绒精度控制到0.01克级，并按人体不同部位的保暖需求分区充绒；常熟智能制造生产基地关键生产环节自动化率超过90%，AI领航科创中心将智能技术用于裁剪、缝制、充绒等工序。充绒赋码管理将生产信息与操作人员、所用羽绒包关联；成衣采用5人流水检验模式，疵点实时录入系统，不合格品经智能吊挂系统返回返工，复检合格后才能包装，并进行金属异物检测。科研技术中心设有包括极地环境模拟验证实验室在内的六大研究区域，可模拟低温、强风及雨雪环境，验证相关产品的保暖和防护性能。正文未说明上述能力的首次投用时间。"
+      },
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "location_candidates": [
+        {
+          "value": "常熟（智能制造生产基地）；哈尔滨（羽绒加工基地）。原文未明确企业注册地或主要总部。",
+          "status": "article_candidate_only",
+          "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
+        }
+      ],
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "正文提供智能制造应用对标价值，并称常熟基地入选国家卓越级智能工厂，但未充分建立波司登作为寻龙全国科技标杆企业的独立资格；不将工厂称号自动扩展为企业标签。",
+        "evidence_ids": [
+          "article:d162a2ea2c0df7be"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "1099dfbfe5a504f51093284d1cab0dfcdd03e7934a52cc610cbf415dcc1958cd",
+        "input_row_sha256": "8e4f94a6c09a31b125fbb3d12fcb3b2d778a9a7e6de4e683c32778be6eceb3eb",
+        "reason": "已阅读所供完整正文，并逐项对照12月3日已收录记录及对应keep裁决。原料处理、0.01克级分区充绒和防钻绒测试等属于已收录内容，不重复作为本次发现。本篇新增可独立采信的实施细节：充绒赋码关联操作人员和羽绒包，疵点实时录入后通过智能吊挂系统返工、复检，及六大研究区域中的复杂环境模拟验证。这些信息把制造一致性的追溯、异常处理和性能验证连接起来，超出旧记录的笼统批次检验描述，按同一能力主题的实质信息增量保留，而不是换来源重新收录整篇画像。波司登是制造应用主体，设备及算法是否自研未获证明。新闻发布于2026年12月2日，符合窗口；能力首次投用时间未知，不称新建或新突破。注册地、总部仍未核定，不影响普通正面产业观察资格。",
+        "scope": {
+          "technology_evidence": "当前正文明确说明充绒赋码将生产信息与操作人员、羽绒包关联；疵点实时录入系统，不合格品经智能吊挂系统返回返工并复检；实验室可模拟低温、强风和雨雪验证产品性能。",
+          "value_reason": "新增价值在于功能性服装批量制造如何将原料与人员追溯、异常返工闭环和使用环境验证落到具体流程，可供制造质量体系对标，而非重复品牌品质宣传或已有充绒参数。"
+        },
+        "stage": {
+          "status": "existing_capability_reported",
+          "reason": "正文描述现有制造、检验和验证体系，没有提供首次投用时间，也没有证明此次报道对应新投产或新技术发布；相关效果按报道披露，不视为独立审计结论。"
+        },
+        "history": {
+          "result": "new_progress",
+          "evidence_ids": [
+            "accepted_history:d50d21de55a57080",
+            "prior_decision:955f607813e235a3",
+            "history_lookup:c4bc6cc72316fc1e"
+          ],
+          "prior_decisions": [
+            {
+              "evidence_id": "prior_decision:955f607813e235a3",
+              "comparison": "new_progress",
+              "reason": "旧裁决保留的是同主体制造能力画像，已覆盖原料、视觉查疵、分区充绒、批次检验及快返生产。本篇与其高度相关，但新增赋码关联原料和操作人员、实时疵点驱动智能吊挂返工复检及环境模拟验证的具体实施信息。旧keep维持，本次仅保留这些信息增量，不把新URL或发布日期作为新增依据。"
+            }
+          ],
+          "change_reason": "已收录记录accepted_history:d50d21de55a57080未包含上述赋码关联、实时返工闭环及环境验证细节。本次属于同一制造能力主题的新披露，不是已证实在两次报道之间新增建设的能力，也不改写旧裁决。",
+          "new_evidence_ids": [
+            "article:d162a2ea2c0df7be"
+          ]
+        },
+        "evidence_ids": [
+          "article:d162a2ea2c0df7be",
+          "accepted_history:d50d21de55a57080",
+          "prior_decision:955f607813e235a3"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "正文提供智能制造应用对标价值，并称常熟基地入选国家卓越级智能工厂，但未充分建立波司登作为寻龙全国科技标杆企业的独立资格；不将工厂称号自动扩展为企业标签。",
+          "evidence_ids": [
+            "article:d162a2ea2c0df7be"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "海昌",
+      "title": "从一只「肥啾」看海昌：需求转译力与供给确定性",
+      "company": "海昌",
+      "score": 25,
+      "sector": "眼健康医疗器械／彩色隐形眼镜",
+      "financing": "",
+      "source": "36 氪",
+      "location": "地点待核",
+      "article_location": "生产基地：江苏丹阳、台湾；创新研发中心：苏州工业园区。原文未明确注册地或主要总部。",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "海昌",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-16dc3230494fa6f54f0d",
+      "company_canonical_name": "海昌",
+      "identity_status": "unresolved",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/bD0loggqQTdTWJZL586ywQ",
+      "article_title": "从一只「肥啾」看海昌：需求转译力与供给确定性",
+      "event_desc": "海昌在文中所称「今年双11」期间，基于既有「异想 Artist」系列推出天猫健康IP合作独家花色「云朵啾啾」。产品以柔棕底色、细腻渐变和半段慕斯光圈呈现自然妆效。天猫健康提供IP、人群洞察、种草与交易场景及新品资源支持，海昌完成花色设计并开展新品推广。文章称，该花色上线以来销售额突破百万元，新客占比超过65%，相关商品咨询量环比增长超过200%；另称同期系列累计销量近2万件、「异想 Artist」系列商品链接流量增幅超过20%、全系列累计销售额突破千万元，其中系列数据不单独归于该花色。",
+      "insight": "这次联名展示了海昌把IP审美转成具体镜片花色、再借平台触达新客的产品开发路径；其自有研发制造体系为精细着色和批量供货提供支撑。但新品获客同时受到平台资源推动，现有销售表现尚不能区分花色设计、制造能力与流量支持各自的贡献。",
+      "event_headline": "海昌推出「云朵啾啾」联名彩瞳，销售额突破百万元",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-02",
+        "event_date": null,
+        "observed_date": "2026-12-02",
+        "review_required": true
+      },
+      "published_date": "2026-12-02",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已阅读所供完整正文。原文以彩瞳品牌海昌为产品设计和研发制造主体，以天猫健康为IP及平台资源提供方，具体报道联名花色推出、镜片视觉设计及销售表现，并说明色粉包裹、锁色及精细花色量产的工艺联系，足以构成产品开发与商业化案例，不只是IP流量或总体营收变化。保留品牌口径，不补造工商全称，不把合作高校或平台并为海昌主体；不将硅水凝胶双通道输氧技术自动归于该联名款。新品销售额突破百万元与系列累计销量、全系列销售额须分别表述，不能混算。新闻发布于2026年12月2日，满足窗口；事件为文中所称今年双11期间推出，精确上市日及首次收录时间未知。历史检索未返回匹配事件。注册地和总部未核定，但不是本项正面产品案例的关键事实缺口。",
+      "event_headline_source": "d2a921a5541b8aea463fb9a6230167e1ad30cd94b1ac0193974ead44ea6bd923",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "location_candidates": [
+        {
+          "value": "生产基地：江苏丹阳、台湾；创新研发中心：苏州工业园区。原文未明确注册地或主要总部。",
+          "status": "article_candidate_only",
+          "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
+        }
+      ],
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "研发、产能和着色工艺提供具体产业研究线索，但当前材料不足以独立确立全国科技标杆资格；联名销量及平台获客表现不能替代行业技术地位证据。",
+        "evidence_ids": [
+          "article:1d847d305ac65424"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "21d34a704f519da0f0567efed1cd8a046b1d92487e6c100c8708c9eedbc99f59",
+        "input_row_sha256": "57646522e98dfff58ea4e14e867346905d5dbf3868fb9dbd58a6ee8b19206d80",
+        "reason": "已阅读所供完整正文。原文以彩瞳品牌海昌为产品设计和研发制造主体，以天猫健康为IP及平台资源提供方，具体报道联名花色推出、镜片视觉设计及销售表现，并说明色粉包裹、锁色及精细花色量产的工艺联系，足以构成产品开发与商业化案例，不只是IP流量或总体营收变化。保留品牌口径，不补造工商全称，不把合作高校或平台并为海昌主体；不将硅水凝胶双通道输氧技术自动归于该联名款。新品销售额突破百万元与系列累计销量、全系列销售额须分别表述，不能混算。新闻发布于2026年12月2日，满足窗口；事件为文中所称今年双11期间推出，精确上市日及首次收录时间未知。历史检索未返回匹配事件。注册地和总部未核定，但不是本项正面产品案例的关键事实缺口。",
+        "scope": {
+          "technology_evidence": "正文将具体联名镜片的渐变及高光设计，与彩片色彩工程、BMW色粉靶向包裹、双层锁色和批量生产一致性联系起来，并披露海昌自有研发制造体系。",
+          "value_reason": "该案例展示受医疗器械管理的彩瞳产品如何把审美设计转化为可量产供给并获得实际销售，具有产品开发与制造协同的研究价值。销售同时受到平台IP和推广资源影响，不能据此认定工艺升级导致增长或技术竞争优势已经得到验证。"
+        },
+        "stage": {
+          "status": "commercialized_reported",
+          "reason": "原文称联名花色已推出并产生销售，支持产品已商业化；工艺体系属于既有能力介绍，没有证明该款发生新材料突破或本次新增产能，销售数据按报道口径保留。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:c4bc6cc72316fc1e"
+          ],
+          "prior_decisions": [],
+          "change_reason": "所供已收录历史及旧裁决为空，检索未返回该联名花色推出及销售事件。正文回顾的其他花色和既有研发能力仅作背景，不另认定为本次新增事件，也不宣称全库首次发现。",
+          "new_evidence_ids": [
+            "article:1d847d305ac65424"
+          ]
+        },
+        "evidence_ids": [
+          "article:1d847d305ac65424"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "研发、产能和着色工艺提供具体产业研究线索，但当前材料不足以独立确立全国科技标杆资格；联名销量及平台获客表现不能替代行业技术地位证据。",
+          "evidence_ids": [
+            "article:1d847d305ac65424"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "阿里",
+      "identity_mentions": [
+        {
+          "name": "Qoder",
+          "relation": "product",
+          "evidence": "阿里Qoder甩出了一项无数开发者许愿已久的功能——QBot。"
+        },
+        {
+          "name": "QBot",
+          "relation": "product",
+          "evidence": "阿里Qoder甩出了一项无数开发者许愿已久的功能——QBot。"
+        }
+      ],
+      "title": "阿里版Grok Bot正式登场！一句话领养云端AI团队，限时免费",
+      "company": "阿里",
+      "score": 100,
+      "sector": "人工智能／智能体／软件研发工具",
+      "financing": "",
+      "source": "量子位",
+      "location": "浙江省 / 杭州市 / 余杭区 / 文一西路969号",
+      "article_location": "",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "hangzhou",
+        "display_location": "浙江省 / 杭州市 / 余杭区 / 文一西路969号",
+        "located_status": "subject_confirmed",
+        "display_basis": [
+          "geo-96adb38b9ecaed1e412df1a7"
+        ],
+        "subject_evidence_ids": [
+          "geo-96adb38b9ecaed1e412df1a7"
+        ],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "阿里",
+        "subject_locality": {
+          "status": "confirmed",
+          "classification": "hangzhou",
+          "country": "CN",
+          "province": "浙江省",
+          "city": "杭州市",
+          "basis_roles": [
+            "hq"
+          ],
+          "evidence_ids": [
+            "geo-96adb38b9ecaed1e412df1a7"
+          ]
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-96adb38b9ecaed1e412df1a7",
+            "source_url": "https://www.alibabagroup.com/faqs-corporate-information",
+            "checked_at": "2026-10-15T18:26:21.338217+00:00",
+            "subject": "阿里",
+            "role": "hq",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "浙江省",
+              "city": "杭州市",
+              "district": "余杭区",
+              "address": "文一西路969号"
+            }
+          }
+        ]
+      },
+      "company_entity_id": "dr-u-1d99cc69a8ba22eb7d71",
+      "company_canonical_name": "阿里",
+      "identity_status": "unresolved",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/nYphqOaeNOH3MjGrjme0Cw",
+      "article_title": "阿里版Grok Bot正式登场！一句话领养云端AI团队，限时免费",
+      "event_desc": "据报道，阿里Qoder在阿里云「码上2027」大会发布QBot。用户输入目标后，主Bot可拆解任务、向专业Bot分派子任务并汇总结果；各Bot可设置名字和角色。产品配备云电脑，支持7×24小时运行，用户关闭本地电脑后任务仍可在云端继续执行。报道介绍的安卓开发案例包括分析云电脑配置、构建应用、端到端测试、自主排障，以及提交截图和录屏供用户确认。QBot还支持跨会话记忆工作背景、习惯和边界条件，感知外部事件并提出建议，以及桌面端与移动端实时协作。",
+      "insight": "QBot将Qoder的产品范围从交互式编程辅助扩展到云端持续执行：云电脑承接开发与测试，多Bot分工处理子任务，使用户离线后工作仍可推进。其实际价值取决于任务能否在有限人工决策下完成可检查的交付；报道中的安卓开发案例提供了具体工作链路，但尚未给出跨任务的成功率或人工介入数据。",
+      "event_headline": "阿里Qoder发布QBot，支持云端多智能体协作开发",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-02",
+        "event_date": null,
+        "observed_date": "2026-12-02",
+        "review_required": true
+      },
+      "published_date": "2026-12-02",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已读量子位本候选所供完整正文。原文明确Qoder及QBot归属阿里，阿里是产品提供方，Qoder、QBot不另立企业；沿用稳定观察主体，不补认工商实体。报道披露云电脑持续执行、多Bot任务分派及安卓应用构建、测试、排障和交付产物确认的具体链路，足以独立观察研发智能体由交互辅助转向持续执行的产品变化。采集证据已提供2026-12-02T11:28:00Z原始发布时间，符合最近7天窗口，上游所称发布时间未提供已不成立；发布的精确发生日仍未知。已供历史和旧裁决未覆盖QBot此次发布，既有组织整合、千问办公及消费服务事件不能据产品关联认定重复。按媒体报道的产品发布及演示能力保留，不采信普遍自主完成率、10倍提效或已规模商业化结论。",
+      "event_headline_source": "26e2efe0981f9ca420a191aff4fcb356f91a034b99375ebb9c81aa6e944bfffb",
+      "location_status": "subject_confirmed",
+      "location_basis": [
+        {
+          "evidence_id": "geo-96adb38b9ecaed1e412df1a7",
+          "source_url": "https://www.alibabagroup.com/faqs-corporate-information",
+          "checked_at": "2026-10-15T18:26:21.338217+00:00",
+          "subject": "阿里",
+          "role": "hq",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "浙江省",
+            "city": "杭州市",
+            "district": "余杭区",
+            "address": "文一西路969号"
+          }
+        }
+      ],
+      "location_next_action": null,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本候选支持具体产品发布及任务演示，但未提供足以独立建立行业领先地位的可比验证或采用证据，不以企业知名度授予全国标杆资格。",
+        "evidence_ids": [
+          "article:de8ea57e5c67c72f"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "b24dcc40c9157a742509749a4742ca448009dff21abbcbab549d6855fa1c7572",
+        "input_row_sha256": "06035cfb5bc777bff3684b3e7871ddf14c7075001b0a0bdc416cdf6675ae6a77",
+        "reason": "已读量子位本候选所供完整正文。原文明确Qoder及QBot归属阿里，阿里是产品提供方，Qoder、QBot不另立企业；沿用稳定观察主体，不补认工商实体。报道披露云电脑持续执行、多Bot任务分派及安卓应用构建、测试、排障和交付产物确认的具体链路，足以独立观察研发智能体由交互辅助转向持续执行的产品变化。采集证据已提供2026-12-02T11:28:00Z原始发布时间，符合最近7天窗口，上游所称发布时间未提供已不成立；发布的精确发生日仍未知。已供历史和旧裁决未覆盖QBot此次发布，既有组织整合、千问办公及消费服务事件不能据产品关联认定重复。按媒体报道的产品发布及演示能力保留，不采信普遍自主完成率、10倍提效或已规模商业化结论。",
+        "scope": {
+          "technology_evidence": "QBot配备云电脑，主Bot可按目标组织专业Bot协作；正文介绍安卓开发中的环境分析、应用构建、端到端测试、自主排障及截图录屏交付，并披露跨会话记忆和桌面移动协作。",
+          "value_reason": "新增信息是将持续运行环境、任务分工和可检查交付接到同一研发流程，区别于只生成代码或等待逐步指令，为杭州研发工具企业提供具体产品能力对照。实际跨任务可靠性和人工介入程度尚不能由演示推定。"
+        },
+        "stage": {
+          "status": "reported_product_release_and_demonstration",
+          "reason": "全文称此次发布QBot并介绍大会上的开发案例，支持产品发布和能力展示；不能扩写为普遍验证的生产交付效果。新闻发布于2026-12-02，发布活动精确日期及首次收录时间未知。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "accepted_history:dd9016827904a7f3",
+            "accepted_history:2f9b285ab8842b7e",
+            "accepted_history:d9fd12f6a787cf97",
+            "accepted_history:2f658d8fa1c3994c",
+            "accepted_history:7714ad5b2e51df77",
+            "accepted_history:35f7b7ab635baa9b",
+            "accepted_history:fdf8599a125dd8ec",
+            "accepted_history:f6d8b155f87b4309",
+            "accepted_history:cbf2ed7396cbfef3",
+            "accepted_history:5118d69b08ae5d0e",
+            "history_lookup:c4bc6cc72316fc1e"
+          ],
+          "prior_decisions": [
+            {
+              "evidence_id": "prior_decision:c2f2b0db4ccc4924",
+              "comparison": "different_event",
+              "reason": "旧项为QwenGyre训练框架及实验效率，不是QBot产品发布。"
+            },
+            {
+              "evidence_id": "prior_decision:6b2b0a5f2a613ff7",
+              "comparison": "different_event",
+              "reason": "旧项为千问办公接入第三方模型，不覆盖云端研发Bot团队。"
+            },
+            {
+              "evidence_id": "prior_decision:f020d2770d88a916",
+              "comparison": "different_event",
+              "reason": "旧项为千问串联订票、点餐和支付，不是QBot研发执行产品。"
+            },
+            {
+              "evidence_id": "prior_decision:b00a7ccf4f1e0506",
+              "comparison": "different_event",
+              "reason": "该条重复保存的旧裁决仍针对消费者服务整合，与QBot发布不同。"
+            },
+            {
+              "evidence_id": "prior_decision:2dac45ce6206e86b",
+              "comparison": "different_event",
+              "reason": "旧裁决针对消费者交易任务串联，不覆盖开发测试协作。"
+            },
+            {
+              "evidence_id": "prior_decision:c841257333bd66a2",
+              "comparison": "different_event",
+              "reason": "旧裁决针对千问内部服务整合，与本次QBot产品及运行环境不同。"
+            },
+            {
+              "evidence_id": "prior_decision:69da98434fc72aab",
+              "comparison": "different_event",
+              "reason": "旧项是订票、点餐和支付能力，不是本次研发工作流发布。"
+            },
+            {
+              "evidence_id": "prior_decision:bbacd3bc8da01ad5",
+              "comparison": "different_event",
+              "reason": "旧裁决所审消费者服务整合未覆盖QBot。"
+            },
+            {
+              "evidence_id": "prior_decision:aef404b18b804034",
+              "comparison": "different_event",
+              "reason": "旧裁决所审交易执行能力与本次开发测试执行链路不同。"
+            },
+            {
+              "evidence_id": "prior_decision:72f23f77131fe3f2",
+              "comparison": "different_event",
+              "reason": "旧项为阿里云向外部模型客户配置算力，不是QBot发布。"
+            },
+            {
+              "evidence_id": "prior_decision:7fffc335a87ec70e",
+              "comparison": "different_event",
+              "reason": "旧裁决针对外部模型客户的算力配置，与本次产品不同。"
+            },
+            {
+              "evidence_id": "prior_decision:618effa0d175b459",
+              "comparison": "different_event",
+              "reason": "旧项为算力供给安排，没有QBot产品发布事实。"
+            },
+            {
+              "evidence_id": "prior_decision:c49fea6be806372c",
+              "comparison": "different_event",
+              "reason": "旧待核项为股价与潜在算力采购障碍；本次产品发布不补足已发生采购受阻证据，旧待核理由不因此解除。"
+            },
+            {
+              "evidence_id": "prior_decision:c82b9a001503d4bc",
+              "comparison": "different_event",
+              "reason": "旧裁决针对外部算力资源分配，不覆盖研发智能体产品。"
+            },
+            {
+              "evidence_id": "prior_decision:9bc95f017a5d3ef6",
+              "comparison": "different_event",
+              "reason": "旧项是算力配置安排，与QBot发布不是同一事件。"
+            },
+            {
+              "evidence_id": "prior_decision:5718bdf3331cc6e5",
+              "comparison": "different_event",
+              "reason": "旧待核项为100天数据中心基础设施工期，项目与交付边界缺口未被本次报道补足。"
+            },
+            {
+              "evidence_id": "prior_decision:e8832231a14da1a3",
+              "comparison": "different_event",
+              "reason": "旧排除针对孤立数据中心工期缺少可理解工程范围；本次有独立产品功能和开发流程证据，不沿用该排除。"
+            },
+            {
+              "evidence_id": "prior_decision:d0a7cda99e5a8167",
+              "comparison": "different_event",
+              "reason": "旧排除是外部算力配置同事件重复；QBot不是该资源配置事项。"
+            },
+            {
+              "evidence_id": "prior_decision:1e8c145a42cf0ffb",
+              "comparison": "different_event",
+              "reason": "旧待核针对数据中心项目身份和100天施工边界，本次不提供相关补证。"
+            },
+            {
+              "evidence_id": "prior_decision:a5c9c0cf2a417640",
+              "comparison": "different_event",
+              "reason": "旧待核针对具体采购障碍及业务损害缺证，QBot发布不能替代风险证据。"
+            },
+            {
+              "evidence_id": "prior_decision:1916e8cc456e589b",
+              "comparison": "different_event",
+              "reason": "旧项为数据中心建设周期，项目和完成范围缺口仍独立存在。"
+            },
+            {
+              "evidence_id": "prior_decision:53af43d462f03c9b",
+              "comparison": "different_event",
+              "reason": "旧排除针对工程周期口径不足，本次为具体研发产品发布，不构成旧事件翻案。"
+            },
+            {
+              "evidence_id": "prior_decision:e918801b4c2f792e",
+              "comparison": "different_event",
+              "reason": "旧排除针对100天工期无法解释交付范围；不限制其他有具体产品依据的事件。"
+            },
+            {
+              "evidence_id": "prior_decision:12bd1f0cb029b06f",
+              "comparison": "different_event",
+              "reason": "旧排除为多个AI项目整合形成千问办公的组织背景，虽提到QoderWork，也未覆盖此次QBot及其能力，不能混同产品。"
+            },
+            {
+              "evidence_id": "prior_decision:dbd369896bdbeebc",
+              "comparison": "different_event",
+              "reason": "旧项为千问办公导入WorkBuddy历史数据，与QBot云端研发协作不同。"
+            },
+            {
+              "evidence_id": "prior_decision:d471b4377e3cf124",
+              "comparison": "different_event",
+              "reason": "旧项为2030年国产芯片供应链规划，不是本次产品发布。"
+            },
+            {
+              "evidence_id": "prior_decision:940e814e60adf4a9",
+              "comparison": "different_event",
+              "reason": "旧项为约800亿港元配售资本节点，与QBot不同。"
+            },
+            {
+              "evidence_id": "prior_decision:7861af29438b45ba",
+              "comparison": "different_event",
+              "reason": "旧项为2018年收购中天微，且以名称候选关联另一稳定主体，既非QBot事件，也不据此合并身份。"
+            },
+            {
+              "evidence_id": "prior_decision:e171b0de8f6a100a",
+              "comparison": "different_event",
+              "reason": "旧排除为认知原点计划只有名称及领域、缺实施内容；本次正文披露具体产品功能和任务链路。"
+            },
+            {
+              "evidence_id": "prior_decision:89822ebe28af0045",
+              "comparison": "different_event",
+              "reason": "旧排除为千问Go发布回顾缺少独立能力信息；QBot是不同产品，不能将Go阶段或缺口套用。"
+            },
+            {
+              "evidence_id": "prior_decision:da1791e971cab9fa",
+              "comparison": "different_event",
+              "reason": "旧排除为千问办公广告、销售及赠送会员安排，未证明独立采用进展；本次是QBot具体产品发布，不靠营销投入抬高价值。"
+            },
+            {
+              "evidence_id": "prior_decision:0d722e7d1c6d41c4",
+              "comparison": "different_event",
+              "reason": "旧项为千问办公电商版由计划推进到发布，本次不是该电商版事件。"
+            },
+            {
+              "evidence_id": "prior_decision:f436c1b5d72153f8",
+              "comparison": "different_event",
+              "reason": "旧项为Qwen图像模型API及权重开放，与QBot不同。"
+            },
+            {
+              "evidence_id": "prior_decision:529f9b5456e2a4de",
+              "comparison": "different_event",
+              "reason": "旧待核针对苹果集成许可及合作范围；本次不提供该合作补证，不能解除原待核。"
+            }
+          ],
+          "change_reason": "逐项核对十条已收录记录，分别为电商版、训练框架、图像API、第三方模型、消费者服务整合、外部算力配置、数据迁移、国产芯片规划、配售和历史收购，均非QBot发布。旧排除事项也无同事件匹配；本次保留不撤销旧裁决，不宣称全局首次发现。上游当前待核所称新闻发布时间缺失，已由本候选采集发布时间证据消除。",
+          "new_evidence_ids": [
+            "article:de8ea57e5c67c72f"
+          ]
+        },
+        "evidence_ids": [
+          "article:de8ea57e5c67c72f",
+          "geo-96adb38b9ecaed1e412df1a7",
+          "history_lookup:c4bc6cc72316fc1e"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "本候选支持具体产品发布及任务演示，但未提供足以独立建立行业领先地位的可比验证或采用证据，不以企业知名度授予全国标杆资格。",
+          "evidence_ids": [
+            "article:de8ea57e5c67c72f"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "飞书深诺",
+      "identity_mentions": [
+        {
+          "name": "Marvy",
+          "relation": "product",
+          "evidence": "飞书深诺做了十几年出海营销，我们把长期积累的行业Know-how与实践经验沉淀进Marvy，打造了面向出海营销的Agent OS。"
+        }
+      ],
+      "title": "飞书深诺CTO陆鑫：从营销提效到智能增长，AI重塑企业全球竞争力丨36氪2026WISE商业之王大会",
+      "company": "飞书深诺",
+      "score": 35,
+      "sector": "出海营销科技／AI营销决策",
+      "financing": "",
+      "source": "36 氪",
+      "location": "地点待核",
+      "article_location": "",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "飞书深诺",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-e4e0ebdf73d44f031c60",
+      "company_canonical_name": "飞书深诺",
+      "identity_status": "unresolved",
+      "event_type": "产品应用与客户案例披露",
+      "link": "https://mp.weixin.qq.com/s/oRP-AfRcQyo3KfMC5eOJwQ",
+      "article_title": "飞书深诺CTO陆鑫：从营销提效到智能增长，AI重塑企业全球竞争力丨36氪2026WISE商业之王大会",
+      "event_desc": "2026年11月27日，飞书深诺CTO陆鑫在36氪WISE2026商业之王大会上介绍出海营销Marvy AgentOS及客户应用。该系统由Supervisor Agent统一调度市场洞察、媒介策略、智能创意、智能投放、智能优化和数据分析六类专业Agent，将判断假设、预算依据、执行动作和效果保存在同一上下文与记忆体系中，通过市场实验和反馈支持下一轮决策，关键决策由人工审核授权。据演讲披露，一家耳机客户在德国市场的分析显示，TikTok带动品牌词搜索量增长30%，预算重新分配后整体获客成本下降18%；一家宠物用品客户在美国再营销中，广告支出回报率（ROAS）由2.1升至3.0，同期新客占比由45%降至28%，团队调整预算用于品牌词和新客获取后，ROAS为2.4、新客订单增长35%；一家面向欧洲与东南亚的家居升降桌品牌接入AI后，相较实施前，ROAS提升70%、视频完播率提升64%、品牌搜索量提升32%。上述案例均未披露客户名称、统计周期及实验对照设置。",
+      "insight": "飞书深诺展示的产品方向，是将素材生成接入跨渠道预算判断和反馈学习，而不只增加内容产量；耳机客户案例具体说明，单个平台未承接最终转化，也可能影响其他渠道的获客。其进一步值得研究的能力，是能否把带有市场、人群和投放条件的经验复用于下一轮决策，而非仅在个别案例中改善指标。",
+      "event_headline": "飞书深诺披露Marvy营销决策系统及客户应用成效",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "reported_existing_product_and_applications",
+        "event_date": "2026-11-27",
+        "observed_date": "2026-12-02",
+        "description": "2026年11月27日为CTO演讲披露日期，不是产品首发或客户实施日期；原始新闻发布于2026-12-02T12:45:00Z，符合本轮最近7天发布窗口。产品上线日、案例实施期间及首次收录时间未知。",
+        "review_required": false
+      },
+      "published_date": "2026-12-02",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已读36氪本候选所供完整正文。演讲明确飞书深诺为Marvy AgentOS的建设与应用服务方，Marvy是产品，未具名客户不是新增企业主体。内容不止大会观点：披露Supervisor调度六类Agent、统一保存决策依据与反馈的工作机制，以及跨渠道预算判断和客户应用案例，具备独立营销科技观察价值。原始新闻发布时间2026-12-02T12:45:00Z符合最近7天窗口；11月27日是演讲日期，不按事件年龄剔除，也不表述为当天新品上线。客户指标属于CTO披露的案例结果，缺统计周期和对照设置，不据此确认普遍因果效果。已给历史检索未返回匹配，未见同事件旧裁决；城市及工商映射未知不阻断这条正面线索，也不据此认定杭州或全国标杆。",
+      "event_headline_source": "f404243f680734c62dd592720d2e26e86e112339ea89cc21d63fcb14cfc1ffc1",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "具体产品机制及企业自述客户案例足以支持日报线索，但尚未建立可验证的行业领先地位或独立对标成效；城市未知也不能替代资格判断。",
+        "evidence_ids": [
+          "article:6fa13c1fefbef3ed"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "3b6d4f8877958ee1d7077a35a305df9147fdc8dcd96db42b82aed6904a35239e",
+        "input_row_sha256": "a5d590fa65cd8b16452b8329b7f2644918eb3f31ba51aa0763a7fce7d6f99afa",
+        "reason": "已读36氪本候选所供完整正文。演讲明确飞书深诺为Marvy AgentOS的建设与应用服务方，Marvy是产品，未具名客户不是新增企业主体。内容不止大会观点：披露Supervisor调度六类Agent、统一保存决策依据与反馈的工作机制，以及跨渠道预算判断和客户应用案例，具备独立营销科技观察价值。原始新闻发布时间2026-12-02T12:45:00Z符合最近7天窗口；11月27日是演讲日期，不按事件年龄剔除，也不表述为当天新品上线。客户指标属于CTO披露的案例结果，缺统计周期和对照设置，不据此确认普遍因果效果。已给历史检索未返回匹配，未见同事件旧裁决；城市及工商映射未知不阻断这条正面线索，也不据此认定杭州或全国标杆。",
+        "scope": {
+          "technology_evidence": "Marvy由Supervisor Agent调度市场洞察、媒介策略、智能创意、智能投放、智能优化和数据分析六类Agent，将假设、预算依据、执行与结果放入同一上下文及记忆体系，关键决策由人工审核授权。耳机案例具体展示跨媒体归因分析后调整预算。",
+          "value_reason": "本条独立价值是展示营销AI从素材生成转向跨渠道决策与反馈学习的实现方式，尤其是单渠道转化数据与整体获客贡献可能背离，为出海营销软件和品牌数字化提供具体产品对照，而非仅罗列AI概念或参会信息。"
+        },
+        "stage": {
+          "status": "executive_disclosure_of_existing_product_and_customer_applications",
+          "reason": "2026年11月27日CTO演讲介绍已有系统及客户接入案例；正文未确认产品首次发布日或案例实施日期。新闻发布于2026-12-02，首次收录时间未知，案例效果按演讲披露归属。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:c4bc6cc72316fc1e"
+          ],
+          "prior_decisions": [],
+          "change_reason": "本候选所供已收录及旧裁决均为空，历史检索无读取错误且未返回同事件匹配；可按当前检索范围作为独立产品应用披露保留，不宣称全局首次发现。原始发布时间已提供，消除上游当前待核中的发布窗口缺口。",
+          "new_evidence_ids": [
+            "article:6fa13c1fefbef3ed"
+          ]
+        },
+        "evidence_ids": [
+          "article:6fa13c1fefbef3ed",
+          "history_lookup:c4bc6cc72316fc1e"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "具体产品机制及企业自述客户案例足以支持日报线索，但尚未建立可验证的行业领先地位或独立对标成效；城市未知也不能替代资格判断。",
+          "evidence_ids": [
+            "article:6fa13c1fefbef3ed"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "杭州脉流科技有限公司",
+      "identity_mentions": [
+        {
+          "name": "脉流科技",
+          "relation": "same_entity",
+          "evidence": "杭州脉流科技有限公司（简称“脉流科技”）"
+        },
+        {
+          "name": "冠状动脉造影微循环阻力指数计算软件",
+          "relation": "product",
+          "evidence": "国家药品监管局正式批准高新区（滨江）企业杭州脉流科技有限公司“冠状动脉造影微循环阻力指数计算软件”（国械注准20263212378）创新产品注册申请"
+        }
+      ],
+      "title": "滨江这款创新软件拿到“国字号”上市许可",
+      "company": "杭州脉流科技有限公司",
+      "score": 50,
+      "sector": "医疗器械／心血管智能诊疗软件",
+      "financing": "",
+      "source": "滨江发布",
+      "location": "地点待核",
+      "article_location": "杭州市高新区（滨江）",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "杭州脉流科技有限公司",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-612a93c89264cb83b1ed",
+      "company_canonical_name": "杭州脉流科技有限公司",
+      "identity_status": "unresolved",
+      "event_type": "资质获批",
+      "link": "https://mp.weixin.qq.com/s/Yj7zgFxQwYGzpTPxqT-1-w",
+      "article_title": "滨江这款创新软件拿到“国字号”上市许可",
+      "event_desc": "国家药品监管局正式批准杭州脉流科技有限公司“冠状动脉造影微循环阻力指数计算软件”创新产品注册申请，注册证号为国械注准20263212378。该软件基于冠状动脉血管造影图像计算微循环阻力指数（IMR），预期供经培训合格的医技人员评估成人患者冠状动脉病变血管的微循环功能，提供指数大于等于25或小于25的二分类评估。原文列示适用人群包括稳定性心绞痛、不稳定性心绞痛及疑诊冠心病患者；冠状动脉狭窄程度小于90%的无心肌病或阻塞性心外膜冠状动脉疾病的原发性冠状动脉微血管功能障碍患者；合并阻塞性心外膜冠状动脉疾病的冠状动脉微血管功能障碍患者。相较温度稀释法，该软件无需压力导丝、注入腺苷等充血药物及多次团注室温生理盐水等操作。",
+      "insight": "此次获批使脉流科技基于冠脉造影图像评估微循环功能的产品取得上市许可，新增了明确的监管准入节点。其产品价值在于利用造影图像计算反映微血管功能的指标，相较温度稀释法减少压力导丝及药物、生理盐水注入等额外操作，但仍以冠脉造影为基础，并非无创检查。",
+      "event_headline": "脉流科技冠脉微循环阻力指数计算软件获批上市",
+      "event_signal": "major",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "reported_regulatory_approval_exact_date_unknown",
+        "event_date": null,
+        "observed_date": "2026-12-02",
+        "description": "正文称近日正式批准，精确批准日未知；原始新闻发布于2026-12-02T06:47:00Z，符合本轮最近7天发布窗口，首次收录时间未知。",
+        "review_required": false
+      },
+      "published_date": "2026-12-02",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已读滨江发布本候选所供完整正文，文末注明来源为区市场监管局。原文明确杭州脉流科技有限公司为获批软件主体，给出产品名称、注册证号、适用范围及评估阈值，证明的是具体医疗软件监管准入进展，而非一般企业资质或荣誉。软件基于冠脉造影图像计算微循环阻力指数，相较温度稀释法减少压力导丝及相关注入操作，具有明确临床工作流价值，但仍依赖冠脉造影，不是无创检查，也不能外推临床优效或收入。原始新闻发布于2026-12-02T06:47:00Z，符合窗口；批准精确日期仅知近日。历史WIPO奖项、融资及冠脉功能影像系统应用不是本次特定软件获批，且不能将历史准确率和患者数量移用于该软件。官方正文直接称其为高新区（滨江）企业，足以支持正面发现的本地归属，不因上游地点档案未归档继续标为完全未知；注册地、主要总部和杭州负面预警资格仍未由本条建立。",
+      "event_headline_source": "828509701fcc89fe9f7674379e185ef64d6bd8507ddeeaf9577cb689b173e3e0",
+      "location_status": "unknown",
+      "region_classification": "hangzhou",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "location_candidates": [
+        {
+          "value": "杭州市高新区（滨江）",
+          "status": "article_candidate_only",
+          "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
+        }
+      ],
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "获批产品及历史奖项体现具体创新活动，但现有材料尚未建立该产品相对同类的独立行业领先依据；不把地方报道中的领跑者表述或获批本身直接转成全国标杆资格。",
+        "evidence_ids": [
+          "article:63cdca10492f3542",
+          "accepted_history:bc33b574f60836ff"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "a4a51a155b2e01aa94b77168197880175a2a8df56f8598820ba2c8dedc22175c",
+        "input_row_sha256": "bf2d1e8398287ccb06a0bcd2d09b290eac9270fb047ef6fc0cd0b1b949d641f7",
+        "reason": "已读滨江发布本候选所供完整正文，文末注明来源为区市场监管局。原文明确杭州脉流科技有限公司为获批软件主体，给出产品名称、注册证号、适用范围及评估阈值，证明的是具体医疗软件监管准入进展，而非一般企业资质或荣誉。软件基于冠脉造影图像计算微循环阻力指数，相较温度稀释法减少压力导丝及相关注入操作，具有明确临床工作流价值，但仍依赖冠脉造影，不是无创检查，也不能外推临床优效或收入。原始新闻发布于2026-12-02T06:47:00Z，符合窗口；批准精确日期仅知近日。历史WIPO奖项、融资及冠脉功能影像系统应用不是本次特定软件获批，且不能将历史准确率和患者数量移用于该软件。官方正文直接称其为高新区（滨江）企业，足以支持正面发现的本地归属，不因上游地点档案未归档继续标为完全未知；注册地、主要总部和杭州负面预警资格仍未由本条建立。",
+        "scope": {
+          "technology_evidence": "国家药品监管局批准冠状动脉造影微循环阻力指数计算软件注册申请，证号国械注准20263212378；软件利用冠脉造影图像计算IMR，提供大于等于25或小于25的二分类评估，供合格医技人员评估成人患者冠脉微循环功能。",
+          "value_reason": "监管准入使具体计算诊断产品具备进入临床应用的许可基础，且原文说明其相较温度稀释法减少额外导丝与注入操作，提供可理解的产品差异，是杭州心血管智能诊疗企业值得单列的产品节点，而非以高新技术身份或奖项代替价值。"
+        },
+        "stage": {
+          "status": "regulatory_registration_approved",
+          "reason": "正文明确国家药品监管局正式批准创新产品注册申请并提供注册证号，支持已获批上市许可；不等于已发生销售、医院采购或规模部署。新闻发布于2026-12-02，实际批准日仅称近日，精确日期及首次收录时间未知。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "accepted_history:bc33b574f60836ff",
+            "history_lookup:c4bc6cc72316fc1e"
+          ],
+          "prior_decisions": [],
+          "change_reason": "2026-07-11历史记录为WIPO全球奖、专利质押融资及既有冠脉功能影像分析系统应用，未记录本次特定微循环阻力指数软件注册批准。不能因同属冠脉诊疗产品视为重复，也不能认定历史系统与本次软件完全相同。当前提供的是独立监管节点，所供检索未见同事件旧排除。",
+          "new_evidence_ids": [
+            "article:63cdca10492f3542"
+          ]
+        },
+        "evidence_ids": [
+          "article:63cdca10492f3542",
+          "accepted_history:bc33b574f60836ff",
+          "history_lookup:c4bc6cc72316fc1e"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "获批产品及历史奖项体现具体创新活动，但现有材料尚未建立该产品相对同类的独立行业领先依据；不把地方报道中的领跑者表述或获批本身直接转成全国标杆资格。",
+          "evidence_ids": [
+            "article:63cdca10492f3542",
+            "accepted_history:bc33b574f60836ff"
+          ]
+        }
+      }
+    }
+  ],
+  "negatives": [],
+  "excluded_count": {
+    "wechat": 36,
+    "web_search": 13,
+    "total": 49
+  },
+  "_analysis_status": "complete",
+  "quality_review": {
+    "schema_version": "dragon-overnight-review.v2",
+    "status": "agent_review_completed",
+    "reviewer": "quality_inspector Agent",
+    "reviewed_candidates": 42,
+    "semantic_reviewed_candidates": 42,
+    "watch_candidates": 0,
+    "pending_candidates": 0,
+    "source_pending_count": 0,
+    "source_pending_counts": {
+      "_analysis_pending": 0,
+      "_pending_fact_identity": 0
+    },
+    "evidence_excluded_candidates": 3,
+    "evidence_excluded_sources": 10
+  }
+}
