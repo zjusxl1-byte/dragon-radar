@@ -5767,5 +5767,58 @@
       "event_signal": "material",
       "discovery_status": "first_seen"
     }
+  ],
+  "QuixiAI": [
+    {
+      "date": "2026-12-04",
+      "title": "独立AI实验室QuixiAI创始人Eric Hartford在GitHub发布nvdriver项目，利用AI和逆向工具链，以Rust重新实现英伟达Linux内核驱动，主要验证环境为其8卡V100机器。项目通过反编译分析、模拟器逐项比对及真卡运行轨迹回放验证实现，使用VFIO将显卡直通隔离虚拟机进行测试。据项目公布的V100同卡、同虚拟机自测，替代驱动通过77项CUDA兼容性检查，PyTorch、NCCL、llama.cpp等已测工作负载输出与官方驱动一致；HBM2显存频率由877.5 MHz提高至1107 MHz，单卡显存带宽由821.85 GB/s提高至1040.75 GB/s，报告增幅26.6%，八卡实测合计约8.33 TB/s；FP16矩阵计算性能由97.69 TFLOPS提高至106.82 TFLOPS，报告增幅9.3%；llama.cpp提示词处理速度由每秒31067个token提高至35162个，报告增幅13.2%。报道还称项目可绕过部分P2P多卡直连、视频并发编码、虚拟化授权及算力限制。社区正在修补显存管理、多卡通信问题，其他显卡架构兼容性仍在推进；Eric计划扩大实机测试并继续优化GPU计算内核。",
+      "article_title": "亏贼！Gemini Neon“破解”英伟达闭源驱动，9年老卡V100带宽多榨26%",
+      "event_type": "技术突破",
+      "link": "https://mp.weixin.qq.com/s/k3qXNr5iQCnQiJaQFis2Dg",
+      "sector": "AI基础软件与GPU驱动",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "QuixiAI",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "QuixiAI",
+      "company_entity_id": "dr-u-3f70efe1c8a0b986044d",
+      "company_raw_name": "QuixiAI",
+      "identity_status": "unresolved",
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "现有依据是创始人开源项目、有限硬件覆盖和性能自测，足以构成技术线索，但不能据此确认QuixiAI的全国标杆地位或规模化产业应用能力。",
+        "evidence_ids": [
+          "article:7cd76e01d3572a1f"
+        ]
+      },
+      "published_date": "2026-12-03",
+      "insight": "nvdriver展示了一条保留现有CUDA应用、替换底层驱动以延长旧GPU使用价值的路径；已测兼容性和提频后的性能变化，是这条路径的具体依据。提升来自包含显存提频的整体配置，后续辨别力在于更多机器的长期稳定性，以及不同架构能否复现，而不是将带宽增幅直接等同于所有AI任务的加速。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "QuixiAI创始人开源替代驱动，自测提升V100带宽",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
   ]
 }
