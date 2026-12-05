@@ -603,6 +603,90 @@
       "event_headline": "面壁智能据报道已将ForgeKernel生成算子接入训练框架",
       "event_signal": "material",
       "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-06",
+      "title": "面壁智能最新推出开源端侧模型MiniCPM5-15B-A2.5B，采用稀疏混合专家架构，总参数量15B，每生成一个Token激活约2.5B参数，面向手机和PC本地运行。模型采用前瞻专家调度（LES），提前加载下一层可能使用的专家权重；据公司数据，结合当前Token与上一Token的信息，专家预测准确率平均提高约11个百分点。在iPhone 18 Pro Max测试中，约3GB内存占用下生成速度为30 Token/秒，比同条件下原LES方案快约12%；放开内存限制后为52 Token/秒。报道载明，模型在CMO证明题评测中获123分、满分126分，在IMO赛题评测中获32分、满分42分，高于29分金牌线；IMO评测采用多轮检查与修正的测试时扩展方法。训练结合JustRL-II强化学习、数百万规模交互环境和复杂任务，以及22个专用模型的在线策略蒸馏。媒体在M4 Pro、24GB内存MacBook Pro上使用llama.cpp运行4-bit量化版，断网完成交互网页生成、证明审查，并通过OpenCode完成代码修复及模拟退款核对；代码修复后4条测试全部通过。概率策略测试中，模型给出的方案胜率为60%，未选出报道所列胜率61.2%的最优策略。",
+      "article_title": "刚刚，奥数金牌正式进入15B模型时代！国产开源，手机就能跑",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/OQYRDurgyzO_fuUNUcTVfg",
+      "sector": "人工智能／端侧大模型",
+      "location": "北京市",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "domestic_non_hangzhou",
+        "display_location": "北京市",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-95b8728b6fab9c37e600df72"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "北京面壁智能科技股份有限公司",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-95b8728b6fab9c37e600df72",
+            "source_url": "https://www.ncsti.gov.cn/kjdt/kjrd/rgzn_kjrd/202412/t20241212_189064.html",
+            "checked_at": "2026-10-20T02:35:44.939709+00:00",
+            "subject": "北京面壁智能科技股份有限公司",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "北京市",
+              "city": "北京市"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "domestic_non_hangzhou",
+          "country": "CN",
+          "province": "北京市",
+          "city": "北京市",
+          "evidence_ids": [
+            "geo-95b8728b6fab9c37e600df72"
+          ]
+        }
+      },
+      "article_location": "北京市（复用已审同主体经营地证据，不作注册地或总部认定）",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "北京面壁智能科技股份有限公司",
+      "company_entity_id": "dr-u-b29a91afa2b8e30e3241",
+      "company_raw_name": "面壁智能",
+      "identity_status": "confirmed",
+      "identity_mentions": [
+        {
+          "name": "MiniCPM5-15B-A2.5B",
+          "relation": "product",
+          "evidence": "它就是来自面壁智能最新推出的端侧模型——MiniCPM5-15B-A2.5B，一款为手机和PC本地运行设计的稀疏混合专家模型。"
+        }
+      ],
+      "score": 60,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "材料足以支持具体端侧产品进展，但所述榜单、公司测试和有限媒体任务尚不足以建立独立的全国标杆资格；不因参数规模、奥数成绩或累计融资自动授予。",
+        "evidence_ids": [
+          "article:b6d5c079bc625b2c"
+        ]
+      },
+      "published_date": "2026-12-04",
+      "insight": "这次发布把面壁智能的端侧能力从小模型运行进一步推进到本地推理与工具执行：稀疏激活减少计算，专家预加载缓解权重读取等待，媒体测试则展示了模型借助框架读文件、改代码和交付表格的路径。奥数评测与概率策略失误并存，说明复杂证明成绩不能直接外推为通用决策可靠性；对本地账单、代码等场景，更有辨别力的是完整任务能否正确完成并留下可复查结果。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "面壁智能推出15B端侧模型，支持本地推理与工具调用",
+      "event_signal": "material",
+      "discovery_status": "update"
     }
   ],
   "众擎机器人": [
