@@ -7137,7 +7137,7 @@
     "2026-12-06": "cb0c0b5dec64add6d524afec66d34326a49bfaff222e76fc3fe9846136e2dbec"
   },
   "approved_history_supplement_version": "0649d297db996e743d75b8aa907a4b34ab14695a9cb7b6c0e3462c85c987ce30",
-  "geography_version": "746e6f5d8ea2ffb56b7ca564420be79329bdf7d659f105bd84688ccc81da7078",
+  "geography_version": "cca89a55cfe4859791c9a41bfe974a2525fedbc8cd180820a4c6d415cc05d31f",
   "company_geographies": {
     "dr-u-00070cc8a41d994e884f": {
       "geography_status": "unknown",
@@ -25128,10 +25128,51 @@
       "located_status": "unknown"
     },
     "dr-u-77529113ddd71193f4e0": {
-      "geography_status": "unknown",
-      "classification": "unknown",
-      "display_location": "地点待核",
-      "located_status": "unknown"
+      "geography_status": "confirmed",
+      "classification": "hangzhou",
+      "display_location": "浙江省 / 杭州市 / 余杭区 / 良渚新城",
+      "located_status": "discovery_confirmed",
+      "display_basis": [
+        "geo-7881608a6f45dc94284fc59b"
+      ],
+      "subject_evidence_ids": [],
+      "needs_review": false,
+      "next_action": null,
+      "subject": "高烯科技",
+      "subject_locality": {
+        "status": "unknown",
+        "classification": "unknown",
+        "basis_roles": [],
+        "evidence_ids": []
+      },
+      "basis": [
+        {
+          "evidence_id": "geo-7881608a6f45dc94284fc59b",
+          "source_url": "https://mp.weixin.qq.com/s/35QlPGvUuSAPx1Qp7ILo3g",
+          "checked_at": "2026-12-06T08:48:39.181147+00:00",
+          "subject": "高烯科技",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "浙江省",
+            "city": "杭州市",
+            "district": "余杭区",
+            "address": "良渚新城"
+          }
+        }
+      ],
+      "discovery_locality": {
+        "status": "confirmed",
+        "classification": "hangzhou",
+        "country": "CN",
+        "province": "浙江省",
+        "city": "杭州市",
+        "district": "余杭区",
+        "evidence_ids": [
+          "geo-7881608a6f45dc94284fc59b"
+        ]
+      }
     },
     "dr-u-7753b0382f29e6a8437b": {
       "geography_status": "unknown",
@@ -75970,7 +76011,7 @@
     ]
   },
   "briefing_aliases": {},
-  "history_version": "64c6b992dd4403454c78edeeee8c1c492ed8dc82ceddbe502ff7fdeb414d2dd4",
+  "history_version": "365dc8b51a87c0870399f29047a786b079bffa64fa7ef386133c396ac821484b",
   "company_history_buckets": {
     "00": "c97d956154e9b6d1ad37695a9f28c6bdb13dc544b7cf6e67a4c44dabbb4fa882",
     "01": "f5c87788b4bdd61d45b563e6deb5bf559e5a7c1183a73ee74a641b11fa289910",
@@ -76010,7 +76051,7 @@
     "23": "d894ea88fcb1b5a33ea0a83ab3690fa4fe737ea6871993d672f633a27bf017f0",
     "24": "81a2eaa2e7174a506de6a692d835eab7ad37ce7bc3420104a35ccb5a26427461",
     "25": "0c9d5374f748fb8bf70b80ad577f23946f5614ab21c27182da615454fd70bbfa",
-    "26": "3e3a851372cbf9b8cb78927e49e91a7cc9060fb8275cffb6053e35811c467889",
+    "26": "1f6c615aed64856282b895f999ea08a199586f6afc0b468f5ceb080b9e7ac27a",
     "27": "22c2e866e29db6b285f7ca85a3a2c72d22080fb0658d5616812c9f9efacb789c",
     "28": "10331f0cf5aa0149eab3ddafce7301ea5d73f39ea77f262d2287efb7bacbb3eb",
     "29": "14c0891e084aeb6c9ddd91c9f7f524c882b251dd8332347ac074119e8ea04f66",
@@ -76037,7 +76078,7 @@
     "3e": "0229da1526549afe3d2ec9b865da5ae624b81844b820715d86f90e8678c7d2f8",
     "3f": "2109eea7e2ff504e5d4bd9828a7f31e9dd78cb50eb1a160e6dd00f358822ca7d"
   },
-  "history_search_version": "7641aad9c763657d6dfa6d23bfdf42825b8f08d6b7cc42a3a62c40393b8c412b",
+  "history_search_version": "687a44a1400ea6b9474eb4875ea89d21e2918567231a3b3af261b6885f542d39",
   "company_interpretations": {
     "强脑科技": {
       "source_version": "08f05b48e6ad2138376f46021d67e1cf1c851f1b1a4b1238a110afc1760efa37",
