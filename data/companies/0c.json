@@ -4362,6 +4362,82 @@
       "event_headline": "Anthropic据报道推迟下一代模型预训练并试验等待期",
       "event_signal": "material",
       "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "据报道，Anthropic联合创始人Jared Kaplan公开了自2022年以来Claude主要模型及未公开内部模型的预训练损失数据。文中称，Fable 5.2前后存在三个未公开内部模型数据点，其中至少两款的预训练损失低于Fable 5.2，损失最低者为Anthropic目前内部部署的最强模型。Kaplan还披露，报道所称“今年”发布的绝大多数Claude模型训练计算量低于10²⁶ FLOPs，部分远低于该数值。报告采用AECI综合能力评价体系追踪模型表现；Claude 3.5、3.6、3.7 Sonnet的预训练损失几乎没有变化，综合能力得分分别为130、133和140，其中3.7 Sonnet引入扩展思考能力，允许用户增加推理阶段计算量。Kaplan据此主张，除预训练指标外，还应监测后训练后的实际能力、安全监控规避能力及AI加速自身研发的程度。",
+      "article_title": "Claude预训练loss曲线公开！烧掉的算力远低预期",
+      "event_type": "研发数据披露",
+      "link": "https://mp.weixin.qq.com/s/Drpoinh5SKrjs4GnzgvyeQ",
+      "sector": "人工智能／基础大模型",
+      "location": "US / California / San Francisco",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "foreign",
+        "display_location": "US / California / San Francisco",
+        "located_status": "subject_confirmed",
+        "display_basis": [
+          "geo-98b8e2309e1c91685311fb4f"
+        ],
+        "subject_evidence_ids": [
+          "geo-98b8e2309e1c91685311fb4f"
+        ],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "Anthropic",
+        "subject_locality": {
+          "status": "confirmed",
+          "classification": "foreign",
+          "country": "US",
+          "province": "California",
+          "city": "San Francisco",
+          "basis_roles": [
+            "registered"
+          ],
+          "evidence_ids": [
+            "geo-98b8e2309e1c91685311fb4f"
+          ]
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-98b8e2309e1c91685311fb4f",
+            "source_url": "https://www.anthropic.com/privacy",
+            "checked_at": "2026-10-12T03:44:07.679932+00:00",
+            "subject": "Anthropic",
+            "role": "registered",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "US",
+              "province": "California",
+              "city": "San Francisco"
+            }
+          }
+        ]
+      },
+      "article_location": "美国／加利福尼亚州／旧金山",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "Anthropic",
+      "company_entity_id": "dr-u-c70eca6b0f88f44d81a4",
+      "company_raw_name": "Anthropic",
+      "identity_status": "confirmed",
+      "score": 35,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "数据披露具备全球研发对照价值，但评测采用不同配置和尺度，当前未建立可复核的独立领先结论，不凭内部最强或公司知名度授予全国标杆标签。",
+        "evidence_ids": [
+          "article:f95d97b48f5316aa"
+        ]
+      },
+      "published_date": "2026-12-05",
+      "insight": "Claude在预训练损失近乎不变时仍出现综合能力提升，说明后训练和推理阶段计算已成为产品能力演进的重要路径，不能仅用预训练规模判断模型进展。此次披露提供了观察这些路径的研发数据，但内部模型尚未对外发布，不能将其表现当作用户已经获得的产品升级。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "Anthropic披露Claude历代预训练曲线及内部模型数据",
+      "event_signal": "material",
+      "discovery_status": "update"
     }
   ],
   "台达电子(杭州)有限公司": [
