@@ -2065,6 +2065,93 @@
       "event_headline": "MiniMax披露内部模型复刻闭源软件主要功能",
       "event_signal": "material",
       "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "MiniMax创始人兼CEO闫俊杰在伙伴日演讲中披露，已发布的M4采用2.7万亿参数基座；团队在其上分别训练28个垂直领域专家模型，再通过MOPD机制汇聚能力。据演讲介绍，MSA2稀疏注意力机制在长程Agent任务中仅计算约千分之二的关键数据，所述500倍效率提升针对该计算环节；MFlashKV系统通过提前两层预判所需数据、从SSD异步搬运，缓解高带宽内存HBM的资源压力。过去两个月，团队使用万卡级算力，同时开展三四十个模型训练或实验，涉及约80T量级的模型数据读写与传输；预测式调度使系统吞吐提高50%，MAGIC推理技术通过协调长短任务使整体效率提高20%，多项优化叠加后，强化学习系统整体吞吐达到此前的5倍。当前该强化学习系统使用全公司20%的算力，下一版计划提高至50%。",
+      "article_title": "MiniMax闫俊杰复盘：内部给M4打分不及格，模型RL仅用两成算力",
+      "event_type": "技术突破",
+      "link": "https://mp.weixin.qq.com/s/XkAF6Iyng2FGFvOsA_diMQ",
+      "sector": "人工智能／通用大模型与Agent基础设施",
+      "location": "上海市 / 徐汇区 / Guiqing Road, Xuhui District, Shanghai, China",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "domestic_non_hangzhou",
+        "display_location": "上海市 / 徐汇区 / Guiqing Road, Xuhui District, Shanghai, China",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-1494ad6ef9a420ab8cf6e3ce"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "MiniMax",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-1494ad6ef9a420ab8cf6e3ce",
+            "source_url": "https://ir.minimax.io/investor-resources/ir-contacts",
+            "checked_at": "2026-10-22T00:32:24.470788+00:00",
+            "subject": "MiniMax",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "上海市",
+              "city": "上海市",
+              "district": "徐汇区",
+              "address": "Guiqing Road, Xuhui District, Shanghai, China"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "domestic_non_hangzhou",
+          "country": "CN",
+          "province": "上海市",
+          "city": "上海市",
+          "district": "徐汇区",
+          "evidence_ids": [
+            "geo-1494ad6ef9a420ab8cf6e3ce"
+          ]
+        }
+      },
+      "article_location": "",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "MiniMax",
+      "company_entity_id": "dr-u-e1517be14d06cdb72af7",
+      "company_raw_name": "MiniMax",
+      "identity_status": "unresolved",
+      "identity_mentions": [
+        {
+          "name": "M4",
+          "relation": "product",
+          "evidence": "并在此基础上造出了2.7T（2.7万亿参数）的M4 Base模型。"
+        }
+      ],
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "当前材料足以支持具体技术路径的产业对标，但吞吐及同量级模型速度比较主要来自公司演讲，缺少完整可比条件和独立核验，尚不足据此授予全国标杆资格。",
+        "evidence_ids": [
+          "article:9f33e0943efa5820"
+        ]
+      },
+      "published_date": "2026-12-06",
+      "insight": "MiniMax此次披露的变化，是将大模型研发从单纯扩大参数，推进到模型、存储和任务调度的协同设计：减少关键数据计算与搬运压力，并协调长短任务，有助于提高有限算力下的实验吞吐和迭代速度。文中的500倍对应特定计算环节，5倍对应强化学习系统吞吐，不能据此认定M4整体性能或实际应用速度获得同等提升。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "MiniMax披露M4研发路径，重构存储与强化学习系统",
+      "event_signal": "material",
+      "discovery_status": "update"
     }
   ],
   "龙旗科技": [
