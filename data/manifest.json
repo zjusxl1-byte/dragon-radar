@@ -1002,15 +1002,27 @@
           "company_db_id": null
         },
         {
-          "company_raw_name": "Fish Audio",
-          "title": "一个00后动漫迷，在卧室里用一张显卡创业，做到了2100万美元年化收入",
-          "company": "Fish Audio",
+          "company_raw_name": "苔源MossCode",
+          "identity_mentions": [
+            {
+              "name": "PHI",
+              "relation": "product",
+              "evidence": "目前，MossCode的首款产品名为PHI，由一个无屏健康监测手环和一个可拆卸表头组成。"
+            },
+            {
+              "name": "Mentat AI",
+              "relation": "product",
+              "evidence": "MossCode还开发了一款名为Mentat AI的运动健康智能体，可以根据用户的身体状态及日程变化调整训练计划。"
+            }
+          ],
+          "title": "小红书，投了她",
+          "company": "苔源MossCode",
           "score": 50,
-          "sector": "人工智能语音生成与音频创作工具",
-          "financing": "文章回顾称，Fish Audio于2026年7月宣布完成5200万美元种子轮融资，由今日资本和Coreline Ventures共同领投；未披露资金用途。",
+          "sector": "AI运动穿戴与运动健康",
+          "financing": "近日完成数亿元人民币Pre-A轮融资，由小红书领投，红杉中国跟投，XVC、清流资本继续加注；用于产品量产、供应链建设、运动生理模型研发及海外商业化。",
           "source": "创业邦",
-          "location": "地点待核",
-          "article_location": "",
+          "location": "地点线索：深圳（正文明确为创办地点，未明确注册地或主要总部）",
+          "article_location": "深圳（正文明确为创办地点，未明确注册地或主要总部）",
           "geography": {
             "geography_status": "unknown",
             "classification": "unknown",
@@ -1020,7 +1032,7 @@
             "subject_evidence_ids": [],
             "needs_review": true,
             "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
-            "subject": "Fish Audio",
+            "subject": "苔源MossCode",
             "subject_locality": {
               "status": "unknown",
               "classification": "unknown",
@@ -1029,82 +1041,90 @@
             },
             "basis": []
           },
-          "company_entity_id": "dr-u-b76754bb5e10534bd4aa",
-          "company_canonical_name": "Fish Audio",
-          "identity_status": "confirmed",
-          "event_type": "其他",
-          "link": "https://mp.weixin.qq.com/s/5xCj3Thf5uEVeqeyhGq-jg",
-          "article_title": "一个00后动漫迷，在卧室里用一张显卡创业，做到了2100万美元年化收入",
-          "event_desc": "据文中援引的访谈与公司披露，Fish Audio的年度经常性收入（ARR）从2026年2月约1000万美元增至7月2100万美元；2月API企业客户贡献约40%的收入，9月企业客户收入占比已超过50%。7月披露时，公司团队22人，过去一年发布5款音频模型，平台用户超过800万，社区积累超过200万个声音模型。公司通过订阅服务面向视频、有声书、播客及游戏内容创作者，通过API向企业和开发者提供语音能力，文中列举HeyGen为企业客户。其配音产品支持通过文本指令调整情绪、语速和停顿，并提供声音选择及基于用户有权使用录音的声音克隆；Story Studio支持导入Word或PDF、为角色分配声音及逐段重新生成。",
-          "insight": "Fish Audio正在把面向爱好者的配音能力转成可嵌入其他产品的语音服务，企业收入占比超过一半是这一商业路径变化的直接信号。文本控制情绪、角色分配和局部重生成，则把竞争从单次声音生成延伸到创作者能否有效修改长篇作品；这些工作流能力比声音库规模更能解释其专业用户价值。",
-          "event_headline": "Fish Audio企业收入占比超半，语音业务从创作工具延伸至企业服务",
+          "company_entity_id": "dr-u-f4d34e286881cac6fcd1",
+          "company_canonical_name": "苔源MossCode",
+          "identity_status": "unresolved",
+          "event_type": "融资",
+          "link": "https://mp.weixin.qq.com/s/AatMj8BzGwARzUvNaJmRhA",
+          "article_title": "小红书，投了她",
+          "event_desc": "据正文所引12月2日媒体报道，AI运动穿戴品牌苔源MossCode近日完成数亿元人民币Pre-A轮融资，小红书领投，红杉中国跟投，老股东XVC、清流资本继续加注。资金主要用于产品量产、供应链建设、运动生理模型研发及海外商业化。首款产品PHI由无屏健康监测手环和可拆卸表头组成，骑行时表头可安装在自行车上充当码表，手环继续监测身体数据。PHI已完成工程验证并进入封闭测试，报道所述封测申请人数接近千人；双方接触时已完成首轮试产。配套Mentat AI运动健康智能体可根据身体状态及日程变化调整训练计划。购买硬件后可使用基础数据分析和训练计划，部分高阶训练服务计划采用Token按量付费。生产合作伙伴为立讯精密。原计划于2026年上半年启动欧美市场发售，最新上市时间调整至2027年第一季度。",
+          "insight": "MossCode切入的是专业运动用户需要同时使用运动手表、恢复监测手环和骑行码表的设备分散问题：可拆卸表头承担骑行显示，腕部手环继续采集身体数据，再由智能体将数据转成训练安排。此次融资支持其从工程验证、封闭测试走向量产和海外上市；产品价值的关键在于这种分工能否在真实运动中保持监测连续性，并提供可执行的训练调整。",
+          "event_headline": "苔源MossCode获数亿元融资，推进分体运动设备量产",
           "event_signal": "major",
           "is_national_star": false,
           "event_time_evidence": {
-            "status": "multiple_periods",
-            "description": "企业收入结构变化对应2026年2月与9月，ARR对应2月与7月；报道发表于12月4日。各项事实并非同日事件，具体发生日未披露。",
+            "status": "date_unknown_recent_report",
             "event_date": null,
-            "observed_date": "2026-12-04",
-            "review_required": false
+            "observed_date": "2026-12-05",
+            "review_required": false,
+            "description": "本篇原始新闻发布于2026-12-05T03:00:00Z；12月2日为正文引用的媒体报道日，融资完成只称近日，精确交割日和实际首次收录时点未知。2027年第一季度上市为未来计划。",
+            "evidence_ids": [
+              "article:b78d706742598256"
+            ]
           },
-          "published_date": "2026-12-04",
+          "published_date": "2026-12-05",
           "publication_basis": "采集源保留的发布时间",
           "selection_recommendation": "keep",
-          "selection_reason": "Fish Audio继承已确认身份，正文明确其作为语音模型与服务提供方的角色，HeyGen仅为文中列举的客户，不合并主体。本条保留依据不是一般收入增长或创业故事，而是企业收入结构变化与语音产品API商业化的直接联系：文中援引访谈称企业收入占比由2月约40%升至9月超过50%，并给出情绪控制、长篇配音编辑等功能。2026年12月4日的来源发布时间符合窗口。历史已收录5200万美元融资，本次仅收录企业服务扩展的独立信息；融资宣布月份在当前报道与历史报道中存在差异，不据此重发融资或认定精确融资时间。ARR是年度经常性收入指标，不写成实际全年已实现收入。属地未知，版权争议不转为杭州负面预警。",
-          "event_headline_source": "f3ffffcda63971c24b7deb09cbd9345076d9ef10d28aad28bfc142fb8a8c1eb0",
+          "selection_reason": "已读当前链接所供完整正文。MossCode为被报道的融资接受方和运动穿戴品牌，PHI及Mentat AI为其产品，小红书等为投资方，立讯精密为生产合作伙伴，不合并主体或补造工商全称。数亿元Pre-A轮融资与已披露的分体运动设备、工程验证及封闭测试构成具体资本成长和商业化准备信息；原文明确资金用途，可以据实保留。原始新闻发布时间2026年12月5日已提供且符合七日窗口，历史检索无错误且未返回同事件收录或旧裁决，上游缺发布时间及历史材料的待核理由已消除。12月2日为所引媒体报道日期，不冒充融资交割日，实际首次收录时点未知。原文明确深圳创办背景，但不能提升为注册地或主要总部。产品尚未正式上市，2027年第一季度为未来上市安排，不写成已量产交付；上市时间调整保留为阶段背景，不另列杭州负面预警。",
+          "event_headline_source": "5663091d7c604a70d88416a6ca2aef43105430adc48df2fb943624e4a2394568",
           "location_status": "unknown",
           "location_basis": [],
           "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+          "location_candidates": [
+            {
+              "value": "深圳（正文明确为创办地点，未明确注册地或主要总部）",
+              "status": "article_candidate_only",
+              "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
+            }
+          ],
           "benchmark_review": {
             "status": "not_qualified",
             "eligible": false,
-            "reason": "现有材料可支持企业语音服务商业化观察，但主要是转述公司数据和访谈，尚不足以独立建立全国行业地位及全国标杆资格。",
+            "reason": "产品结构、试产及融资足以支持成长线索，但尚无已审行业领先地位、持续交付或可验证应用优势依据，不因投资方及融资金额自动授予全国标杆标签。",
             "evidence_ids": [
-              "article:f6123ade9e5c65e4"
+              "article:b78d706742598256"
             ]
           },
           "quality_review": {
             "schema_version": "dragon-overnight-review.v2",
             "decision": "keep",
             "reviewer": "quality_inspector Agent",
-            "candidate_id": "d081a064d492e20e2bc52de1728754a458c90e2c43d803f0990f2d7e616dc71a",
-            "input_row_sha256": "beac3ccf00148c04981c86bc3954a31d9d06fecf7ed0067c7887fdef8ad50c7b",
-            "reason": "Fish Audio继承已确认身份，正文明确其作为语音模型与服务提供方的角色，HeyGen仅为文中列举的客户，不合并主体。本条保留依据不是一般收入增长或创业故事，而是企业收入结构变化与语音产品API商业化的直接联系：文中援引访谈称企业收入占比由2月约40%升至9月超过50%，并给出情绪控制、长篇配音编辑等功能。2026年12月4日的来源发布时间符合窗口。历史已收录5200万美元融资，本次仅收录企业服务扩展的独立信息；融资宣布月份在当前报道与历史报道中存在差异，不据此重发融资或认定精确融资时间。ARR是年度经常性收入指标，不写成实际全年已实现收入。属地未知，版权争议不转为杭州负面预警。",
+            "candidate_id": "fa6dee571628b7f54061652c0193ca0e6b5ddd98434dd3953b457aead9447e7f",
+            "input_row_sha256": "d55ff62ee56b45f63e6d629d3158f971493b71885813be5b54448f8951343b7c",
+            "reason": "已读当前链接所供完整正文。MossCode为被报道的融资接受方和运动穿戴品牌，PHI及Mentat AI为其产品，小红书等为投资方，立讯精密为生产合作伙伴，不合并主体或补造工商全称。数亿元Pre-A轮融资与已披露的分体运动设备、工程验证及封闭测试构成具体资本成长和商业化准备信息；原文明确资金用途，可以据实保留。原始新闻发布时间2026年12月5日已提供且符合七日窗口，历史检索无错误且未返回同事件收录或旧裁决，上游缺发布时间及历史材料的待核理由已消除。12月2日为所引媒体报道日期，不冒充融资交割日，实际首次收录时点未知。原文明确深圳创办背景，但不能提升为注册地或主要总部。产品尚未正式上市，2027年第一季度为未来上市安排，不写成已量产交付；上市时间调整保留为阶段背景，不另列杭州负面预警。",
             "scope": {
-              "technology_evidence": "产品支持文本控制情绪、语速与停顿；Story Studio支持文档导入、角色声音分配及局部重新生成；企业和开发者可通过API将语音模型嵌入自身产品，文中援引访谈披露企业收入占比变化。",
-              "value_reason": "企业客户收入占比超过一半与API供给相结合，说明开源及创作者工具向企业语音服务延伸的具体商业路径；角色分配和局部编辑提供专业内容生产工作流价值，足以独立于旧融资形成日报观察信息。"
+              "technology_evidence": "PHI由无屏健康监测手环和可拆卸表头组成，表头可转作骑行码表，手环继续采集身体数据；产品已完成工程验证并进入封闭测试，Mentat AI用于调整训练计划。融资用途包括量产、供应链、运动生理模型研发和海外商业化。",
+              "value_reason": "该企业把运动记录、恢复监测和骑行显示分工整合到同一产品体系，并获得支持量产及海外上市的实际融资，提供从工程验证走向商业化的独立成长线索。资本节点有价值，不需要先证明上市销量或算法优于竞品。"
             },
             "stage": {
-              "status": "已开展语音订阅及API商业化，收入结构为访谈披露的历史进展",
-              "reason": "2月、7月ARR及2月、9月企业收入占比分属不同历史时点，不是12月新发生数据；产品功能已有正文描述。电话Agent方向仍属早期探索，不表述为成熟落地或已证明长期稳定性。"
+              "status": "financing_completed_product_closed_testing_launch_upcoming",
+              "reason": "融资据报道近日完成；PHI已完成工程验证、进入封闭测试，文中另述首轮试产已完成。最新上市计划为2027年第一季度，未证明规模量产、正式发售或付费用户转化。"
             },
             "history": {
               "result": "new_event",
               "evidence_ids": [
-                "accepted_history:d5e42f33748fd61b",
                 "history_lookup:b5884a69a320a1c3"
               ],
               "prior_decisions": [],
-              "change_reason": "2026年10月8日已收录的是5200万美元种子轮融资；本次的企业收入结构、API商业路径及专业配音工作流属于另一组经营和产品事实，所供历史未显示已收录这些内容。当前正文称7月宣布融资，历史10月报道称近日宣布，无法据此确定是否为不同披露节点，故融资仅作既有背景。",
+              "change_reason": "所供同主体历史检索为空且无读取错误，未发现本次Pre-A轮或产品阶段的既有裁决。正文中的2月天使轮属于另一资本阶段，不将本次融资与其合并；不据有限历史声称首次发现。",
               "new_evidence_ids": [
-                "article:f6123ade9e5c65e4"
+                "article:b78d706742598256"
               ]
             },
             "evidence_ids": [
-              "article:f6123ade9e5c65e4",
-              "accepted_history:d5e42f33748fd61b",
-              "history_lookup:b5884a69a320a1c3"
+              "article:b78d706742598256"
             ],
             "benchmark_review": {
               "status": "not_qualified",
               "eligible": false,
-              "reason": "现有材料可支持企业语音服务商业化观察，但主要是转述公司数据和访谈，尚不足以独立建立全国行业地位及全国标杆资格。",
+              "reason": "产品结构、试产及融资足以支持成长线索，但尚无已审行业领先地位、持续交付或可验证应用优势依据，不因投资方及融资金额自动授予全国标杆标签。",
               "evidence_ids": [
-                "article:f6123ade9e5c65e4"
+                "article:b78d706742598256"
               ]
             }
           },
-          "company_db_id": 429
+          "identity_candidates": [],
+          "company_db_id": null
         }
       ],
       "record_count": 49,
@@ -7137,7 +7157,7 @@
     "2026-12-06": "cb0c0b5dec64add6d524afec66d34326a49bfaff222e76fc3fe9846136e2dbec"
   },
   "approved_history_supplement_version": "0649d297db996e743d75b8aa907a4b34ab14695a9cb7b6c0e3462c85c987ce30",
-  "geography_version": "9fe99cd1abdfb33c108cd0ec9d23274b96b09c49f0a746ed56fb020c06771ab6",
+  "geography_version": "64f3fc2b4f7feaffaf38dfd7ec297abd9194de3e215366ecabc0860e7f878fc2",
   "company_geographies": {
     "dr-u-00070cc8a41d994e884f": {
       "geography_status": "unknown",
@@ -35365,10 +35385,50 @@
       "located_status": "unknown"
     },
     "dr-u-b59ef7313eebea39be26": {
-      "geography_status": "unknown",
-      "classification": "unknown",
-      "display_location": "地点待核",
-      "located_status": "unknown"
+      "geography_status": "confirmed",
+      "classification": "hangzhou",
+      "display_location": "浙江省 / 杭州市 / 余杭区",
+      "located_status": "discovery_confirmed",
+      "display_basis": [
+        "geo-6ed8e4c2af7c71bd7ca93057"
+      ],
+      "subject_evidence_ids": [],
+      "needs_review": false,
+      "next_action": null,
+      "subject": "原力无限",
+      "subject_locality": {
+        "status": "unknown",
+        "classification": "unknown",
+        "basis_roles": [],
+        "evidence_ids": []
+      },
+      "basis": [
+        {
+          "evidence_id": "geo-6ed8e4c2af7c71bd7ca93057",
+          "source_url": "https://mp.weixin.qq.com/s/VtkIo_fU4KreSsJa15th0w",
+          "checked_at": "2026-12-06T15:48:41.330175+00:00",
+          "subject": "原力无限",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "浙江省",
+            "city": "杭州市",
+            "district": "余杭区"
+          }
+        }
+      ],
+      "discovery_locality": {
+        "status": "confirmed",
+        "classification": "hangzhou",
+        "country": "CN",
+        "province": "浙江省",
+        "city": "杭州市",
+        "district": "余杭区",
+        "evidence_ids": [
+          "geo-6ed8e4c2af7c71bd7ca93057"
+        ]
+      }
     },
     "dr-u-b5c2d28717e92a1806d0": {
       "geography_status": "unknown",
@@ -35534,10 +35594,76 @@
       "located_status": "unknown"
     },
     "dr-u-b76754bb5e10534bd4aa": {
-      "geography_status": "unknown",
-      "classification": "unknown",
-      "display_location": "地点待核",
-      "located_status": "unknown"
+      "geography_status": "confirmed",
+      "classification": "foreign",
+      "display_location": "US",
+      "located_status": "discovery_confirmed",
+      "display_basis": [
+        "geo-f164c09a248ee885f1dcf82d",
+        "geo-95e6ecf72b5be598cc7ee3e9",
+        "geo-ee7041be2c8a3003feb84191"
+      ],
+      "subject_evidence_ids": [],
+      "needs_review": false,
+      "next_action": null,
+      "subject": "Fish Audio",
+      "subject_locality": {
+        "status": "unknown",
+        "classification": "unknown",
+        "basis_roles": [],
+        "evidence_ids": []
+      },
+      "basis": [
+        {
+          "evidence_id": "geo-f164c09a248ee885f1dcf82d",
+          "source_url": "https://dealroom.co/companies/fish-audio",
+          "checked_at": "2026-12-06T15:49:31.893106+00:00",
+          "subject": "Fish Audio",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "US",
+            "province": "California",
+            "city": "Palo Alto"
+          }
+        },
+        {
+          "evidence_id": "geo-95e6ecf72b5be598cc7ee3e9",
+          "source_url": "https://www.aiprofind.com/united-states/palo-alto/ai-companies/fish-audio",
+          "checked_at": "2026-12-06T15:49:32.743874+00:00",
+          "subject": "Fish Audio",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "US",
+            "province": "California",
+            "city": "Palo Alto"
+          }
+        },
+        {
+          "evidence_id": "geo-ee7041be2c8a3003feb84191",
+          "source_url": "https://www.preqin.com/data/profile/asset/fish-audio/812042",
+          "checked_at": "2026-12-06T15:49:34.114473+00:00",
+          "subject": "Fish Audio",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "US",
+            "province": "Ohio",
+            "city": "Dover"
+          }
+        }
+      ],
+      "discovery_locality": {
+        "status": "confirmed",
+        "classification": "foreign",
+        "country": "US",
+        "evidence_ids": [
+          "geo-f164c09a248ee885f1dcf82d",
+          "geo-95e6ecf72b5be598cc7ee3e9",
+          "geo-ee7041be2c8a3003feb84191"
+        ]
+      }
     },
     "dr-u-b76dae1471e4a63e35d8": {
       "geography_status": "unknown",
@@ -76140,7 +76266,7 @@
     ]
   },
   "briefing_aliases": {},
-  "history_version": "7acfe4ec72a1b5a01a09cb42ac29cbe151749643dc5e95bf3e84925bc5891941",
+  "history_version": "eefd1e72fde167dca254b2c3d78481633563bed905b90cf172f9ad5aa829b900",
   "company_history_buckets": {
     "00": "c97d956154e9b6d1ad37695a9f28c6bdb13dc544b7cf6e67a4c44dabbb4fa882",
     "01": "f5c87788b4bdd61d45b563e6deb5bf559e5a7c1183a73ee74a641b11fa289910",
@@ -76154,9 +76280,9 @@
     "09": "e5545c710a377badad2ab31fe1264413f31bb04cf00ada352f7279e11fb229a4",
     "0a": "1619c4244e434faab59da2654f99efcfb1f786e20875a282639073d99c56dc9d",
     "0b": "478f86a22e8f9d219226b487c4218dcd8d983b411e239cbdbc136a57f86b760f",
-    "0c": "450dd84333a4e877dfe27346121243841e188d7df0ffff08b13d07a7ee42bfe1",
+    "0c": "c34e1ee76eb576f356ee504fc50e1c1ab2b3f4097427babc0b2b6bd5befbd380",
     "0d": "f69e24b2ce4e60528f69097c47c6b961d0f4b90746b19fca1ba651cb57ca00c5",
-    "0e": "03f5d09835eedf7b4aa9b055773bb655d83526c43aaf6e12b71090f81bcd0ad6",
+    "0e": "5429fec6077920c84e5cdea7909cc1aa6a44cefcd6db5cdbf295b29cfc6c8f78",
     "0f": "60cab81a725fa8c246261cbb3023a77c5a59d212690d8c4831485ea092ca56b5",
     "10": "a1ac2c89d330b68a04cb33bf9ca57f06cdec800b9da691946763c06728bf6888",
     "11": "c9b909678f1769be09e570c658b0ba6dd6bffbe8f84297d4871e17fd5705759a",
@@ -76207,7 +76333,7 @@
     "3e": "0229da1526549afe3d2ec9b865da5ae624b81844b820715d86f90e8678c7d2f8",
     "3f": "2109eea7e2ff504e5d4bd9828a7f31e9dd78cb50eb1a160e6dd00f358822ca7d"
   },
-  "history_search_version": "e2eebc66fd2d624893242bf25e20e88b31fc30f18df005dc4af75014ded88595",
+  "history_search_version": "3066825bd55d604a0288356b171d675a64c81e1c949377c260b1b7d344865ddf",
   "company_interpretations": {
     "强脑科技": {
       "source_version": "08f05b48e6ad2138376f46021d67e1cf1c851f1b1a4b1238a110afc1760efa37",
