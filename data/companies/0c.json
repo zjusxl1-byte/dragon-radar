@@ -5771,5 +5771,65 @@
       "event_signal": "material",
       "discovery_status": "first_seen"
     }
+  ],
+  "网易有道": [
+    {
+      "date": "2026-12-09",
+      "title": "文章对网易有道AI语音输入法叭哥说进行了邮件撰写、聊天改口、中英文混输及向Agent补充需求等场景体验。产品于文中所称“今年9月”发布，支持Windows、macOS、iOS、Android、HarmonyOS五大平台，提供专业词库、个人词典和100多种语言互译，默认整段整理后输出，也可选择流式实时预览。作者在邮件场景中约用15秒完成口述及文本整理，输出包含编号列表、时间格式统一等处理。底层采用有道自研子曰4-R2T2语音识别模型及润色生成模型；R2T2通过最长稳定前缀机制和显式WAIT行为，先提交较确定的文本，对不确定部分等待更多语音信息。文章援引技术报告称，在13个中英文主测试集、相同流式推理配置下，R2T2将基础模型的综合宏平均识别错误率降至5.76%；质量优先配置的综合成绩优于报告中参与排名的其他开源流式模型和三款商业API；低延迟配置的中英文平均回溯输出延迟分别为0.53秒、0.42秒。文章另转述一位科技博主对100条时长不超过1分钟语音的测试，称叭哥说平均比Typeless快0.63秒。产品宣称终身免费；据有道介绍，采用加密传输，默认不在云端留存输入内容，历史记录可保存在本地，用户语音和文本不用于模型训练。",
+      "article_title": "打工人免费嘴替来了！我用网易这个AI输入神器把打字外包，碎碎念15秒直出排版",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/noipN3MBO2HgkffaQHE-DA",
+      "sector": "人工智能应用／智能语音与输入工具",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "网易有道",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "网易有道",
+      "company_entity_id": "dr-u-4d347b261c9013270a2e",
+      "company_raw_name": "网易有道",
+      "identity_status": "unresolved",
+      "identity_mentions": [
+        {
+          "name": "叭哥说",
+          "relation": "product",
+          "evidence": "我们拿网易有道的叭哥说实操一下。"
+        }
+      ],
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "报道支持产品功能和限定配置下的模型表现，但不足以独立建立企业全国标杆地位；热榜、下载量及局部测试不能自动构成该资格。",
+        "evidence_ids": [
+          "article:dbebdb278b4ad0d5"
+        ]
+      },
+      "published_date": "2026-12-08",
+      "insight": "叭哥说把输入工具的作用从逐字转写推进到组织表达：报道中的邮件排版、临时改口处理和提示词整理，展示了语音识别与文本生成串联后如何减少口述后的编辑工作。它已能为不同应用提供整理后的需求文本，但输入法直接调用其他Agent执行任务仍是用户设想，不能据此判断其已成为任务调度入口。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "网易有道叭哥说将语音识别与文本整理接入跨端输入",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
   ]
 }
