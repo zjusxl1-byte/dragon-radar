@@ -5,12 +5,12 @@
   "start_date": "2026-12-07",
   "end_date": "2026-12-13",
   "summary": {
-    "total_companies": 65,
-    "financing_events": 6,
-    "ipo_events": 1,
-    "milestone_events": 21,
+    "total_companies": 132,
+    "financing_events": 21,
+    "ipo_events": 4,
+    "milestone_events": 35,
     "negative_events": 0,
-    "active_days": 2
+    "active_days": 3
   },
   "top10": [
     {
@@ -315,6 +315,187 @@
       }
     },
     {
+      "company_raw_name": "千寻智能",
+      "title": "对话千寻高阳：GPT-6 之后，具身公司还有独立存在的必要吗？",
+      "company": "千寻智能",
+      "score": 100,
+      "sector": "具身智能／机器人基础模型",
+      "financing": "",
+      "source": "晚点 LatePost",
+      "location": "浙江省 / 杭州市余杭区五常街道爱橙街1号阿里巴巴数字生态创新园10幢W区5单406、407室",
+      "article_location": "",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "hangzhou",
+        "display_location": "浙江省 / 杭州市余杭区五常街道爱橙街1号阿里巴巴数字生态创新园10幢W区5单406、407室",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-d442c09d387af7347c80f47e"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "千寻智能",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-d442c09d387af7347c80f47e",
+            "source_url": "https://www.spirit-ai.com/about",
+            "checked_at": "2026-10-15T00:33:57.226953+00:00",
+            "subject": "千寻智能",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "浙江省",
+              "city": "杭州市",
+              "address": "杭州市余杭区五常街道爱橙街1号阿里巴巴数字生态创新园10幢W区5单406、407室"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "hangzhou",
+          "country": "CN",
+          "province": "浙江省",
+          "city": "杭州市",
+          "evidence_ids": [
+            "geo-d442c09d387af7347c80f47e"
+          ]
+        }
+      },
+      "company_entity_id": "dr-u-1032f7a4df33f629202b",
+      "company_canonical_name": "千寻智能",
+      "identity_status": "unresolved",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/b1svNeDOwwNY1nZUCv3kZQ",
+      "article_title": "对话千寻高阳：GPT-6 之后，具身公司还有独立存在的必要吗？",
+      "event_desc": "千寻智能近期发布并开源Spirit v1.8具身模型。联合创始人高阳在访谈中表示，主要改进来自训练数据多样性，以及数据与机器人本体在位置、时间同步和传感器图像上的对齐，同时进行了架构优化。访谈以20万小时描述本版训练数据量；此前模型使用200万小时达到相近效果的说法属于Scaling Law推测，并非已完成的训练结果。高阳称，相比1.5版本，1.8在物体更加混杂的真实场景中开始具备一定泛化能力；进入场景前的微调由三四万步减少至约5000步，并称后训练成本降低80%。他还表示，在所述部署场景达到相同成功率，现场采集数据由上百小时降至约10小时；当前部署在后端人员一人对应数台机器人、可接管的条件下，成功率约95%，具体目标取决于客户。公司采用轮式双臂加夹爪路线，重点研发执行具体动作的系统，同时研发任务规划系统，未来计划将两者合为一个模型。",
+      "insight": "千寻此次披露的变化，是通过提高预训练数据的多样性与本体对齐程度，减少机器人进入具体场景后的数据采集和微调需求，为轮式双臂机器人的场景迁移提供了更明确的产品价值。约95%的成功率包含人工接管，判断其独立操作能力还需区分自主完成与接管完成，而不能将该数字直接当作自主泛化水平。",
+      "event_headline": "千寻智能发布Spirit v1.8，披露复杂场景适应与现场数据需求改善",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-08",
+        "event_date": null,
+        "observed_date": "2026-12-08",
+        "review_required": true
+      },
+      "published_date": "2026-12-08",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已读所供晚点LatePost完整访谈，来源为https://mp.weixin.qq.com/s/b1svNeDOwwNY1nZUCv3kZQ。正文明确Spirit v1.8归属千寻智能，并由联合创始人披露数据多样性、本体对齐及场景适配变化，足以支持具体模型进展，不只是行业观点。其价值在于减少新场景现场采集及微调需求；效果是公司自述，约95%成功率包含后端人员可接管条件，不等于自主完成率或独立测评。200万小时比较是Scaling Law推测，不是旧版已完成训练。采集证据明确发布时间为2026-12-08T05:49:00Z，符合窗口；具体发布日及首次收录时间未知。已供融资、Moz参展及电池产线应用历史均非本次模型事件，旧参展待核不能延续为公司级否决。复用官网杭州经营地证据，不提升为注册地、主要总部或负面预警资格。上游称缺发布时间、历史和地点的待核理由已被本包补足；独立测试缺失限制效果表述，但不阻断归因明确的日报产品线索。",
+      "event_headline_source": "bfb5344dc2815f69200bff2989adf14762c1c3dd4148027990e4e5b2b77f1d62",
+      "location_status": "discovery_confirmed",
+      "location_basis": [
+        {
+          "evidence_id": "geo-d442c09d387af7347c80f47e",
+          "source_url": "https://www.spirit-ai.com/about",
+          "checked_at": "2026-10-15T00:33:57.226953+00:00",
+          "subject": "千寻智能",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "浙江省",
+            "city": "杭州市",
+            "address": "杭州市余杭区五常街道爱橙街1号阿里巴巴数字生态创新园10幢W区5单406、407室"
+          }
+        }
+      ],
+      "location_next_action": null,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本次访谈足以支持具身模型产品进展，但效果主要为创始人自述，不能凭头部称谓、估值或历史候选中的榜单表述自动建立全国标杆资格；当前保留杭州经营地正面发现属性。",
+        "evidence_ids": [
+          "article:2629bed32988ec18",
+          "geo-d442c09d387af7347c80f47e"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "0a1d602849470235d8e838f74a7154cd01e18959af9435db114cb880f542d2d9",
+        "input_row_sha256": "59aa1b31fbc9bb7aae0fa955d8ce1ad070132beaee9499869aa43da030753950",
+        "reason": "已读所供晚点LatePost完整访谈，来源为https://mp.weixin.qq.com/s/b1svNeDOwwNY1nZUCv3kZQ。正文明确Spirit v1.8归属千寻智能，并由联合创始人披露数据多样性、本体对齐及场景适配变化，足以支持具体模型进展，不只是行业观点。其价值在于减少新场景现场采集及微调需求；效果是公司自述，约95%成功率包含后端人员可接管条件，不等于自主完成率或独立测评。200万小时比较是Scaling Law推测，不是旧版已完成训练。采集证据明确发布时间为2026-12-08T05:49:00Z，符合窗口；具体发布日及首次收录时间未知。已供融资、Moz参展及电池产线应用历史均非本次模型事件，旧参展待核不能延续为公司级否决。复用官网杭州经营地证据，不提升为注册地、主要总部或负面预警资格。上游称缺发布时间、历史和地点的待核理由已被本包补足；独立测试缺失限制效果表述，但不阻断归因明确的日报产品线索。",
+        "scope": {
+          "technology_evidence": "千寻智能近期发布并开源Spirit v1.8，创始人称通过数据多样性、本体位置与时间及图像对齐改善真实混杂场景适应，并将场景微调由三四万步降至约5000步，现场数据需求由上百小时降至约10小时。",
+          "value_reason": "披露了模型从预训练数据质量改善到现场适配负担下降的具体机制与应用变化，对判断轮式双臂机器人能否更低成本进入不同客户场景具有独立价值。"
+        },
+        "stage": {
+          "status": "released_company_reported_results",
+          "reason": "正文称模型已近期发布、最新开源；部署效果由创始人陈述，未提供统一任务集或独立测试。规划与动作系统合一仍是未来计划，不能写成已实现。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "accepted_history:27d47fdb536d3894",
+            "accepted_history:ea2a2e654dbd9087",
+            "accepted_history:fd2f8a4be635a6af",
+            "prior_decision:d00e8f09dd9aa8dd",
+            "prior_decision:3f923f9030a26bc8",
+            "history_lookup:be715c4e2a861bc9"
+          ],
+          "accepted_history_comparisons": [
+            {
+              "evidence_id": "accepted_history:27d47fdb536d3894",
+              "comparison": "different_event",
+              "reason": "6月记录为15亿元A+轮融资及Spirit v1.6背景，不是Spirit v1.8发布与场景适配披露。"
+            },
+            {
+              "evidence_id": "accepted_history:ea2a2e654dbd9087",
+              "comparison": "different_event",
+              "reason": "同为6月融资相关报道，累计融资口径与另一记录不完全一致，本次不合并推算，也不将其当作v1.8历史。"
+            },
+            {
+              "evidence_id": "accepted_history:fd2f8a4be635a6af",
+              "comparison": "different_event",
+              "reason": "旧记录证明Moz在宁德时代产线完成柔性线束插接；当前访谈未证明该产线采用v1.8，不能自动拼接为同一项目升级。"
+            }
+          ],
+          "prior_decisions": [
+            {
+              "evidence_id": "prior_decision:d00e8f09dd9aa8dd",
+              "comparison": "different_event",
+              "reason": "旧keep针对Moz电池产线应用及熟练工对标报道，本次为模型版本与数据体系进展，不更改旧应用裁决。"
+            },
+            {
+              "evidence_id": "prior_decision:3f923f9030a26bc8",
+              "comparison": "different_event",
+              "reason": "旧watch因参展报道只给长程任务定位、缺具体能力。旧来源闭包验证无读取错误，并不补出原参展事实；当前访谈另有具体模型、适配过程和部署条件，不能延续旧watch，也不能反向认定旧展会完成了这些演示。"
+            }
+          ],
+          "change_reason": "新增证据支持Spirit v1.8的发布、数据机制及场景适配自述，区别于旧融资、泛称参展和产线案例；保留为另一事件，不以换URL重置旧裁决。当前包亦已提供上游待核所称缺少的新闻时间、历史和经营地证据。",
+          "new_evidence_ids": [
+            "article:2629bed32988ec18",
+            "geo-d442c09d387af7347c80f47e"
+          ]
+        },
+        "evidence_ids": [
+          "article:2629bed32988ec18",
+          "geo-d442c09d387af7347c80f47e",
+          "history_lookup:be715c4e2a861bc9"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "本次访谈足以支持具身模型产品进展，但效果主要为创始人自述，不能凭头部称谓、估值或历史候选中的榜单表述自动建立全国标杆资格；当前保留杭州经营地正面发现属性。",
+          "evidence_ids": [
+            "article:2629bed32988ec18",
+            "geo-d442c09d387af7347c80f47e"
+          ]
+        }
+      }
+    },
+    {
       "company_raw_name": "海康威视",
       "title": "一副眼镜，让视障者“看清”了世界",
       "company": "海康威视",
@@ -504,6 +685,366 @@
           "evidence_ids": [
             "article:21241ef3d6804e6c",
             "accepted_history:0897ca2268b7507b"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "蓝色起源（Blue Origin）",
+      "identity_mentions": [
+        {
+          "name": "Blue Origin",
+          "relation": "same_entity",
+          "evidence": "贝索斯旗下的太空公司蓝色起源（Blue Origin）宣布完成超100亿美元的A轮融资"
+        }
+      ],
+      "title": "刚刚，一家万亿公司诞生",
+      "company": "蓝色起源",
+      "score": 80,
+      "sector": "商业航天",
+      "financing": "A轮融资超过100亿美元，投后估值超过1400亿美元；Coatue与贝索斯共同领投，多家投资机构及亚马逊、英伟达、OpenAI参与；原文称为公司首次外部融资。",
+      "source": "投资界",
+      "location": "美国｜得克萨斯州哈托（拟建项目，非总部或现有经营地）",
+      "article_location": "",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "foreign",
+        "display_location": "美国｜得克萨斯州哈托（拟建项目，非总部或现有经营地）",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-7971bb458295361b0d7aab04"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "蓝色起源",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-7971bb458295361b0d7aab04",
+            "source_url": "https://www.news.cn/world/20250116/f70d4409784344a8833923e62853f6b6/c.html",
+            "checked_at": "2026-10-20T02:32:27.248424+00:00",
+            "subject": "蓝色起源",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "US"
+            }
+          },
+          {
+            "evidence_id": "geo-5110ad42a9cd175873a3ff48",
+            "source_url": "https://mp.weixin.qq.com/s/h3D6qVxXTbJD8eDM04NbPQ",
+            "checked_at": "2026-10-09T22:32:23+00:00",
+            "subject": "蓝色起源",
+            "role": "project",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "US",
+              "province": "Texas",
+              "city": "Hutto"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "foreign",
+          "country": "US",
+          "evidence_ids": [
+            "geo-7971bb458295361b0d7aab04"
+          ]
+        },
+        "presentation": {
+          "label": "美国｜得克萨斯州哈托（拟建项目，非总部或现有经营地）",
+          "detail": "新华社2025-01-16正文称美国蓝色起源公司，支撑普通美国归属；既有公众号原文称将在得克萨斯州哈托建设“星座园”，保留为拟建项目，不改成已运营办公室或主要总部。",
+          "evidence_ids": [
+            "geo-7971bb458295361b0d7aab04",
+            "geo-5110ad42a9cd175873a3ff48"
+          ]
+        }
+      },
+      "company_entity_id": "dr-u-698680196e4e983d3410",
+      "company_canonical_name": "蓝色起源",
+      "identity_status": "unresolved",
+      "event_type": "融资",
+      "link": "https://mp.weixin.qq.com/s/y2ut1pFsOlcfHm52kgrEeg",
+      "article_title": "刚刚，一家万亿公司诞生",
+      "event_desc": "文章称，蓝色起源完成超过100亿美元的A轮融资，投后估值超过1400亿美元，为成立以来首次引入外部投资者。Coatue与贝索斯共同领投，Accel、富达投资、富兰克林邓普顿、高盛资产与财富管理部门、摩根大通战略投资集团、Khosla Ventures等机构，以及亚马逊、英伟达和OpenAI参与。公司表示，资金将主要用于加快新格伦重型运载火箭的高频发射能力，以及推进TeraWave和Project Sunrise两大卫星星座的制造与部署。作为相关技术背景，原文记载新格伦高约98米、直径7米、近地轨道运力约45吨，2025年1月首飞成功入轨，同年11月第二次飞行成功回收一级助推器。",
+      "insight": "此次融资所对应的能力建设，是把新格伦已经展示的入轨和一级回收能力推进到更高频次的发射，并同步建设卫星星座。火箭发射与星座制造部署同时获得资金支持，体现出企业从单项航天装备向运输与在轨系统共同推进的布局。",
+      "event_headline": "蓝色起源宣布完成超100亿美元A轮融资，拟加快火箭发射",
+      "event_signal": "major",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "采集证据确认新闻发布于2026年12月8日；正文称已完成融资，但未给出具体完成日。火箭高频发射及星座制造部署为资金拟支持的后续建设，不作为已完成事实。",
+        "event_date": null,
+        "observed_date": "2026-12-08",
+        "review_required": false
+      },
+      "published_date": "2026-12-08",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "完整正文明确蓝色起源是本轮融资主体，披露超过100亿美元融资、超过1400亿美元投后估值及火箭高频发射和卫星星座制造部署用途，构成独立商业航天资本成长事件。采集证据确认新闻发布于2026年12月8日，符合七日窗口；融资具体完成日未知，不以报道日补写。既有制造园区计划、谷歌发射协议及日出计划申请均非本次融资，不能按同主体去重。既有证据足以支持美国普通归属，哈托只是另一事件的拟建项目地，应从本条展示地点中去除；本次采信不授予杭州资格或领导简报资格。",
+      "event_headline_source": "03f8cce30ff6f40d3444abdc908bd76330a2363816f9b037afa9d5f59a552422",
+      "location_basis": [
+        {
+          "evidence_id": "geo-7971bb458295361b0d7aab04",
+          "source_url": "https://www.news.cn/world/20250116/f70d4409784344a8833923e62853f6b6/c.html",
+          "checked_at": "2026-10-20T02:32:27.248424+00:00",
+          "subject": "蓝色起源",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "US"
+          }
+        },
+        {
+          "evidence_id": "geo-5110ad42a9cd175873a3ff48",
+          "source_url": "https://mp.weixin.qq.com/s/h3D6qVxXTbJD8eDM04NbPQ",
+          "checked_at": "2026-10-09T22:32:23+00:00",
+          "subject": "蓝色起源",
+          "role": "project",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "US",
+            "province": "Texas",
+            "city": "Hutto"
+          }
+        }
+      ],
+      "location_status": "discovery_confirmed",
+      "location_next_action": null,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "已核普通美国归属，本条可作全球产业观察；尚无已审全国标杆资格，不能因融资规模、估值或上游建议标记直接授予该标签。",
+        "evidence_ids": [
+          "article:9c94e98a6946cea0",
+          "geo-7971bb458295361b0d7aab04"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "6da6a65b60f455d6e65c299e51e9f33c7940272b13a11be3143ea486c3d1f013",
+        "input_row_sha256": "962a7b5bf8d3b087e9690df5350c208ff7b29b312ecfaa6e7267807417f2c3d3",
+        "reason": "完整正文明确蓝色起源是本轮融资主体，披露超过100亿美元融资、超过1400亿美元投后估值及火箭高频发射和卫星星座制造部署用途，构成独立商业航天资本成长事件。采集证据确认新闻发布于2026年12月8日，符合七日窗口；融资具体完成日未知，不以报道日补写。既有制造园区计划、谷歌发射协议及日出计划申请均非本次融资，不能按同主体去重。既有证据足以支持美国普通归属，哈托只是另一事件的拟建项目地，应从本条展示地点中去除；本次采信不授予杭州资格或领导简报资格。",
+        "scope": {
+          "technology_evidence": "正文将本轮融资直接关联新格伦重型运载火箭高频发射能力，以及TeraWave和Project Sunrise两大卫星星座制造与部署，并记载既往入轨和一级助推器回收背景。",
+          "value_reason": "融资使企业从既有火箭技术验证向发射频次提升及星座建设推进的资本路径具备具体观察依据。值得比较的是资金支持的运输与在轨系统协同布局，而不是仅关注估值；融资完成不等于高频发射和星座部署已经实现。"
+        },
+        "stage": {
+          "status": "据报道已完成融资，资金用途为后续能力建设",
+          "reason": "正文称宣布完成A轮融资，并引述公司对资金用途的说明；尚未证明相关高频发射能力或星座建设目标已完成，也未附融资公告原文供独立交叉核验。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "accepted_history:58b07d99a09c2f51",
+            "accepted_history:6e260c2bc5fd811d",
+            "accepted_history:1b895514b80bf0ff",
+            "prior_decision:a8468d18c9d896e4",
+            "prior_decision:4556eadb607b3796",
+            "history_lookup:be715c4e2a861bc9"
+          ],
+          "prior_decisions": [
+            {
+              "evidence_id": "prior_decision:a8468d18c9d896e4",
+              "comparison": "different_event",
+              "reason": "旧裁决针对与谷歌签订新格伦发射服务协议，当前针对股权融资；客户服务合同与资本募集是不同事件，不因均涉及新格伦而合并。"
+            },
+            {
+              "evidence_id": "prior_decision:4556eadb607b3796",
+              "comparison": "different_event",
+              "reason": "旧裁决针对日出计划星座监管申请，当前针对公司融资。用途涉及该星座不代表申请获批或部署完成，也不构成旧申请事件的重复报道。"
+            }
+          ],
+          "change_reason": "逐项比较后，制造园区计划、谷歌发射服务协议和星座申请均与本次融资不同；当前新增的是融资规模、投资者及明确资金用途，不改写旧事件阶段。",
+          "new_evidence_ids": [
+            "article:9c94e98a6946cea0"
+          ]
+        },
+        "evidence_ids": [
+          "article:9c94e98a6946cea0",
+          "geo-7971bb458295361b0d7aab04",
+          "geo-5110ad42a9cd175873a3ff48"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "已核普通美国归属，本条可作全球产业观察；尚无已审全国标杆资格，不能因融资规模、估值或上游建议标记直接授予该标签。",
+          "evidence_ids": [
+            "article:9c94e98a6946cea0",
+            "geo-7971bb458295361b0d7aab04"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "梅赛德斯-奔驰",
+      "title": "贾跃亭回应法拉第未来被通知退市；特斯拉上海工厂500万辆整车下线，占世界市场二分之一丨汽车交通日报",
+      "company": "梅赛德斯-奔驰",
+      "score": 80,
+      "sector": "智能汽车与辅助驾驶",
+      "financing": "",
+      "source": "创业邦",
+      "location": "DE / Stuttgart",
+      "article_location": "",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "foreign",
+        "display_location": "DE / Stuttgart",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-5967273e51ee3fa0ad2ca5e3"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "梅赛德斯-奔驰",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-5967273e51ee3fa0ad2ca5e3",
+            "source_url": "https://www.news.cn/world/20241125/2115f8a5c5414ec88ae53d9b5ca2507f/c.html",
+            "checked_at": "2026-10-20T02:21:22.858590+00:00",
+            "subject": "梅赛德斯-奔驰",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "DE",
+              "city": "Stuttgart"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "foreign",
+          "country": "DE",
+          "city": "Stuttgart",
+          "evidence_ids": [
+            "geo-5967273e51ee3fa0ad2ca5e3"
+          ]
+        }
+      },
+      "company_entity_id": "dr-u-ffabd18a0e4a49b71d3e",
+      "company_canonical_name": "梅赛德斯-奔驰",
+      "identity_status": "unresolved",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/31I_RAgeJ4Tz6Z5g5bOgFA",
+      "article_title": "贾跃亭回应法拉第未来被通知退市；特斯拉上海工厂500万辆整车下线，占世界市场二分之一丨汽车交通日报",
+      "event_desc": "12月7日，梅赛德斯-奔驰宣布正式发布MB.OS 2.0.0，率先面向纯电GLC和纯电CLA开启OTA推送。此次更新覆盖辅助驾驶与智能座舱，包含世界模型上车；据报道，梅赛德斯-奔驰成为Momenta合作伙伴中首个量产交付“车位到车位”辅助驾驶功能的豪华品牌。",
+      "insight": "此次变化是“车位到车位”辅助驾驶进入具体量产车型的软件推送，而非停留在功能预告。它显示辅助驾驶正在向覆盖出发停车与到达停车的连续使用流程延伸，但报道尚未展开功能适用条件及世界模型承担的具体任务。",
+      "event_headline": "梅赛德斯-奔驰向两款纯电车型推送车位到车位辅助驾驶",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "recent_event",
+        "description": "事件日期在最近7个自然日内: 2026-12-07",
+        "event_date": "2026-12-07",
+        "observed_date": "2026-12-07",
+        "review_required": true
+      },
+      "published_date": "2026-12-07",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已阅读本候选URL所供完整正文。第2条明确奔驰为MB.OS 2.0.0发布及OTA推送主体，纯电GLC、纯电CLA为首批推送车型，报道车位到车位辅助驾驶进入量产交付，构成具体产品部署信息。新闻2026-12-07T11:11:00Z发布，符合七日窗口；正文12月7日的宣布可结合新闻年份记录。历史英伟达合作、长轴E级AI座舱上市及Meta眼镜整合均不是此次版本推送。名录法人身份未归档不影响已明确的品牌级产品归属；不推定具体生产销售法人。复用德国斯图加特经营归属，不扩大为严格注册或总部认定。Momenta仅按原文保留合作伙伴关系，不由此认定其独立交付全部更新，也不另增候选。",
+      "event_headline_source": "4e29885900836d6405a3fb2c7a40d937285a23d248478566b6e94ba3a1451eb9",
+      "location_status": "discovery_confirmed",
+      "location_basis": [
+        {
+          "evidence_id": "geo-5967273e51ee3fa0ad2ca5e3",
+          "source_url": "https://www.news.cn/world/20241125/2115f8a5c5414ec88ae53d9b5ca2507f/c.html",
+          "checked_at": "2026-10-20T02:21:22.858590+00:00",
+          "subject": "梅赛德斯-奔驰",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "DE",
+            "city": "Stuttgart"
+          }
+        }
+      ],
+      "location_next_action": null,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "具体OTA与功能交付足以支持事件保留，但合作伙伴范围内首个豪华品牌的报道表述不足以独立建立全国标杆资格。",
+        "evidence_ids": [
+          "article:5fb7acac304cfbab"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "ea1a85b4443846da08d7bc2943e9e67108d648c4739608e8c9667c7caca5fcce",
+        "input_row_sha256": "26fc55fed827fe9fc8a292a777f0ea85e887cd6ab67092e89e23fb23e43e3d95",
+        "reason": "已阅读本候选URL所供完整正文。第2条明确奔驰为MB.OS 2.0.0发布及OTA推送主体，纯电GLC、纯电CLA为首批推送车型，报道车位到车位辅助驾驶进入量产交付，构成具体产品部署信息。新闻2026-12-07T11:11:00Z发布，符合七日窗口；正文12月7日的宣布可结合新闻年份记录。历史英伟达合作、长轴E级AI座舱上市及Meta眼镜整合均不是此次版本推送。名录法人身份未归档不影响已明确的品牌级产品归属；不推定具体生产销售法人。复用德国斯图加特经营归属，不扩大为严格注册或总部认定。Momenta仅按原文保留合作伙伴关系，不由此认定其独立交付全部更新，也不另增候选。",
+        "scope": {
+          "technology_evidence": "MB.OS 2.0.0已率先向纯电GLC和纯电CLA开启OTA，更新涉及辅助驾驶与座舱，正文称世界模型上车及车位到车位辅助驾驶量产交付。",
+          "value_reason": "从一般驾驶系统合作推进到明确版本、具体车型和实际软件推送，提供辅助驾驶功能产品化的独立观察节点；世界模型任务、适用区域及驾驶责任边界未展开，不推导无人驾驶能力。"
+        },
+        "stage": {
+          "status": "released_and_initial_ota_rollout",
+          "reason": "正文称12月7日正式发布并已率先开启OTA，支持首批推送及报道所称量产交付，不等于所有车型、用户或市场全面可用；首个豪华品牌为报道表述，非本轮独立排名核验。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "accepted_history:8746edd8e6bc3f21",
+            "accepted_history:c04e19aa6b745460",
+            "accepted_history:127d9e961fbfdf2a",
+            "prior_decision:31b6d7a23fc5b0ea",
+            "prior_decision:68facfa8ec62eaea",
+            "prior_decision:d3c8565d9461d133",
+            "history_lookup:be715c4e2a861bc9"
+          ],
+          "prior_decisions": [
+            {
+              "evidence_id": "prior_decision:31b6d7a23fc5b0ea",
+              "comparison": "different_event",
+              "reason": "Meta AI眼镜合作涉及跨终端音频整合，非本次辅助驾驶版本及车型推送。"
+            },
+            {
+              "evidence_id": "prior_decision:68facfa8ec62eaea",
+              "comparison": "different_event",
+              "reason": "英伟达合作为驾驶系统及数字化生产合作安排，未覆盖MB.OS 2.0.0本次推送。"
+            },
+            {
+              "evidence_id": "prior_decision:d3c8565d9461d133",
+              "comparison": "different_event",
+              "reason": "长轴E级上市及豆包座舱、声纹识别涉及不同车型与功能。"
+            }
+          ],
+          "change_reason": "所供三项已收录及对应裁决均为其他合作或产品事件，未见MB.OS 2.0.0向两款纯电车型推送车位到车位辅助驾驶的同事件记录；仅在所供历史范围内判断为新事件，不宣称全网首次。",
+          "new_evidence_ids": [
+            "article:5fb7acac304cfbab"
+          ]
+        },
+        "evidence_ids": [
+          "article:5fb7acac304cfbab",
+          "geo-5967273e51ee3fa0ad2ca5e3",
+          "accepted_history:8746edd8e6bc3f21",
+          "accepted_history:c04e19aa6b745460",
+          "accepted_history:127d9e961fbfdf2a"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "具体OTA与功能交付足以支持事件保留，但合作伙伴范围内首个豪华品牌的报道表述不足以独立建立全国标杆资格。",
+          "evidence_ids": [
+            "article:5fb7acac304cfbab"
           ]
         }
       }
@@ -1065,15 +1606,15 @@
       }
     },
     {
-      "company_raw_name": "纤纳光电",
-      "title": "余杭造太阳能电池，冲上太空！",
-      "company": "纤纳光电",
-      "score": 60,
-      "sector": "钙钛矿光伏／商业航天空间能源",
+      "company_raw_name": "上汽大众",
+      "title": "多家车企回应智驾收费；原特斯拉高管孔艳双加入小米后职位确定丨汽车交通日报",
+      "company": "上汽大众",
+      "score": 70,
+      "sector": "智能汽车与自动驾驶",
       "financing": "",
-      "source": "余杭发布",
+      "source": "创业邦",
       "location": "地点待核",
-      "article_location": "杭州市余杭区（原文明示为余杭企业，未细分注册地或总部地）",
+      "article_location": "",
       "geography": {
         "geography_status": "unknown",
         "classification": "unknown",
@@ -1083,7 +1624,7 @@
         "subject_evidence_ids": [],
         "needs_review": true,
         "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
-        "subject": "纤纳光电",
+        "subject": "上汽大众",
         "subject_locality": {
           "status": "unknown",
           "classification": "unknown",
@@ -1092,102 +1633,95 @@
         },
         "basis": []
       },
-      "company_entity_id": "dr-u-b76dae1471e4a63e35d8",
-      "company_canonical_name": "纤纳光电",
+      "company_entity_id": "dr-u-d94fa300d4effa6b1aaf",
+      "company_canonical_name": "上汽大众",
       "identity_status": "unresolved",
-      "event_type": "技术突破",
-      "link": "https://mp.weixin.qq.com/s/jE4sp3jMzsPei7Ldo_4NSg",
-      "article_title": "余杭造太阳能电池，冲上太空！",
-      "event_desc": "2026年12月2日19时56分，纤纳光电研制的“羿”系列太空光伏产品搭载迪迩六号卫星成功入轨，开始供电性能测试。本次搭载8片8cm×8cm太阳电池，涵盖钙钛矿单结、钙钛矿单结透光、钙钛矿/晶硅叠层三种类型；其中6片接入供电性能监测装置，记录工作电参数，另2片通过定时图像采集观察空间环境中的外观变化。监测设备通过卫星通信系统向地面传回遥测及电池实测数据，后续计划调整卫星姿态，比较不同光照角度下的响应。相较2020年首次搭载主要观察样品能否经受发射和空间环境，本次将电池、监测与通信链路共同送入轨道，开展全系统级发电和供电实证。公司CEO表示，目前可见的基础数据符合预期；从本次验证到真正装星使用，至少还需三五年，并需逐批验证封装适应性、长期稳定性和在轨衰减规律。",
-      "insight": "纤纳光电的空间光伏验证从样品耐受观察推进到电池、监测与通信链路协同运行，开始获得真实轨道环境下的供电数据，为评估其作为低轨卫星能源方案的可用性提供依据。低成本路线能否形成产品价值，关键在于后续长期运行中封装、稳定性和衰减表现，而非本次入轨本身。",
-      "event_headline": "纤纳光电太空光伏产品入轨，启动全系统供电测试",
-      "event_signal": "material",
+      "event_type": "资质获批",
+      "link": "https://mp.weixin.qq.com/s/urmJAlH37wmqVKUpvskaQA",
+      "article_title": "多家车企回应智驾收费；原特斯拉高管孔艳双加入小米后职位确定丨汽车交通日报",
+      "event_desc": "上汽大众通过L3级自动驾驶技术方案专家评审，获批公共道路测试牌照。奥迪E7X成为奥迪品牌首款L3级路测车型，将搭载Momenta R7世界模型。",
+      "insight": "路测牌照使上汽大众的L3方案取得进入公共道路测试的资格，可在真实交通环境中检验系统表现。奥迪E7X是承载该方案的车型，报道同时给出了拟采用的模型技术。",
+      "event_headline": "上汽大众获批L3公共道路测试牌照，路测车型为奥迪E7X",
+      "event_signal": "major",
       "is_national_star": false,
       "event_time_evidence": {
-        "status": "recent_event",
-        "description": "事件日期在最近7个自然日内: 2026-12-02",
-        "event_date": "2026-12-02",
-        "observed_date": "2026-12-06",
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-08",
+        "event_date": null,
+        "observed_date": "2026-12-08",
         "review_required": true
       },
-      "published_date": "2026-12-06",
+      "published_date": "2026-12-08",
       "publication_basis": "采集源保留的发布时间",
       "selection_recommendation": "keep",
-      "selection_reason": "已读所供完整正文。余杭发布明确纤纳光电是产品研制方及余杭企业，披露其“羿”系列太阳电池于2026年12月2日搭载迪迩六号卫星入轨，并开始全系统供电性能测试。新闻发布于2026年12月6日，符合最近7天窗口。相较已收录的2020年搭载及泛称继续发电验证，本次新增明确任务、三类电池配置和在轨监测链路，足以独立保留。价值在于进入真实轨道供电验证，不是已经证明长期可靠或实现商业装星；成本优势仍属受访者判断。原文支持余杭正面发现归属，但不补认注册地、总部或杭州负面预警资格。",
-      "event_headline_source": "5e504ffaeafefcda7c6a0784974a722801b970ee224deae0c81406446622a579",
+      "selection_reason": "已读所供创业邦完整正文，来源为https://mp.weixin.qq.com/s/urmJAlH37wmqVKUpvskaQA。第5条明确上汽大众通过L3技术方案专家评审并获公共道路测试牌照，奥迪E7X为路测车型，Momenta为拟搭载模型的提供方，角色不能混同。获牌是技术方案进入公共道路验证的具体监管节点，足以作为正面日报线索，但不是商业运营许可、量产交付或性能验收。采集证据所载发布时间为2026-12-08T10:08:00Z，符合最近7天窗口；实际获牌日及首次收录时间未知。所供检索未返回同主体同事件历史。保留现有稳定身份，未知城市不阻断正面采信，也不赋予杭州属地或领导简报资格。本条与Momenta候选共享同一事件身份，不重复计算获牌成果。",
+      "event_headline_source": "76d3cb85a6d1ea41ebb4ed2c7074ae46ddaddf4810634f468ad6c2b71e8f3371",
       "location_status": "unknown",
       "location_basis": [],
       "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
-      "location_candidates": [
-        {
-          "value": "杭州市余杭区（原文明示为余杭企业，未细分注册地或总部地）",
-          "status": "article_candidate_only",
-          "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
-        }
-      ],
       "benchmark_review": {
         "status": "not_qualified",
         "eligible": false,
-        "reason": "正文足以证明空间光伏系统验证进展，但未建立企业全国行业地位或具有代表性的领先表现；文中全省首个相关系统在轨测试不足以单独授予全国标杆资格。",
+        "reason": "本次证据证明L3路测许可节点，尚未提供足以独立建立全国标杆资格的行业地位、技术领先性或规模应用依据。",
         "evidence_ids": [
-          "article:5921d5467e6e3d40"
+          "article:49d92d33a13bf40a"
         ]
       },
       "quality_review": {
         "schema_version": "dragon-overnight-review.v2",
         "decision": "keep",
         "reviewer": "quality_inspector Agent",
-        "candidate_id": "d014d9ce6dc6f2b6385ecd20c8d275acc151694c2418592536f8fcd9974dd5e3",
-        "input_row_sha256": "fc1ef105ca7487af69af8e04fedc4958e0094f544cc39616a5def2fc53b1bbdd",
-        "reason": "已读所供完整正文。余杭发布明确纤纳光电是产品研制方及余杭企业，披露其“羿”系列太阳电池于2026年12月2日搭载迪迩六号卫星入轨，并开始全系统供电性能测试。新闻发布于2026年12月6日，符合最近7天窗口。相较已收录的2020年搭载及泛称继续发电验证，本次新增明确任务、三类电池配置和在轨监测链路，足以独立保留。价值在于进入真实轨道供电验证，不是已经证明长期可靠或实现商业装星；成本优势仍属受访者判断。原文支持余杭正面发现归属，但不补认注册地、总部或杭州负面预警资格。",
+        "candidate_id": "b15b6d92342b8397d659d4ec46c68a04dfc7178126b473aed1b03f20de064cf8",
+        "input_row_sha256": "6e6a503d3b15bcf772754dd42f1e691e806f059a3bfe59cb92d298520d08adb7",
+        "reason": "已读所供创业邦完整正文，来源为https://mp.weixin.qq.com/s/urmJAlH37wmqVKUpvskaQA。第5条明确上汽大众通过L3技术方案专家评审并获公共道路测试牌照，奥迪E7X为路测车型，Momenta为拟搭载模型的提供方，角色不能混同。获牌是技术方案进入公共道路验证的具体监管节点，足以作为正面日报线索，但不是商业运营许可、量产交付或性能验收。采集证据所载发布时间为2026-12-08T10:08:00Z，符合最近7天窗口；实际获牌日及首次收录时间未知。所供检索未返回同主体同事件历史。保留现有稳定身份，未知城市不阻断正面采信，也不赋予杭州属地或领导简报资格。本条与Momenta候选共享同一事件身份，不重复计算获牌成果。",
         "scope": {
-          "technology_evidence": "8片太阳电池涵盖钙钛矿单结、透光单结和钙钛矿/晶硅叠层；6片接入供电性能监测，2片进行外观图像观察，电池、监测与通信链路共同开展在轨实证。",
-          "value_reason": "从样品空间环境耐受观察推进到系统级发电和供电数据获取，为判断低轨空间能源产品的适用性提供新的验证环节；长期封装可靠性及衰减尚未解决，不能写成成熟替代方案。"
+          "technology_evidence": "上汽大众通过L3级自动驾驶技术方案专家评审，获批公共道路测试牌照，奥迪E7X成为奥迪品牌首款L3级路测车型。",
+          "value_reason": "提供了具体整车技术方案获准开展公共道路测试的节点，可观察L3方案从技术评审进入道路验证的路径，而非一般车型营销或企业背景。"
         },
         "stage": {
-          "status": "已入轨并启动全系统供电试验",
-          "reason": "正文明确2026年12月2日成功入轨、开始供电性能测试，基础数据符合预期；公司称真正装星使用至少还需三五年，尚非商业交付。"
+          "status": "road_test_permit_granted",
+          "reason": "原文明确评审通过和牌照获批；模型搭载使用将来时，未证明已完成搭载、实际道路测试或商业化运营。"
         },
         "history": {
-          "result": "new_progress",
+          "result": "new_event",
           "evidence_ids": [
-            "accepted_history:fa8e7d66c8471649",
-            "prior_decision:84d8400f041e6868",
-            "history_lookup:9ff7700ab9f13a04"
+            "history_lookup:be715c4e2a861bc9"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:84d8400f041e6868",
-              "comparison": "new_progress",
-              "reason": "旧keep针对2026年11月23日报道的2020年组件上星及继续开展验证，未披露本次卫星、日期或系统配置。当前正文明确新的搭载任务及系统级测试，旧报道并不能替代这些新增事实；不据此推断与其他企业合作任务的身份关系。"
-            }
-          ],
-          "change_reason": "延续旧正面判断而非推翻旧裁决。新增2026年12月2日迪迩六号任务、8片三类太阳电池及供电监测通信链路，构成同一技术路线的实质进展，不是换来源重复收录。",
+          "prior_decisions": [],
+          "change_reason": "所供上汽大众历史检索未返回已收录或旧裁决，按本次可见历史作为新事件保留，不宣称全项目首次发现。",
           "new_evidence_ids": [
-            "article:5921d5467e6e3d40"
+            "article:49d92d33a13bf40a"
           ]
         },
         "evidence_ids": [
-          "article:5921d5467e6e3d40"
+          "article:49d92d33a13bf40a",
+          "history_lookup:be715c4e2a861bc9"
         ],
         "benchmark_review": {
           "status": "not_qualified",
           "eligible": false,
-          "reason": "正文足以证明空间光伏系统验证进展，但未建立企业全国行业地位或具有代表性的领先表现；文中全省首个相关系统在轨测试不足以单独授予全国标杆资格。",
+          "reason": "本次证据证明L3路测许可节点，尚未提供足以独立建立全国标杆资格的行业地位、技术领先性或规模应用依据。",
           "evidence_ids": [
-            "article:5921d5467e6e3d40"
+            "article:49d92d33a13bf40a"
           ]
         }
       }
     },
     {
       "company_raw_name": "蔚来",
-      "title": "英伟达芯片，被弃用！",
+      "identity_mentions": [
+        {
+          "name": "神玑",
+          "relation": "product",
+          "evidence": "蔚来 CEO 李斌 12 月初在三季度财报电话会上说，神玑芯片已取得美国商务部的商品分类裁定（CCATS），可以正常投产。"
+        }
+      ],
+      "title": "芯片管制收紧， 汽车智驾可能成为第一批受害者",
       "company": "蔚来",
-      "score": 60,
-      "sector": "智能汽车／车载AI芯片",
+      "score": 70,
+      "sector": "智能汽车与车载计算芯片",
       "financing": "",
-      "source": "半导体行业观察",
+      "source": "晚点 LatePost",
       "location": "上海市 / 嘉定区",
       "article_location": "",
       "geography": {
@@ -1239,27 +1773,26 @@
       "company_entity_id": "dr-u-759845673e2a08509a69",
       "company_canonical_name": "蔚来",
       "identity_status": "unresolved",
-      "event_type": "其他",
-      "link": "https://mp.weixin.qq.com/s/G5AlfwUm2qKIjcmq8s4WLg",
-      "article_title": "英伟达芯片，被弃用！",
-      "event_desc": "2026年5月，蔚来联合创始人、总裁秦力洪在乐道L80上市发布会期间透露，采用5nm工艺的神玑NX9031芯片已累计装车超过25万片，内存带宽达到546GB/s。正文同时称，神玑NX9031、蔚来世界模型及整车全域操作系统SkyOS·天枢正向乐道品牌下沉，以跨品牌共享核心技术平台扩大应用规模。",
-      "insight": "蔚来的变化不只在于单颗芯片参数，而在于芯片、模型和整车操作系统共同向另一品牌部署。跨品牌复用扩大了同一技术平台的应用范围，但25万片是芯片装车数量，不能据此换算车辆数量。",
-      "event_headline": "蔚来披露神玑芯片累计装车超25万片",
-      "event_signal": "material",
+      "event_type": "资质获批",
+      "link": "https://mp.weixin.qq.com/s/i9-V0wrEAxgcpVyayGKDuQ",
+      "article_title": "芯片管制收紧， 汽车智驾可能成为第一批受害者",
+      "event_desc": "蔚来CEO李斌在12月初的三季度财报电话会上表示，神玑芯片已取得美国商务部的商品分类裁定（CCATS），可以正常投产。原文同时称，蔚来量产的自研智驾芯片采用5纳米工艺。",
+      "insight": "取得商品分类裁定，为蔚来神玑芯片正常投产提供了明确的监管依据。原文指出既有批文针对具体型号，因此这一节点改善的是已获裁定产品的生产确定性，不能直接延伸到下一代芯片。",
+      "event_headline": "蔚来称神玑芯片已获美国商品分类裁定，可正常投产",
+      "event_signal": "major",
       "is_national_star": false,
       "event_time_evidence": {
-        "status": "historical",
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-08",
         "event_date": null,
-        "event_period": "2026-05",
-        "observed_date": "2026-12-07",
-        "description": "正文明确累计装车超过25万片为2026年5月管理层披露，具体日未知；该数值不是12月最新规模。芯片、世界模型及SkyOS向乐道下沉的精确实施日期未提供。新闻发布时间为2026年12月7日，首次收录时间未知。",
-        "review_required": false
+        "observed_date": "2026-12-08",
+        "review_required": true
       },
-      "published_date": "2026-12-07",
+      "published_date": "2026-12-08",
       "publication_basis": "采集源保留的发布时间",
       "selection_recommendation": "keep",
-      "selection_reason": "已读本候选对应完整正文。报道将2026年5月披露的神玑NX9031累计装车超过25万片、5nm工艺及546GB/s内存带宽归于蔚来管理层，并明确芯片、世界模型和SkyOS向乐道品牌下沉。蔚来是技术平台及部署主体，神玑NX9031是芯片，乐道是文中承接技术的品牌，不把芯片产品与安徽神玑法人或集团自动合并。累计装车及跨品牌平台部署构成具体技术应用事实，可独立观察自研计算平台的复用路径；25万片不能换算成25万辆，也不能据此认定全系弃用英伟达。新闻发布于2026年12月7日，符合七日窗口；25万片为2026年5月披露的历史累计值，不是12月最新装车规模，跨品牌下沉的精确实施日期未知。可见历史中的销量、谍照、租卡、NOMI、ES8交付及NWM3.0均非本次芯片部署事项，旧排除不延伸适用。上海嘉定仅复用为品牌经营归属，不升级为集团注册地、主要总部或杭州预警资格。",
-      "event_headline_source": "de9088d52da0041303b0882d4e7589b814b01c90be8873577212d7df955791f9",
+      "selection_reason": "已读本候选对应完整正文。报道明确援引蔚来CEO李斌12月初财报电话会发言，称神玑芯片已取得美国商务部商品分类裁定，可以正常投产；蔚来是披露及产品应用主体，神玑是芯片产品，不自动并入其他神玑法人。该节点具体连接自研智驾芯片与生产合规确定性，具备独立产业价值，不只是企业经营表态。新闻于2026-12-08T03:18:00Z发布，符合七日窗口；电话会为12月初，裁定取得的具体日期及首次收录时点未知。既有神玑装车历史未记载本次CCATS裁定，其他车型、租卡及软件事件均不同，保留新增监管节点。仅按媒体转述的公司自述采信，不将CCATS泛化为出口许可证、所有型号全面获批或下一代芯片获准，也不把“可正常投产”改写成新一轮量产交付已经完成。上海嘉定仅复用为已审经营归属。",
+      "event_headline_source": "27cc40403d8688d1473e89af38e77d1bf665a244270e845117351524bca07734",
       "location_status": "discovery_confirmed",
       "location_basis": [
         {
@@ -1281,25 +1814,26 @@
       "benchmark_review": {
         "status": "not_qualified",
         "eligible": false,
-        "reason": "当前材料支持神玑芯片装车及平台复用的研究案例，但累计片数、工艺和带宽未附行业可比评价，尚不足以独立建立全国标杆资格；事件本身仍有日报价值。",
+        "reason": "本次裁定支持具体产品的生产合规进展；所供装车及平台复用历史也未建立独立行业领先地位或经过审阅的全国标杆资格，不能因自研芯片或上游建议自动授予。",
         "evidence_ids": [
-          "article:1103d258ca9c4595"
+          "article:83a0f7ca17562599",
+          "accepted_history:441c82daf62d9383"
         ]
       },
       "quality_review": {
         "schema_version": "dragon-overnight-review.v2",
         "decision": "keep",
         "reviewer": "quality_inspector Agent",
-        "candidate_id": "16d2b93028071a5c6e85f494b6bc90478eff450f354e395f5a70b3e2d652707d",
-        "input_row_sha256": "6a7c085aa3683c60f019cd86628148db5b2f0ba2cfff5f3165de57ae0d9a0e94",
-        "reason": "已读本候选对应完整正文。报道将2026年5月披露的神玑NX9031累计装车超过25万片、5nm工艺及546GB/s内存带宽归于蔚来管理层，并明确芯片、世界模型和SkyOS向乐道品牌下沉。蔚来是技术平台及部署主体，神玑NX9031是芯片，乐道是文中承接技术的品牌，不把芯片产品与安徽神玑法人或集团自动合并。累计装车及跨品牌平台部署构成具体技术应用事实，可独立观察自研计算平台的复用路径；25万片不能换算成25万辆，也不能据此认定全系弃用英伟达。新闻发布于2026年12月7日，符合七日窗口；25万片为2026年5月披露的历史累计值，不是12月最新装车规模，跨品牌下沉的精确实施日期未知。可见历史中的销量、谍照、租卡、NOMI、ES8交付及NWM3.0均非本次芯片部署事项，旧排除不延伸适用。上海嘉定仅复用为品牌经营归属，不升级为集团注册地、主要总部或杭州预警资格。",
+        "candidate_id": "e5075e507512dcd23dbfd6f32717981feb94af3490f00c54e5ebc136501592ae",
+        "input_row_sha256": "918c285cff8c96cf468467570d2f1445d4a98a8bd48961a5a661d0cfa1735d9d",
+        "reason": "已读本候选对应完整正文。报道明确援引蔚来CEO李斌12月初财报电话会发言，称神玑芯片已取得美国商务部商品分类裁定，可以正常投产；蔚来是披露及产品应用主体，神玑是芯片产品，不自动并入其他神玑法人。该节点具体连接自研智驾芯片与生产合规确定性，具备独立产业价值，不只是企业经营表态。新闻于2026-12-08T03:18:00Z发布，符合七日窗口；电话会为12月初，裁定取得的具体日期及首次收录时点未知。既有神玑装车历史未记载本次CCATS裁定，其他车型、租卡及软件事件均不同，保留新增监管节点。仅按媒体转述的公司自述采信，不将CCATS泛化为出口许可证、所有型号全面获批或下一代芯片获准，也不把“可正常投产”改写成新一轮量产交付已经完成。上海嘉定仅复用为已审经营归属。",
         "scope": {
-          "technology_evidence": "正文披露5nm神玑NX9031累计装车超过25万片、内存带宽546GB/s，并说明神玑芯片、蔚来世界模型和SkyOS向乐道品牌下沉。",
-          "value_reason": "该事实把自研芯片的实际装车应用与芯片、模型、操作系统的跨品牌复用联系起来，提供整车计算平台扩大应用范围的具体案例，不是只有产品名称或技术赛道背景。"
+          "technology_evidence": "正文将蔚来自研量产智驾芯片的5纳米工艺与神玑取得CCATS、可正常投产的管理层披露明确关联。",
+          "value_reason": "在先进制程车规芯片审批收紧背景下，具体产品取得商品分类裁定是区别于既有装车规模的新增供给合规节点，可用于观察自研车载计算平台的生产连续性；不能外推为所有型号或未来产品的保障。"
         },
         "stage": {
-          "status": "reported_deployment",
-          "reason": "累计装车规模属于报道转述的2026年5月管理层披露；跨品牌技术下沉为正文描述的部署进展，不代表所有乐道车型均完成搭载，也不代表对外售芯已经实现。"
+          "status": "媒体转述公司负责人披露的已取得商品分类裁定、可正常投产",
+          "reason": "李斌披露裁定已经取得，而非申请中；报道未提供裁定原件、编号、具体型号清单或新的生产交付量。"
         },
         "history": {
           "result": "new_event",
@@ -1307,6 +1841,7 @@
             "accepted_history:7e316645da92c706",
             "accepted_history:c4fc931326d9cb66",
             "accepted_history:e4e0e2e84ed4981b",
+            "accepted_history:441c82daf62d9383",
             "prior_decision:8e0cb7ae869ee21c",
             "prior_decision:c2e8f737aca4cb9e",
             "prior_decision:8233c6ae6b9bcd53",
@@ -1316,412 +1851,101 @@
             "prior_decision:b5898897b9d2d814",
             "prior_decision:2d5adee01a3cc7ec",
             "prior_decision:51497bb1f2c00ec7",
-            "history_lookup:2c6385f221e09c8b"
+            "prior_decision:d24af6d2017a0f70",
+            "history_lookup:be715c4e2a861bc9"
           ],
-          "accepted_history": [
+          "accepted_history_comparisons": [
             {
               "evidence_id": "accepted_history:7e316645da92c706",
               "comparison": "different_event",
-              "reason": "旧事件为ES9在6至8月的销量及集团经营背景，不是神玑芯片累计装车与跨品牌部署。"
+              "reason": "ES9历史销量，不是芯片商品分类裁定。"
             },
             {
               "evidence_id": "accepted_history:c4fc931326d9cb66",
               "comparison": "different_event",
-              "reason": "旧事件为算力主要通过租卡获取，不能与车载芯片装车事实合并，也不能据此推断同一计算任务。"
+              "reason": "算力租卡获取模式，不是神玑生产合规节点。"
             },
             {
               "evidence_id": "accepted_history:e4e0e2e84ed4981b",
               "comparison": "different_event",
-              "reason": "旧事件为全新ES8第17万台交付，与本次芯片累计装车的产品、单位和统计事项均不同。"
+              "reason": "ES8累计交付，与芯片裁定不同。"
+            },
+            {
+              "evidence_id": "accepted_history:441c82daf62d9383",
+              "comparison": "different_event",
+              "reason": "同一神玑产品线的既往装车及跨品牌部署背景，未记载CCATS裁定；不能重复刊发25万片，也不能据此认定当前裁定已收录。"
             }
           ],
           "prior_decisions": [
             {
               "evidence_id": "prior_decision:8e0cb7ae869ee21c",
               "comparison": "different_event",
-              "reason": "旧watch针对ES9销量口径及当时地点缺口；当前已有品牌上海经营归属证据，不机械延续地点待核。销量口径问题仍属于旧事件，不影响当前以芯片片数保留的事项。"
+              "reason": "ES9销量的旧待核涉及统计和地点，不适用于本次芯片裁定。"
             },
             {
               "evidence_id": "prior_decision:c2e8f737aca4cb9e",
               "comparison": "different_event",
-              "reason": "ES9销量旧keep及其月均口径修正不覆盖神玑芯片部署，不构成重复。"
+              "reason": "ES9产品商业化旧采信，不是同事件。"
             },
             {
               "evidence_id": "prior_decision:8233c6ae6b9bcd53",
               "comparison": "different_event",
-              "reason": "旧排除针对第三代ES6谍照仅有外观观察和预计、缺乏独立产品功能或商业进展。当前有明确芯片装车及跨品牌部署，旧排除理由不适用，不改判旧谍照事件。"
+              "reason": "ES6外观谍照缺乏独立价值的旧排除不适用于有明确监管结果的芯片事实。"
             },
             {
               "evidence_id": "prior_decision:bab94a1345dd4072",
               "comparison": "different_event",
-              "reason": "另一份ES6谍照排除同样仅针对其证据与价值，不构成蔚来企业黑名单；当前不是谍照事项的补报或新增版本。"
+              "reason": "仍为ES6谍照旧排除，与本条无事件重合。"
             },
             {
               "evidence_id": "prior_decision:cdfb9e7befaf0be4",
               "comparison": "different_event",
-              "reason": "算力租卡旧keep涉及基础设施获取方式，不是车载自研芯片累计装车。"
+              "reason": "算力租卡安排与芯片生产分类裁定不同。"
             },
             {
               "evidence_id": "prior_decision:5d15c6620b9aba48",
               "comparison": "different_event",
-              "reason": "旧排除针对NOMI 4.0仅有版本及分系统适配日程、未说明具体功能变化。当前芯片已有装车规模与跨品牌实施内容，不借NOMI日程补足价值，也不撤销原排除。"
+              "reason": "NOMI版本适配因未说明功能变化被排除；当前具有已取得裁定的具体结果，不沿用旧排除。"
             },
             {
               "evidence_id": "prior_decision:b5898897b9d2d814",
               "comparison": "different_event",
-              "reason": "全新ES8第17万台交付旧keep与神玑25万片装车不是同一累计节点，不能混用车辆与芯片数量。"
+              "reason": "ES8交付节点是另一商业化事件。"
             },
             {
               "evidence_id": "prior_decision:2d5adee01a3cc7ec",
               "comparison": "different_event",
-              "reason": "旧reject针对同一ES8第17万台交付的重复报道；当前芯片事项不重复该交付事件，不能跨事件继承重复结论。"
+              "reason": "旧排除针对重复刊发ES8第17万台交付，不能据此认定芯片裁定重复。"
             },
             {
               "evidence_id": "prior_decision:51497bb1f2c00ec7",
               "comparison": "different_event",
-              "reason": "旧排除针对NWM3.0报道只有版本名和发布月份，缺少功能、任务或部署信息。当前入选依据是神玑芯片实际装车及与模型、操作系统的跨品牌部署，不推定正文泛称的世界模型就是NWM3.0，也不借此改判旧版本发布事项。"
+              "reason": "NWM3.0仅有版本背景的旧排除，与本次具体生产合规结果不同。"
+            },
+            {
+              "evidence_id": "prior_decision:d24af6d2017a0f70",
+              "comparison": "different_event",
+              "reason": "旧文证明神玑既往装车与平台复用，本条新增的是不同性质的CCATS裁定节点，不重发旧规模或擅自补定当前获裁定型号。"
             }
           ],
-          "change_reason": "当前为历史未见匹配的芯片应用事项，不是以新URL重报旧车型销量、交付或模型发布。各旧裁决的实际来源闭包验证未报告读取错误，但该结果不代替逐事件价值判断；本次保留不修改旧排除。",
+          "change_reason": "所供历史未见本次CCATS裁定，按独立监管节点保留，而非改判任何旧排除；上游所称发布时间及历史缺失已由本证据包补齐。不宣称全网首次披露。",
           "new_evidence_ids": [
-            "article:1103d258ca9c4595"
+            "article:83a0f7ca17562599"
           ]
         },
         "evidence_ids": [
-          "article:1103d258ca9c4595",
-          "geo-77792b51d737eb7c6d9893ad"
+          "article:83a0f7ca17562599",
+          "geo-77792b51d737eb7c6d9893ad",
+          "accepted_history:441c82daf62d9383",
+          "prior_decision:d24af6d2017a0f70"
         ],
         "benchmark_review": {
           "status": "not_qualified",
           "eligible": false,
-          "reason": "当前材料支持神玑芯片装车及平台复用的研究案例，但累计片数、工艺和带宽未附行业可比评价，尚不足以独立建立全国标杆资格；事件本身仍有日报价值。",
+          "reason": "本次裁定支持具体产品的生产合规进展；所供装车及平台复用历史也未建立独立行业领先地位或经过审阅的全国标杆资格，不能因自研芯片或上游建议自动授予。",
           "evidence_ids": [
-            "article:1103d258ca9c4595"
-          ]
-        }
-      }
-    },
-    {
-      "company_raw_name": "玄创机器人",
-      "identity_mentions": [
-        {
-          "name": "深圳市玄创机器人有限公司",
-          "relation": "same_entity",
-          "evidence": "原来的深圳市玄创机器人有限公司，正式变更为浙江玄创机器人技术有限公司，注册主体从深圳迁至杭州。"
-        },
-        {
-          "name": "XTRONROBOT",
-          "relation": "same_entity",
-          "evidence": "玄创机器人（XTRONROBOT）成立于2022年"
-        }
-      ],
-      "title": "手握亿元订单的机器人公司，总部刚刚搬到了杭州",
-      "company": "浙江玄创机器人技术有限公司",
-      "score": 60,
-      "sector": "工业特种机器人",
-      "financing": "",
-      "source": "湖畔自留田",
-      "location": "地点待核",
-      "article_location": "浙江省杭州市；总部位于杭州市西湖区",
-      "geography": {
-        "geography_status": "unknown",
-        "classification": "unknown",
-        "display_location": "地点待核",
-        "located_status": "unknown",
-        "display_basis": [],
-        "subject_evidence_ids": [],
-        "needs_review": true,
-        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
-        "subject": "浙江玄创机器人技术有限公司",
-        "subject_locality": {
-          "status": "unknown",
-          "classification": "unknown",
-          "basis_roles": [],
-          "evidence_ids": []
-        },
-        "basis": []
-      },
-      "company_entity_id": "dr-u-4b6c278e0ce4a519c2bb",
-      "company_canonical_name": "浙江玄创机器人技术有限公司",
-      "identity_status": "unresolved",
-      "event_type": "其他",
-      "link": "https://mp.weixin.qq.com/s/P6jz5M2zXo3-0uJiLmz7Ig",
-      "article_title": "手握亿元订单的机器人公司，总部刚刚搬到了杭州",
-      "event_desc": "据正文，12月初，深圳市玄创机器人有限公司正式更名为浙江玄创机器人技术有限公司，注册主体从深圳迁至杭州，总部落地杭州西湖区。公司面向石油、化工等高危工业环境，提供防爆轮式、履带式、挂轨式巡检机器人，用于设备巡查、环境监测和异常识别；另一类巡操一体机器人增加双臂执行机构，可执行拧阀门、按开关等操作。公司自主研发具身智能系统架构，正在推进VLA模型、世界模型等技术在工业场景中的应用。正文回引2026年8月公开报道：公司当时披露在手订单超过1亿元，其中中石油新疆油田体系有125台机器人订单；截至该次报道时已交付25台，并按每月约20台的节奏推进交付。",
-      "insight": "玄创迁杭为杭州机器人产业增加了面向石油化工高危环境的特种机器人企业，其产品路径是从发现异常延伸到双臂操作，针对的是巡检之后仍需人员进入危险区域处理的问题。此前披露的订单与部分交付为其工业应用提供了基础，但不能据此认定双臂巡操产品或正在推进的模型技术已包含在这些交付中。",
-      "event_headline": "玄创机器人完成主体迁杭，总部落地杭州西湖区",
-      "event_signal": "material",
-      "is_national_star": false,
-      "event_time_evidence": {
-        "status": "date_unknown_recent_report",
-        "description": "事件日期未明确；报道日为 2026-12-07",
-        "event_date": null,
-        "observed_date": "2026-12-07",
-        "review_required": true
-      },
-      "published_date": "2026-12-07",
-      "publication_basis": "采集源保留的发布时间",
-      "selection_recommendation": "keep",
-      "selection_reason": "正文明确将深圳市玄创机器人有限公司与更名后的浙江玄创机器人技术有限公司表述为同一主体，并报道其12月初完成注册主体迁杭、总部落地西湖区。其防爆巡检及双臂巡操产品直接对应石油化工危险作业，迁杭具有具体产业培育价值，不是仅凭机器人身份采信。采集发布时间为北京时间2026年12月7日，符合最近7天窗口；上游所称发布时间缺失已不成立。8月订单及交付仅作历史应用背景，不认定为本次新增订单或当前交付进度。地点可按本文报道用于正面发现，但不据此自动完成官方属地归档或赋予杭州负面预警资格。",
-      "event_headline_source": "f577ec5f6f05e8556d5c56546fb28b1e463f521cc1419d3c7e5152953d413b47",
-      "location_status": "unknown",
-      "location_basis": [],
-      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
-      "location_candidates": [
-        {
-          "value": "浙江省杭州市；总部位于杭州市西湖区",
-          "status": "article_candidate_only",
-          "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
-        }
-      ],
-      "benchmark_review": {
-        "status": "not_qualified",
-        "eligible": false,
-        "reason": "产品、订单背景及迁杭事实足以支持日报线索，但未提供全国行业地位、领先性比较或既有已审标杆依据。",
-        "evidence_ids": [
-          "article:033f188b70a9e17f"
-        ]
-      },
-      "quality_review": {
-        "schema_version": "dragon-overnight-review.v2",
-        "decision": "keep",
-        "reviewer": "quality_inspector Agent",
-        "candidate_id": "07852e5da7492e03bc3b3c33735d0f708bdabb2e50d8caae3961bd5a1468cec9",
-        "input_row_sha256": "6ff42e464a21c40a7ef1cccb54cbcfdb2f54388a6333e5e17c124329e4abd9b7",
-        "reason": "正文明确将深圳市玄创机器人有限公司与更名后的浙江玄创机器人技术有限公司表述为同一主体，并报道其12月初完成注册主体迁杭、总部落地西湖区。其防爆巡检及双臂巡操产品直接对应石油化工危险作业，迁杭具有具体产业培育价值，不是仅凭机器人身份采信。采集发布时间为北京时间2026年12月7日，符合最近7天窗口；上游所称发布时间缺失已不成立。8月订单及交付仅作历史应用背景，不认定为本次新增订单或当前交付进度。地点可按本文报道用于正面发现，但不据此自动完成官方属地归档或赋予杭州负面预警资格。",
-        "scope": {
-          "technology_evidence": "公司提供防爆轮式、履带式、挂轨式巡检机器人，承担设备巡查、环境监测和异常识别；双臂巡操一体机器人可执行拧阀门、按开关等操作。VLA模型、世界模型仍在推进工业应用。",
-          "value_reason": "完成迁杭使杭州新增面向石油化工高危环境的机器人企业落地线索；其从巡检延伸到操作的产品路径对应减少人员进入危险区域的具体需求，既有订单与部分交付提供应用背景，但不能证明双臂产品或模型技术已随订单交付。"
-        },
-        "stage": {
-          "status": "据报道已完成更名及迁址",
-          "reason": "正文使用“正式变更”“注册主体从深圳迁至杭州”“新的总部所在地”，事件时间为2026年12月初，具体日期未知；不是迁址意向。订单与25台交付属于正文回引的8月状态。"
-        },
-        "history": {
-          "result": "new_event",
-          "evidence_ids": [
-            "history_lookup:2c6385f221e09c8b"
-          ],
-          "prior_decisions": [],
-          "change_reason": "所供检索记录未返回已收录同事件或旧裁决，按本次未匹配到同事件处理，不宣称全库首次发现。正文中的此前杭州布局、融资和8月订单属于背景，与12月初完成注册主体及总部迁移不是同一进展。",
-          "new_evidence_ids": [
-            "article:033f188b70a9e17f"
-          ]
-        },
-        "evidence_ids": [
-          "article:033f188b70a9e17f"
-        ],
-        "benchmark_review": {
-          "status": "not_qualified",
-          "eligible": false,
-          "reason": "产品、订单背景及迁杭事实足以支持日报线索，但未提供全国行业地位、领先性比较或既有已审标杆依据。",
-          "evidence_ids": [
-            "article:033f188b70a9e17f"
-          ]
-        }
-      }
-    },
-    {
-      "company_raw_name": "江苏集萃介入脑机信息技术有限公司",
-      "title": "全球首条介入式脑机接口产线落地",
-      "company": "江苏集萃介入脑机信息技术有限公司",
-      "score": 60,
-      "sector": "脑机接口／医疗器械",
-      "financing": "",
-      "source": "浙商杂志",
-      "location": "地点待核",
-      "article_location": "",
-      "geography": {
-        "geography_status": "unknown",
-        "classification": "unknown",
-        "display_location": "地点待核",
-        "located_status": "unknown",
-        "display_basis": [],
-        "subject_evidence_ids": [],
-        "needs_review": true,
-        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
-        "subject": "江苏集萃介入脑机信息技术有限公司",
-        "subject_locality": {
-          "status": "unknown",
-          "classification": "unknown",
-          "basis_roles": [],
-          "evidence_ids": []
-        },
-        "basis": []
-      },
-      "company_entity_id": "dr-u-e379de4b091c8b43e73a",
-      "company_canonical_name": "江苏集萃介入脑机信息技术有限公司",
-      "identity_status": "unresolved",
-      "event_type": "工厂落成",
-      "link": "https://mp.weixin.qq.com/s/QsAWlKEyK7eZzFDt8LPB1Q",
-      "article_title": "全球首条介入式脑机接口产线落地",
-      "event_desc": "公司打造的介入式脑机接口智能工厂于12月2日在南通正式落成。报道将其称为全球首个面向介入式脑机接口核心元器件的规范化、智能化、自动化生产基地。据公司相关负责人介绍，产线建成投产后，可实现国产介入式支架电极、脑电信号采集模块、无线通信模块等核心器件的规模化生产与稳定交付。目前，公司已与全国20余家三甲医院推进战略合作，投产后将逐步推进临床应用。",
-      "insight": "这次变化的重点是建设介入式脑机接口的制造能力：将支架电极、信号采集和无线通信等核心器件纳入规范化、自动化生产体系，为从实验室手工定制走向稳定供给提供条件。医院合作为后续临床应用提供了衔接基础，但原文披露的当前节点是工厂落成，规模化交付和临床应用仍属于投产后的推进方向。",
-      "event_headline": "江苏集萃介入脑机建成核心器件智能工厂",
-      "event_signal": "major",
-      "is_national_star": false,
-      "event_time_evidence": {
-        "status": "reported_completion_month_day",
-        "event_date": null,
-        "event_month_day": "12-02",
-        "observed_date": "2026-12-06",
-        "review_required": false,
-        "description": "正文明确工厂落成为12月2日，未单列年份，不补造完整事件日期；本篇新闻原始发布时间为2026年12月6日。规模生产、稳定交付及临床应用不记为已完成。"
-      },
-      "published_date": "2026-12-06",
-      "publication_basis": "采集源保留的发布时间",
-      "selection_recommendation": "keep",
-      "selection_reason": "已读当前URL对应的完整正文，报道明确以江苏集萃介入脑机信息技术有限公司为智能工厂建设主体，并说明支架电极、脑电信号采集模块及无线通信模块等拟生产器件，主体和产业关系并不因名录未登记而不明。工厂落成是已报道的制造建设节点，其独立价值是为介入式脑机接口核心器件从实验室定制转向规范生产建立条件，不仅是赛道背景。规模化生产、稳定交付和临床应用仍是投产后的能力与推进方向，不能写成已实现量产或临床验证。采集证据提供本篇2026年12月6日原始发布时间，满足七日窗口，上游发布时间缺失理由已不成立。正文只写12月2日，不补造完整事件日期。南通是工厂项目地，不能据此确认企业注册地或总部；本正面线索不因此待核，也不取得杭州属地资格。所供历史检索未见同事件记录，但不能宣称首次发现。",
-      "event_headline_source": "02404b30177cf9ee38c736ad60dd8106062e9b0a8c30d336d1828aff902a7154",
-      "location_status": "unknown",
-      "location_basis": [],
-      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
-      "benchmark_review": {
-        "status": "not_qualified",
-        "eligible": false,
-        "reason": "制造建设节点具有观察价值，但“全球首个”仅为当前报道表述，未提供独立比较依据；实际制造和临床成效尚未证明，不自动授予全国标杆资格。",
-        "evidence_ids": [
-          "article:a5c5d51967519a2c"
-        ]
-      },
-      "quality_review": {
-        "schema_version": "dragon-overnight-review.v2",
-        "decision": "keep",
-        "reviewer": "quality_inspector Agent",
-        "candidate_id": "d4322c6297e22b29c260eb1eeda463e29798f7e6f56e34af12bbfcfbc55b7568",
-        "input_row_sha256": "c8245c0e9882c5a1a6d27f646f92c30c761c4418a6f7985f744004e5ba9adf65",
-        "reason": "已读当前URL对应的完整正文，报道明确以江苏集萃介入脑机信息技术有限公司为智能工厂建设主体，并说明支架电极、脑电信号采集模块及无线通信模块等拟生产器件，主体和产业关系并不因名录未登记而不明。工厂落成是已报道的制造建设节点，其独立价值是为介入式脑机接口核心器件从实验室定制转向规范生产建立条件，不仅是赛道背景。规模化生产、稳定交付和临床应用仍是投产后的能力与推进方向，不能写成已实现量产或临床验证。采集证据提供本篇2026年12月6日原始发布时间，满足七日窗口，上游发布时间缺失理由已不成立。正文只写12月2日，不补造完整事件日期。南通是工厂项目地，不能据此确认企业注册地或总部；本正面线索不因此待核，也不取得杭州属地资格。所供历史检索未见同事件记录，但不能宣称首次发现。",
-        "scope": {
-          "technology_evidence": "公司建设的介入式脑机接口智能工厂在南通落成，报道具体列出介入式支架电极、脑电信号采集模块和无线通信模块等核心器件，并介绍规范化、智能化、自动化生产方向。",
-          "value_reason": "脑机接口产业化不仅取决于实验样机，还取决于核心器件能否重复制造和稳定供给。本次工厂落成为研究制造体系建立提供独立节点；尚无实际产量、良率和临床结果，不推断行业量产瓶颈已经破解。"
-        },
-        "stage": {
-          "status": "factory_completed_production_and_clinical_application_prospective",
-          "reason": "正文明确工厂“12月2日在南通正式落成”，但将规模生产与稳定交付表述为“建成投产后，可实现”，临床应用为“投产后将逐步推进”。20余家三甲医院合作处于推进战略合作状态，不等同已开展临床试验或形成采购。"
-        },
-        "history": {
-          "result": "new_event",
-          "evidence_ids": [
-            "history_lookup:2c6385f221e09c8b"
-          ],
-          "prior_decisions": [],
-          "change_reason": "本候选所供accepted_history和prior_decisions均为空，检索记录未提供同事件匹配，按现有检索范围作为独立工厂落成事件。没有旧排除可改判，也没有实际首次收录时间，不能据空历史宣称全库首次发现。",
-          "new_evidence_ids": [
-            "article:a5c5d51967519a2c"
-          ]
-        },
-        "evidence_ids": [
-          "article:a5c5d51967519a2c",
-          "history_lookup:2c6385f221e09c8b"
-        ],
-        "benchmark_review": {
-          "status": "not_qualified",
-          "eligible": false,
-          "reason": "制造建设节点具有观察价值，但“全球首个”仅为当前报道表述，未提供独立比较依据；实际制造和临床成效尚未证明，不自动授予全国标杆资格。",
-          "evidence_ids": [
-            "article:a5c5d51967519a2c"
-          ]
-        }
-      }
-    },
-    {
-      "company_raw_name": "耀速科技",
-      "title": "好多人啊.jpg丨最会造芯片、造机器人、造新药的人都来了",
-      "company": "耀速科技",
-      "score": 60,
-      "sector": "器官芯片与AI药物研发",
-      "financing": "",
-      "source": "创业邦",
-      "location": "地点待核",
-      "article_location": "",
-      "geography": {
-        "geography_status": "unknown",
-        "classification": "unknown",
-        "display_location": "地点待核",
-        "located_status": "unknown",
-        "display_basis": [],
-        "subject_evidence_ids": [],
-        "needs_review": true,
-        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
-        "subject": "耀速科技",
-        "subject_locality": {
-          "status": "unknown",
-          "classification": "unknown",
-          "basis_roles": [],
-          "evidence_ids": []
-        },
-        "basis": []
-      },
-      "company_entity_id": "dr-u-7753b0382f29e6a8437b",
-      "company_canonical_name": "耀速科技",
-      "identity_status": "confirmed",
-      "event_type": "其他",
-      "link": "https://mp.weixin.qq.com/s/DKnarmInbyIE3ylS2gns4Q",
-      "article_title": "好多人啊.jpg丨最会造芯片、造机器人、造新药的人都来了",
-      "event_desc": "报道介绍，耀速科技将肝脏、血管等人体组织构建于芯片中，并用AI分析药物反应；其平台进入美国FDA iSTAND评审通道，已服务全球前十药企、超过50家头部客户，并与辉瑞、赛诺菲等开展联合研发。",
-      "insight": "器官芯片通过保留部分人体组织反应来提供药物评价信息，耀速科技的客户合作与监管评审形成了两条不同的应用验证路径。具体能承担哪些药物评价用途，取决于进入评审的工具和适用范围。",
-      "event_headline": "耀速科技器官芯片平台进入FDA iSTAND评审通道",
-      "event_signal": "major",
-      "is_national_star": false,
-      "event_time_evidence": {
-        "status": "date_unknown_recent_report",
-        "description": "事件日期未明确；报道日为 2026-12-06",
-        "event_date": null,
-        "observed_date": "2026-12-06",
-        "review_required": true
-      },
-      "published_date": "2026-12-06",
-      "publication_basis": "采集源保留的发布时间",
-      "selection_recommendation": "keep",
-      "selection_reason": "已读所供完整正文，耀速科技是器官芯片与AI药物反应分析平台的提供方，也是FDA iSTAND评审及药企联合研发事实的主体。报道同时给出技术作用、评审节点和辉瑞、赛诺菲等具名研发合作，超出论坛嘉宾介绍，构成药物评价技术应用与商业化线索。进入评审不等于获批，也不证明替代动物实验的有效性已获监管认可。新闻发布于2026-12-06，在采集窗口内，具体事件日期未知。历史收录是2026年4月融资，与本次平台评审及客户研发合作不是同一事件；地点未知不阻断普通正面日报，但不授予杭州或全国标杆资格。",
-      "event_headline_source": "2cf0449fb291dcab2f5d2b96ab082f1e94c50c6d90c8003c6c02385bad92754b",
-      "location_status": "unknown",
-      "location_basis": [],
-      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
-      "benchmark_review": {
-        "status": "not_qualified",
-        "eligible": false,
-        "reason": "具名药企合作和进入评审通道足以支持事件关注，但尚未建立行业领先地位、评审结果或独立比较依据，不据此授予全国标杆资格。",
-        "evidence_ids": [
-          "article:612ab2a533ee02de"
-        ]
-      },
-      "quality_review": {
-        "schema_version": "dragon-overnight-review.v2",
-        "decision": "keep",
-        "reviewer": "quality_inspector Agent",
-        "candidate_id": "826ac3711ee321b777ccb029589b50e9c1a1d46223c0c2b49f0b4d8e39f28ec8",
-        "input_row_sha256": "cdefe7a3c69f4c4211ba5e345b0716fc3d25ef6fe4acbadeddd2db304f3dd472",
-        "reason": "已读所供完整正文，耀速科技是器官芯片与AI药物反应分析平台的提供方，也是FDA iSTAND评审及药企联合研发事实的主体。报道同时给出技术作用、评审节点和辉瑞、赛诺菲等具名研发合作，超出论坛嘉宾介绍，构成药物评价技术应用与商业化线索。进入评审不等于获批，也不证明替代动物实验的有效性已获监管认可。新闻发布于2026-12-06，在采集窗口内，具体事件日期未知。历史收录是2026年4月融资，与本次平台评审及客户研发合作不是同一事件；地点未知不阻断普通正面日报，但不授予杭州或全国标杆资格。",
-        "scope": {
-          "technology_evidence": "正文明确将肝脏、血管等人体组织构建于芯片中并用AI分析药物反应，平台进入FDA iSTAND评审通道，且与辉瑞、赛诺菲等开展联合研发。",
-          "value_reason": "药物反应评价平台既有监管评审节点，也有具名药企研发合作，可供杭州生命健康产业研究器官芯片如何进入药物研发流程；其价值在于具体应用验证路径，而非泛称AI制药或会议曝光。"
-        },
-        "stage": {
-          "status": "平台进入评审通道并已开展客户服务与联合研发",
-          "reason": "正文写明“进入美国FDA iSTAND评审通道”“已服务”“开展联合研发”，未说明获批、完成评审或具体适用范围。上述事项发生日期未知，不能包装成2026-12-06当天新增成果。"
-        },
-        "history": {
-          "result": "new_event",
-          "evidence_ids": [
-            "accepted_history:9e4c1a6dd9b09ced",
-            "history_lookup:2c6385f221e09c8b"
-          ],
-          "prior_decisions": [],
-          "change_reason": "2026-05-16收录的是2026年4月超2亿元A轮融资；当前证据提供平台评审和具名药企联合研发事实，属于另一事件，不是融资报道换源重发。所供历史未显示这些事项已收录，不宣称其刚刚发生或首次公开。",
-          "new_evidence_ids": [
-            "article:612ab2a533ee02de"
-          ]
-        },
-        "evidence_ids": [
-          "article:612ab2a533ee02de"
-        ],
-        "benchmark_review": {
-          "status": "not_qualified",
-          "eligible": false,
-          "reason": "具名药企合作和进入评审通道足以支持事件关注，但尚未建立行业领先地位、评审结果或独立比较依据，不据此授予全国标杆资格。",
-          "evidence_ids": [
-            "article:612ab2a533ee02de"
+            "article:83a0f7ca17562599",
+            "accepted_history:441c82daf62d9383"
           ]
         }
       }
@@ -1736,12 +1960,12 @@
     "食品科技与农产品精深加工": 1,
     "音乐创作软件与终端应用生态": 1,
     "跨境电商与支付服务": 1,
-    "新能源汽车": 2,
+    "新能源汽车": 3,
     "AI视频创作工具": 1,
     "自动驾驶": 2,
     "生成式人工智能": 1,
     "搜索与AI智能体": 1,
-    "新能源汽车制造": 1,
+    "新能源汽车制造": 2,
     "影像器材与专业灯光": 1,
     "机器人触觉感知": 1,
     "AI算力基础设施与光互联": 1,
@@ -1788,7 +2012,67 @@
     "新能源汽车检测与仿真": 1,
     "器官芯片与AI药物研发": 1,
     "硅光芯片与光互联": 1,
-    "AI制药与大环肽创新药": 1
+    "AI制药与大环肽创新药": 1,
+    "数字生活服务与城市消费平台": 1,
+    "人工智能应用／智能语音与输入工具": 1,
+    "数字内容平台与AI内容工具": 1,
+    "AI内容应用与海外短剧平台": 1,
+    "AI内容应用与短剧出海": 1,
+    "AI漫剧制作与发行": 1,
+    "智能汽车与自动驾驶": 1,
+    "具身智能／机器人基础模型": 1,
+    "具身智能／机器人研发": 1,
+    "光通信与半导体封装测试装备": 1,
+    "机器人与工业搬运装备": 1,
+    "新能源汽车高精密零部件": 1,
+    "商业航天": 1,
+    "卫星通信": 1,
+    "AI情感陪伴／女性向互动娱乐／个人智能体": 1,
+    "机器人后市场与技能实训": 1,
+    "智能汽车与驾驶辅助": 5,
+    "智能汽车与车载计算芯片": 1,
+    "光通信上游装备／光模块封装测试设备": 1,
+    "半导体洁净环境装备": 1,
+    "化合物半导体材料及光电芯片": 1,
+    "半导体／高带宽内存／近存计算": 1,
+    "半导体／先进存储／三维集成": 1,
+    "有显AI眼镜／AR光学器件": 1,
+    "半导体存储": 1,
+    "半导体制造": 1,
+    "半导体制造设备": 1,
+    "AI计算基础设施": 1,
+    "造纸装备及工业控制": 1,
+    "AI计算基础设施与自研加速器": 1,
+    "AI交换芯片与定制加速器": 1,
+    "AI高速连接与Fabric交换芯片": 1,
+    "精密工程与电气互连": 1,
+    "机器人核心零部件／一体化谐波关节模组": 1,
+    "数字娱乐／AI角色互动技术应用": 1,
+    "高性能摩托车及动力系统": 1,
+    "具身智能／家庭机器人": 1,
+    "空间计算／芯片／具身智能": 1,
+    "触觉传感器／具身智能数据": 1,
+    "具身智能／物流机器人": 1,
+    "灵巧手／机器人操作能力": 1,
+    "商用清洁机器人／无人驾驶配套服务": 1,
+    "智能汽车与辅助驾驶": 2,
+    "汽车辅助驾驶": 1,
+    "智能汽车与车载数据管理": 1,
+    "生成式视频与沉浸式计算": 1,
+    "AI编程工具": 1,
+    "AI编程": 1,
+    "AI光计算芯片": 1,
+    "电子封装材料": 1,
+    "钠离子电池": 1,
+    "硅光子芯片": 1,
+    "智能传感器封装测试": 1,
+    "量子计算": 1,
+    "存储芯片": 1,
+    "创新药": 1,
+    "半导体显示制造设备": 1,
+    "AI网络互联与算力芯片": 1,
+    "工业脑机接口": 1,
+    "生物混合智能与医疗科技": 1
   },
   "daily_details": {
     "2026-12-07": {
@@ -1798,7 +2082,11 @@
     "2026-12-08": {
       "count": 41,
       "negatives": 0
+    },
+    "2026-12-09": {
+      "count": 67,
+      "negatives": 0
     }
   },
-  "created": "2026-12-08 02:37:36"
+  "created": "2026-12-09 02:54:49"
 }
