@@ -3833,5 +3833,75 @@
       "event_signal": "material",
       "discovery_status": "first_seen"
     }
+  ],
+  "元思无界": [
+    {
+      "date": "2026-12-10",
+      "title": "元思无界正研发面向家庭陪伴的消费级四足机器人，围绕轻量化、安全及研发复用搭建七大研发平台和L1—L6六层测试体系。据公司提供的数据，截至2026年11月，团队已发展至450余人，研发人员占比87%，形成十个主要研发部门。针对原有约100Hz通信设计难以满足电机每1毫秒一次控制需求，以及模块时间同步问题，团队设计控制指令直连、数据流独立传输的双通道通信机制；特定样机完成92小时连续原地站立压测，结果为零异常。报道还披露，团队通过系统预留清理、缓存治理、模块内存预算、模型量化和运行态监控，将整机内存占用从45GB降至30.6GB，文中称降幅为32%，相关案例获NVIDIA官方博客介绍。团队推动小体积、高扭矩电机联合定制，采用铝合金与玻纤组合，并将镁合金作为重点减重方向；以采集车获取真实环境数据、校正仿真环境，标注准确率目标为95%以上。安全设计包括车规级安全芯片监控主算力芯片、通信异常时接管并进入安全状态，以及参考动力电池安全标准设计电池防护；测试项目包括跌落、断线、短路和主动故障注入。公司引入IPD集成产品开发体系，提出70%至80%研发人力搭建可复用框架、新项目增加约20%定制开发的投入模型；OTA升级成功率99.9%、失败回滚成功率100%、90%以上故障可远程诊断均为规划目标。",
+      "article_title": "当具身智能告别Demo，工程能力如何走向家庭机器人",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/BfSa0R6PQkMvDCpPdHj6Jg",
+      "sector": "具身智能／消费级四足机器人",
+      "location": "地点线索：上海（消费级机器人研发基地）；南京（消费级机器人项目启动地）",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "元思无界",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "上海（消费级机器人研发基地）；南京（消费级机器人项目启动地）",
+      "source": "36 氪",
+      "kind": "event",
+      "canonical_name": "元思无界",
+      "company_entity_id": "dr-u-e9301d30c28c7cf333ca",
+      "company_raw_name": "元思无界（TOPBOT）",
+      "identity_status": "unresolved",
+      "identity_mentions": [
+        {
+          "name": "桦之坚",
+          "relation": "same_entity",
+          "evidence": "10月，原名“桦之坚”的元思无界（TOPBOT）启用新品牌名。"
+        },
+        {
+          "name": "TOPBOT",
+          "relation": "same_entity",
+          "evidence": "10月，原名“桦之坚”的元思无界（TOPBOT）启用新品牌名。"
+        },
+        {
+          "name": "灵睿P1",
+          "relation": "product",
+          "evidence": "在工业领域，元思无界旗下灵睿P1已实现规模交付，应用于电网、消防、矿区等场景。"
+        }
+      ],
+      "score": 35,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "现有正文支持具体工程研发与有限样机验证，尚不足以证明消费级产品的规模交付、长期可靠性或全国行业标杆地位。",
+        "evidence_ids": [
+          "article:83711cc8b94036d7"
+        ]
+      },
+      "published_date": "2026-12-08",
+      "insight": "元思无界正在把工业四足的制造经验转化为家庭机器人所需的系统工程能力：紧凑机身要求重新定制电机，多模块并行要求重做通信与算力资源管理，家庭安全则要求加入失效接管和分层测试。现有进展支持其已形成部分工程解决方案，但平台能否跨产品复用、这些方案能否支撑家庭中的长期运动与交互，仍要看后续产品表现。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "元思无界重构家庭四足机器人通信并搭建研发平台",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
   ]
 }
