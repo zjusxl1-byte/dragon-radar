@@ -5,12 +5,12 @@
   "start_date": "2026-12-07",
   "end_date": "2026-12-13",
   "summary": {
-    "total_companies": 167,
-    "financing_events": 22,
+    "total_companies": 204,
+    "financing_events": 33,
     "ipo_events": 4,
-    "milestone_events": 39,
+    "milestone_events": 45,
     "negative_events": 0,
-    "active_days": 4
+    "active_days": 5
   },
   "top10": [
     {
@@ -491,6 +491,186 @@
           "evidence_ids": [
             "article:2629bed32988ec18",
             "geo-d442c09d387af7347c80f47e"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "OmAI联汇",
+      "title": "OmAI联汇赵天成：从云端深度思考到端侧毫秒级响应，物理AI需要重构大脑架构｜MEET2027",
+      "company": "OmAI联汇",
+      "score": 100,
+      "sector": "物理AI／端侧多模态／具身智能",
+      "financing": "",
+      "source": "量子位",
+      "location": "浙江省 / 杭州市 / 滨江区 / 长河街道秋溢路399号3号楼四层、五层",
+      "article_location": "浙江省杭州市滨江区（复用已审同主体经营地证据）",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "hangzhou",
+        "display_location": "浙江省 / 杭州市 / 滨江区 / 长河街道秋溢路399号3号楼四层、五层",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-4b9c96a745ecde30fff76a56"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "OmAI联汇",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-4b9c96a745ecde30fff76a56",
+            "source_url": "https://www.zj.msa.gov.cn/TZ/tzgg/202609/t20260902_20900.html",
+            "checked_at": "2026-11-08T15:23:47.886329+00:00",
+            "subject": "OmAI联汇",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "浙江省",
+              "city": "杭州市",
+              "district": "滨江区",
+              "address": "长河街道秋溢路399号3号楼四层、五层"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "hangzhou",
+          "country": "CN",
+          "province": "浙江省",
+          "city": "杭州市",
+          "district": "滨江区",
+          "evidence_ids": [
+            "geo-4b9c96a745ecde30fff76a56"
+          ]
+        }
+      },
+      "company_entity_id": "dr-u-385da8aafb5ee6e93b43",
+      "company_canonical_name": "OmAI联汇",
+      "identity_status": "confirmed",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/RgX-3cFrDg-0CVn_aaiLxQ",
+      "article_title": "OmAI联汇赵天成：从云端深度思考到端侧毫秒级响应，物理AI需要重构大脑架构｜MEET2027",
+      "event_desc": "OmAI联汇在MEET2027演讲中介绍端侧流式多模态模型与分层大脑架构，并称于12月8日发布空间决策模型VLX-Decide。VLX模型家族覆盖流式理解、空间定位和空间决策，可在智算模组或端侧芯片上运行，公司称可实现毫秒级响应。其架构将任务分为System 2慢思考、System 1快决策和System 0动作执行，对应决策或执行频率分别为0.1Hz甚至更低、1Hz以上和100Hz以上；枢控智能体作为连接、反馈与执行的运行框架，接入不同物理终端。演讲展示OttoPlex御行无人机具身智能通用大脑在重庆港口水域的应用案例：接收搜救指令后，系统综合禁飞区、障碍物、距离和电量选择侦察无人机、生成航线，搜索并定位落水人员，再调度救援无人机抛投救生圈；据演讲介绍，展示中的具体飞行操作无需人工参与。公司称枢控智能体已在多个行业场景开始规模化应用，但原文未给出部署数量；关于System 1相关任务成本降至原来的几十分之一及部分任务性能超过云端模型的说法，原文未列明具体任务、对比模型和测试条件。",
+      "insight": "联汇此次披露的能力不只是让模型识别画面，而是把持续感知、空间决策和设备调度接成任务闭环：无人机案例展示了从搜寻目标到调度另一架设备执行救援的衔接。分层架构将复杂任务规划与实时控制分开，为同一套智能系统适配不同终端提供了产品路径；案例已展示无人机任务链路，但跨不同本体的复用程度仍需由各类终端的实际任务表现进一步区分。",
+      "event_headline": "OmAI联汇发布VLX空间决策模型，展示无人机自主救援闭环",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_inferred_from_explicit_month_day_and_publication_context",
+        "description": "原文明示“12月8日刚刚发布”，结合2026年12月10日新闻发布时间归于2026年；该日期对应VLX-Decide发布，不代表全部应用的首次发生日期。",
+        "event_date": "2026-12-08",
+        "observed_date": "2026-12-10",
+        "review_required": false
+      },
+      "published_date": "2026-12-10",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "完整正文明确OmAI联汇承担VLX模型及枢控智能体研发提供方角色，披露12月8日发布空间决策模型VLX-Decide，并展示无人机从任务拆解、搜索定位到调度救援设备的自主任务链路。相较11月已收录的拟发布计划、目标定位和设备适配，这是正式发布及具体任务闭环的实质增量，不是重复大会介绍。新闻2026年12月10日发布，满足七日窗口；12月8日发布按报道语境归于2026年。杭州滨江经营地可复用，但不升级为注册地、主要总部或杭州负面预警资格。性能与规模化应用保留公司陈述属性，不把演示认定为真实事故救援成效，不宣称全库首次收录。",
+      "event_headline_source": "a4efaad30efa81e9c579be75d544e8f42e73aa752f0aa4a195dd86fb9dfcc2fc",
+      "event_date": "2026-12-08",
+      "location_status": "discovery_confirmed",
+      "location_basis": [
+        {
+          "evidence_id": "geo-4b9c96a745ecde30fff76a56",
+          "source_url": "https://www.zj.msa.gov.cn/TZ/tzgg/202609/t20260902_20900.html",
+          "checked_at": "2026-11-08T15:23:47.886329+00:00",
+          "subject": "OmAI联汇",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "浙江省",
+            "city": "杭州市",
+            "district": "滨江区",
+            "address": "长河街道秋溢路399号3号楼四层、五层"
+          }
+        }
+      ],
+      "location_next_action": null,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "当前足以支持产品发布及应用展示，但跨本体复用程度、可比性能和行业地位尚未由独立具体证据建立；杭州经营归属也不自动赋予全国标杆标签。",
+        "evidence_ids": [
+          "article:409569a659cad311"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "ab4af9f00ac21d9c15e336c18ead14d92b585a6873aec44149d74fdc4cea8a3d",
+        "input_row_sha256": "ed16fdbe3112955aa12de39f18e95339920d6a6bf2e44ebeab5e8f8c3da24e96",
+        "reason": "完整正文明确OmAI联汇承担VLX模型及枢控智能体研发提供方角色，披露12月8日发布空间决策模型VLX-Decide，并展示无人机从任务拆解、搜索定位到调度救援设备的自主任务链路。相较11月已收录的拟发布计划、目标定位和设备适配，这是正式发布及具体任务闭环的实质增量，不是重复大会介绍。新闻2026年12月10日发布，满足七日窗口；12月8日发布按报道语境归于2026年。杭州滨江经营地可复用，但不升级为注册地、主要总部或杭州负面预警资格。性能与规模化应用保留公司陈述属性，不把演示认定为真实事故救援成效，不宣称全库首次收录。",
+        "scope": {
+          "technology_evidence": "VLX-Decide补充空间决策能力，VLX家族可在智算模组或端侧芯片运行；枢控智能体连接设备反馈与执行。重庆港口水域案例展示侦察无人机自主选机、航线生成、目标定位及救援无人机抛投救生圈的协同链路。",
+          "value_reason": "相较既有低空目标定位，新增信息说明模型如何衔接空间决策与多设备执行，为杭州端侧模型和低空智能系统培育提供具体产品及任务闭环参照。"
+        },
+        "stage": {
+          "status": "released_and_application_demonstrated",
+          "reason": "原文称VLX-Decide于12月8日刚刚发布，并展示自主无人机应用案例；枢控智能体开始规模化应用属于公司自述，未提供部署数量。个人版是明年计划，不作为已交付事实。"
+        },
+        "history": {
+          "result": "new_progress",
+          "evidence_ids": [
+            "accepted_history:c34d117f642567ef",
+            "prior_decision:c55a332253bdcb87",
+            "prior_decision:7b999c0ff8e6d47d",
+            "prior_decision:f92ad50c57287b67",
+            "prior_decision:be25b4f66395e899",
+            "history_lookup:cf0be0d65f03bb41"
+          ],
+          "prior_decisions": [
+            {
+              "evidence_id": "prior_decision:c55a332253bdcb87",
+              "comparison": "new_progress",
+              "reason": "旧watch针对11月拟发布决策模型及既有应用，主要阻点为身份、品牌对应和地点证据。旧来源本次验证无读取错误，后续同事件keep已明确品牌业务对应，当前身份也已确认；旧技术性待核理由不应继续沿用。本篇另新增具名模型正式发布和自主救援任务链路。"
+            },
+            {
+              "evidence_id": "prior_decision:7b999c0ff8e6d47d",
+              "comparison": "new_progress",
+              "reason": "旧排除针对泛称2026年发布VLX系列的大会预告，缺少新增型号、应用或节点。本篇明确VLX-Decide及12月8日发布节点，并提供任务执行细节，补足的是实质事实而非报道日期。"
+            },
+            {
+              "evidence_id": "prior_decision:f92ad50c57287b67",
+              "comparison": "new_progress",
+              "reason": "旧排除为VLX系列能力回顾，与此前预告重复。当前完整演讲明确新模型发布和无人机多机协同流程，足以独立保留增量；不撤销旧文章当时无新增事实的裁决。"
+            },
+            {
+              "evidence_id": "prior_decision:be25b4f66395e899",
+              "comparison": "new_progress",
+              "reason": "旧keep已采信具体定位、设备部署及芯片适配，但明确决策模型仍是计划。当前披露具名决策模型已发布，并将定位扩展至救援设备调度与执行，属于同一产品演进的后续进展。"
+            }
+          ],
+          "change_reason": "11月6日已收录事实不能重复包装；本次仅按VLX-Decide正式发布和新增自主任务闭环采信。旧大会预告的排除结论保留，当前有实质增量，不因企业曾被排除而否定。",
+          "new_evidence_ids": [
+            "article:409569a659cad311"
+          ]
+        },
+        "evidence_ids": [
+          "article:409569a659cad311",
+          "geo-4b9c96a745ecde30fff76a56",
+          "accepted_history:c34d117f642567ef",
+          "prior_decision:c55a332253bdcb87",
+          "prior_decision:7b999c0ff8e6d47d",
+          "prior_decision:f92ad50c57287b67",
+          "prior_decision:be25b4f66395e899",
+          "history_lookup:cf0be0d65f03bb41"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "当前足以支持产品发布及应用展示，但跨本体复用程度、可比性能和行业地位尚未由独立具体证据建立；杭州经营归属也不自动赋予全国标杆标签。",
+          "evidence_ids": [
+            "article:409569a659cad311"
           ]
         }
       }
@@ -1936,108 +2116,6 @@
           ]
         }
       }
-    },
-    {
-      "company_raw_name": "上汽大众",
-      "title": "多家车企回应智驾收费；原特斯拉高管孔艳双加入小米后职位确定丨汽车交通日报",
-      "company": "上汽大众",
-      "score": 70,
-      "sector": "智能汽车与自动驾驶",
-      "financing": "",
-      "source": "创业邦",
-      "location": "地点待核",
-      "article_location": "",
-      "geography": {
-        "geography_status": "unknown",
-        "classification": "unknown",
-        "display_location": "地点待核",
-        "located_status": "unknown",
-        "display_basis": [],
-        "subject_evidence_ids": [],
-        "needs_review": true,
-        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
-        "subject": "上汽大众",
-        "subject_locality": {
-          "status": "unknown",
-          "classification": "unknown",
-          "basis_roles": [],
-          "evidence_ids": []
-        },
-        "basis": []
-      },
-      "company_entity_id": "dr-u-d94fa300d4effa6b1aaf",
-      "company_canonical_name": "上汽大众",
-      "identity_status": "unresolved",
-      "event_type": "资质获批",
-      "link": "https://mp.weixin.qq.com/s/urmJAlH37wmqVKUpvskaQA",
-      "article_title": "多家车企回应智驾收费；原特斯拉高管孔艳双加入小米后职位确定丨汽车交通日报",
-      "event_desc": "上汽大众通过L3级自动驾驶技术方案专家评审，获批公共道路测试牌照。奥迪E7X成为奥迪品牌首款L3级路测车型，将搭载Momenta R7世界模型。",
-      "insight": "路测牌照使上汽大众的L3方案取得进入公共道路测试的资格，可在真实交通环境中检验系统表现。奥迪E7X是承载该方案的车型，报道同时给出了拟采用的模型技术。",
-      "event_headline": "上汽大众获批L3公共道路测试牌照，路测车型为奥迪E7X",
-      "event_signal": "major",
-      "is_national_star": false,
-      "event_time_evidence": {
-        "status": "date_unknown_recent_report",
-        "description": "事件日期未明确；报道日为 2026-12-08",
-        "event_date": null,
-        "observed_date": "2026-12-08",
-        "review_required": true
-      },
-      "published_date": "2026-12-08",
-      "publication_basis": "采集源保留的发布时间",
-      "selection_recommendation": "keep",
-      "selection_reason": "已读所供创业邦完整正文，来源为https://mp.weixin.qq.com/s/urmJAlH37wmqVKUpvskaQA。第5条明确上汽大众通过L3技术方案专家评审并获公共道路测试牌照，奥迪E7X为路测车型，Momenta为拟搭载模型的提供方，角色不能混同。获牌是技术方案进入公共道路验证的具体监管节点，足以作为正面日报线索，但不是商业运营许可、量产交付或性能验收。采集证据所载发布时间为2026-12-08T10:08:00Z，符合最近7天窗口；实际获牌日及首次收录时间未知。所供检索未返回同主体同事件历史。保留现有稳定身份，未知城市不阻断正面采信，也不赋予杭州属地或领导简报资格。本条与Momenta候选共享同一事件身份，不重复计算获牌成果。",
-      "event_headline_source": "76d3cb85a6d1ea41ebb4ed2c7074ae46ddaddf4810634f468ad6c2b71e8f3371",
-      "location_status": "unknown",
-      "location_basis": [],
-      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
-      "benchmark_review": {
-        "status": "not_qualified",
-        "eligible": false,
-        "reason": "本次证据证明L3路测许可节点，尚未提供足以独立建立全国标杆资格的行业地位、技术领先性或规模应用依据。",
-        "evidence_ids": [
-          "article:49d92d33a13bf40a"
-        ]
-      },
-      "quality_review": {
-        "schema_version": "dragon-overnight-review.v2",
-        "decision": "keep",
-        "reviewer": "quality_inspector Agent",
-        "candidate_id": "b15b6d92342b8397d659d4ec46c68a04dfc7178126b473aed1b03f20de064cf8",
-        "input_row_sha256": "6e6a503d3b15bcf772754dd42f1e691e806f059a3bfe59cb92d298520d08adb7",
-        "reason": "已读所供创业邦完整正文，来源为https://mp.weixin.qq.com/s/urmJAlH37wmqVKUpvskaQA。第5条明确上汽大众通过L3技术方案专家评审并获公共道路测试牌照，奥迪E7X为路测车型，Momenta为拟搭载模型的提供方，角色不能混同。获牌是技术方案进入公共道路验证的具体监管节点，足以作为正面日报线索，但不是商业运营许可、量产交付或性能验收。采集证据所载发布时间为2026-12-08T10:08:00Z，符合最近7天窗口；实际获牌日及首次收录时间未知。所供检索未返回同主体同事件历史。保留现有稳定身份，未知城市不阻断正面采信，也不赋予杭州属地或领导简报资格。本条与Momenta候选共享同一事件身份，不重复计算获牌成果。",
-        "scope": {
-          "technology_evidence": "上汽大众通过L3级自动驾驶技术方案专家评审，获批公共道路测试牌照，奥迪E7X成为奥迪品牌首款L3级路测车型。",
-          "value_reason": "提供了具体整车技术方案获准开展公共道路测试的节点，可观察L3方案从技术评审进入道路验证的路径，而非一般车型营销或企业背景。"
-        },
-        "stage": {
-          "status": "road_test_permit_granted",
-          "reason": "原文明确评审通过和牌照获批；模型搭载使用将来时，未证明已完成搭载、实际道路测试或商业化运营。"
-        },
-        "history": {
-          "result": "new_event",
-          "evidence_ids": [
-            "history_lookup:be715c4e2a861bc9"
-          ],
-          "prior_decisions": [],
-          "change_reason": "所供上汽大众历史检索未返回已收录或旧裁决，按本次可见历史作为新事件保留，不宣称全项目首次发现。",
-          "new_evidence_ids": [
-            "article:49d92d33a13bf40a"
-          ]
-        },
-        "evidence_ids": [
-          "article:49d92d33a13bf40a",
-          "history_lookup:be715c4e2a861bc9"
-        ],
-        "benchmark_review": {
-          "status": "not_qualified",
-          "eligible": false,
-          "reason": "本次证据证明L3路测许可节点，尚未提供足以独立建立全国标杆资格的行业地位、技术领先性或规模应用依据。",
-          "evidence_ids": [
-            "article:49d92d33a13bf40a"
-          ]
-        }
-      }
     }
   ],
   "negatives": [],
@@ -2049,7 +2127,7 @@
     "食品科技与农产品精深加工": 1,
     "音乐创作软件与终端应用生态": 1,
     "跨境电商与支付服务": 1,
-    "新能源汽车": 4,
+    "新能源汽车": 5,
     "AI视频创作工具": 1,
     "自动驾驶": 2,
     "生成式人工智能": 1,
@@ -2096,7 +2174,7 @@
     "跨境仓储物流": 1,
     "AI推理芯片": 1,
     "量子传感与医疗设备": 1,
-    "具身智能": 1,
+    "具身智能": 2,
     "脑机接口与视觉重建": 1,
     "新能源汽车检测与仿真": 1,
     "器官芯片与AI药物研发": 1,
@@ -2109,7 +2187,7 @@
     "AI内容应用与短剧出海": 1,
     "AI漫剧制作与发行": 1,
     "智能汽车与自动驾驶": 1,
-    "具身智能／机器人基础模型": 1,
+    "具身智能／机器人基础模型": 2,
     "具身智能／机器人研发": 1,
     "光通信与半导体封装测试装备": 1,
     "机器人与工业搬运装备": 1,
@@ -2127,7 +2205,7 @@
     "半导体／先进存储／三维集成": 1,
     "有显AI眼镜／AR光学器件": 1,
     "半导体存储": 2,
-    "半导体制造": 1,
+    "半导体制造": 2,
     "半导体制造设备": 1,
     "AI计算基础设施": 1,
     "造纸装备及工业控制": 1,
@@ -2192,7 +2270,40 @@
     "仿生机器人与柔性结构": 1,
     "机器人精密零部件与柔性材料": 1,
     "AI编程与应用开发": 1,
-    "大模型与AI编程": 1
+    "大模型与AI编程": 1,
+    "人工智能／音视频内容生产与本地化": 1,
+    "人工智能应用／教育科技／大学生升学就业服务": 1,
+    "侵入式脑机接口／视觉重建医疗器械": 1,
+    "人工智能／可验证数学推理": 1,
+    "视频生成大模型": 1,
+    "大模型云服务": 1,
+    "数字版权与AI内容": 1,
+    "AI视频与内容平台": 1,
+    "功能纺织材料／相变控温纤维": 1,
+    "新能源汽车补能基础设施": 1,
+    "智能汽车芯片": 1,
+    "低空经济与电动航空": 1,
+    "AI基础设施与行业智能": 1,
+    "AI基础设施与异构推理": 1,
+    "AI知识管理与内容创作": 1,
+    "物理AI／端侧多模态／具身智能": 1,
+    "集成电路设计／蓝牙音频SoC": 1,
+    "可控核聚变及关键设备": 1,
+    "锂电池负极材料、再生石墨及先进碳材料": 1,
+    "智能穿戴与数字健康": 1,
+    "具身智能机器人": 1,
+    "操作系统与智能终端生态": 1,
+    "食品科技／AI辅助食品研发": 1,
+    "轮胎制造／制造业AI应用": 1,
+    "机器人核心零部件与具身智能": 1,
+    "具身智能与机器人本体": 1,
+    "车规级AI芯片": 1,
+    "AI计算芯片": 1,
+    "化合物半导体": 1,
+    "半导体先进封装": 1,
+    "半导体量测设备": 1,
+    "半导体制造软件": 1,
+    "具身智能、机器人": 1
   },
   "daily_details": {
     "2026-12-07": {
@@ -2210,7 +2321,11 @@
     "2026-12-10": {
       "count": 35,
       "negatives": 0
+    },
+    "2026-12-11": {
+      "count": 37,
+      "negatives": 0
     }
   },
-  "created": "2026-12-10 02:38:57"
+  "created": "2026-12-11 02:35:57"
 }
