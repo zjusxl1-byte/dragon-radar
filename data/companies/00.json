@@ -1091,6 +1091,69 @@
       "event_headline": "大晓机器人发布ACE-ViDiHand2模型，从第一人称视频重建双手运动",
       "event_signal": "material",
       "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-11",
+      "title": "大晓机器人发布并开源开悟世界模型3.2（Kairos 3.2），定位为机器人端侧执行的世界动作基础模型，支持多粒度指令、执行中动态改令、跨本体控制和端云按需协同。模型采用理解—生成—预测一体化架构、联合多模态去噪预训练及Latent2Real范式，以20万小时第一视角视频和22.9亿条多粒度指令树开展预训练，将视频中提取的32维潜在动作与256维统一物理动作空间配对训练。据文中研究团队评测，在配备O6灵巧手的宇树G1上，预训练视频从5万小时扩至20万小时后，十项操作与全身任务的少样本平均成功率由46.4%升至75.0%；整理桌面、垃圾分类、叠餐具三项长程任务的平均全任务成功率由46.7%升至63.3%。已完成G1本体适配的模型在八项后训练未见真机任务上取得零样本执行成功，其中长尾物体精准操作、擦拭桌面水渍、按键盘空格键的成功率分别为62%、54%、40%。不更新策略权重、补充一条人类示范视频后，未见任务倒咖啡的成功率由纯语言指令下的0%升至70%，用香蕉将苹果扫入簸箕由10%升至42%。文中端云协同测试中，76.4%的执行回合无需云端介入；与GPT-6 Astra全托管方案相比，报告任务完成时间加速7.2倍、Token调用量降低13.8倍。模型在NVIDIA Jetson AGX Thor上的单次动作块推理平均耗时为100毫秒。文章报告其以同一套通用权重在机器人操作、世界模型及具身视频生成的五项基准上取得领先结果，其中与JiL系统协同的LIBERO-Plus、RoboTwin 2.0、RoboCasa50成功率分别为96.5%、91.3%、84.2%。上线首日，公司与沐曦股份、华为云、海光信息、壁仞科技、阿里云等伙伴完成国产算力适配，并使用火山引擎LAS多模态数据湖与训练平台优化视频数据治理和训练链路。",
+      "article_title": "刚开源的世界动作模型：一套权重登顶五榜，机器人看一遍就会干活了",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/BYDRSlMgwCR8fnObfJmnEQ",
+      "sector": "具身智能／机器人基础模型",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "大晓机器人",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "大晓机器人",
+      "company_entity_id": "dr-u-ec11858dc192aed8b75e",
+      "company_raw_name": "大晓机器人",
+      "identity_status": "confirmed",
+      "identity_mentions": [
+        {
+          "name": "ACE ROBOTICS",
+          "relation": "same_entity",
+          "evidence": "大晓机器人（ACE ROBOTICS）是加速具身智能智慧跃迁的机器人公司"
+        },
+        {
+          "name": "开悟世界模型3.2（Kairos3.2）",
+          "relation": "product",
+          "evidence": "刚刚，大晓机器人发布并开源开悟世界模型3.2（Kairos3.2）。"
+        }
+      ],
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "当前文章支持具备研究与产业对标价值的模型发布，但领先地位主要依据文中团队评测及宣传性比较，尚不足以独立建立全国标杆资格；不影响日报保留。",
+        "evidence_ids": [
+          "article:bed2d9460030e66d"
+        ]
+      },
+      "published_date": "2026-12-09",
+      "insight": "这次发布值得关注的是机器人执行模型对新任务的适配方式：分层指令监督让同一场景中的动作与结束点随指令切换，单条示范视频则在不更新权重的情况下补充语言难以表达的操作信息。倒咖啡与非常规工具使用两项测试呈现了这种能力，但改善幅度不同，后续研究应优先辨别它能跨越哪些任务差异，而非将单项演示概括为所有工作都能看一遍学会。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "大晓机器人开源Kairos3.2，支持单视频示范适配新任务",
+      "event_signal": "material",
+      "discovery_status": "update"
     }
   ],
   "鹏瞰半导体": [
