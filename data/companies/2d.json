@@ -5481,6 +5481,109 @@
       "event_headline": "商汤科技披露国产异构推理生产级交付能力",
       "event_signal": "material",
       "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-11",
+      "title": "商汤科技大装置事业群负责人在大会分享中介绍异构P/D分离及混合推理集群实践，称由传统同构方案改为异构混合方案，可将高端算力的总产量推高至原来的5倍。其介绍的配置方式按请求上下文长度分配算力：超长请求交给高阶配置，较短请求由更多国产节点并行承担Prefill，并在Prefill资源池中预留少量高端算力，以便Decode节点故障时调配补位。商汤大装置还结合宁德时代储能开展算电协同，并对推理链路进行端到端优化。",
+      "article_title": "21位AI一线大牛在北京分享的年度认知，已被300万人围观",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/KHzbmDisfQ_6tuToypQdrQ",
+      "sector": "AI基础设施与异构推理",
+      "location": "经营地：上海市徐汇区（多地办公）",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "domestic_non_hangzhou",
+        "display_location": "经营地：上海市徐汇区（多地办公）",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-59ba6394f3acbe0c6a7d4fc9"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "商汤科技",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-59ba6394f3acbe0c6a7d4fc9",
+            "source_url": "https://www.sensetime.com/cn/about",
+            "checked_at": "2026-11-03T18:10:38.467001+00:00",
+            "subject": "商汤科技",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "上海市",
+              "city": "上海市",
+              "district": "徐汇区",
+              "address": "虹梅路"
+            }
+          },
+          {
+            "evidence_id": "geo-79b0d78a3322b9bc0fff222d",
+            "source_url": "https://www.sensetime.com/cn/about",
+            "checked_at": "2026-11-03T18:10:38.467001+00:00",
+            "subject": "商汤科技",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "浙江省",
+              "city": "杭州市",
+              "district": "萧山区"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "domestic_non_hangzhou",
+          "country": "CN",
+          "province": "上海市",
+          "city": "上海市",
+          "district": "徐汇区",
+          "evidence_ids": [
+            "geo-59ba6394f3acbe0c6a7d4fc9"
+          ]
+        },
+        "presentation": {
+          "label": "经营地：上海市徐汇区（多地办公）",
+          "detail": "官网另列杭州萧山区等办公室；仅普通经营显示，不认定杭州总部。",
+          "evidence_ids": [
+            "geo-59ba6394f3acbe0c6a7d4fc9",
+            "geo-79b0d78a3322b9bc0fff222d"
+          ]
+        }
+      },
+      "article_location": "",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "商汤科技",
+      "company_entity_id": "dr-u-a8100d425f663eac056a",
+      "company_raw_name": "商汤科技",
+      "identity_status": "unresolved",
+      "score": 35,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "现有材料支持具体基础设施实践及比较研究价值，但未独立建立本主体行业领先地位与全国标杆资格；企业自述性能和产能不足以自动授标。",
+        "evidence_ids": [
+          "article:20ae6f4dd294be21",
+          "accepted_history:b202ca8e6b32c814"
+        ]
+      },
+      "published_date": "2026-12-10",
+      "insight": "商汤介绍的路径是把推理中的输入处理与逐步生成环节分开配置，让国产节点与高阶算力承担不同负载，而非要求所有芯片具备相同能力。其产业意义在于通过系统编排扩大可用推理供给；文中“总产量5倍”未说明具体计量口径，不能直接解释成所有任务吞吐量均提高5倍。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "商汤科技披露异构推理集群与算电协同实践",
+      "event_signal": "material",
+      "discovery_status": "update"
     }
   ],
   "西湖阳光": [
