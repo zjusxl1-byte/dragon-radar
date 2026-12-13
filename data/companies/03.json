@@ -4320,24 +4320,62 @@
       "event_type": "战略合作",
       "link": "https://mp.weixin.qq.com/s/4Piv5iB51iPSW-BT_UDwiQ",
       "sector": "集成电路电子设计自动化",
-      "location": "地点线索：杭州（正文称谓，具体地点角色未明）",
+      "location": "浙江省 / 杭州市滨江区物联网产业孵化器 3 号楼 11 层",
       "geography": {
-        "geography_status": "unknown",
-        "classification": "unknown",
-        "display_location": "地点待核",
-        "located_status": "unknown",
-        "display_basis": [],
-        "subject_evidence_ids": [],
-        "needs_review": true,
-        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "geography_status": "confirmed",
+        "classification": "hangzhou",
+        "display_location": "浙江省 / 杭州市滨江区物联网产业孵化器 3 号楼 11 层",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-b3f537159998ea7c64c3dc7a"
+        ],
+        "subject_evidence_ids": [
+          "geo-b518cdb6b403b724440e4c14"
+        ],
+        "needs_review": false,
+        "next_action": null,
         "subject": "杭州行芯科技",
         "subject_locality": {
-          "status": "unknown",
-          "classification": "unknown",
-          "basis_roles": [],
-          "evidence_ids": []
+          "status": "confirmed",
+          "classification": "hangzhou",
+          "country": "CN",
+          "province": "浙江省",
+          "city": "杭州市",
+          "basis_roles": [
+            "hq"
+          ],
+          "evidence_ids": [
+            "geo-b518cdb6b403b724440e4c14"
+          ]
         },
-        "basis": []
+        "basis": [
+          {
+            "evidence_id": "geo-b3f537159998ea7c64c3dc7a",
+            "source_url": "https://www.phlexing.com/contact.html",
+            "checked_at": "2026-12-13T09:20:42.999016+00:00",
+            "subject": "杭州行芯科技",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "浙江省",
+              "city": "杭州市",
+              "district": "滨江区",
+              "address": "杭州市滨江区物联网产业孵化器 3 号楼 11 层"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "hangzhou",
+          "country": "CN",
+          "province": "浙江省",
+          "city": "杭州市",
+          "district": "滨江区",
+          "evidence_ids": [
+            "geo-b3f537159998ea7c64c3dc7a"
+          ]
+        }
       },
       "article_location": "杭州（正文称谓，具体地点角色未明）",
       "source": "36 氪",
