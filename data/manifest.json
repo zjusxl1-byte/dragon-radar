@@ -5596,7 +5596,7 @@
     "2026-12-12": "6e8a3621bee7c5a3cb4d32b5f78157a71eac6911c62ce5d9ca8ddb25fbe6bfe2"
   },
   "approved_history_supplement_version": "0649d297db996e743d75b8aa907a4b34ab14695a9cb7b6c0e3462c85c987ce30",
-  "geography_version": "4aa60bcc681132d17a0f401de631a6c455a100b80037baa750dc6f6c0bc061ce",
+  "geography_version": "191694f6b21961fc1b95ef8037e869f82a59171d89d09931b786e69e6f7ff3bb",
   "company_geographies": {
     "dr-u-00070cc8a41d994e884f": {
       "geography_status": "unknown",
@@ -20771,10 +20771,51 @@
       "located_status": "unknown"
     },
     "dr-u-60e45a22d8782023cc19": {
-      "geography_status": "unknown",
-      "classification": "unknown",
-      "display_location": "地点待核",
-      "located_status": "unknown"
+      "geography_status": "confirmed",
+      "classification": "hangzhou",
+      "display_location": "浙江省 / 杭州市 / 余杭区 / 余杭仓前",
+      "located_status": "discovery_confirmed",
+      "display_basis": [
+        "geo-f6be17fd8ab1fa80084ef9b4"
+      ],
+      "subject_evidence_ids": [],
+      "needs_review": false,
+      "next_action": null,
+      "subject": "尚选科技",
+      "subject_locality": {
+        "status": "unknown",
+        "classification": "unknown",
+        "basis_roles": [],
+        "evidence_ids": []
+      },
+      "basis": [
+        {
+          "evidence_id": "geo-f6be17fd8ab1fa80084ef9b4",
+          "source_url": "https://mp.weixin.qq.com/s/4j-aX82m5NyGgIxuoVY4iQ",
+          "checked_at": "2026-12-10T11:45:58+00:00",
+          "subject": "尚选科技",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "浙江省",
+            "city": "杭州市",
+            "district": "余杭区",
+            "address": "余杭仓前"
+          }
+        }
+      ],
+      "discovery_locality": {
+        "status": "confirmed",
+        "classification": "hangzhou",
+        "country": "CN",
+        "province": "浙江省",
+        "city": "杭州市",
+        "district": "余杭区",
+        "evidence_ids": [
+          "geo-f6be17fd8ab1fa80084ef9b4"
+        ]
+      }
     },
     "dr-u-60f576d05355ad36805e": {
       "geography_status": "unknown",
@@ -76556,7 +76597,7 @@
     ]
   },
   "briefing_aliases": {},
-  "history_version": "13d816e7a885ef89416e629363337c3dd6f45035ccaf1840913fc83255f4bddc",
+  "history_version": "2a7c88a62150c131ecc606818b6c0a806d217d031fefb2efe422bcb7ee312857",
   "company_history_buckets": {
     "00": "dc4cf1cc7289b24d3c0537879312e36fec99cf21bb02101d79b9dade1363f785",
     "01": "15d3ad4cf0a231397b24012a5bec0e4d3b1dd7cef5d1855cb4b92df58af36cbc",
@@ -76620,10 +76661,10 @@
     "3b": "77a792c2cdc156975db3a0a9fdb6726a580e484c6141319632ec6bcef6e9d78d",
     "3c": "fa578c57c7496347e06378db3a8b9847b9388eecdd136e23ee3fe36c3614b739",
     "3d": "dde18cf71c1ffbaddf9e362da9a123a22780f626698f4e41ebfdb16152e0968e",
-    "3e": "16ad6138f71cda1abe2ea3a81f512b0180143bad8d0c6ffc88a5de28c81e1645",
+    "3e": "30291ff34ebd8c3a344c07ceb2fcc454e661c85c5e6e8f35600ef3db66b32373",
     "3f": "c45da722fc5e7ab27a8eee377cdb7ab0691bd50b944d588279eca1216e05fe7d"
   },
-  "history_search_version": "f4d3942960f0f64b1c639b03124b4cdf709ffb60f19c0d53a841db76d504aff4",
+  "history_search_version": "14096b78e4d5a4b261fbfd3b3c1d6a260f3ea8536ca9b304cc5c3982d8d4f850",
   "company_interpretations": {
     "强脑科技": {
       "source_version": "08f05b48e6ad2138376f46021d67e1cf1c851f1b1a4b1238a110afc1760efa37",
