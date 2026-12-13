@@ -2949,7 +2949,7 @@
     "2026-12-14": "397dfff34857c0ed70200010929fe06c847026db40e300d204744113dbbed3e5"
   },
   "approved_history_supplement_version": "0649d297db996e743d75b8aa907a4b34ab14695a9cb7b6c0e3462c85c987ce30",
-  "geography_version": "1dffe1cb85a3d01caadeff4bd56bc129ff0f5eae44efb9e90c05242bb4d3f7e0",
+  "geography_version": "1ddc1c2d09d392671b0b482a97bfc7225de4e21385ae7d52072250f564bbc686",
   "company_geographies": {
     "dr-u-00070cc8a41d994e884f": {
       "geography_status": "unknown",
@@ -40843,10 +40843,48 @@
       "located_status": "unknown"
     },
     "dr-u-f21468701b19491e5e70": {
-      "geography_status": "unknown",
-      "classification": "unknown",
-      "display_location": "地点待核",
-      "located_status": "unknown"
+      "geography_status": "confirmed",
+      "classification": "domestic_non_hangzhou",
+      "display_location": "北京市",
+      "located_status": "discovery_confirmed",
+      "display_basis": [
+        "geo-566cf4b62b40bf2110fea174"
+      ],
+      "subject_evidence_ids": [],
+      "needs_review": false,
+      "next_action": null,
+      "subject": "极佳视界",
+      "subject_locality": {
+        "status": "unknown",
+        "classification": "unknown",
+        "basis_roles": [],
+        "evidence_ids": []
+      },
+      "basis": [
+        {
+          "evidence_id": "geo-566cf4b62b40bf2110fea174",
+          "source_url": "https://xiaopingfeng.com/live/neolab/gigaai.html",
+          "checked_at": "2026-12-13T20:18:51.395384+00:00",
+          "subject": "极佳视界",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "北京市",
+            "city": "北京市"
+          }
+        }
+      ],
+      "discovery_locality": {
+        "status": "confirmed",
+        "classification": "domestic_non_hangzhou",
+        "country": "CN",
+        "province": "北京市",
+        "city": "北京市",
+        "evidence_ids": [
+          "geo-566cf4b62b40bf2110fea174"
+        ]
+      }
     },
     "dr-u-f218d8751b75196e9287": {
       "geography_status": "confirmed",
@@ -74084,7 +74122,7 @@
     ]
   },
   "briefing_aliases": {},
-  "history_version": "8bd83b022a7c3c200faf15849d90a9ec55c82e876208314f8c953caa8ff4a802",
+  "history_version": "4a992c79d05c7b7e8802c6603a8b970a735543636856d3f53f0e6d891fc34126",
   "company_history_buckets": {
     "00": "dc4cf1cc7289b24d3c0537879312e36fec99cf21bb02101d79b9dade1363f785",
     "01": "15d3ad4cf0a231397b24012a5bec0e4d3b1dd7cef5d1855cb4b92df58af36cbc",
@@ -74110,7 +74148,7 @@
     "15": "1324fc6cf3a07fafa47f5d63538231c708658b5b21615310f40eaa07e769a0a2",
     "16": "189784af37f2d05eceb7ba8e39a6a0802204480549e37966ddc3c8223dda060a",
     "17": "b2bd4d2a2237e595b4a1c4b012ae822ae12c39842bfec10bb4db3a13d9c5f529",
-    "18": "a95fc670889e2230292c38769bfdeff542a6acedf2a0b703cd4c1a3a64e70dda",
+    "18": "2e940b9ebe2d48956c388eccdaa90e42441a27af1dfeff61449c874a470647d1",
     "19": "d03e14d32179d26c1c3c2c5731e212056ceeb52df352b8fcc8c491230487acf2",
     "1a": "24c64050ad0a49b2fbc8b081e06391a25d8525601396d525839e542022bd5fa5",
     "1b": "b4b2194b521a19321fcd0f9d7e62ebfc8896b223b856f1349035d91d439b7ae8",
@@ -74151,7 +74189,7 @@
     "3e": "30291ff34ebd8c3a344c07ceb2fcc454e661c85c5e6e8f35600ef3db66b32373",
     "3f": "c45da722fc5e7ab27a8eee377cdb7ab0691bd50b944d588279eca1216e05fe7d"
   },
-  "history_search_version": "103922821bb10c91d3c9436fca9c9b388028c1fd88e0defb4ed7c7b7ce2bca01",
+  "history_search_version": "a6c43c41c9c37c23e498136a12292892cae8203c1dcf8a3283ec708dba34ba5c",
   "company_interpretations": {
     "强脑科技": {
       "source_version": "08f05b48e6ad2138376f46021d67e1cf1c851f1b1a4b1238a110afc1760efa37",
