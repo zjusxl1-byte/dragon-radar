@@ -5,21 +5,1922 @@
   "start_date": "2026-12-14",
   "end_date": "2026-12-20",
   "summary": {
-    "total_companies": 0,
-    "financing_events": 0,
-    "ipo_events": 0,
-    "milestone_events": 0,
+    "total_companies": 54,
+    "financing_events": 13,
+    "ipo_events": 2,
+    "milestone_events": 14,
     "negative_events": 0,
-    "active_days": 1
+    "active_days": 2
   },
-  "top10": [],
+  "top10": [
+    {
+      "company_raw_name": "蚂蚁集团",
+      "title": "蚂蚁顾进杰：医疗模型的真正考场不在榜单｜MEET2027",
+      "company": "蚂蚁集团",
+      "score": 100,
+      "sector": "医疗人工智能／健康大模型",
+      "financing": "",
+      "source": "量子位",
+      "location": "浙江省 / 杭州市",
+      "article_location": "",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "hangzhou",
+        "display_location": "浙江省 / 杭州市",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-dc542a5fc3d842d1031cb176"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "蚂蚁集团",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-dc542a5fc3d842d1031cb176",
+            "source_url": "https://ori.hangzhou.com.cn/ornews/content/2020-10/14/content_7831284.htm",
+            "checked_at": "2026-10-12T04:00:23.077844+00:00",
+            "subject": "蚂蚁集团",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "浙江省",
+              "city": "杭州市"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "hangzhou",
+          "country": "CN",
+          "province": "浙江省",
+          "city": "杭州市",
+          "evidence_ids": [
+            "geo-dc542a5fc3d842d1031cb176"
+          ]
+        }
+      },
+      "company_entity_id": "dr-u-d30e5ffc0ba9150b4367",
+      "company_canonical_name": "蚂蚁集团",
+      "identity_status": "unresolved",
+      "event_type": "技术与产品进展",
+      "link": "https://mp.weixin.qq.com/s/JUjGF_Vweh3xtRJwG990Fw",
+      "article_title": "蚂蚁顾进杰：医疗模型的真正考场不在榜单｜MEET2027",
+      "event_desc": "蚂蚁健康事业群CTO、百灵医疗健康大模型负责人顾进杰在MEET2027演讲中披露，LingSante已布局Air/Flash大语言及多模态基础模型、Live实时音视频交互智能体、Pulse医疗健康预测模型和MedGuard安全防护模型。蚂蚁阿福今年推出实时音视频“看健康”功能，支持用户通过视频展示症状、药品和报告；LingSante Live在双工交互之外加入情景感知模块，结合大模型、小模型及多个智能体持续处理实时状态，并利用rPPG技术从面部视频感知心率及类似心率变异性的生理指标。顾进杰称，阿福过去一年多已有1.5亿用户，每天线上健康咨询近2000万人次，16%的问诊发生在凌晨0点至早上6点，用户中四分之一为老人，每天100万用户使用“拍一拍”。LingSante 3.1 flash已开源；演讲称模型可部署于英伟达或超聚变Xpark算力盒子及搭载RTX显卡的笔记本电脑。此次还开源了统一生理信号表征模型LingSante Pulse，可适配超过100种健康预测任务；据演讲介绍，该模型可利用30秒生理信号窗口进行最长6年的疾病风险预测。",
+      "insight": "蚂蚁正在把医疗模型从文字问答扩展为能够接收视频、报告和生理信号的健康服务工具：实时交互减少了用户整理和输入信息的负担，本地部署则提供了进入医疗机构工作流的技术路径。Pulse进一步把能力边界延伸到长期健康风险预测，但其适用人群、具体疾病任务和前瞻性验证结果，将决定这项能力能否用于实际健康管理。",
+      "event_headline": "蚂蚁披露Pulse生理信号模型开源及医疗音视频情景感知实践",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-13",
+        "event_date": null,
+        "observed_date": "2026-12-13",
+        "review_required": true
+      },
+      "published_date": "2026-12-13",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已读本候选URL对应完整正文。蚂蚁是医疗模型及阿福应用的技术业务主体，LingSante是模型家族，阿福是应用，英伟达和超聚变仅是所述部署平台。相较已收录的模型家族发布、Air/Flash开源和本地部署，本次明确补充Pulse生理信号表征模型开源，以及Live实时音视频情景感知的具体功能和架构，具有独立技术供给与应用增量；1.5亿用户和既有模型家族介绍不重复作为新进展。新闻发布于2026年12月13日，符合七天窗口，演讲及各功能上线的精确日期未知。预测能力按演讲方介绍引用，不等同临床有效性、医疗器械获批或实际诊疗效果。已审杭州经营归属可用于正面发现，不提升为已核注册地、当前总部或杭州预警资格。",
+      "event_headline_source": "2b3994266eeae424704c46cad00e48fab685cb9f8a1d9bbe2cd2cd79a79ff1a2",
+      "location_status": "discovery_confirmed",
+      "location_basis": [
+        {
+          "evidence_id": "geo-dc542a5fc3d842d1031cb176",
+          "source_url": "https://ori.hangzhou.com.cn/ornews/content/2020-10/14/content_7831284.htm",
+          "checked_at": "2026-10-12T04:00:23.077844+00:00",
+          "subject": "蚂蚁集团",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "浙江省",
+            "city": "杭州市"
+          }
+        }
+      ],
+      "location_next_action": null,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本文提供企业自述的产品能力、评测及应用规模，足以支持日报技术增量，但尚不足以独立建立经审全国标杆地位。",
+        "evidence_ids": [
+          "article:3136556a6862f331"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "e443bfe185d266c78872135fb899fc66fe968d18df525a28f937a13ff967aeaa",
+        "input_row_sha256": "961753d209110f36860513f13f97cd99d66bb9db9e2297e3e371a6f98f075448",
+        "reason": "已读本候选URL对应完整正文。蚂蚁是医疗模型及阿福应用的技术业务主体，LingSante是模型家族，阿福是应用，英伟达和超聚变仅是所述部署平台。相较已收录的模型家族发布、Air/Flash开源和本地部署，本次明确补充Pulse生理信号表征模型开源，以及Live实时音视频情景感知的具体功能和架构，具有独立技术供给与应用增量；1.5亿用户和既有模型家族介绍不重复作为新进展。新闻发布于2026年12月13日，符合七天窗口，演讲及各功能上线的精确日期未知。预测能力按演讲方介绍引用，不等同临床有效性、医疗器械获批或实际诊疗效果。已审杭州经营归属可用于正面发现，不提升为已核注册地、当前总部或杭州预警资格。",
+        "scope": {
+          "technology_evidence": "正文明确此次开源LingSante Pulse，作为统一生理信号表征模型适配健康预测任务；LingSante Live在双工交互外加入情景感知模块，结合大小模型和多个智能体持续处理实时状态，并介绍从面部视频提取生理指标的rPPG技术。",
+          "value_reason": "新增开放的生理信号模型为健康预测研发提供技术供给；实时视频情景感知披露了健康AI从文字问答转向持续获取症状和生理状态的具体实现路径，值得作为医疗AI产品演进线索，而非仅报道参会观点或用户流量。"
+        },
+        "stage": {
+          "status": "reported_open_source_and_existing_application",
+          "reason": "演讲称Pulse此次已经开源、阿福实时音视频功能今年已推出；预测年限及任务适配能力属于演讲方披露，未提供临床验证结果，不认定已实现疾病诊断或临床获益。"
+        },
+        "history": {
+          "result": "new_progress",
+          "evidence_ids": [
+            "accepted_history:883ee1f7a733265c",
+            "accepted_history:81f64bc9b722e9b0",
+            "accepted_history:bd0bda9dd02f32ea",
+            "accepted_history:1c37aeda8151000c",
+            "accepted_history:babe3bf708828f1b",
+            "accepted_history:b262ea7451477715",
+            "accepted_history:5656afa0a12a94f3",
+            "prior_decision:1030c2853b65bdfc",
+            "prior_decision:0ac484530b35ba06",
+            "prior_decision:80430ff7b00ceb7c",
+            "prior_decision:cefb9d8c9b16c2e5",
+            "prior_decision:2987c749951dfb6d",
+            "prior_decision:633b8fab3c5cc066",
+            "history_lookup:7a422254ca8ed0e0"
+          ],
+          "accepted_history_comparisons": [
+            {
+              "evidence_id": "accepted_history:883ee1f7a733265c",
+              "comparison": "different_event",
+              "reason": "灵光圈社区及创作者激励，与医疗模型和阿福功能不同。"
+            },
+            {
+              "evidence_id": "accepted_history:81f64bc9b722e9b0",
+              "comparison": "different_event",
+              "reason": "TRACE流式情绪理解研究不是本次医疗产品披露，正文未证明二者为同一技术成果。"
+            },
+            {
+              "evidence_id": "accepted_history:bd0bda9dd02f32ea",
+              "comparison": "different_event",
+              "reason": "LLaDA扩散语言模型与本次LingSante医疗模型进展不同。"
+            },
+            {
+              "evidence_id": "accepted_history:1c37aeda8151000c",
+              "comparison": "different_event",
+              "reason": "灵光个人智能体内测不是本次医疗模型事项。"
+            },
+            {
+              "evidence_id": "accepted_history:babe3bf708828f1b",
+              "comparison": "new_progress",
+              "reason": "阿福1.5亿用户已经收录，不作新增；本次新增生理信号模型开源及实时音视频情景感知细节。"
+            },
+            {
+              "evidence_id": "accepted_history:b262ea7451477715",
+              "comparison": "new_progress",
+              "reason": "模型家族、Air/Flash开源及笔记本部署已收录；旧记录未载Pulse明确开源及本次Live情景感知实现细节。"
+            },
+            {
+              "evidence_id": "accepted_history:5656afa0a12a94f3",
+              "comparison": "different_event",
+              "reason": "衢州生活卡是另一数字生活应用事件。"
+            }
+          ],
+          "prior_decisions": [
+            {
+              "evidence_id": "prior_decision:1030c2853b65bdfc",
+              "comparison": "new_progress",
+              "reason": "沿用阿福应用主体关系，既有用户规模不重复计新；本次有模型开源和音视频功能增量。"
+            },
+            {
+              "evidence_id": "prior_decision:0ac484530b35ba06",
+              "comparison": "new_progress",
+              "reason": "旧裁决针对用户分布及就医提醒，本次新增技术供给和情景感知能力。"
+            },
+            {
+              "evidence_id": "prior_decision:80430ff7b00ceb7c",
+              "comparison": "new_progress",
+              "reason": "不重报模型家族发布和两款核心模型开源，保留Pulse开源及Live实现信息。"
+            },
+            {
+              "evidence_id": "prior_decision:cefb9d8c9b16c2e5",
+              "comparison": "different_event",
+              "reason": "生活卡发布与医疗模型无同事件关系。"
+            },
+            {
+              "evidence_id": "prior_decision:2987c749951dfb6d",
+              "comparison": "different_event",
+              "reason": "灵光内测保留裁决不涉及本次医疗模型。"
+            },
+            {
+              "evidence_id": "prior_decision:633b8fab3c5cc066",
+              "comparison": "different_event",
+              "reason": "旧排除是灵光内测报道重复，不构成蚂蚁其他产品事件的排除依据。"
+            }
+          ],
+          "change_reason": "已核对全部所供历史及裁决。本次不是把11月模型家族发布重新认定为新事件，而是在既有医疗模型进展上保留Pulse明确开源和Live实时情景感知的实质增量；当前发布时间证据也已解除上游所称缺少发布时间的理由。不宣称全库首次发现。",
+          "new_evidence_ids": [
+            "article:3136556a6862f331"
+          ]
+        },
+        "evidence_ids": [
+          "article:3136556a6862f331",
+          "geo-dc542a5fc3d842d1031cb176"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "本文提供企业自述的产品能力、评测及应用规模，足以支持日报技术增量，但尚不足以独立建立经审全国标杆地位。",
+          "evidence_ids": [
+            "article:3136556a6862f331"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "DeepSeek",
+      "title": "梁文锋，带头算账",
+      "company": "DeepSeek",
+      "score": 100,
+      "sector": "人工智能基础设施／推理软件",
+      "financing": "",
+      "source": "36 氪",
+      "location": "浙江省 / 杭州市",
+      "article_location": "浙江省杭州市",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "hangzhou",
+        "display_location": "浙江省 / 杭州市",
+        "located_status": "subject_confirmed",
+        "display_basis": [
+          "geo-8d153ebc1f63d3a87bb41366"
+        ],
+        "subject_evidence_ids": [
+          "geo-8d153ebc1f63d3a87bb41366"
+        ],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "杭州深度求索人工智能基础技术研究有限公司",
+        "subject_locality": {
+          "status": "confirmed",
+          "classification": "hangzhou",
+          "country": "CN",
+          "province": "浙江省",
+          "city": "杭州市",
+          "basis_roles": [
+            "hq"
+          ],
+          "evidence_ids": [
+            "geo-8d153ebc1f63d3a87bb41366"
+          ]
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-8d153ebc1f63d3a87bb41366",
+            "source_url": "https://www.szlh.gov.cn/zmhd/wdzsk/content/post_12009943.html",
+            "checked_at": "2026-10-17T18:18:34.816938+00:00",
+            "subject": "杭州深度求索人工智能基础技术研究有限公司",
+            "role": "hq",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "浙江省",
+              "city": "杭州市"
+            }
+          }
+        ]
+      },
+      "company_entity_id": "dr-u-1407b719acc8f55195ab",
+      "company_canonical_name": "杭州深度求索人工智能基础技术研究有限公司",
+      "identity_status": "confirmed",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/17i4SBGabj6wOpcgexHfmg",
+      "article_title": "梁文锋，带头算账",
+      "event_desc": "原文称，12月1日晚，DeepSeek开放自研推理引擎DeepInfer在华为昇腾平台上的生产级代码，代码已用于真实用户的线上推理业务。在昇腾950DT-PC16 UBL128机型上运行DeepSeek V4.1 Flash时，平均输入长度约9.8万Token，缓存命中率97.2%，首字时延中位数277毫秒，单路输出速度137.9 Token/s；预填充阶段单卡吞吐约2.6万Token/s，解码阶段为7409 Token/s。按该模型闲时API价格、预填充阶段80%负载折算，每卡每小时对应推理服务收入约117.9元。原文所列英伟达SM100架构对照平台对应收入318.1元，预填充、解码单卡吞吐分别约7.77万和1.78万Token/s，但未披露具体芯片型号，且两套系统配置不同。DeepInfer目前主要支持英伟达SM100和华为昇腾950系列，完整KV Cache系统、部分预填充与解码分离功能及跨副本负载均衡等组件尚未全部开放。",
+      "insight": "此次新增信息不是再次宣布开源，而是补充特定线上业务的缓存命中、阶段吞吐、收入折算条件及未完全开放的组件范围。它让国产算力比较更接近工作负载和工程实现，但配置不同的对照及缺失的采购、能耗和利用率成本仍不足以支持通用性能或盈利判断。",
+      "event_headline": "报道补充DeepSeek昇腾推理阶段吞吐与代码开放边界",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "dated_from_publication_context",
+        "event_date": "2026-12-01",
+        "observed_date": "2026-12-13",
+        "review_required": false,
+        "description": "正文明确12月1日晚宣布开源，年份结合2026-12-13新闻发布时间及当年9月至12月连续叙述确定；不是12月13日新发布。生产部署起点、新增指标首次披露日和本候选首次收录时间未知，不以旧事件12月3日收录日期替代本候选收录时间。"
+      },
+      "published_date": "2026-12-13",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已阅读当前来源https://mp.weixin.qq.com/s/17i4SBGabj6wOpcgexHfmg所供完整正文，文中署名来源为投中网，采集发布方为36氪。DeepSeek为DeepInfer开发、代码开放及线上服务提供方，华为昇腾为硬件平台，已确认别名和杭州总部证据可复用。12月3日已收录生产级代码开放、实际流量、277毫秒首字时延、约138 Token/s单流速度与约118元折算收入，不能再次将开源当新节点。当前增加97.2%缓存命中、预填充和解码阶段单卡吞吐、收入折算的80%负载条件，以及尚未全部开放的组件范围，补足生产性能如何形成及代码可复用边界，构成同事件有价值的信息增量。新闻2026-12-13发布符合七日窗口；开源发生于报道所述12月1日晚，不是12月13日新发布。SM100对照未明确芯片型号且系统配置不同，不据此给出通用硬件优劣、利润或采购回报结论。",
+      "event_headline_source": "0d069c84a46692e284121aaae75a17de880e2d0f7ad26f4f0a424843939fae62",
+      "event_date": "2026-12-01",
+      "location_status": "subject_confirmed",
+      "location_basis": [
+        {
+          "evidence_id": "geo-8d153ebc1f63d3a87bb41366",
+          "source_url": "https://www.szlh.gov.cn/zmhd/wdzsk/content/post_12009943.html",
+          "checked_at": "2026-10-17T18:18:34.816938+00:00",
+          "subject": "杭州深度求索人工智能基础技术研究有限公司",
+          "role": "hq",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "浙江省",
+            "city": "杭州市"
+          }
+        }
+      ],
+      "location_next_action": null,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "当前证据支持杭州模型企业的具体生产推理工程进展，但单个业务案例及配置不同的对照不足以独立建立全国标杆资格，不以100分或企业知名度代替资格审核。",
+        "evidence_ids": [
+          "article:cabde07fc21319b8",
+          "geo-8d153ebc1f63d3a87bb41366"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "7a0c62ed96331b808235a94282895f6e2323f473c42c3bfb0c45f163245bebeb",
+        "input_row_sha256": "3aab559ba4ebffda5edb7af5697218854c2f882958002c6f6cc459a63f993f09",
+        "reason": "已阅读当前来源https://mp.weixin.qq.com/s/17i4SBGabj6wOpcgexHfmg所供完整正文，文中署名来源为投中网，采集发布方为36氪。DeepSeek为DeepInfer开发、代码开放及线上服务提供方，华为昇腾为硬件平台，已确认别名和杭州总部证据可复用。12月3日已收录生产级代码开放、实际流量、277毫秒首字时延、约138 Token/s单流速度与约118元折算收入，不能再次将开源当新节点。当前增加97.2%缓存命中、预填充和解码阶段单卡吞吐、收入折算的80%负载条件，以及尚未全部开放的组件范围，补足生产性能如何形成及代码可复用边界，构成同事件有价值的信息增量。新闻2026-12-13发布符合七日窗口；开源发生于报道所述12月1日晚，不是12月13日新发布。SM100对照未明确芯片型号且系统配置不同，不据此给出通用硬件优劣、利润或采购回报结论。",
+        "scope": {
+          "technology_evidence": "正文新增线上条件下97.2%缓存命中率、预填充约2.6万Token/s和解码7409 Token/s的单卡吞吐，并说明完整KV Cache、部分预填充分离与解码分离功能及跨副本负载均衡尚未全部开放。",
+          "value_reason": "新增内容把原有响应速度和折算收入拆解为工作负载、阶段吞吐与软件开放范围，帮助辨别可复用代码与仍需工程优化的环节；不是仅复述开源，也不是一般价格或流量报道。"
+        },
+        "stage": {
+          "status": "reported_production_operation_with_incremental_metrics_and_release_scope",
+          "reason": "生产级代码开放及线上运行是已报道事实，本次新增的是相同运行案例的条件、阶段指标及开放边界；没有新增部署阶段或独立复现实验，折算收入不等于实际利润。"
+        },
+        "history": {
+          "result": "new_progress",
+          "evidence_ids": [
+            "accepted_history:85a2a890a7b60d46",
+            "accepted_history:8c47966168f8fd6b",
+            "accepted_history:e6fdb87ee21a48a9",
+            "prior_decision:02a910154c5c15cf",
+            "prior_decision:3ca7c97e54a37440",
+            "prior_decision:01f801f3d9be84b5",
+            "history_lookup:7a422254ca8ed0e0"
+          ],
+          "prior_decisions": [
+            {
+              "evidence_id": "prior_decision:32fffa5346c94646",
+              "comparison": "different_event",
+              "reason": "旧排除为1017模型版本重复发布，不是本次生产推理案例的指标及开放范围补充。"
+            },
+            {
+              "evidence_id": "prior_decision:45a66ae95482f362",
+              "comparison": "different_event",
+              "reason": "旧排除为第二轮融资重复报道。"
+            },
+            {
+              "evidence_id": "prior_decision:880e90efb1737bd7",
+              "comparison": "different_event",
+              "reason": "旧排除为同轮融资无实质增量，与推理软件运行信息无关。"
+            },
+            {
+              "evidence_id": "prior_decision:78814bbddfa96173",
+              "comparison": "different_event",
+              "reason": "旧排除为融资基金通道与认缴明细。"
+            },
+            {
+              "evidence_id": "prior_decision:c0340006c041913d",
+              "comparison": "different_event",
+              "reason": "旧排除为第二轮融资路径补充。"
+            },
+            {
+              "evidence_id": "prior_decision:6ff1c90693ed78c0",
+              "comparison": "different_event",
+              "reason": "旧排除针对同轮融资基金明细，不涉及生产推理。"
+            },
+            {
+              "evidence_id": "prior_decision:6e9b7ee8ca131a17",
+              "comparison": "different_event",
+              "reason": "旧排除针对重复基金路径候选。"
+            },
+            {
+              "evidence_id": "prior_decision:9bb1808162ce2b36",
+              "comparison": "different_event",
+              "reason": "旧排除为既有融资的LP认缴补充。"
+            },
+            {
+              "evidence_id": "prior_decision:c4ac6d7c70d0bcc1",
+              "comparison": "different_event",
+              "reason": "旧排除为基金层募集及未补实的投资份额。"
+            },
+            {
+              "evidence_id": "prior_decision:886c84e099fea241",
+              "comparison": "different_event",
+              "reason": "旧排除为第二轮融资通道解释。"
+            },
+            {
+              "evidence_id": "prior_decision:211afb0620e659e6",
+              "comparison": "different_event",
+              "reason": "旧排除为同轮融资基金资料。"
+            },
+            {
+              "evidence_id": "prior_decision:859bc403751bedb1",
+              "comparison": "different_event",
+              "reason": "旧排除为IPO筹备无新程序节点。"
+            },
+            {
+              "evidence_id": "prior_decision:31748980348ea4f5",
+              "comparison": "different_event",
+              "reason": "旧排除为融资收尾与员工期权资料。"
+            },
+            {
+              "evidence_id": "prior_decision:c1707122594950dd",
+              "comparison": "different_event",
+              "reason": "旧排除为融资和期权机制，无关本次技术运行信息。"
+            },
+            {
+              "evidence_id": "prior_decision:a4a68ced57c891f0",
+              "comparison": "different_event",
+              "reason": "旧排除为2025年TileLang采用事实重复，不能等同此次生产级运行指标。"
+            },
+            {
+              "evidence_id": "prior_decision:a03c7fd12e112705",
+              "comparison": "different_event",
+              "reason": "旧排除为应用工具API及聊天前端重复开放。"
+            },
+            {
+              "evidence_id": "prior_decision:27f920aec777dd65",
+              "comparison": "different_event",
+              "reason": "旧排除为月度融资统计复述。"
+            },
+            {
+              "evidence_id": "prior_decision:e8781dc95b23d99d",
+              "comparison": "different_event",
+              "reason": "旧排除为既有融资金额、估值与投资方重复。"
+            },
+            {
+              "evidence_id": "prior_decision:00bd46fc8a793758",
+              "comparison": "different_event",
+              "reason": "旧排除为同一融资工商节点的重复来源。"
+            },
+            {
+              "evidence_id": "prior_decision:32497171c5d63315",
+              "comparison": "different_event",
+              "reason": "旧排除为新增持股平台工商事项重复。"
+            },
+            {
+              "evidence_id": "prior_decision:00e87b0b028bdb28",
+              "comparison": "different_event",
+              "reason": "旧排除为公司增资和平台合伙人事项重复。"
+            },
+            {
+              "evidence_id": "prior_decision:981b6eb3f100b8db",
+              "comparison": "different_event",
+              "reason": "旧排除为融资工商新闻同源转载。"
+            },
+            {
+              "evidence_id": "prior_decision:876881973b514307",
+              "comparison": "different_event",
+              "reason": "旧排除为同轮融资与工商变更重复。"
+            },
+            {
+              "evidence_id": "prior_decision:79983db0c42573b1",
+              "comparison": "different_event",
+              "reason": "旧排除为已收录工商事件换URL重报。"
+            },
+            {
+              "evidence_id": "prior_decision:a9e5673bb2f36423",
+              "comparison": "different_event",
+              "reason": "旧排除为融资、工商及IPO筹备回顾。"
+            },
+            {
+              "evidence_id": "prior_decision:1dcd5c4c0d67085c",
+              "comparison": "different_event",
+              "reason": "旧排除为周报汇编中的融资工商重复。"
+            },
+            {
+              "evidence_id": "prior_decision:896731bbfc810de1",
+              "comparison": "different_event",
+              "reason": "旧排除为季度融资统计背景。"
+            },
+            {
+              "evidence_id": "prior_decision:50b8cc65e7f131c1",
+              "comparison": "different_event",
+              "reason": "旧排除为4月V4发布与当日适配回顾，不是12月生产实现数据。"
+            },
+            {
+              "evidence_id": "prior_decision:bf712bab1bc05f7a",
+              "comparison": "different_event",
+              "reason": "旧排除为9月昇腾底层组件及缓存布局重复；与12月生产级实现属于相关但不同节点。"
+            },
+            {
+              "evidence_id": "prior_decision:ed9944d63024cd10",
+              "comparison": "different_event",
+              "reason": "旧排除为融资间接持股路径补充。"
+            },
+            {
+              "evidence_id": "prior_decision:aa6bf43b8b120b7c",
+              "comparison": "different_event",
+              "reason": "旧排除为知乎认购基金的间接投资关系。"
+            },
+            {
+              "evidence_id": "prior_decision:8694d8b17b752e28",
+              "comparison": "different_event",
+              "reason": "旧排除为GP争取融资份额及向LP退款的轶事。"
+            },
+            {
+              "evidence_id": "prior_decision:979bd48a8a8f31f2",
+              "comparison": "different_event",
+              "reason": "旧排除为同一GP退款故事转载。"
+            },
+            {
+              "evidence_id": "prior_decision:d744fcf785a93bad",
+              "comparison": "different_event",
+              "reason": "旧排除为用户端逐轮用量及费用展示重复，不是生产系统吞吐披露。"
+            },
+            {
+              "evidence_id": "prior_decision:f6a51e67de63cb9d",
+              "comparison": "different_event",
+              "reason": "旧排除为对话费用展示灰测重复。"
+            },
+            {
+              "evidence_id": "prior_decision:48ff83f6788950f8",
+              "comparison": "different_event",
+              "reason": "旧排除为知乎内容合作中的模型方角色，无关本次生产实现。"
+            },
+            {
+              "evidence_id": "prior_decision:a8ee3a3e35384a8e",
+              "comparison": "different_event",
+              "reason": "旧排除为融资持股平台与控制关系补充。"
+            },
+            {
+              "evidence_id": "prior_decision:629ae0601c89001c",
+              "comparison": "different_event",
+              "reason": "旧排除为办公和电脑操作Agent招聘方向，不是推理代码开放。"
+            },
+            {
+              "evidence_id": "prior_decision:3ca7c97e54a37440",
+              "comparison": "new_progress",
+              "reason": "旧文只复述生产级代码开放与笼统性能评价而被去重；当前增加阶段吞吐、缓存命中、折算条件及未开放组件的具体信息，旧重复排除不因换URL失效，但新增部分可以独立采信。"
+            },
+            {
+              "evidence_id": "prior_decision:01f801f3d9be84b5",
+              "comparison": "new_progress",
+              "reason": "旧文只有开源和实际流量承载，没有具体配置、吞吐或时延数据；当前在已收录核心指标之外补充运行条件及开放范围，仅保留这些增量。"
+            },
+            {
+              "evidence_id": "prior_decision:58629dafabf073dc",
+              "comparison": "different_event",
+              "reason": "旧排除为具身研究岗位重复。"
+            },
+            {
+              "evidence_id": "prior_decision:d9143f2797d9dc26",
+              "comparison": "different_event",
+              "reason": "旧排除为森马相关基金间接参与融资路径。"
+            },
+            {
+              "evidence_id": "prior_decision:91c1db1c51d72018",
+              "comparison": "different_event",
+              "reason": "旧排除为第二轮融资金额与估值回顾。"
+            },
+            {
+              "evidence_id": "prior_decision:400af0abe57fb222",
+              "comparison": "different_event",
+              "reason": "旧排除为V3历史训练规模和成本案例，不是V4.1 Flash生产推理。"
+            },
+            {
+              "evidence_id": "prior_decision:3b562fe97e72e099",
+              "comparison": "different_event",
+              "reason": "旧排除为融资数据库记录及具体基金名称补充。"
+            },
+            {
+              "evidence_id": "prior_decision:32e66738fb3c21d7",
+              "comparison": "different_event",
+              "reason": "旧排除为10月API故障补偿重复，本次开源运行数据不能证明故障整改完成。"
+            },
+            {
+              "evidence_id": "prior_decision:7dc674a099d39eca",
+              "comparison": "different_event",
+              "reason": "旧排除为9月请求从Pro转向Flash的编选决定，不是当前生产推理指标。"
+            },
+            {
+              "evidence_id": "prior_decision:19bcc334870c7795",
+              "comparison": "different_event",
+              "reason": "旧排除为2025年R2训练适配受阻的历史回顾，本次推理进展不证明训练问题全部解决。"
+            },
+            {
+              "evidence_id": "prior_decision:1bd0c1f0854f9211",
+              "comparison": "different_event",
+              "reason": "旧记录虽写reject，实际因身份与融资口径待核且非最终排除；与当前确认主体的推理事件无关，旧缺口不在本次解除。"
+            },
+            {
+              "evidence_id": "prior_decision:e0e7fea7a2037e79",
+              "comparison": "different_event",
+              "reason": "旧记录实际待核乌兰察布项目身份和建设增量，不是本次生产软件案例。"
+            },
+            {
+              "evidence_id": "prior_decision:b2d9a09b27d57787",
+              "comparison": "different_event",
+              "reason": "旧记录实际待核用户端限制适用条件，本次运行数据不补足该缺口。"
+            },
+            {
+              "evidence_id": "prior_decision:9a3d2b3a7e496d94",
+              "comparison": "different_event",
+              "reason": "旧融资来源因正文不全留待核，不能把其缺正文延续到本次已供完整正文。"
+            },
+            {
+              "evidence_id": "prior_decision:b84d0e2089f3036c",
+              "comparison": "different_event",
+              "reason": "旧待核为另一融资来源正文缺失。"
+            },
+            {
+              "evidence_id": "prior_decision:06fdeb4ff72e4ad8",
+              "comparison": "different_event",
+              "reason": "旧待核为融资工商新闻来源闭包不足。"
+            },
+            {
+              "evidence_id": "prior_decision:f3eaab77624f3ac4",
+              "comparison": "different_event",
+              "reason": "旧待核为融资转载正文不全。"
+            },
+            {
+              "evidence_id": "prior_decision:6cd4606ae6d71c33",
+              "comparison": "different_event",
+              "reason": "旧待核为融资报道未取得完整正文。"
+            },
+            {
+              "evidence_id": "prior_decision:d7277ae151214cf3",
+              "comparison": "different_event",
+              "reason": "旧待核为OpenRouter周调用统计单位与方法，本次线上吞吐不能替其核实。"
+            },
+            {
+              "evidence_id": "prior_decision:e539615ccb79c5b0",
+              "comparison": "different_event",
+              "reason": "旧待核为用户端限额及长对话规则，本次不解除。"
+            },
+            {
+              "evidence_id": "prior_decision:22a00dd3ad94fc96",
+              "comparison": "different_event",
+              "reason": "旧待核为用户连续对话额度反馈是否新增限制。"
+            },
+            {
+              "evidence_id": "prior_decision:2d131738776ba91e",
+              "comparison": "different_event",
+              "reason": "旧待核为累计故障及服务限制的独立增量，本次生产指标不证明服务故障已修复。"
+            },
+            {
+              "evidence_id": "prior_decision:db99e22e5e9041fe",
+              "comparison": "different_event",
+              "reason": "旧待核为机器人本体招聘实际职责，不能由推理代码开放补证。"
+            }
+          ],
+          "change_reason": "保留同一12月1日开源及线上运行事件的限定增量：97.2%缓存命中率、预填充与解码单卡吞吐、80%预填充负载折算条件、尚未全部开放的软件组件。已有277毫秒、约138 Token/s和约118元指标仅作背景，不再作为新发布。",
+          "new_evidence_ids": [
+            "article:cabde07fc21319b8"
+          ]
+        },
+        "evidence_ids": [
+          "article:cabde07fc21319b8",
+          "identity_registry:2dcd4f408df25406",
+          "geo-8d153ebc1f63d3a87bb41366",
+          "accepted_history:e6fdb87ee21a48a9"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "当前证据支持杭州模型企业的具体生产推理工程进展，但单个业务案例及配置不同的对照不足以独立建立全国标杆资格，不以100分或企业知名度代替资格审核。",
+          "evidence_ids": [
+            "article:cabde07fc21319b8",
+            "geo-8d153ebc1f63d3a87bb41366"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "台积电",
+      "title": "台积电，如何成为一台印钞机？",
+      "company": "台积电",
+      "score": 70,
+      "sector": "半导体晶圆代工",
+      "financing": "",
+      "source": "半导体行业观察",
+      "location": "TW / 新竹市 / 新竹科学园区力行六路8号",
+      "article_location": "",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "foreign",
+        "display_location": "TW / 新竹市 / 新竹科学园区力行六路8号",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-28a1d8bb9a543314b90c8131"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "台积电",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-28a1d8bb9a543314b90c8131",
+            "source_url": "https://www.sipa.gov.tw/home.jsp?serno=201002010011&mserno=201002010011&menudata=chinesemenu&contlink=ap%2Fmanufacturers_1_3_view.jsp&level2=Y&dataserno=A0098&stype=C&qsipa=01",
+            "checked_at": "2026-10-20T02:23:25.943729+00:00",
+            "subject": "台积电",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "TW",
+              "city": "新竹市",
+              "address": "新竹科学园区力行六路8号"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "foreign",
+          "country": "TW",
+          "city": "新竹市",
+          "evidence_ids": [
+            "geo-28a1d8bb9a543314b90c8131"
+          ]
+        }
+      },
+      "company_entity_id": "dr-u-7ad9114a6ee73402a554",
+      "company_canonical_name": "台积电",
+      "identity_status": "unresolved",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/Rle6k56HbkV3Iobj95rtSQ",
+      "article_title": "台积电，如何成为一台印钞机？",
+      "event_desc": "文章披露，2026年第三季度台积电7nm及以下先进制程占晶圆销售额的79%，公司毛利率为66.4%。文章通过前研发处长杨光磊的回顾，介绍台积电建立研发基础设施、让客户和制造部门提前参与研发，并在量产后持续调整设备和工艺条件的做法；不同客户的需求使部分旧制程能够继续生产，其中1999年前后开发的0.18微米制程相关设备仍在创造收入。未来工艺规划方面，A14预计于2028年量产，后续A13通过97%的光学缩小实现约6%的面积节省，同时保持设计规则向后兼容。",
+      "insight": "A13保持设计规则向后兼容的规划，为客户减少迁移时重新设计芯片的工作提供具体路径；结合量产后的持续工艺改善，本文展示了延长制造平台生命周期的机制，而非近期管理转型或已兑现的经济收益。",
+      "event_headline": "台积电A13规划兼容微缩，专题回顾制造平台长期运营机制",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "historical_review_and_upcoming_plan",
+        "event_date": null,
+        "observed_date": "2026-12-14",
+        "description": "新闻于2026年12月14日发布；制造体系内容为历史回顾，A14为2028年量产规划，A13具体披露日及量产时间未知，不将报道日作为体系转型或工艺落地日。",
+        "review_required": false
+      },
+      "published_date": "2026-12-14",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已读本候选URL对应的完整专题正文。台积电是制程研发和制造平台主体，杨光磊提供历史经验回顾，Ron Honig提供制造经济学分析；不能把评论写成公司近期组织转型。文章除财务指标和既有A14量产年份外，还具体介绍A13以97%光学缩小、约6%面积节省及设计规则向后兼容延续工艺平台的路径，并回顾研发制造协同及旧制程持续服务不同客户的实施机制。其独立阅读价值在于制造平台怎样降低设计迁移成本并延长技术商业生命周期，而非总体毛利率高或企业知名。新闻2026-12-14T02:08:00Z发布，符合七日窗口。历史已覆盖A14量产规划、NanoFlex Pro及ADK，不重刊这些节点；所给历史未明确覆盖本篇A13兼容迁移方案和上述制造机制。按近期报道中的既有机制及未来工艺规划保留，不称本周新突破或全库首次发现。新竹仅复用为经营地。",
+      "event_headline_source": "0fc4070fa487a25ad78710a7329cb3a4fa6911f14cce4f269e99efcd43c98c1e",
+      "location_status": "discovery_confirmed",
+      "location_basis": [
+        {
+          "evidence_id": "geo-28a1d8bb9a543314b90c8131",
+          "source_url": "https://www.sipa.gov.tw/home.jsp?serno=201002010011&mserno=201002010011&menudata=chinesemenu&contlink=ap%2Fmanufacturers_1_3_view.jsp&level2=Y&dataserno=A0098&stype=C&qsipa=01",
+          "checked_at": "2026-10-20T02:23:25.943729+00:00",
+          "subject": "台积电",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "TW",
+            "city": "新竹市",
+            "address": "新竹科学园区力行六路8号"
+          }
+        }
+      ],
+      "location_next_action": null,
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "7fec9fd57e985bc4afb30940ec97c0914c53e86000286d037affa6955c82c131",
+        "input_row_sha256": "8423867eaba09497499f24e117b4896b9f1ae8fd851e181c79a86d1a853f6e13",
+        "reason": "已读本候选URL对应的完整专题正文。台积电是制程研发和制造平台主体，杨光磊提供历史经验回顾，Ron Honig提供制造经济学分析；不能把评论写成公司近期组织转型。文章除财务指标和既有A14量产年份外，还具体介绍A13以97%光学缩小、约6%面积节省及设计规则向后兼容延续工艺平台的路径，并回顾研发制造协同及旧制程持续服务不同客户的实施机制。其独立阅读价值在于制造平台怎样降低设计迁移成本并延长技术商业生命周期，而非总体毛利率高或企业知名。新闻2026-12-14T02:08:00Z发布，符合七日窗口。历史已覆盖A14量产规划、NanoFlex Pro及ADK，不重刊这些节点；所给历史未明确覆盖本篇A13兼容迁移方案和上述制造机制。按近期报道中的既有机制及未来工艺规划保留，不称本周新突破或全库首次发现。新竹仅复用为经营地。",
+        "scope": {
+          "technology_evidence": "正文具体介绍研发与制造提前协同、量产后调整工艺和设备，以及A13通过97%光学缩小实现约6%面积节省、保持设计规则向后兼容的规划。",
+          "value_reason": "提供先进制造对标中不同于单纯节点竞速的具体路径：以持续工艺改善和兼容迁移降低客户重新设计负担，延长既有平台商业生命周期。"
+        },
+        "stage": {
+          "status": "historical_practice_review_and_future_process_plan",
+          "reason": "研发体系、客户协作和旧设备使用为受访者回顾；A14于2028年量产及后续A13为规划，不是已量产事实。A13规划披露确日未知；新闻为2026年12月14日，实际首次收录时间未提供。"
+        },
+        "history": {
+          "result": "new_progress",
+          "evidence_ids": [
+            "accepted_history:1bd1471abdfdc638",
+            "accepted_history:f390008cb8d8056a",
+            "accepted_history:3d057442505f42b8",
+            "accepted_history:f86801ebf611b536",
+            "prior_decision:5312c6c32bb01674",
+            "prior_decision:6d4313dce5231606",
+            "history_lookup:7a422254ca8ed0e0"
+          ],
+          "prior_decisions": [
+            {
+              "evidence_id": "prior_decision:0665910da2769c1b",
+              "comparison": "different_event",
+              "reason": "旧项仅新增总体月度营收；本次不以财务指标作入选依据，而采信具体制造机制和A13兼容迁移规划。"
+            },
+            {
+              "evidence_id": "prior_decision:e2a19f476a7906c0",
+              "comparison": "different_event",
+              "reason": "旧项为全球项目数量及设备协调的概述，本篇提供不同的工艺平台运营与设计迁移信息。"
+            },
+            {
+              "evidence_id": "prior_decision:1b5e26acd67e477f",
+              "comparison": "different_event",
+              "reason": "旧营收排除不转移至本篇；79%和66.4%仅为背景，不用其证明工艺新增。"
+            },
+            {
+              "evidence_id": "prior_decision:6d4313dce5231606",
+              "comparison": "new_progress",
+              "reason": "旧项排除的是重复A14路线的会议安排；本篇增加后续A13光学缩小和设计规则兼容方案，不是仅新增会议或报道日期。"
+            },
+            {
+              "evidence_id": "prior_decision:e5583445ccf65b42",
+              "comparison": "different_event",
+              "reason": "旧项为美国第二厂建设与投产规划重复，本次不是厂房进展。"
+            },
+            {
+              "evidence_id": "prior_decision:f614d38069b5215e",
+              "comparison": "different_event",
+              "reason": "旧项为索尼合资协议的当轮重复拆卡，不覆盖A13和制造体系回顾。"
+            },
+            {
+              "evidence_id": "prior_decision:5552150f792f9267",
+              "comparison": "different_event",
+              "reason": "旧项为COUPE客户流片的当轮重复，不是本次工艺平台生命周期机制。"
+            },
+            {
+              "evidence_id": "prior_decision:2fe1bb8a819133fa",
+              "comparison": "different_event",
+              "reason": "旧项为Terafab洽谈缺少实施安排，本篇有具体制造做法和工艺兼容方案。"
+            },
+            {
+              "evidence_id": "prior_decision:67e2690532783fcb",
+              "comparison": "different_event",
+              "reason": "旧项为CoWoS尺度生产事项重复，与A13规划不同。"
+            },
+            {
+              "evidence_id": "prior_decision:bb8c7b9731daa7e9",
+              "comparison": "different_event",
+              "reason": "旧项为同场业绩会笼统扩产重复；本次不依据总体项目数量。"
+            },
+            {
+              "evidence_id": "prior_decision:3cd8382e018835fe",
+              "comparison": "different_event",
+              "reason": "旧项为美国投资沿革的编选排除，本篇不重刊该投资。"
+            },
+            {
+              "evidence_id": "prior_decision:c3cda2a0a73e57df",
+              "comparison": "different_event",
+              "reason": "旧项为美国首厂N4量产沿革，不是本次制造机制或A13方案。"
+            },
+            {
+              "evidence_id": "prior_decision:030cf0d179a88c4b",
+              "comparison": "different_event",
+              "reason": "旧项为美国第三厂建设沿革，不覆盖当前工艺平台规划。"
+            },
+            {
+              "evidence_id": "prior_decision:5376eea6e82c9961",
+              "comparison": "different_event",
+              "reason": "旧项为美国第四厂及封装厂初建沿革，与本次不同。"
+            },
+            {
+              "evidence_id": "prior_decision:5312c6c32bb01674",
+              "comparison": "new_progress",
+              "reason": "旧keep已有A14试产、量产时间及NanoFlex Pro路线；当前仅保留A13兼容微缩等新增具体信息，不把2028年A14规划重列为新节点。"
+            },
+            {
+              "evidence_id": "prior_decision:110a76ec798da8e7",
+              "comparison": "different_event",
+              "reason": "旧CoWoS-L地点watch已有后续keep，既非本次事项，也不构成本次待核门槛。"
+            },
+            {
+              "evidence_id": "prior_decision:770907122bbe4cbb",
+              "comparison": "different_event",
+              "reason": "旧暂停供货事项仍有范围及属地缺口，本篇制造机制回顾未补证该事项。"
+            },
+            {
+              "evidence_id": "prior_decision:d371e77d06e60356",
+              "comparison": "different_event",
+              "reason": "旧项为先进制程订单许可限制，不与本次工艺平台经济性分析合并。"
+            },
+            {
+              "evidence_id": "prior_decision:e5fff1f6ad899f82",
+              "comparison": "different_event",
+              "reason": "旧项为车规项目暂停待核，本篇没有新的客户、通知或实施证据。"
+            },
+            {
+              "evidence_id": "prior_decision:404da9919be9a6ad",
+              "comparison": "different_event",
+              "reason": "旧车规项目转载待核不因本篇正面制造分析而解除或改判。"
+            }
+          ],
+          "change_reason": "沿既有A14工艺平台观察，仅采本篇具体披露的后续A13兼容微缩路径及制造运营机制；既有A14年份、通用财务指标和其他封装、建设事实不作为新增。相关A14会议预告的旧排除仍保留，不因本次新增信息追认旧稿。",
+          "new_evidence_ids": [
+            "article:f4634ec533bc64ff"
+          ]
+        },
+        "evidence_ids": [
+          "article:f4634ec533bc64ff",
+          "geo-28a1d8bb9a543314b90c8131",
+          "accepted_history:3d057442505f42b8",
+          "prior_decision:6d4313dce5231606"
+        ]
+      }
+    },
+    {
+      "company_raw_name": "汉阳科技",
+      "title": "王传福德国街头亲测闪充，德国人围观“中国技术”；雷鸟创新完成数亿元C轮融资，估值突破10亿美元丨Going Global",
+      "company": "汉阳科技",
+      "score": 70,
+      "sector": "消费级庭院维护机器人",
+      "financing": "近2亿元新一轮融资，轮次未披露；投资方为孚腾资本、元禾璞华、张科垚坤、谷雨嘉禾。",
+      "source": "创业邦",
+      "location": "广东省 / 深圳市龙华区民治街道民新社区深国际数字谷L栋",
+      "article_location": "",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "domestic_non_hangzhou",
+        "display_location": "广东省 / 深圳市龙华区民治街道民新社区深国际数字谷L栋",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-131df9916b97a7b48774933e"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "汉阳科技",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-131df9916b97a7b48774933e",
+            "source_url": "https://www.hanyangtech.cn/about",
+            "checked_at": "2026-10-20T02:36:16.118344+00:00",
+            "subject": "汉阳科技",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "广东省",
+              "city": "深圳市",
+              "district": "龙华区",
+              "address": "深圳市龙华区民治街道民新社区深国际数字谷L栋"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "domestic_non_hangzhou",
+          "country": "CN",
+          "province": "广东省",
+          "city": "深圳市",
+          "district": "龙华区",
+          "evidence_ids": [
+            "geo-131df9916b97a7b48774933e"
+          ]
+        }
+      },
+      "company_entity_id": "dr-u-d73d3717d082e4d57480",
+      "company_canonical_name": "汉阳科技",
+      "identity_status": "unresolved",
+      "event_type": "融资",
+      "link": "https://mp.weixin.qq.com/s/k3rHEajzHuh_pW8BE7w4KQ",
+      "article_title": "王传福德国街头亲测闪充，德国人围观“中国技术”；雷鸟创新完成数亿元C轮融资，估值突破10亿美元丨Going Global",
+      "event_desc": "12月9日，消费级智能庭院维护机器人企业汉阳科技宣布完成近2亿元新一轮融资，投资方包括孚腾资本、元禾璞华、张科垚坤、谷雨嘉禾。资金主要用于核心模组与算法体系迭代、全矩阵产品研发落地、特种供应链完善与产能扩建，并推进全球市场渠道布局。",
+      "insight": "资金用途同时覆盖模组算法、产品矩阵、供应链和产能，说明公司计划把庭院机器人研发与制造供给一并推进。后续最有辨别力的变化，是这些投入具体落在哪些维护任务和产品上，而非仅观察渠道覆盖数量。",
+      "event_headline": "汉阳科技完成近2亿元融资，推进庭院机器人研发",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "recent_event",
+        "description": "事件日期在最近7个自然日内: 2026-12-09",
+        "event_date": "2026-12-09",
+        "observed_date": "2026-12-13",
+        "review_required": true
+      },
+      "published_date": "2026-12-13",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "当前完整正文明确汉阳科技是消费级智能庭院维护机器人企业及近2亿元融资的获得方，投资方和资金拟投入环节均有直接依据。这是支持机器人研发、供应链与制造扩展的具体资本成长节点，与历史Yarbo产品及众筹事件不同，可独立列入正面日报。新闻发布于2026-12-13，融资宣布日期为12月9日。复用已审官网证据展示深圳经营地，不将其自动升级为注册地或主要总部，也不因身份名录未完善而否定正文已明确的企业角色。",
+      "event_headline_source": "3661978006fde54fa7c48c1a2431979bda0bcb4fd3430d77568aaa13f53c4f94",
+      "location_status": "discovery_confirmed",
+      "location_basis": [
+        {
+          "evidence_id": "geo-131df9916b97a7b48774933e",
+          "source_url": "https://www.hanyangtech.cn/about",
+          "checked_at": "2026-10-20T02:36:16.118344+00:00",
+          "subject": "汉阳科技",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "广东省",
+            "city": "深圳市",
+            "district": "龙华区",
+            "address": "深圳市龙华区民治街道民新社区深国际数字谷L栋"
+          }
+        }
+      ],
+      "location_next_action": null,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "融资、模块化产品和众筹记录支持成长观察，但现有材料未建立行业领先地位或全国标杆资格；上游标杆候选提示不足以授予标签。",
+        "evidence_ids": [
+          "article:149c913ab93deac6",
+          "accepted_history:2f014aa8100eb6d6"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "d30e23e1b97862191da590345096735eeb1e34576f8d0ede6319ecc2a53c08c0",
+        "input_row_sha256": "b5c3cad96c9aa86c2a42baecf4f604f81f56927a2399db761c69a7b69cfdfdfc",
+        "reason": "当前完整正文明确汉阳科技是消费级智能庭院维护机器人企业及近2亿元融资的获得方，投资方和资金拟投入环节均有直接依据。这是支持机器人研发、供应链与制造扩展的具体资本成长节点，与历史Yarbo产品及众筹事件不同，可独立列入正面日报。新闻发布于2026-12-13，融资宣布日期为12月9日。复用已审官网证据展示深圳经营地，不将其自动升级为注册地或主要总部，也不因身份名录未完善而否定正文已明确的企业角色。",
+        "scope": {
+          "technology_evidence": "汉阳科技从事消费级智能庭院维护机器人，融资拟用于核心模组与算法体系迭代、产品研发、特种供应链完善及产能扩建。",
+          "value_reason": "本次资本节点同时涉及机器人核心能力、产品落地和制造供给，可供杭州庭院机器人及具身智能企业比较研发与交付能力的资源配置；资金用途是计划，不代表对应产品、产能或海外渠道已完成扩张。"
+        },
+        "stage": {
+          "status": "融资已宣布完成，资金用途为后续计划",
+          "reason": "正文明确12月9日“宣布完成近2亿元新一轮融资”，未披露具体轮次；研发、产能与市场渠道投入均使用未来用途表述。新闻发布时间为2026-12-13T10:33:00Z，本事件首次收录时间未提供。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "accepted_history:2f014aa8100eb6d6",
+            "prior_decision:e8be42814477f28e",
+            "history_lookup:7a422254ca8ed0e0"
+          ],
+          "prior_decisions": [
+            {
+              "evidence_id": "prior_decision:e8be42814477f28e",
+              "comparison": "different_event",
+              "reason": "旧keep裁决针对Yarbo模块化作业功能及M系列众筹超过300万美元，不是本轮企业股权融资。旧裁决的地域未知情况已有后续经营地证据可复用，但不据此扩张注册地或总部资格。"
+            }
+          ],
+          "change_reason": "2026-10-19历史收录包含模块化庭院机器人及2026年4月众筹进展；本条新增12月9日宣布完成近2亿元融资、具体投资方和资金用途，是另一资本事件，不把历史众筹金额并入本次融资。",
+          "new_evidence_ids": [
+            "article:149c913ab93deac6"
+          ]
+        },
+        "evidence_ids": [
+          "article:149c913ab93deac6",
+          "accepted_history:2f014aa8100eb6d6",
+          "prior_decision:e8be42814477f28e",
+          "geo-131df9916b97a7b48774933e"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "融资、模块化产品和众筹记录支持成长观察，但现有材料未建立行业领先地位或全国标杆资格；上游标杆候选提示不足以授予标签。",
+          "evidence_ids": [
+            "article:149c913ab93deac6",
+            "accepted_history:2f014aa8100eb6d6"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "字节",
+      "identity_mentions": [
+        {
+          "name": "TRAE",
+          "relation": "product",
+          "evidence": "字节旗下TRAE正式上线「Agent Team」"
+        }
+      ],
+      "title": "刚刚，TRAE上线Agent Team：打工人的三省六部",
+      "company": "字节",
+      "score": 50,
+      "sector": "人工智能／AI开发工具／多智能体协作",
+      "financing": "",
+      "source": "量子位",
+      "location": "北京市 / 海淀区",
+      "article_location": "",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "domestic_non_hangzhou",
+        "display_location": "北京市 / 海淀区",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-86aee77f8177b32f9cff08ba"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "字节",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-86aee77f8177b32f9cff08ba",
+            "source_url": "https://www.beijing.gov.cn/fuwu/lqfw/gggs/202104/t20210413_2353328.html",
+            "checked_at": "2026-10-20T02:29:16.687727+00:00",
+            "subject": "字节",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "北京市",
+              "city": "北京市",
+              "district": "海淀区"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "domestic_non_hangzhou",
+          "country": "CN",
+          "province": "北京市",
+          "city": "北京市",
+          "district": "海淀区",
+          "evidence_ids": [
+            "geo-86aee77f8177b32f9cff08ba"
+          ]
+        }
+      },
+      "company_entity_id": "dr-u-b1c5e73e1471e806c625",
+      "company_canonical_name": "字节",
+      "identity_status": "unresolved",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/9AJFn_fa_sKwQ316YSPs2Q",
+      "article_title": "刚刚，TRAE上线Agent Team：打工人的三省六部",
+      "event_desc": "字节旗下TRAE正式上线Agent Team，支持按项目配置产品、研发、测试等职能智能体，由团队助理Super Agent统一接收需求、分配任务并汇总结果，支持在同一会话中调度后台并行任务。配套Agent Flow可将多角色任务编排为可视化流程，标示负责角色、交付产物和人工确认节点；飞书连接器支持通过群聊问答、查询进度及推进任务。报道作者在个人内部工具项目中演示了需求分析、HTML原型确认、研发测试及代码推送GitHub的流程，并称通过飞书发出指令后，约二十分钟可在群内收到更新消息。产品另提供Mentor设置，供团队成员向对应职能智能体沉淀规范与经验；作者未实际验证多人研发协作。",
+      "insight": "TRAE此次扩展的重点不是单次代码生成，而是把需求、开发、测试、发布和反馈组织为可重复调用的协作流程，减少开发者在不同会话间分派任务和搬运上下文的操作。作者的个人项目演示提供了流程贯通的实例，但多人团队能否稳定复用这些流程，仍需真实协作案例回答。",
+      "event_headline": "字节旗下TRAE上线Agent Team，串联多角色开发与发布流程",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-14",
+        "event_date": null,
+        "observed_date": "2026-12-14",
+        "review_required": true
+      },
+      "published_date": "2026-12-14",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已读本候选URL对应的完整正文。原文明示字节旗下TRAE上线Agent Team，沿用字节稳定观察主体；TRAE、Agent Team、Super Agent及Agent Flow均为产品或功能，飞书是交互连接入口，不另认法人或合并另一字节跳动稳定ID。正文提供多角色任务分配、后台并行执行、可视化流程和人工确认节点，并有作者个人项目从原型确认到研发测试、代码推送的使用记录，足以构成具体开发工具产品进展。独立价值是把跨角色开发和发布任务组织为可重复执行的流程，而非仅泛称智能体协作。新闻发布时间2026-12-14T05:14:00Z符合七日窗口。所给历史虽在销售事项中提及TRAE席位，但未覆盖本次Agent Team功能上线；其他产品、数据、算力和组织裁决不能迁移。作者未验证多人研发协作，其个人体验和转化评价不等于企业规模效果。北京海淀仅为已审经营地，不授杭州预警或全国标杆资格。",
+      "event_headline_source": "ae142cfd779e26912be81760e8e13a1b7bf62a31c8e870c6d18fafbadea9498e",
+      "location_status": "discovery_confirmed",
+      "location_basis": [
+        {
+          "evidence_id": "geo-86aee77f8177b32f9cff08ba",
+          "source_url": "https://www.beijing.gov.cn/fuwu/lqfw/gggs/202104/t20210413_2353328.html",
+          "checked_at": "2026-10-20T02:29:16.687727+00:00",
+          "subject": "字节",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "北京市",
+            "city": "北京市",
+            "district": "海淀区"
+          }
+        }
+      ],
+      "location_next_action": null,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本篇足以证明具体开发工具功能和个人项目使用流程，但没有建立字节在该类多智能体协作工具中的全国行业地位、可比优势或规模化采用依据；事件保留不自动授标杆标签。",
+        "evidence_ids": [
+          "article:2b8ff59485eb7e57"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "10dd63f0709d1aeafc8681b78b633f692a81b7e95f70d6635f5021a8d4462f16",
+        "input_row_sha256": "3a0c5cdb32526975a728aa1273442e6c0def64c40ef9bf0c064adc9201062519",
+        "reason": "已读本候选URL对应的完整正文。原文明示字节旗下TRAE上线Agent Team，沿用字节稳定观察主体；TRAE、Agent Team、Super Agent及Agent Flow均为产品或功能，飞书是交互连接入口，不另认法人或合并另一字节跳动稳定ID。正文提供多角色任务分配、后台并行执行、可视化流程和人工确认节点，并有作者个人项目从原型确认到研发测试、代码推送的使用记录，足以构成具体开发工具产品进展。独立价值是把跨角色开发和发布任务组织为可重复执行的流程，而非仅泛称智能体协作。新闻发布时间2026-12-14T05:14:00Z符合七日窗口。所给历史虽在销售事项中提及TRAE席位，但未覆盖本次Agent Team功能上线；其他产品、数据、算力和组织裁决不能迁移。作者未验证多人研发协作，其个人体验和转化评价不等于企业规模效果。北京海淀仅为已审经营地，不授杭州预警或全国标杆资格。",
+        "scope": {
+          "technology_evidence": "TRAE由Super Agent统一接收需求、分配职能智能体任务和汇总结果，Agent Flow组织角色、产物与人工确认节点，飞书连接器承接问答和任务推进；作者展示个人项目开发发布流程。",
+          "value_reason": "提供从单次代码生成转向跨角色任务编排的具体产品化事实，可对标开发者如何减少会话切换、上下文搬运及重复发布流程中的人工分派。"
+        },
+        "stage": {
+          "status": "product_launched_with_reporter_personal_trial",
+          "reason": "正文明确正式上线，并给出作者个人项目实测；多人研发协作效果未验证。精确上线日期未知，不直接将新闻日填为事件日；新闻发布于2026年12月14日，实际首次收录时间未提供。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "accepted_history:8ecb073959cdde60",
+            "accepted_history:46a371ac4c55c58f",
+            "accepted_history:929433f3549ec9ac",
+            "accepted_history:e4eb73d402df1580",
+            "accepted_history:8eca330ce05f38d3",
+            "accepted_history:04631c66844abb32",
+            "accepted_history:e1d844460cbf83a8",
+            "accepted_history:e0700f8fb18593d5",
+            "prior_decision:a4e5e1298b61aca8",
+            "history_lookup:7a422254ca8ed0e0"
+          ],
+          "prior_decisions": [
+            {
+              "evidence_id": "prior_decision:1c12ccdeeb152bec",
+              "comparison": "different_event",
+              "reason": "旧项为算力储备及内部优先原则缺少具体供给安排；本条有可辨认的开发工具功能和使用流程。"
+            },
+            {
+              "evidence_id": "prior_decision:fb896943ca32b793",
+              "comparison": "different_event",
+              "reason": "旧项为Seedance收入与客户数据的同轮重复，不涉及TRAE功能上线；不合并其另一稳定ID。"
+            },
+            {
+              "evidence_id": "prior_decision:000e17f435bc4593",
+              "comparison": "different_event",
+              "reason": "旧算力配置说明缺少独立变化，不覆盖本次产品发布。"
+            },
+            {
+              "evidence_id": "prior_decision:e1e7fc38e3d4439b",
+              "comparison": "different_event",
+              "reason": "旧项是概括算力投入态度，本条披露具体功能、任务和流程。"
+            },
+            {
+              "evidence_id": "prior_decision:96d5e10f9c2cd1db",
+              "comparison": "different_event",
+              "reason": "旧项为同组Seedance商业化数据重复拆卡，不是Agent Team。"
+            },
+            {
+              "evidence_id": "prior_decision:de9f0664a2b885d2",
+              "comparison": "different_event",
+              "reason": "旧算力比较背景的排除不转移至开发工具产品进展。"
+            },
+            {
+              "evidence_id": "prior_decision:ec977b5a18d48b6f",
+              "comparison": "different_event",
+              "reason": "旧项为Seedance收入和客户数据重复，不涉及本次上线功能。"
+            },
+            {
+              "evidence_id": "prior_decision:107cca2ca3c0c8f4",
+              "comparison": "different_event",
+              "reason": "旧项缺少具体任务和供给安排；当前有研发、测试、发布的任务编排实例。"
+            },
+            {
+              "evidence_id": "prior_decision:e994afde3f67fbf2",
+              "comparison": "different_event",
+              "reason": "旧项为一般资源分配原则，不是当前产品事实。"
+            },
+            {
+              "evidence_id": "prior_decision:b0dbb600e0841fa4",
+              "comparison": "different_event",
+              "reason": "旧项为概括性算力背景，与Agent Team发布不同。"
+            },
+            {
+              "evidence_id": "prior_decision:871b676788393f25",
+              "comparison": "different_event",
+              "reason": "旧项未披露具体产品如何获算力保障，本条不依赖该结论补足价值。"
+            },
+            {
+              "evidence_id": "prior_decision:320dfe2986546593",
+              "comparison": "different_event",
+              "reason": "旧项为Xpert招募对象细化而无独立进展，本条为另一产品的新功能。"
+            },
+            {
+              "evidence_id": "prior_decision:0a198770457e9eb6",
+              "comparison": "different_event",
+              "reason": "旧watch为小云雀并入即梦时的历史读取报错；当前验证已无错误且已有后续keep，不应迁移至TRAE。"
+            },
+            {
+              "evidence_id": "prior_decision:ca1af0694ffdd6e5",
+              "comparison": "different_event",
+              "reason": "同一创作产品整合的旧技术待核原因已由后续记录解除，与本次无关。"
+            },
+            {
+              "evidence_id": "prior_decision:1b4e72edc62286b3",
+              "comparison": "different_event",
+              "reason": "旧项待确定Seedance商业化数据代表卡，不是本次开发工具事件。"
+            },
+            {
+              "evidence_id": "prior_decision:2c2874fcf2cd8209",
+              "comparison": "different_event",
+              "reason": "旧项为Seedance同组数据待统一代表，不限制Agent Team的独立取舍。"
+            },
+            {
+              "evidence_id": "prior_decision:babec4dbe06177fe",
+              "comparison": "different_event",
+              "reason": "旧项涉及另一字节跳动稳定ID的身份绑定矛盾及商业化重复，本条沿用字节原ID，不借此解决旧身份问题。"
+            },
+            {
+              "evidence_id": "prior_decision:a4e5e1298b61aca8",
+              "comparison": "different_event",
+              "reason": "旧项待区分销售整合阶段，其中TRAE仅为销售席位背景，未覆盖Agent Team；本篇也未补证旧销售考核缺口。"
+            },
+            {
+              "evidence_id": "prior_decision:240b24e5df122a86",
+              "comparison": "different_event",
+              "reason": "旧AI眼镜延期的来源、主体与杭州预警资格缺口仍未被本篇补充，不迁移风险裁决。"
+            },
+            {
+              "evidence_id": "prior_decision:0c687cfb5c075f1e",
+              "comparison": "different_event",
+              "reason": "同一AI眼镜待核事项与本次开发工具上线不同，旧缺口不由当前正面事实解除。"
+            }
+          ],
+          "change_reason": "八条收录历史依次涉及世界模型、创作产品整合、模型推广奖励、专家数据建设、购物灰测、个人助理邀测、AI组织调整和视频模型商业化，均非本次Agent Team。销售报道中的TRAE席位提及也不等于已收录该功能；当前完整正文提供独立上线和使用证据，不改判其他旧事件，不宣称全库首次发现。",
+          "new_evidence_ids": [
+            "article:2b8ff59485eb7e57"
+          ]
+        },
+        "evidence_ids": [
+          "article:2b8ff59485eb7e57",
+          "geo-86aee77f8177b32f9cff08ba",
+          "history_lookup:7a422254ca8ed0e0"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "本篇足以证明具体开发工具功能和个人项目使用流程，但没有建立字节在该类多智能体协作工具中的全国行业地位、可比优势或规模化采用依据；事件保留不自动授标杆标签。",
+          "evidence_ids": [
+            "article:2b8ff59485eb7e57"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "肇观智能",
+      "title": "浙大系AI创业榜单｜银杏谷生态36家企业入选全系列四大榜单",
+      "company": "肇观智能",
+      "score": 50,
+      "sector": "视觉AI芯片",
+      "financing": "原文回顾称，成立十年完成12轮融资，未披露各轮金额及日期。",
+      "source": "银杏谷资本",
+      "location": "地点待核",
+      "article_location": "",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "肇观智能",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-87d40a456d7f5ca8b0b7",
+      "company_canonical_name": "肇观智能",
+      "identity_status": "unresolved",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/YJGuGK0VNHw6gc8XGu_qzQ",
+      "article_title": "浙大系AI创业榜单｜银杏谷生态36家企业入选全系列四大榜单",
+      "event_desc": "原文称，肇观智能的视觉AI芯片产品已落地八大“AI+”领域的头部客户，覆盖200多个下游应用场景，涉及人形机器人、工业机器人、服务机器人、割草机器人、水下机器人、机器狗、无人机及智能交通工具。上述数字为报道所述累计应用范围，未披露对应统计期间、客户名称或各场景出货量。",
+      "insight": "值得关注的是同一类视觉计算产品已进入多种物理终端，而不只是展示单一机器人样机。不同终端的应用覆盖说明产品具有跨场景适配基础，但具体承担哪些视觉任务、是否复用同一芯片平台，仍决定其平台化能力的判断。",
+      "event_headline": "肇观智能视觉AI芯片已覆盖200多个下游应用场景",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-14",
+        "event_date": null,
+        "observed_date": "2026-12-14",
+        "review_required": true
+      },
+      "published_date": "2026-12-14",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "完整正文不是只提名肇观智能或介绍芯片赛道，而是明确披露其视觉AI芯片产品已进入八大领域头部客户、覆盖200多个下游应用场景，并列举机器人、无人机和智能交通终端，足以构成独立的累计应用线索。未披露客户名单、统计期间和出货量，不影响正面日报保留，但不能表述为本月新增客户或已验证的平台复用能力。来源发布时间为北京时间2026年12月14日，满足最近7天窗口，原有摘要中发布时间缺失的待核理由已被当前证据补足。历史检索无匹配返回；所在地未知不作为正面排除理由，也不推断其为杭州企业。",
+      "event_headline_source": "c7839a71fcc35efeac87dcb1150ac5d13ef1b96f12ddf283f5b207b739b10330",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "累计应用范围支持本次商业化线索，但“全球领先”等概括性评价缺少可复核的行业比较，尚不足以独立建立全国标杆资格。",
+        "evidence_ids": [
+          "article:6b7ee872f68407ee"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "d6efbfea91472b7b767a589e7868f0f98e18c5c7037bc4e68114eb1f2dfff21d",
+        "input_row_sha256": "03eb48f92bffa387b4d4a8bd40f564692b4b58143469835743793235a7e680cc",
+        "reason": "完整正文不是只提名肇观智能或介绍芯片赛道，而是明确披露其视觉AI芯片产品已进入八大领域头部客户、覆盖200多个下游应用场景，并列举机器人、无人机和智能交通终端，足以构成独立的累计应用线索。未披露客户名单、统计期间和出货量，不影响正面日报保留，但不能表述为本月新增客户或已验证的平台复用能力。来源发布时间为北京时间2026年12月14日，满足最近7天窗口，原有摘要中发布时间缺失的待核理由已被当前证据补足。历史检索无匹配返回；所在地未知不作为正面排除理由，也不推断其为杭州企业。",
+        "scope": {
+          "technology_evidence": "正文明确肇观智能从事视觉AI芯片，其产品已落地八大“AI+”领域的头部客户，覆盖200多个下游应用场景，涉及多类机器人、无人机及智能交通工具。",
+          "value_reason": "本条给出视觉计算器件进入多类物理终端的实际应用覆盖，具有区别于单一产品类别介绍或展示活动的商业化信息，可供杭州研究机器人视觉计算供应链及跨终端适配路径；不能由场景数量推算销量、收入或客户集中度。"
+        },
+        "stage": {
+          "status": "报道所述累计客户应用已发生",
+          "reason": "正文使用“已落地”“覆盖”等完成态表述，支持累计应用事实；未提供各项目实施日期、客户名称、芯片型号或出货规模，不认定为近期集中交付或新增量产。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:7a422254ca8ed0e0"
+          ],
+          "prior_decisions": [],
+          "change_reason": "所供历史检索未返回同事件收录或旧裁决，按累计产品应用线索保留，不宣称首次披露；上游待核建议不等于已存历史裁决，当前来源已提供发布时间和完整正文。",
+          "new_evidence_ids": [
+            "article:6b7ee872f68407ee"
+          ]
+        },
+        "evidence_ids": [
+          "article:6b7ee872f68407ee"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "累计应用范围支持本次商业化线索，但“全球领先”等概括性评价缺少可复核的行业比较，尚不足以独立建立全国标杆资格。",
+          "evidence_ids": [
+            "article:6b7ee872f68407ee"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "法保智能",
+      "title": "浙大系AI创业榜单｜银杏谷生态36家企业入选全系列四大榜单",
+      "company": "法保智能",
+      "score": 50,
+      "sector": "AI法律科技",
+      "financing": "原文称2026年完成近2亿元融资，轮次、投资方及用途未披露。",
+      "source": "银杏谷资本",
+      "location": "地点待核",
+      "article_location": "",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "法保智能",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-6ae8dc63e9d300666f42",
+      "company_canonical_name": "法保智能",
+      "identity_status": "unresolved",
+      "event_type": "融资",
+      "link": "https://mp.weixin.qq.com/s/YJGuGK0VNHw6gc8XGu_qzQ",
+      "article_title": "浙大系AI创业榜单｜银杏谷生态36家企业入选全系列四大榜单",
+      "event_desc": "原文称，AI法治基础设施解决方案服务商法保智能于2026年完成近2亿元融资，未披露轮次、投资方、具体日期或资金用途。",
+      "insight": "融资为这家AI法律科技企业提供了值得继续研究的资本成长节点。下一步最有辨别力的问题是其方案具体嵌入哪类法律工作、交付什么产品，而不是仅凭“法治基础设施”判断其技术壁垒。",
+      "event_headline": "法保智能获报道于2026年完成近2亿元融资",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-14",
+        "event_date": null,
+        "observed_date": "2026-12-14",
+        "review_required": true
+      },
+      "published_date": "2026-12-14",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "正文明确将近2亿元融资及AI法治基础设施解决方案业务归于法保智能，支持独立的资本成长线索，并非仅凭入榜保留。采集证据记录新闻发表于2026年12月14日，符合最近7天窗口；融资发生于2026年，具体日期未知不影响采信。已供历史检索未返回匹配事件，不宣称首次融资或首次发现。地点及工商身份尚未归档，但原文主体与业务归属没有具体冲突，可按原文名称保留，不赋予杭州属地或全国标杆资格。",
+      "event_headline_source": "234e29a0e97b4377ac2e1f1275374056e40127a38f83005a384f51a608872f9d",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "融资金额及业务介绍支持事件价值，但尚未建立行业领先地位或可供杭州对标的独立具体优势。",
+        "evidence_ids": [
+          "article:6b7ee872f68407ee"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "17c71e988ef337a27e93baa8d22581de6f28edd05baa812f710b575fbe2eaf97",
+        "input_row_sha256": "e6f0a2f4fcd34550a529810fe18a8d6ef1a53ec0f33a690a2daf6a7da6a21b69",
+        "reason": "正文明确将近2亿元融资及AI法治基础设施解决方案业务归于法保智能，支持独立的资本成长线索，并非仅凭入榜保留。采集证据记录新闻发表于2026年12月14日，符合最近7天窗口；融资发生于2026年，具体日期未知不影响采信。已供历史检索未返回匹配事件，不宣称首次融资或首次发现。地点及工商身份尚未归档，但原文主体与业务归属没有具体冲突，可按原文名称保留，不赋予杭州属地或全国标杆资格。",
+        "scope": {
+          "technology_evidence": "正文称法保智能是AI法治基础设施解决方案服务商，并于今年完成近2亿元融资。",
+          "value_reason": "具体融资金额与明确的AI法律科技业务相连，提供企业资本成长的重要节点，足以单列日报线索；不据此推定资金用途、技术壁垒或客户交付成果。"
+        },
+        "stage": {
+          "status": "已完成融资，据报道",
+          "reason": "正文使用“于今年完成近2亿融资”，对应2026年已完成融资；轮次、投资方、具体日期及用途均未披露。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:7a422254ca8ed0e0"
+          ],
+          "prior_decisions": [],
+          "change_reason": "本候选历史检索无报错，已供已收录记录及旧裁决均为空，未发现同轮融资匹配；此结论限于本次提供的历史范围，不证明企业首次融资或项目首次发现。",
+          "new_evidence_ids": []
+        },
+        "evidence_ids": [
+          "article:6b7ee872f68407ee",
+          "history_lookup:7a422254ca8ed0e0"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "融资金额及业务介绍支持事件价值，但尚未建立行业领先地位或可供杭州对标的独立具体优势。",
+          "evidence_ids": [
+            "article:6b7ee872f68407ee"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "川土微电子",
+      "title": "浙大系AI创业榜单｜银杏谷生态36家企业入选全系列四大榜单",
+      "company": "川土微电子",
+      "score": 50,
+      "sector": "模拟芯片",
+      "financing": "",
+      "source": "银杏谷资本",
+      "location": "地点待核",
+      "article_location": "",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "川土微电子",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-75054f008ef98f7cb80a",
+      "company_canonical_name": "川土微电子",
+      "identity_status": "unresolved",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/YJGuGK0VNHw6gc8XGu_qzQ",
+      "article_title": "浙大系AI创业榜单｜银杏谷生态36家企业入选全系列四大榜单",
+      "event_desc": "原文称，川土微电子从事高端模拟芯片研发、设计与销售，产品涵盖隔离、接口、驱动、模数转换及高性能模拟系列，目前已量产隔离器芯片产品线；产品应用于工业控制、电源能源、仪器仪表、通讯网络和电力系统等领域。",
+      "insight": "隔离器芯片用于在不同电气域之间传递信号并提供电气隔离，量产状态使其具有工业系统器件供给的研究价值。原文的量产结论仅明确对应隔离器产品线，不能外推为全部模拟芯片系列均已量产。",
+      "event_headline": "川土微电子隔离器芯片产品线已实现量产",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-14",
+        "event_date": null,
+        "observed_date": "2026-12-14",
+        "review_required": true
+      },
+      "published_date": "2026-12-14",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "正文直接确认川土微电子隔离器芯片产品线已量产，并说明其模拟芯片产品的工业应用领域，提供具体器件供给状态，超过企业名录或赛道背景的价值。12月14日新闻符合采集窗口，量产起始日期未知，不写成当日新投产。已供历史未发现匹配记录，可作为当前产品状态线索保留。地点未知及名录身份未解析不构成否决理由，但不能据浙大系背景认定杭州企业。",
+      "event_headline_source": "b5888211deae84b8360e560300883d6239be627dc7a30bc16e28f8d3ff143deb",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "现有证据证明具体产品线量产，但没有建立行业地位、相对竞争优势或全国标杆资格。",
+        "evidence_ids": [
+          "article:6b7ee872f68407ee"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "bcc9c612194038a21ac43030ed536f07e76b3f21073cf2799ea0e00b02787b1a",
+        "input_row_sha256": "d539f35931164c15045dfd49749dc62859a8d1d565541ad9ad04b76f71a44121",
+        "reason": "正文直接确认川土微电子隔离器芯片产品线已量产，并说明其模拟芯片产品的工业应用领域，提供具体器件供给状态，超过企业名录或赛道背景的价值。12月14日新闻符合采集窗口，量产起始日期未知，不写成当日新投产。已供历史未发现匹配记录，可作为当前产品状态线索保留。地点未知及名录身份未解析不构成否决理由，但不能据浙大系背景认定杭州企业。",
+        "scope": {
+          "technology_evidence": "川土微电子从事高端模拟芯片研发设计与销售，正文明确隔离器芯片产品线已量产，并列举工业控制、电源能源、仪器仪表、通讯网络和电力系统等应用领域。",
+          "value_reason": "隔离器产品线量产提供了可独立采信的工业器件供给信息，有助于识别模拟芯片产业链的产品化企业；量产结论不能外推至接口、驱动、模数转换等全部系列，也不能推定具体客户采购。"
+        },
+        "stage": {
+          "status": "隔离器芯片产品线已量产，据报道",
+          "reason": "正文明确写“目前已量产隔离器芯片产品线”；未提供量产起始时间、产能、销量或客户验收信息。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:7a422254ca8ed0e0"
+          ],
+          "prior_decisions": [],
+          "change_reason": "本候选已供历史检索无报错，已收录记录及旧裁决为空，未发现隔离器量产事项的匹配记录；不因此声称首次量产或首次报道。",
+          "new_evidence_ids": []
+        },
+        "evidence_ids": [
+          "article:6b7ee872f68407ee",
+          "history_lookup:7a422254ca8ed0e0"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "现有证据证明具体产品线量产，但没有建立行业地位、相对竞争优势或全国标杆资格。",
+          "evidence_ids": [
+            "article:6b7ee872f68407ee"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "国脉科技股份有限公司",
+      "title": "润泽科技5.15亿元参投红土星舰二号基金，布局算力产业链；浙江医药3.25亿元入伙健投启吉基金，主投消费医疗 | 12.07-12.13",
+      "company": "国脉科技股份有限公司",
+      "score": 50,
+      "sector": "半导体先进封装材料、AI算力基材",
+      "financing": "公司拟对外认缴2000万元，占扩募后基金认缴规模4.58亿元的4.37%；正文未披露目标企业融资金额。",
+      "source": "创业邦",
+      "location": "地点待核",
+      "article_location": "",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "国脉科技股份有限公司",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-cb3a5332dd9f4df3690c",
+      "company_canonical_name": "国脉科技股份有限公司",
+      "identity_status": "unresolved",
+      "event_type": "战略合作",
+      "link": "https://mp.weixin.qq.com/s/0LBiR6a24_vaBhMh--BE3A",
+      "article_title": "润泽科技5.15亿元参投红土星舰二号基金，布局算力产业链；浙江医药3.25亿元入伙健投启吉基金，主投消费医疗 | 12.07-12.13",
+      "event_desc": "公司近日与北京沃衍投资管理有限公司及其他有限合伙人签订合伙协议，参与无锡沃衍鸿昇股权投资基金合伙企业（有限合伙）增资扩募。公司拟以自有资金认缴2000万元，占比4.37%；增资后基金认缴规模由2.01亿元增至4.58亿元，全体合伙人将在2026年12月31日前完成出资。基金将专项投资一家专注半导体先进封装基材、AI算力高速基材的企业，正文未披露其名称；相关产品应用于晶圆芯片、半导体封装、5G、物联网及基站设备等。",
+      "insight": "专项基金把投资范围收敛到先进封装和高速基材，指向芯片封装及高速信号传输所需的材料环节。原文只披露与公司业务存在一定协同空间，尚无共同研发、供货或技术导入事实。",
+      "event_headline": "国脉科技签约参投专项基金，拟认缴2000万元布局封装基材",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-14",
+        "event_date": null,
+        "observed_date": "2026-12-14",
+        "review_required": true
+      },
+      "published_date": "2026-12-14",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "完整正文证明国脉科技已签订合伙协议，拟认缴2000万元参与专项基金扩募；基金目标企业虽未具名，但其先进封装基材及AI算力高速基材业务和应用环节有明确表述，可支持国脉科技参投关键材料专项基金这一独立事件。不能把目标企业技术归为国脉科技自研，也不能认定已形成供货或研发合作。报道于2026年12月14日发布，符合窗口；签约具体日期未知，12月31日是未来出资期限。历史检索未返回匹配事件或旧裁决，城市未知不妨碍正面产业观察。",
+      "event_headline_source": "0b4f41eb23a9d33c168676f0ea958c7c33080b7db40a3eba4c17ccbf27c51d70",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "专项基金投向能支持本次产业观察，但目标企业未具名，正文亦未证明国脉科技在这些材料领域拥有领先技术或已验证成果，不能授予全国标杆资格。",
+        "evidence_ids": [
+          "article:7affd6cf63275ea5"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "73e8850d882b3dabf33b8743d06e6c307384d48badebf96515402cbb8a0f8bca",
+        "input_row_sha256": "8bcf25bbd866191618e18bb3fe6fe5b609a76ec14cc0c4ce7435238bc1d11e12",
+        "reason": "完整正文证明国脉科技已签订合伙协议，拟认缴2000万元参与专项基金扩募；基金目标企业虽未具名，但其先进封装基材及AI算力高速基材业务和应用环节有明确表述，可支持国脉科技参投关键材料专项基金这一独立事件。不能把目标企业技术归为国脉科技自研，也不能认定已形成供货或研发合作。报道于2026年12月14日发布，符合窗口；签约具体日期未知，12月31日是未来出资期限。历史检索未返回匹配事件或旧裁决，城市未知不妨碍正面产业观察。",
+        "scope": {
+          "technology_evidence": "专项基金将投资一家从事半导体先进封装基材、AI算力高速基材的企业，原文明列晶圆芯片、半导体封装、5G、物联网及基站设备等产品应用。",
+          "value_reason": "已签约的资本安排指向具体封装与高速基材环节，而非仅泛称投资人工智能，提供了关键材料领域资本布局线索。目标未具名限制进一步企业筛选，但不影响采信国脉科技本次参投安排。"
+        },
+        "stage": {
+          "status": "已签合伙协议，出资待完成",
+          "reason": "原文明确“签订合伙协议”，同时使用“拟以自有资金认缴2000万元”，并将2026年12月31日列为全体合伙人完成出资的期限；不证明已实缴或目标企业已获投资。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:7a422254ca8ed0e0"
+          ],
+          "prior_decisions": [],
+          "change_reason": "提供的历史检索未返回本次沃衍鸿昇基金扩募参投事项的已收录记录或旧裁决，作为未检出重复的新事件处理，不把报道更新本身认定为实质增量。",
+          "new_evidence_ids": []
+        },
+        "evidence_ids": [
+          "article:7affd6cf63275ea5"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "专项基金投向能支持本次产业观察，但目标企业未具名，正文亦未证明国脉科技在这些材料领域拥有领先技术或已验证成果，不能授予全国标杆资格。",
+          "evidence_ids": [
+            "article:7affd6cf63275ea5"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "台基股份",
+      "title": "润泽科技5.15亿元参投红土星舰二号基金，布局算力产业链；浙江医药3.25亿元入伙健投启吉基金，主投消费医疗 | 12.07-12.13",
+      "company": "台基股份",
+      "score": 50,
+      "sector": "第三代半导体、功率器件",
+      "financing": "专项基金总规模3240万元，公司认缴3236.76万元，占99.90%；拟投项目投资总额3200万元，未披露已完成项目交割。",
+      "source": "创业邦",
+      "location": "地点待核",
+      "article_location": "",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "台基股份",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-334536ace66c49e5cb18",
+      "company_canonical_name": "台基股份",
+      "identity_status": "unresolved",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/0LBiR6a24_vaBhMh--BE3A",
+      "article_title": "润泽科技5.15亿元参投红土星舰二号基金，布局算力产业链；浙江医药3.25亿元入伙健投启吉基金，主投消费医疗 | 12.07-12.13",
+      "event_desc": "2026年12月8日，台基股份发起设立长江台基一号股权投资合伙企业（有限合伙），总规模3240万元。公司以自有资金认缴3236.76万元，占99.90%；湖北高投汇盟创业投资管理有限公司认缴3.24万元，并担任普通合伙人、执行事务合伙人及基金管理人。基金专项投资SiC功率器件产业化平台公司项目，投资总额3200万元。管理人与公司存在原文披露的关联关系，本次投资构成关联交易。",
+      "insight": "基金把第三代半导体布局具体落到SiC功率器件产业化平台，并配置了明确投资额度。此次确认的是专项投资载体设立，平台具备哪些工艺、产品和制造能力仍需从项目披露中辨别。",
+      "event_headline": "台基股份发起3240万元专项基金，投向SiC功率器件产业化",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "dated",
+        "event_date": "2026-12-08",
+        "observed_date": "2026-12-14",
+        "description": "正文明确专项基金于2026年12月8日发起设立；新闻发布于12月14日，符合本轮七日采集窗口。项目交割与实缴日期未知。",
+        "review_required": false,
+        "evidence_ids": [
+          "article:7affd6cf63275ea5"
+        ]
+      },
+      "published_date": "2026-12-14",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已读所供完整正文。原文以证券代码300046明确台基股份为专项基金发起及主要认缴方，湖北高投汇盟为基金管理人，SiC功率器件产业化平台是投资项目，三者不混同。此次不是泛行业基金配置，而是以专项载体和明确投资额度布局第三代半导体功率器件产业化，具有独立资本布局价值。原文证明12月8日发起设立及认缴安排，不证明项目交割、资金到账或产线建成。新闻12月14日发布，符合七日采集窗口，不能按事件年龄排除。所供历史检索未列同事件；不宣称全局首次。名录身份未归档及城市未知不否定当前原文明确的正面事实，属地仍待核。关联交易仅为结构事实，没有已发生不利业务事实，不列负面。",
+      "event_headline_source": "e7ec8bc3353a93c92fc94c7290fa0bb2d1a651a543c393829dc85a9b90f771a6",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "当前材料支持具体产业化资本布局，未建立企业行业领先地位、独特制造能力或可供杭州系统对标的独立依据。",
+        "evidence_ids": [
+          "article:7affd6cf63275ea5"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "1cec21f18f626de7e8be07df3b7e3c51896c3f3d2a03d0e9871c86f4996b7414",
+        "input_row_sha256": "789c4c6ee7a391424c4443a4e069b876961e1d247417a66dd554e39a9f971415",
+        "reason": "已读所供完整正文。原文以证券代码300046明确台基股份为专项基金发起及主要认缴方，湖北高投汇盟为基金管理人，SiC功率器件产业化平台是投资项目，三者不混同。此次不是泛行业基金配置，而是以专项载体和明确投资额度布局第三代半导体功率器件产业化，具有独立资本布局价值。原文证明12月8日发起设立及认缴安排，不证明项目交割、资金到账或产线建成。新闻12月14日发布，符合七日采集窗口，不能按事件年龄排除。所供历史检索未列同事件；不宣称全局首次。名录身份未归档及城市未知不否定当前原文明确的正面事实，属地仍待核。关联交易仅为结构事实，没有已发生不利业务事实，不列负面。",
+        "scope": {
+          "technology_evidence": "正文明确基金专项投资SiC功率器件产业化平台公司项目，投资总额3200万元；台基股份认缴基金3236.76万元，占99.90%。",
+          "value_reason": "将第三代半导体布局落实到具体功率器件产业化项目及专项资本安排，可观察企业拓展功率器件产业化能力的路径，而非仅记录基金设立或行业身份。"
+        },
+        "stage": {
+          "status": "专项基金发起设立及认缴安排",
+          "reason": "原文明确2026年12月8日发起设立基金，使用认缴和专项投资表述；未披露项目交割、实缴到账、工艺验证或量产完成。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:7a422254ca8ed0e0"
+          ],
+          "prior_decisions": [],
+          "change_reason": "本候选所供已收录历史和旧裁决均为空，检索记录未提供同一SiC专项基金事件；按当前可见历史作为未匹配的新事件，不宣称首次发现。",
+          "new_evidence_ids": [
+            "article:7affd6cf63275ea5"
+          ]
+        },
+        "evidence_ids": [
+          "article:7affd6cf63275ea5",
+          "history_lookup:7a422254ca8ed0e0"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "当前材料支持具体产业化资本布局，未建立企业行业领先地位、独特制造能力或可供杭州系统对标的独立依据。",
+          "evidence_ids": [
+            "article:7affd6cf63275ea5"
+          ]
+        }
+      }
+    }
+  ],
   "negatives": [],
-  "sector_distribution": {},
+  "sector_distribution": {
+    "半导体／晶圆代工": 1,
+    "半导体晶圆代工": 1,
+    "人工智能／AI开发工具／多智能体协作": 1,
+    "视觉AI芯片": 1,
+    "晶圆级光学": 1,
+    "AI法律科技": 1,
+    "模拟芯片": 1,
+    "液冷热管理": 1,
+    "先进制造、精密压铸产业链": 1,
+    "电池": 1,
+    "半导体先进封装材料、AI算力基材": 1,
+    "第三代半导体、功率器件": 1,
+    "人工智能": 1,
+    "集成电路": 1,
+    "人工智能基础设施": 1,
+    "半导体设备": 1,
+    "生物医药": 1,
+    "具身智能": 1,
+    "半导体存储": 1,
+    "等离子体光源": 1,
+    "合成生物": 1,
+    "半导体集成技术": 1,
+    "混合动力汽车": 1,
+    "新能源商用车": 1,
+    "室外具身智能机器人": 1,
+    "人形机器人": 1,
+    "电力与通信基础设施协同": 1,
+    "医疗人工智能／健康大模型": 1,
+    "半导体／数据处理器（DPU）／智能网卡": 1,
+    "人工智能算力基础设施": 1,
+    "储能电池与储能系统": 1,
+    "家用服务机器人": 1,
+    "金融科技与稳定币支付": 1,
+    "金融科技与支付基础设施": 1,
+    "消费级庭院维护机器人": 1,
+    "柔性触觉传感器": 1,
+    "电商人工智能与数据服务": 1,
+    "人工智能应用／智能体与知识工作平台": 1,
+    "创新药研发生产外包服务": 1,
+    "人工智能／通用模型与智能体": 1,
+    "农产品深加工": 1,
+    "人工智能／AI辅助数学研究": 1,
+    "云端AI芯片与计算系统": 1,
+    "RISC-V服务器与计算系统": 1,
+    "服务器管理芯片": 1,
+    "高带宽内存与三维集成": 1,
+    "高带宽内存": 1,
+    "新型存储器商业化": 1,
+    "人工智能基础设施／推理软件": 1,
+    "人工智能大模型": 1,
+    "人工智能基础设施／模型推理服务": 1,
+    "人工智能基础设施／算力采购": 2,
+    "算力基础设施／电源": 1
+  },
   "daily_details": {
     "2026-12-14": {
       "count": 0,
       "negatives": 0
+    },
+    "2026-12-15": {
+      "count": 54,
+      "negatives": 0
     }
   },
-  "created": "2026-12-14 02:05:06"
+  "created": "2026-12-15 02:45:27"
 }
