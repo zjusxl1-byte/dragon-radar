@@ -2279,6 +2279,81 @@
       "event_headline": "DeepSeek据文章转述招聘多模态理解研究员，涵盖具身方向",
       "event_signal": "context",
       "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-15",
+      "title": "原文称，12月1日晚，DeepSeek开放自研推理引擎DeepInfer在华为昇腾平台上的生产级代码，代码已用于真实用户的线上推理业务。在昇腾950DT-PC16 UBL128机型上运行DeepSeek V4.1 Flash时，平均输入长度约9.8万Token，缓存命中率97.2%，首字时延中位数277毫秒，单路输出速度137.9 Token/s；预填充阶段单卡吞吐约2.6万Token/s，解码阶段为7409 Token/s。按该模型闲时API价格、预填充阶段80%负载折算，每卡每小时对应推理服务收入约117.9元。原文所列英伟达SM100架构对照平台对应收入318.1元，预填充、解码单卡吞吐分别约7.77万和1.78万Token/s，但未披露具体芯片型号，且两套系统配置不同。DeepInfer目前主要支持英伟达SM100和华为昇腾950系列，完整KV Cache系统、部分预填充与解码分离功能及跨副本负载均衡等组件尚未全部开放。",
+      "article_title": "梁文锋，带头算账",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/17i4SBGabj6wOpcgexHfmg",
+      "sector": "人工智能基础设施／推理软件",
+      "location": "浙江省 / 杭州市",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "hangzhou",
+        "display_location": "浙江省 / 杭州市",
+        "located_status": "subject_confirmed",
+        "display_basis": [
+          "geo-8d153ebc1f63d3a87bb41366"
+        ],
+        "subject_evidence_ids": [
+          "geo-8d153ebc1f63d3a87bb41366"
+        ],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "杭州深度求索人工智能基础技术研究有限公司",
+        "subject_locality": {
+          "status": "confirmed",
+          "classification": "hangzhou",
+          "country": "CN",
+          "province": "浙江省",
+          "city": "杭州市",
+          "basis_roles": [
+            "hq"
+          ],
+          "evidence_ids": [
+            "geo-8d153ebc1f63d3a87bb41366"
+          ]
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-8d153ebc1f63d3a87bb41366",
+            "source_url": "https://www.szlh.gov.cn/zmhd/wdzsk/content/post_12009943.html",
+            "checked_at": "2026-10-17T18:18:34.816938+00:00",
+            "subject": "杭州深度求索人工智能基础技术研究有限公司",
+            "role": "hq",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "浙江省",
+              "city": "杭州市"
+            }
+          }
+        ]
+      },
+      "article_location": "浙江省杭州市",
+      "source": "36 氪",
+      "kind": "event",
+      "canonical_name": "杭州深度求索人工智能基础技术研究有限公司",
+      "company_entity_id": "dr-u-1407b719acc8f55195ab",
+      "company_raw_name": "DeepSeek",
+      "identity_status": "confirmed",
+      "score": 100,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "当前证据支持杭州模型企业的具体生产推理工程进展，但单个业务案例及配置不同的对照不足以独立建立全国标杆资格，不以100分或企业知名度代替资格审核。",
+        "evidence_ids": [
+          "article:cabde07fc21319b8",
+          "geo-8d153ebc1f63d3a87bb41366"
+        ]
+      },
+      "published_date": "2026-12-13",
+      "insight": "此次新增信息不是再次宣布开源，而是补充特定线上业务的缓存命中、阶段吞吐、收入折算条件及未完全开放的组件范围。它让国产算力比较更接近工作负载和工程实现，但配置不同的对照及缺失的采购、能耗和利用率成本仍不足以支持通用性能或盈利判断。",
+      "financing": "",
+      "event_date": "2026-12-01",
+      "discovery_status": "update"
     }
   ],
   "杭州鸣鸿微电子科技有限公司": [
