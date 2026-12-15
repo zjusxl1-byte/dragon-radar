@@ -2356,6 +2356,82 @@
       "event_headline": "DeepSeek开放昇腾平台DeepInfer生产级代码，已用于线上推理",
       "event_signal": "major",
       "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-16",
+      "title": "据报道，DeepSeek开源DeepSeek-V4.1-Flash-1214，官网、App和API同步更新，价格不变。新模型首次采用英伟达GPU与华为昇腾950DT跨异构芯片集群混合训练，并强化算子编写、框架设计及并行工具调用能力。报道列出的Internal-RSI-Infra-Bench覆盖分布式并行与通信、强化学习基础设施、Agent框架开发、容错存储及集群故障与性能排查；Internal-Ascend-Kernel-Bench考核昇腾950DT复杂算子编写能力，报道表示两项内部评测均有提升，但所供正文未列具体分数。相较今年10月发布的1017版本，新模型SWE-sweep得分由1.67升至13.1。模型支持经用户授权，通过Agent框架读取屏幕、执行鼠标键盘操作及跨软件任务，适配DeepSeek Harness 0.3.0-rc2及以上版本、Claude Code、Codex和OpenCode，以及DSH CUA、Trycua、Codex CUA等后端。演示任务包括购物下单、职位筛选与简历投递、PPT修改、根据室内照片建模并制作海报。报道援引官方文档称，DeepSeek Harness尽量使用后台模拟输入，必须前台操作时可另行申请系统鼠标和键盘权限。",
+      "article_title": "刚刚，DeepSeek开源最强Flash模型！首次英伟达华为昇腾混训，还能后台接管电脑",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/f6eWn5QZ0qW2csI6GIzkhw",
+      "sector": "人工智能大模型与智能体",
+      "location": "浙江省 / 杭州市",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "hangzhou",
+        "display_location": "浙江省 / 杭州市",
+        "located_status": "subject_confirmed",
+        "display_basis": [
+          "geo-8d153ebc1f63d3a87bb41366"
+        ],
+        "subject_evidence_ids": [
+          "geo-8d153ebc1f63d3a87bb41366"
+        ],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "杭州深度求索人工智能基础技术研究有限公司",
+        "subject_locality": {
+          "status": "confirmed",
+          "classification": "hangzhou",
+          "country": "CN",
+          "province": "浙江省",
+          "city": "杭州市",
+          "basis_roles": [
+            "hq"
+          ],
+          "evidence_ids": [
+            "geo-8d153ebc1f63d3a87bb41366"
+          ]
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-8d153ebc1f63d3a87bb41366",
+            "source_url": "https://www.szlh.gov.cn/zmhd/wdzsk/content/post_12009943.html",
+            "checked_at": "2026-10-17T18:18:34.816938+00:00",
+            "subject": "杭州深度求索人工智能基础技术研究有限公司",
+            "role": "hq",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "浙江省",
+              "city": "杭州市"
+            }
+          }
+        ]
+      },
+      "article_location": "浙江省 / 杭州市",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "杭州深度求索人工智能基础技术研究有限公司",
+      "company_entity_id": "dr-u-1407b719acc8f55195ab",
+      "company_raw_name": "DeepSeek",
+      "identity_status": "confirmed",
+      "score": 100,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "当前证据足以支持具体模型及智能体产品进展，但没有独立建立本主体的全国行业地位或在可比条件下可供杭州采用的标杆成效。宣传性最强表述、内部评测提升及既有知名度不自动构成全国标杆资格；不影响本次日报保留。",
+        "evidence_ids": [
+          "article:c54b24ef4671611f"
+        ]
+      },
+      "published_date": "2026-12-14",
+      "insight": "这次更新把DeepSeek的能力从生成代码进一步延伸到经授权操作现有软件：后台输入机制让智能体执行任务时，用户仍可继续前台工作，扩大了无需专门API即可处理的桌面任务范围。异构混训与昇腾算子编写能力同时出现，也显示其正向训练基础设施与模型工程能力协同演进；但两者是否形成实际效率增益，仍需具体算子性能和集群运行数据区分。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "DeepSeek发布新版Flash，支持异构混训与后台电脑操作",
+      "event_signal": "material",
+      "discovery_status": "update"
     }
   ],
   "杭州鸣鸿微电子科技有限公司": [
@@ -4465,6 +4541,83 @@
       "event_headline": "阶跃星辰推出智能体手机STEPX Neo先行版，售价3999元",
       "event_signal": "material",
       "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-16",
+      "title": "报道披露，阶跃星辰与千里科技联合打造原生智驾基座模型，将驾驶数据引入多模态基础模型训练全流程：预训练阶段结合通用语料与驾驶数据，后训练阶段开展智驾专项训练并保留通用能力。该模型底座同时服务智能驾驶与舱驾融合智能体超级Eva。报道未披露该联合模型的具体版本、独立测试结果或阶跃星辰由此取得的收入。",
+      "article_title": "智驾下半场，千里亮出三张牌",
+      "event_type": "战略合作",
+      "link": "https://mp.weixin.qq.com/s/fmVyd_ZBeBULdh4oG2d8ww",
+      "sector": "多模态大模型与汽车人工智能",
+      "location": "上海市",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "domestic_non_hangzhou",
+        "display_location": "上海市",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-416bcac9cf835dce3416ae8f"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "阶跃星辰",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-416bcac9cf835dce3416ae8f",
+            "source_url": "https://www.shanghai.gov.cn/nw4411/20250702/e67154a281444f4bb7ab7a332e67a4d0.html",
+            "checked_at": "2026-10-20T02:35:08.430260+00:00",
+            "subject": "阶跃星辰",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "上海市",
+              "city": "上海市"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "domestic_non_hangzhou",
+          "country": "CN",
+          "province": "上海市",
+          "city": "上海市",
+          "evidence_ids": [
+            "geo-416bcac9cf835dce3416ae8f"
+          ]
+        }
+      },
+      "article_location": "上海市（已审经营地，非本文披露）",
+      "source": "投资界",
+      "kind": "event",
+      "canonical_name": "阶跃星辰",
+      "company_entity_id": "dr-u-f77d48bcb475d189b9c4",
+      "company_raw_name": "阶跃星辰",
+      "identity_status": "confirmed",
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本次证据支持明确的汽车模型研发合作，但缺少该联合模型独立效果及主体行业地位的充分依据，不以基础模型身份、历史榜单或合作方搭载规模自动授予全国标杆资格。",
+        "evidence_ids": [
+          "article:d1a9758435f48460"
+        ]
+      },
+      "published_date": "2026-12-15",
+      "insight": "阶跃星辰在这项合作中的贡献不是单纯提供车载对话能力，而是把驾驶数据纳入基础模型训练，使模型底座同时面向驾驶决策与车内交互。文章尚未给出联合模型对驾驶表现的独立增益数据，不能将千里的全部搭载规模归因于该模型。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "阶跃星辰与千里联合研发智驾基座模型，底座兼顾驾驶与车载交互",
+      "event_signal": "material",
+      "discovery_status": "update"
     }
   ],
   "Nextie（明日新程）": [
@@ -6258,6 +6411,59 @@
       "financing": "",
       "event_date": "",
       "event_headline": "中策橡胶从门店销售切入，两个月开发智能体演示版",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
+  ],
+  "xLight": [
+    {
+      "date": "2026-12-16",
+      "title": "原文称，美国企业xLight由英特尔前任CEO基辛格担任董事长，并选定自由电子激光（FEL）路线建造光源系统，以追求长期更低成本的单瓦光输出。正文未披露系统建成、测试或交付结果。",
+      "article_title": "源码资本张洵：硬科技投资的更大机会，来自AI打开的新需求里",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/W5K1NGqac66hCBX6yhE9Kw",
+      "sector": "半导体光源／自由电子激光",
+      "location": "地点线索：美国（原文明确称其为美国企业，未提供具体注册地或总部地址）",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "xLight",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "美国（原文明确称其为美国企业，未提供具体注册地或总部地址）",
+      "source": "创业邦",
+      "kind": "event",
+      "canonical_name": "xLight",
+      "company_entity_id": "dr-u-497a7d29b2968b5d0a69",
+      "company_raw_name": "xLight",
+      "identity_status": "unresolved",
+      "score": 35,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "已证明具体技术路线，但未提供足以确立行业领先地位、成熟应用或可复制产业能力的独立依据；全球正面观察资格不等于全国标杆资格。",
+        "evidence_ids": [
+          "article:68cc3fabd806186c"
+        ]
+      },
+      "published_date": "2026-12-15",
+      "insight": "xLight选择的FEL路线，与原文所述当前主流量产采用的激光轰击锡滴路线不同，提供了光刻光源技术路径的对标对象。更低单瓦光输出成本是这一路线的目标，正文没有给出已经实现该目标的结果。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "xLight选定自由电子激光路线建造光源系统",
       "event_signal": "material",
       "discovery_status": "first_seen"
     }
