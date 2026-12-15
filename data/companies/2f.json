@@ -2365,5 +2365,123 @@
       "event_signal": "material",
       "discovery_status": "first_seen"
     }
+  ],
+  "FaceMind": [
+    {
+      "date": "2026-12-16",
+      "title": "据开发者生态负责人钱金阳演讲，FaceMind于2026年11月将自研语言模型、世界模型和扩散生成统一到权重复用与隐空间迭代框架。其核心循环块复用同一组权重，通过增加内部计算轮次拓展计算深度。团队2026年6月发布《Looped World Models》论文，10月推出视频生成模型Loop3。演讲披露，世界模型一组实验以9400万参数模型对比50亿参数基准，在16项指标中领先7项、另有5项明显落后；所述显存占用由10GB降至0.188GB，同一台8卡H100服务器并发由57路增至336路。视频生成采用将最后一帧回写为下一轮历史条件的方法，并冻结DiT和VAE，仅微调Attention LoRA和动作编码器。已开源的Dragon-1.0采用5B级DiT骨干，在WorldArena 1.0中EWMScore为56.59，对比33B级MiniMax-H3官方配置的59.09，16项指标中5项领先、2项持平，优势集中于时序一致性、运动轨迹和空间深度；演讲同时承认竞品画面质感占优，以及回环架构存在训练稳定性、并行效率和推理延迟方面的代价。",
+      "article_title": "别再死磕参数规模了！FaceMind钱金阳：大模型Scaling正转向计算深度 | MEET2027",
+      "event_type": "技术突破",
+      "link": "https://mp.weixin.qq.com/s/3H8tdbCfV590R7r6xadd1Q",
+      "sector": "人工智能／基础模型／世界模型与视频生成",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "FaceMind",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "FaceMind",
+      "company_entity_id": "dr-u-84ad47ef0e5e318b4669",
+      "company_raw_name": "FaceMind",
+      "identity_status": "unresolved",
+      "identity_mentions": [
+        {
+          "name": "Dragon-1.0",
+          "relation": "product",
+          "evidence": "这种循环思路也落到了我们已经开源的Dragon-1.0视频生成模型上。"
+        },
+        {
+          "name": "Loop3",
+          "relation": "product",
+          "evidence": "到了同年10月，我们又进一步推出了视频生成模型Loop3。"
+        }
+      ],
+      "score": 60,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "已有具体架构、开源模型和自报评测可供技术观察，但未建立独立验证的行业领先地位或规模应用依据；部分指标领先不能直接升级为全国标杆资格。",
+        "evidence_ids": [
+          "article:0d820a7513ac608c"
+        ]
+      },
+      "published_date": "2026-12-15",
+      "insight": "FaceMind的进展是把重复计算同一组权重的路线扩展到多类模型，并在小骨干视频模型上展示时序与空间建模能力，为算力受限团队提供了不只依赖扩大参数的产品路径。其优势目前集中于特定评测维度：画面质感及并行、延迟代价决定这条路线适合哪些实际任务，而非仅由参数量决定。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "FaceMind将回环架构贯通语言、世界模型与视频生成",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
+  ],
+  "算苗科技": [
+    {
+      "date": "2026-12-16",
+      "title": "张洵在演讲中介绍，源码资本已投资算苗科技。该企业基于全国产供应链开发3D推理芯片，将1层逻辑芯片与8层DRAM堆叠，减少传统2.5D封装中经中介层和载板的信号传输路程。正文未披露产品发布、测试或交付时间。",
+      "article_title": "源码资本张洵：硬科技投资的更大机会，来自AI打开的新需求里",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/W5K1NGqac66hCBX6yhE9Kw",
+      "sector": "AI推理芯片／先进封装",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "算苗科技",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "创业邦",
+      "kind": "event",
+      "canonical_name": "算苗科技",
+      "company_entity_id": "dr-u-f2ff9021d7cf42b96da2",
+      "company_raw_name": "算苗科技",
+      "identity_status": "unresolved",
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "具体堆叠方案足以支持技术发现，但没有行业领先地位、可比性能或规模应用证据，尚不足以建立全国标杆资格。",
+        "evidence_ids": [
+          "article:68cc3fabd806186c"
+        ]
+      },
+      "published_date": "2026-12-15",
+      "insight": "算苗科技把负责计算的逻辑芯片与存储数据的DRAM垂直堆叠，尝试通过缩短信号路径改善计算与存储之间的数据传输。这提供了观察国产推理芯片如何以系统集成弥补单点制程限制的具体对象，但文中没有给出可比较的性能和能耗数据。",
+      "financing": "源码资本披露已投资；轮次、金额和投资时间未披露。",
+      "event_date": "",
+      "event_headline": "算苗科技以一层逻辑芯片叠八层DRAM构建3D推理方案",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
   ]
 }
