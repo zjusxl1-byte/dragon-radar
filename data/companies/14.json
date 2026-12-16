@@ -4535,5 +4535,58 @@
       "event_signal": "major",
       "discovery_status": "first_seen"
     }
+  ],
+  "中科曙光": [
+    {
+      "date": "2026-12-17",
+      "title": "2026年12月15日，中科曙光在北京举行的光合组织2026人工智能创新大会上发布新一代系列超节点。旗舰scaleX192采用单柜192卡一级全互连，提供55.3TB统一编址显存、1.38PB/s聚合显存带宽及1.2 EFlops FP4算力；scaleX96提供96卡一级全互连、27.65TB统一编址显存及690TB/s聚合显存带宽。报道介绍，scaleX192可在单个超节点内实现主流万亿级大模型预填充与解码分离部署，两款旗舰可支撑十万亿级模型训练及高并发云端推理。同场展示的新一代训推一体十万卡AI超集群设计方案，以scaleX96为基本计算单元，通过二级组网实现万卡级Scale-Up扩展，再通过800G scaleFabric无损传输网络实现十万卡级Scale-Out扩展。同步发布的scalePod模块化数据中心解决方案采用工厂预制、现场组装和分期建设，报道给出的万卡级AIDC建设周期为79天。系列产品还包括兼容标准19英寸机柜的scaleX32、scaleX64箱式液冷超节点，以及计算节点与Scale-Up网络解耦的scaleX8风冷超节点服务器；后者最多以12台八卡服务器组成96卡一级全互连超节点。新系列采用开放计算架构，面向国产计算系统提供适配与协同优化空间。",
+      "article_title": "国产超节点，“旗舰”来了！",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/IAf3VotA_HREDGOp5JVawA",
+      "sector": "人工智能基础设施／高性能计算",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "中科曙光",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "中科曙光",
+      "company_entity_id": "dr-u-281e1336c36307f85882",
+      "company_raw_name": "中科曙光",
+      "identity_status": "unresolved",
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "原文支持具体架构与产品发布，但没有充分建立行业地位、实际交付表现或经核对的领先性依据；“首款”和峰值规格不足以单独授予全国标杆资格。",
+        "evidence_ids": [
+          "article:bb2b2145cd7ed341"
+        ]
+      },
+      "published_date": "2026-12-15",
+      "insight": "这次发布把中科曙光的产品能力从单柜算力组织延伸到跨柜组网和模块化基础设施建设：更大的高速互连域有助于减少MoE模型专家之间及推理不同阶段之间的跨节点数据传输。十万卡部分仍是设计方案，下一步最有辨别力的是具体模型负载下的通信效率与实际交付案例，而不是仅比较峰值算力。",
+      "financing": "",
+      "event_date": "2026-12-15",
+      "event_headline": "中科曙光发布192卡超节点，展示十万卡超集群方案",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
   ]
 }
