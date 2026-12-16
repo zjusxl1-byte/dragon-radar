@@ -3365,6 +3365,64 @@
       "event_headline": "中科类脑披露BitaCloud调度优化及视频并发进展",
       "event_signal": "material",
       "discovery_status": "first_seen"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "中科类脑合伙人、副总经理常峰在MEET2027演讲中介绍，公司由异构算力调度拓展至训练、推理优化及行业后训练服务。公司称，自研BitaCloud纳管不同芯片算力，利用推理负载潮汐与可中断训练实现训推混部，使集群维持90%以上负载。面向超节点的推理优化包括：预测Prefill（输入处理）与Decode（逐步生成）负载并配置实例，两阶段吞吐分别提升30%和将近4倍；动态调整两类实例数量，使满足服务等级目标的服务容量接近3倍，文章观点梳理另表述为提升达2.6倍；通过高速互联构建KV缓存共享池，将高频数据及部分索引放入高带宽显存、低频数据放入主机内存，在DeepSeek及GLM实测中取得接近2倍的效率提升。公司还介绍以多个Agent分阶段完成算子与芯片、模型的自动适配，称基本可达到手工优化的70%—80%，部分特定条件下超过手工优化性能。行业应用方面，公司将产线数据、企业私有知识和业务规则用于开源模型后训练，并把实际案例、用户反馈及人工纠偏结果回流训练；据其披露，能源厂站巡检通过训练、推理、诊断和运营四个中心形成闭环，大多数AI判断结果自动闭环、重要结果人工复核，综合运维成本下降30%、人效提升约3.5倍，并称实现全年100%无故障运行。",
+      "article_title": "算力资源极致利用、超节点驱动高效Token 工厂、后训练嵌入场景，AI Infra换打法了｜中科类脑常峰@MEET2027",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/iZB5iSRpk6yXqnxfeb1dfQ",
+      "sector": "人工智能基础设施与行业模型服务",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "中科类脑",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "中科类脑",
+      "company_entity_id": "dr-u-f69ccadb84988deb9fa5",
+      "company_raw_name": "中科类脑",
+      "identity_status": "unresolved",
+      "identity_mentions": [
+        {
+          "name": "BitaCloud",
+          "relation": "product",
+          "evidence": "依托自研BitaCloud完成国产异构芯片标准化纳管"
+        }
+      ],
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "正文支持具体技术和应用实践，但缺少可比较的行业地位、独立测评或可核客户部署依据，尚不足以建立全国标杆资格。",
+        "evidence_ids": [
+          "article:b5c7704ed0f3d025"
+        ]
+      },
+      "published_date": "2026-12-16",
+      "insight": "中科类脑披露的变化，是从管理异构算力延伸到优化模型推理，再将行业数据和人工纠偏接入后训练：前者提高算力可承载的任务量，后者让模型参与缺陷识别、根因分析与业务处置。能源巡检展示了两层能力结合的具体路径，但案例未披露客户、厂站规模及统计口径，跨场景可复制性仍需用具体部署案例辨别。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "中科类脑披露超节点推理优化与行业后训练实践",
+      "event_signal": "material",
+      "discovery_status": "update"
     }
   ]
 }
