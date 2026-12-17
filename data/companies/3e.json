@@ -6547,5 +6547,70 @@
       "event_signal": "material",
       "discovery_status": "first_seen"
     }
+  ],
+  "擎羽科技": [
+    {
+      "date": "2026-12-18",
+      "title": "擎羽科技宣布开放36B参数机器人操作模型Fi-1-Preview的API，产业伙伴与开发者申请获批后可免费调用，在线仿真Playground可直接体验。模型在同一视觉语言主干上联合学习二维视觉定位与三维动作预测，移除策略输入中的关节角及基座坐标系下末端位姿，以指尖为统一动作参考点，由底层控制器执行空间路径。团队披露，同一组权重已在多款真机上完成单臂操作与双臂协作；对训练中未见的机械臂与夹爪组合，适配底层控制接口后可执行已有技能，无需补采示范或更新权重，并展示了无需微调完成未见任务的能力。团队固定机器人构型，在LIBERO-Pro 2.0完成全量独立评测，每个实例运行一次，扰动综合得分86.5%，静态偏移平均得分82.8%、动态干预平均得分90.6%；文中与2026年12月15日公开榜单对照后称综合得分居首。公司披露，单张NVIDIA H20上每项闭环操作任务平均耗时52秒，平均推理成本0.029美元，多会话批处理后低于0.010美元。针对连续精细运动，团队冻结36B主干并挂载轻量连续轨迹扩展，单次前向耗时0.383毫秒；在同一批1,800个离线留出样本中，大幅转腕旋转误差由18.18°降至12.77°，近距三维位置误差由9.68毫米降至8.67毫米，接触切换F1提高4.82个百分点。部署仍需完成本机底层接口适配、运行安全校验及真实工况长期稳定性验证。",
+      "article_title": "推理成本不到7分钱！36B国产具身模型刷新榜单，现免费开放API",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/Xx0mL-5yklJ8AOaV1Dyigg",
+      "sector": "具身智能／机器人操作基础模型",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "擎羽科技",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "擎羽科技",
+      "company_entity_id": "dr-u-106d8df14148111ad7cf",
+      "company_raw_name": "擎羽科技（FEAGINE）",
+      "identity_status": "unresolved",
+      "identity_mentions": [
+        {
+          "name": "FEAGINE",
+          "relation": "same_entity",
+          "evidence": "擎羽科技（FEAGINE）"
+        },
+        {
+          "name": "Fi-1-Preview",
+          "relation": "product",
+          "evidence": "擎羽科技正式宣布，面向产业伙伴与开发者开放Fi-1-Preview API，申请获批后可免费使用。"
+        }
+      ],
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "证据足以支持产品开放和带条件的技术测试，但团队自评及公开榜单对照不足以独立建立企业行业标杆地位，也未提供外部客户部署或持续领先的验证依据。",
+        "evidence_ids": [
+          "article:ed5a2b3dbc50eea9"
+        ]
+      },
+      "published_date": "2026-12-17",
+      "insight": "擎羽把跨机器人复用的边界放在“模型预测指尖路径、控制器负责本机执行”：统一动作参考点并减少对特定关节状态的依赖，为更换机械臂后沿用已有技能提供了具体技术路径。此次开放API让外部团队能够检验这种迁移能力；其产业价值首先在于减少重复采数和模型微调，而不只是压低单次推理费用，能否减少现场部署工作仍取决于实际设备适配与工况表现。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "擎羽科技开放Fi-1-Preview API，支持跨本体操作验证",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
   ]
 }
