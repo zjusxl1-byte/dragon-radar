@@ -3144,5 +3144,70 @@
       "event_signal": "material",
       "discovery_status": "first_seen"
     }
+  ],
+  "兔展智能": [
+    {
+      "date": "2026-12-18",
+      "title": "文章对兔展智能旗下RabbitVis与谷歌Nano Banana 3进行同图测试。RabbitVis在一张含21道菜的菜单中拆出122个独立图层，其中21道菜可独立移动，95段品名和价格成为可编辑文字，移走菜品后可补全背景；在双11海报中拆出50多个独立图层；在家电促销海报中拆出10层，支持网页修改文字、匹配国内可商用字库并导出分层PSD。在包装测试中，文章称其可读取SVG矢量刀线、保留折面朝向、延展底纹形成出血位，并输出分层文件。产品API返回独立透明图层和矢量文字数据，按次计费，BOOM精细版菜单拆层1K为1.00元、2K为1.50元，快速版为0.30元/次。文章同时披露，RabbitVis单轮编辑需51—151秒，122层深拆需4—6分钟，慢于本次测试中谷歌API的15—41秒。其底层UniWorld-Design采用语义图层作为视觉生成单元；文章援引团队论文称，在Crello数据集上颜色误差降低37%、透明重合度提升34%，未列明对应比较基线。",
+      "article_title": "花钱实测完谷歌Nano Banana 3拆图层：抱歉，这次还是国产更能打",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/xIbihWw-MgeYmqzHK4JBOw",
+      "sector": "生成式人工智能／视觉设计与设计生产工具",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "兔展智能",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "兔展智能",
+      "company_entity_id": "dr-u-0b2740d25a868b9249d0",
+      "company_raw_name": "兔展智能",
+      "identity_status": "unresolved",
+      "identity_mentions": [
+        {
+          "name": "RabbitVis",
+          "relation": "product",
+          "evidence": "而是兔展智能旗下的视觉设计工具RabbitVis。"
+        },
+        {
+          "name": "UniWorld-Design",
+          "relation": "product",
+          "evidence": "而RabbitVis底层依托的是兔展智能研发的UniWorld-Design"
+        }
+      ],
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "当前样例足以支持具体产品进展，但未建立经独立验证的行业地位、代表性客户采用或全国标杆资格。",
+        "evidence_ids": [
+          "article:bc3a9b6213164614"
+        ]
+      },
+      "published_date": "2026-12-16",
+      "insight": "RabbitVis把成品图中的商品、文字和背景重新变成可独立编辑的对象，使AI设计的价值从生成图片延伸到后续改稿与源文件交接。本篇样例显示其面向中文复杂商图的工作流适配，但百层深拆耗时4—6分钟，实际采用仍需在编辑完整度与处理速度之间取舍。",
+      "financing": "文章称兔展近期完成新一轮数亿元融资，未披露具体轮次、投资方及资金用途。",
+      "event_date": "",
+      "event_headline": "兔展智能RabbitVis披露复杂商图拆层及印前实测表现",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
   ]
 }
