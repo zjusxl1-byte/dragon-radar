@@ -1567,6 +1567,82 @@
       "event_headline": "亚马逊在加拿大推出Alexa for Shopping购物助手",
       "event_signal": "material",
       "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-18",
+      "title": "据英国《金融时报》报道，亚马逊今年早些时候与英伟达签署协议，可在收到最先进GPU后的364天内完成付款，涉及金额高达数百亿美元。",
+      "article_title": "无线充电器遭欧洲8国禁售，安克创新回应；科技记者古尔曼：苹果或于明年秋季停售搭载Mini LED屏的MacBook Pro机型丨智能制造日报",
+      "event_type": "战略合作",
+      "link": "https://mp.weixin.qq.com/s/XngFCG6nn79VrnndLBHpzA",
+      "sector": "人工智能算力与云计算",
+      "location": "US / Washington / 410 Terry Avenue North, Seattle, WA 98109",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "foreign",
+        "display_location": "US / Washington / 410 Terry Avenue North, Seattle, WA 98109",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-39890f67458e2076302bb0f8"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "亚马逊",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-39890f67458e2076302bb0f8",
+            "source_url": "https://data.sec.gov/submissions/CIK0001018724.json",
+            "checked_at": "2026-10-12T03:46:27.981321+00:00",
+            "subject": "亚马逊",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "US",
+              "province": "Washington",
+              "city": "Seattle",
+              "address": "410 Terry Avenue North, Seattle, WA 98109"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "foreign",
+          "country": "US",
+          "evidence_ids": [
+            "geo-39890f67458e2076302bb0f8"
+          ]
+        }
+      },
+      "article_location": "",
+      "source": "创业邦",
+      "kind": "event",
+      "canonical_name": "亚马逊",
+      "company_entity_id": "dr-u-6d37feda49a46792456d",
+      "company_raw_name": "亚马逊（Amazon）",
+      "identity_status": "unresolved",
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本项足以证明具体算力采购信用安排，但未独立建立亚马逊行业领先地位及全国标杆资格；既有产品和合作记录不能自动授予该标签。",
+        "evidence_ids": [
+          "article:570ff33cd3c7cdfe"
+        ]
+      },
+      "published_date": "2026-12-16",
+      "insight": "这一付款安排拉开了GPU到货与采购款支付的时间间隔，为亚马逊的大额算力采购提供更长的资金周转空间。报道没有给出具体部署项目或算力上线时间。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "亚马逊据报获英伟达GPU交货后最长364天付款安排",
+      "event_signal": "material",
+      "discovery_status": "update"
     }
   ],
   "无问芯穹": [
@@ -1871,6 +1947,83 @@
       "event_date": "",
       "event_headline": "无问芯穹披露数万亿级日均Token调用服务规模",
       "event_signal": "material",
+      "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-18",
+      "title": "无问芯穹于12月17日发布领域知识驱动Agent持续进化的开源社区EvoInf，首批开源EvoKernel、EvoInfer、EvoEngine，分别面向高性能算子开发与优化、端到端推理优化及专属推理引擎构建。据文章披露，EvoKernel通过沿算子编译路径逐层搜索及工作流搜索，结合实验反馈审查、验证和优化算子，在NVIDIA SOL-ExecBench四大赛道先后登顶，235道任务中获得88项单题第一。EvoInfer在约40小时自主优化中实现Decode吞吐最高提升46%，并在海光平台实现GLM-5.3-Flash最高3.33倍端到端加速。EvoEngine在Jetson AGX Orin上将Pi0.5模型推理延迟从333.9毫秒降至190.3毫秒，文中报告加速倍数为1.75倍。社区开源首日完成昇腾、沐曦、海光、摩尔线程四大国产芯片平台适配，在GLM-5.3-Flash单并发场景下实现2.2—4.2倍端到端加速。文章还披露，国产模型配合Harness优化策略调优后，DeepSeek V4-Flash在达到与国际先进对照模型相当的算子优化水平时，优化成本不到对照模型的50%；正文未注明对照模型名称。",
+      "article_title": "DeepSeek开源昇腾推理代码之后，轮到用国产大模型反过来优化国产芯片了",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/jSq0j7xJoTi7yktp2mQdtw",
+      "sector": "AI基础设施／异构算力软件",
+      "location": "上海市徐汇区龙台路180号模速空间",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "domestic_non_hangzhou",
+        "display_location": "上海市徐汇区龙台路180号模速空间",
+        "located_status": "subject_confirmed",
+        "display_basis": [
+          "geo-e3d27864c15ad9055eb8cefe"
+        ],
+        "subject_evidence_ids": [
+          "geo-e3d27864c15ad9055eb8cefe"
+        ],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "无问芯穹",
+        "subject_locality": {
+          "status": "confirmed",
+          "classification": "domestic_non_hangzhou",
+          "country": "CN",
+          "province": "上海市",
+          "city": "上海市",
+          "basis_roles": [
+            "hq"
+          ],
+          "evidence_ids": [
+            "geo-e3d27864c15ad9055eb8cefe"
+          ]
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-e3d27864c15ad9055eb8cefe",
+            "source_url": "https://www.infini-ai.com/",
+            "checked_at": "2026-10-12T03:40:17.200323+00:00",
+            "subject": "无问芯穹",
+            "role": "hq",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "上海市",
+              "city": "上海市",
+              "address": "上海市徐汇区龙台路180号模速空间"
+            }
+          }
+        ]
+      },
+      "article_location": "上海市徐汇区龙台路180号模速空间",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "无问芯穹",
+      "company_entity_id": "dr-u-670e6f33835f0f45f7f9",
+      "company_raw_name": "无问芯穹",
+      "identity_status": "confirmed",
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "跨平台工具、特定测试收益及既有算子竞赛成绩足以支持外部技术对标，但当前证据未建立这些工具的广泛生产采用、可比产业地位或明确已审全国标杆资格。",
+        "evidence_ids": [
+          "article:e1f6e290b20f764b",
+          "accepted_history:d6bcaefb5f2f59a3",
+          "accepted_history:ef1ddd191b65637e"
+        ]
+      },
+      "published_date": "2026-12-17",
+      "insight": "无问芯穹把Agent优化范围从单个算子扩展到完整推理链路和专属引擎，利用编译与性能测试反馈反复改写实现，为多种芯片的软件适配提供了可复用的工具路径。四平台适配及特定负载下的加速结果，使其值得作为国产算力软件生态对标案例；下一步最有辨别力的是观察这些收益能否延伸到多并发和不同模型负载。",
+      "financing": "",
+      "event_date": "2026-12-17",
       "discovery_status": "update"
     }
   ],
@@ -3129,6 +3282,59 @@
       "event_date": "",
       "event_headline": "衢州瑞固新材据报道已实现硫化物固态电解质百吨级量产",
       "event_signal": "major",
+      "discovery_status": "first_seen"
+    }
+  ],
+  "光恒科技": [
+    {
+      "date": "2026-12-18",
+      "title": "光恒科技专攻激光测风雷达。报道披露，其产品曾服务于长征十号乙运载火箭海上网系回收的气象保障任务；原文另将该次火箭回收置于2026年7月，未给出具体日期或光恒科技产品的型号和性能数据。",
+      "article_title": "珠海航展结束了，行业的下一道考题是什么？",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/0yq8fJRo4aBAiC8aDbQSqQ",
+      "sector": "激光雷达／航天气象保障",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "光恒科技",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "36 氪",
+      "kind": "event",
+      "canonical_name": "光恒科技",
+      "company_entity_id": "dr-u-b90511ee61f9c10b1c73",
+      "company_raw_name": "光恒科技",
+      "identity_status": "unresolved",
+      "score": 0,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "一次具体任务应用足以支持日报配套技术线索，但尚无行业领先地位、独立性能比较或规模化采用证据。",
+        "evidence_ids": [
+          "article:da18a3418e6994f8"
+        ]
+      },
+      "published_date": "2026-12-16",
+      "insight": "这项任务经历把光恒科技与火箭回收所需的气象保障环节直接连接起来，产业价值不只来自雷达产品名称。可进一步研究其测风信息服务于哪项回收操作，以及海上环境对设备提出了哪些具体要求。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "光恒科技披露激光测风雷达曾服务火箭海上回收",
+      "event_signal": "material",
       "discovery_status": "first_seen"
     }
   ]
