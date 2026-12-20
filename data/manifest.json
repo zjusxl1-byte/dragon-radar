@@ -7342,7 +7342,7 @@
     "2026-12-20": "a0207fbd4f8efe799ff9bf26a5181441387668f46a9bcf61a43b840069bf0f3b"
   },
   "approved_history_supplement_version": "0649d297db996e743d75b8aa907a4b34ab14695a9cb7b6c0e3462c85c987ce30",
-  "geography_version": "44924dd722fa85961f33cf81a0c29c1e3362d13f05536292249b7cdba480c4d0",
+  "geography_version": "9060881ea965d28baf409c72ce6c4e25b64c6c9f572fb4dfc8e482742e425034",
   "company_geographies": {
     "dr-u-00070cc8a41d994e884f": {
       "geography_status": "unknown",
@@ -15726,10 +15726,51 @@
       "located_status": "unknown"
     },
     "dr-u-3442ec70890655e86891": {
-      "geography_status": "unknown",
-      "classification": "unknown",
-      "display_location": "地点待核",
-      "located_status": "unknown"
+      "geography_status": "confirmed",
+      "classification": "domestic_non_hangzhou",
+      "display_location": "北京市 / 昌平区 / 安居路17号院3号楼石头科技大厦",
+      "located_status": "discovery_confirmed",
+      "display_basis": [
+        "geo-ce3c7d891250b10463e9919c"
+      ],
+      "subject_evidence_ids": [],
+      "needs_review": false,
+      "next_action": null,
+      "subject": "石头科技",
+      "subject_locality": {
+        "status": "unknown",
+        "classification": "unknown",
+        "basis_roles": [],
+        "evidence_ids": []
+      },
+      "basis": [
+        {
+          "evidence_id": "geo-ce3c7d891250b10463e9919c",
+          "source_url": "https://www.digitaling.com/company/42083",
+          "checked_at": "2026-12-20T03:49:49.669702+00:00",
+          "subject": "石头科技",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "北京市",
+            "city": "北京市",
+            "district": "昌平区",
+            "address": "安居路17号院3号楼石头科技大厦"
+          }
+        }
+      ],
+      "discovery_locality": {
+        "status": "confirmed",
+        "classification": "domestic_non_hangzhou",
+        "country": "CN",
+        "province": "北京市",
+        "city": "北京市",
+        "district": "昌平区",
+        "evidence_ids": [
+          "geo-ce3c7d891250b10463e9919c"
+        ]
+      }
     },
     "dr-u-3482c1321a233c71d22c": {
       "geography_status": "confirmed",
@@ -80721,7 +80762,7 @@
     ]
   },
   "briefing_aliases": {},
-  "history_version": "8d8318ef3340d8c5346ab32a6f2c63b5f616e9d94c206b1bd8097ad51bb4128b",
+  "history_version": "626a942ce962ddb19eae39d308165733c3067da1f80ac1f609e7fe51588f082a",
   "company_history_buckets": {
     "00": "ddf12f7ca59fd4c295435618f004bb28ca462ab76cadb4e77f39928ced019f30",
     "01": "4178dda1bfc118e27a4cdd815f265f44b8c25bd4fe153f4cf4c047295633bc16",
@@ -80771,7 +80812,7 @@
     "2d": "f3e174ecfeeb04ebb8135a0f90c492b6a23a3479b6d0cc2e2ad2a4c0529b0531",
     "2e": "1a131bc9c237ee4a98c4fc30c5a4df8f4343afefb6edd70578d9d053dc7367aa",
     "2f": "8c7d216d91f3bded2b97739a84efa54f23e78644c535531f8d755aecfa422b7b",
-    "30": "484e28905660f3e0129d58af5617903d32ea79a46dea31ee23bd1cc1355c8423",
+    "30": "1c6b292fb0216ce4063ac58ca9b03658a9c4f209d928bfb43e1591c5a4a5b9be",
     "31": "4d8298b2df776d3eca70401992d5d7ddc7d36d4a7c2b286dd5ae60f719cbc5d3",
     "32": "7942c06afa1fa02a03aa013363236f0e52544dbf6b6fa622015c0bbbbafce6df",
     "33": "611d68f173c07f38fe7274a30cbff77a5b22edb000d3edf7d2e0778b0e42f1ca",
@@ -80788,7 +80829,7 @@
     "3e": "4ab4f6c7824be62aa8f900af2b367d0f860c2bd6577c6b27b21df0c8a64d8db3",
     "3f": "52a0a6c8eb26de250481f800e091974a6a00e1d3fc0d8fbb46c432e477a27062"
   },
-  "history_search_version": "37e0f7ccd5ba7d0e87b774285f31a62e844207d34f9b251d53da4229519350b2",
+  "history_search_version": "2455c8625a4c875e70eab5b59528dc1d1b4d50dfc45c2b8e9a8ee335e106cb8c",
   "company_interpretations": {
     "强脑科技": {
       "source_version": "08f05b48e6ad2138376f46021d67e1cf1c851f1b1a4b1238a110afc1760efa37",
