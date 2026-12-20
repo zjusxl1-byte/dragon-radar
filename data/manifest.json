@@ -7342,7 +7342,7 @@
     "2026-12-20": "a0207fbd4f8efe799ff9bf26a5181441387668f46a9bcf61a43b840069bf0f3b"
   },
   "approved_history_supplement_version": "0649d297db996e743d75b8aa907a4b34ab14695a9cb7b6c0e3462c85c987ce30",
-  "geography_version": "e899fab00b65e677de8ed9ec9d9db9ba68d28754567c810402f75dbf889cacaa",
+  "geography_version": "bb46c68efccd985f48a7fa0d4076e9c729d5863010ac0554ec762b6c5138b656",
   "company_geographies": {
     "dr-u-00070cc8a41d994e884f": {
       "geography_status": "unknown",
@@ -32569,10 +32569,60 @@
       }
     },
     "dr-u-9b3f5be46a56d56bb853": {
-      "geography_status": "unknown",
-      "classification": "unknown",
-      "display_location": "地点待核",
-      "located_status": "unknown"
+      "geography_status": "confirmed",
+      "classification": "hangzhou",
+      "display_location": "浙江省 / 杭州市 / 余杭区 / 五常街道西溪八方城11幢307、308、309室",
+      "located_status": "discovery_confirmed",
+      "display_basis": [
+        "geo-71287d677c7bef907750cb19"
+      ],
+      "subject_evidence_ids": [
+        "geo-e9ce6be848461eeb1d0b1271"
+      ],
+      "needs_review": false,
+      "next_action": null,
+      "subject": "益思芯科技",
+      "subject_locality": {
+        "status": "confirmed",
+        "classification": "domestic_non_hangzhou",
+        "country": "CN",
+        "province": "上海市",
+        "city": "上海市",
+        "basis_roles": [
+          "hq"
+        ],
+        "evidence_ids": [
+          "geo-e9ce6be848461eeb1d0b1271"
+        ]
+      },
+      "basis": [
+        {
+          "evidence_id": "geo-71287d677c7bef907750cb19",
+          "source_url": "https://www.resnics.com/about/",
+          "checked_at": "2026-12-20T18:47:22.509427+00:00",
+          "subject": "益思芯科技",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "浙江省",
+            "city": "杭州市",
+            "district": "余杭区",
+            "address": "五常街道西溪八方城11幢307、308、309室"
+          }
+        }
+      ],
+      "discovery_locality": {
+        "status": "confirmed",
+        "classification": "hangzhou",
+        "country": "CN",
+        "province": "浙江省",
+        "city": "杭州市",
+        "district": "余杭区",
+        "evidence_ids": [
+          "geo-71287d677c7bef907750cb19"
+        ]
+      }
     },
     "dr-u-9b424d2e768d913f9148": {
       "geography_status": "unknown",
@@ -80800,7 +80850,7 @@
     ]
   },
   "briefing_aliases": {},
-  "history_version": "2a12dc27becf4d5df6d3ba66732bbe8ae4092848ae8cbb20b3e5755cb0483cd4",
+  "history_version": "45e733b5f0c794e3ec73d2381997c207ccfb5ff5d10ea52cce064a189c337487",
   "company_history_buckets": {
     "00": "ddf12f7ca59fd4c295435618f004bb28ca462ab76cadb4e77f39928ced019f30",
     "01": "4178dda1bfc118e27a4cdd815f265f44b8c25bd4fe153f4cf4c047295633bc16",
@@ -80813,7 +80863,7 @@
     "08": "73988fb851162bbf3de37310650387dc26096569744bda1e117aa026f8eef781",
     "09": "a94c0f298d32636b2cdb8403cde8dc56880e7955f3ff2b923229df3e35be6876",
     "0a": "ec4a0e34c58626068d99543f868f48d220bfc1f3817603f9edf420bfa4672ce7",
-    "0b": "33802ab11fd43459af38263f9e119acb2b5e6d2cbc6679eb2a4dd384aa78579e",
+    "0b": "33a49f9d27d526d07c177aa8b7f64b1bd6732622c0945b309983740689f3bde9",
     "0c": "34a2227bfe81769b533217aebdb3055b6be999dc8d138e373a129315605fa09f",
     "0d": "61622c2206c6e93e62c5caff222836149180f23c9f6d63d682bd700d8f1c83bc",
     "0e": "fd059f3055ad93d64d436f71596cd414173591b60f7d1a9391a396a0cd62af5f",
@@ -80867,7 +80917,7 @@
     "3e": "4ab4f6c7824be62aa8f900af2b367d0f860c2bd6577c6b27b21df0c8a64d8db3",
     "3f": "52a0a6c8eb26de250481f800e091974a6a00e1d3fc0d8fbb46c432e477a27062"
   },
-  "history_search_version": "587ef3a3d81c23d03d9a3d663270ff6c94854d71a94942f8ce501fe96a8719aa",
+  "history_search_version": "f81e11e6f82e56a95e4079ef83018b355fb64f49867b1df1ca7ded1796ce4c37",
   "company_interpretations": {
     "强脑科技": {
       "source_version": "08f05b48e6ad2138376f46021d67e1cf1c851f1b1a4b1238a110afc1760efa37",
