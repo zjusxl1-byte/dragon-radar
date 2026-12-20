@@ -3664,6 +3664,221 @@
       "event_headline": "OpenAI据报道展示Astra音视频分析及三维轨迹估算能力",
       "event_signal": "material",
       "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-21",
+      "title": "OpenAI于正文所述12月18日发布技术文章，披露利用自身AI模型为Etched专用推理芯片开发和优化底层计算软件。文中称该芯片架构和编程环境此前未出现在模型训练数据中；模型读取Etched提供的编程模型和架构文档，通过实际运行反馈调整代码。在Kimi K3的Gated MLA计算内核上，28小时完成从零开发和优化，达到该任务Roofline理论性能上限的97%，余弦相似度超过0.999。对已有优化程序进行二次优化后，Kimi K3 2.8T的Prefill吞吐量在30小时内提升14.2%，余弦相似度超过0.999；DeepSeek-V3.1 671B的Decode性能在不同并发条件下提升27%、49%和116%，并发数256时提升116%，各组KL散度不超过0.015；Kimi KDA的Decode计算内核相较工程师优化基准提升21.25%。",
+      "article_title": "OpenAI，盯上这颗芯片！",
+      "event_type": "技术进展",
+      "link": "https://mp.weixin.qq.com/s/hFI0qVN4NHiV8oJ178ZEGA",
+      "sector": "人工智能模型与AI辅助底层软件开发",
+      "location": "US",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "foreign",
+        "display_location": "US",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-94ce9cff8088e9a375b2bc71"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "OpenAI",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-94ce9cff8088e9a375b2bc71",
+            "source_url": "https://www.news.cn/world/20260401/5ec1e5b7aeca431aa45f15b14d749381/c.html",
+            "checked_at": "2026-10-20T02:18:43.852910+00:00",
+            "subject": "OpenAI",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "US"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "foreign",
+          "country": "US",
+          "evidence_ids": [
+            "geo-94ce9cff8088e9a375b2bc71"
+          ]
+        }
+      },
+      "article_location": "美国（复用已审经营地证据，非注册地或总部认定）",
+      "source": "半导体行业观察",
+      "kind": "event",
+      "canonical_name": "OpenAI",
+      "company_entity_id": "dr-u-7d3194f79e645c42e439",
+      "company_raw_name": "OpenAI",
+      "identity_status": "confirmed",
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本轮证据足以支持AI辅助异构芯片软件开发的具体对标案例，但未提供独立已审标杆资格依据；不能仅凭企业知名度或本次测试自动授予全国标杆标签。",
+        "evidence_ids": [
+          "article:8d45398b1e9d88e3"
+        ]
+      },
+      "published_date": "2026-12-20",
+      "insight": "OpenAI此次展示的能力不只是生成代码，而是在未见过的硬件环境中结合文档和运行反馈完成性能优化，并在已有优化基准上取得增量。其产业意义在于AI模型可以参与新芯片的软件适配，但测试没有给出同任务人工开发耗时，尚不能据此量化替代工程团队的效率。",
+      "financing": "",
+      "event_date": "2026-12-18",
+      "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-21",
+      "title": "原文称，OpenAI发布GPT-Live-1.2，称其为GPT-Live系列首款原生支持全双工视频的模型。模型可同时听取语音、识别摄像头画面并回应，支持实时翻译、环境识别、故障排查、操作指导及手机屏幕共享。ChatGPT新增15种语音选项，可选语音总数达到41种，覆盖11种语言。GPT-Live-1.2已成为ChatGPT付费用户的默认语音模型，Free和Go用户使用轻量版本GPT-Live-1.2 Quip。",
+      "article_title": "《金融时报》年度人物：Anthropic阿莫代兄妹；借力中国开源模型，法国AI独苗Mistral叫板DeepSeek丨AIGC日报",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/IsEInD2Blv7BjISXxJQKrQ",
+      "sector": "多模态人工智能与实时交互",
+      "location": "US",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "foreign",
+        "display_location": "US",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-94ce9cff8088e9a375b2bc71"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "OpenAI",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-94ce9cff8088e9a375b2bc71",
+            "source_url": "https://www.news.cn/world/20260401/5ec1e5b7aeca431aa45f15b14d749381/c.html",
+            "checked_at": "2026-10-20T02:18:43.852910+00:00",
+            "subject": "OpenAI",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "US"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "foreign",
+          "country": "US",
+          "evidence_ids": [
+            "geo-94ce9cff8088e9a375b2bc71"
+          ]
+        }
+      },
+      "article_location": "美国",
+      "source": "创业邦",
+      "kind": "event",
+      "canonical_name": "OpenAI",
+      "company_entity_id": "dr-u-7d3194f79e645c42e439",
+      "company_raw_name": "OpenAI",
+      "identity_status": "confirmed",
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "当前证据足以支持海外实时交互产品观察，但未提供本次独立全国标杆资格的已审依据；企业知名度、历史产品数量及厂商最智能宣称不能替代资格核验。",
+        "evidence_ids": [
+          "article:5c4b40c5b91328d5"
+        ]
+      },
+      "published_date": "2026-12-20",
+      "insight": "语音、摄像头画面与屏幕共享结合，使助手能够围绕用户眼前的环境和操作持续回应，应用从口头问答延伸到现场指导。付费用户默认使用与免费用户轻量版本的安排，则将这项能力分层嵌入现有产品。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "OpenAI发布GPT-Live-1.2并向付费用户默认提供",
+      "event_signal": "material",
+      "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-21",
+      "title": "12月15日，OpenAI披露，截至11月底，ChatGPT Work、Codex及Dots等智能体产品产生的输出Token占企业客户总输出Token的76%；半年前为38%，一年前为3%。文中同时给出制造业占比82%、金融和保险业占比62%。",
+      "article_title": "豆包手机助手下线系统级智能体服务，涉及两款努比亚手机；百度文心智能体平台将停止运营，相关能力并入数字人平台丨AI周报",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/QL8v9mjvNpCyqJXDVI5ebg",
+      "sector": "企业AI与智能体",
+      "location": "US",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "foreign",
+        "display_location": "US",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-94ce9cff8088e9a375b2bc71"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "OpenAI",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-94ce9cff8088e9a375b2bc71",
+            "source_url": "https://www.news.cn/world/20260401/5ec1e5b7aeca431aa45f15b14d749381/c.html",
+            "checked_at": "2026-10-20T02:18:43.852910+00:00",
+            "subject": "OpenAI",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "US"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "foreign",
+          "country": "US",
+          "evidence_ids": [
+            "geo-94ce9cff8088e9a375b2bc71"
+          ]
+        }
+      },
+      "article_location": "美国",
+      "source": "创业邦",
+      "kind": "event",
+      "canonical_name": "OpenAI",
+      "company_entity_id": "dr-u-7d3194f79e645c42e439",
+      "company_raw_name": "OpenAI",
+      "identity_status": "confirmed",
+      "score": 35,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本条支持OpenAI企业服务内部的产品使用结构，未提供独立行业份额、可比排名或已审全国标杆依据，不据76%这一内部占比授予标杆资格。",
+        "evidence_ids": [
+          "article:51f4b8a1ab8da5bc"
+        ]
+      },
+      "published_date": "2026-12-20",
+      "insight": "企业输出Token结构向智能体产品倾斜，说明这类产品在OpenAI企业服务中的使用权重上升。但输出量占比也会受到单次任务生成长度影响，不能直接换算为客户数量或任务完成率。",
+      "financing": "",
+      "event_date": "2026-12-15",
+      "discovery_status": "update"
     }
   ],
   "启元（Q1；法人全称待核实）": [
