@@ -7342,7 +7342,7 @@
     "2026-12-20": "a0207fbd4f8efe799ff9bf26a5181441387668f46a9bcf61a43b840069bf0f3b"
   },
   "approved_history_supplement_version": "0649d297db996e743d75b8aa907a4b34ab14695a9cb7b6c0e3462c85c987ce30",
-  "geography_version": "9060881ea965d28baf409c72ce6c4e25b64c6c9f572fb4dfc8e482742e425034",
+  "geography_version": "e899fab00b65e677de8ed9ec9d9db9ba68d28754567c810402f75dbf889cacaa",
   "company_geographies": {
     "dr-u-00070cc8a41d994e884f": {
       "geography_status": "unknown",
@@ -20745,10 +20745,48 @@
       "located_status": "unknown"
     },
     "dr-u-514b505db61b0b95a07f": {
-      "geography_status": "unknown",
-      "classification": "unknown",
-      "display_location": "地点待核",
-      "located_status": "unknown"
+      "geography_status": "confirmed",
+      "classification": "hangzhou",
+      "display_location": "浙江省 / 杭州市",
+      "located_status": "discovery_confirmed",
+      "display_basis": [
+        "geo-cf2e17b7ef2578d0832ee73f"
+      ],
+      "subject_evidence_ids": [],
+      "needs_review": false,
+      "next_action": null,
+      "subject": "群核科技",
+      "subject_locality": {
+        "status": "unknown",
+        "classification": "unknown",
+        "basis_roles": [],
+        "evidence_ids": []
+      },
+      "basis": [
+        {
+          "evidence_id": "geo-cf2e17b7ef2578d0832ee73f",
+          "source_url": "https://news.qq.com/rain/a/20260417A08JJ700",
+          "checked_at": "2026-12-20T08:50:19.961203+00:00",
+          "subject": "群核科技",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "浙江省",
+            "city": "杭州市"
+          }
+        }
+      ],
+      "discovery_locality": {
+        "status": "confirmed",
+        "classification": "hangzhou",
+        "country": "CN",
+        "province": "浙江省",
+        "city": "杭州市",
+        "evidence_ids": [
+          "geo-cf2e17b7ef2578d0832ee73f"
+        ]
+      }
     },
     "dr-u-5156ce042ce5f202f2d3": {
       "geography_status": "unknown",
@@ -80762,7 +80800,7 @@
     ]
   },
   "briefing_aliases": {},
-  "history_version": "626a942ce962ddb19eae39d308165733c3067da1f80ac1f609e7fe51588f082a",
+  "history_version": "2a12dc27becf4d5df6d3ba66732bbe8ae4092848ae8cbb20b3e5755cb0483cd4",
   "company_history_buckets": {
     "00": "ddf12f7ca59fd4c295435618f004bb28ca462ab76cadb4e77f39928ced019f30",
     "01": "4178dda1bfc118e27a4cdd815f265f44b8c25bd4fe153f4cf4c047295633bc16",
@@ -80799,7 +80837,7 @@
     "20": "3384759e5333e7ef36d9a44a0f01e0c0449faa7e7e1ac9de515dc8d0da80738c",
     "21": "10f8ad9fc7d9ad49c6427ade966bcc2f752346b22b7c6fa5ac86875acd030da4",
     "22": "462bb18374f3d6a37431ac128190670b6b441b0dca64e98460271ecee24af172",
-    "23": "d086c572942784c5f5ef4a4ac55ddbf0290ffd4e66bc4cbcf5f5561b801a1a06",
+    "23": "b5e95467c4ddf0c4e96fc313cb5e8e7b45b46a8de8ee151b1a5216a7b2ac08ae",
     "24": "01dad47fb18424eb02aa0e85d4b417bb2aa04881bf5994ce1d7e7745d760f96b",
     "25": "d45a9a18d99b089d3900b66ebce3db6f707bc3c6a7363c747244a604f7b5bb23",
     "26": "8908a543d04470db8dfe1c598f4def245e12eff9ff041be3a6e59f495a267ee8",
@@ -80829,7 +80867,7 @@
     "3e": "4ab4f6c7824be62aa8f900af2b367d0f860c2bd6577c6b27b21df0c8a64d8db3",
     "3f": "52a0a6c8eb26de250481f800e091974a6a00e1d3fc0d8fbb46c432e477a27062"
   },
-  "history_search_version": "2455c8625a4c875e70eab5b59528dc1d1b4d50dfc45c2b8e9a8ee335e106cb8c",
+  "history_search_version": "587ef3a3d81c23d03d9a3d663270ff6c94854d71a94942f8ce501fe96a8719aa",
   "company_interpretations": {
     "强脑科技": {
       "source_version": "08f05b48e6ad2138376f46021d67e1cf1c851f1b1a4b1238a110afc1760efa37",
