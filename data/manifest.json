@@ -7342,7 +7342,7 @@
     "2026-12-20": "a0207fbd4f8efe799ff9bf26a5181441387668f46a9bcf61a43b840069bf0f3b"
   },
   "approved_history_supplement_version": "0649d297db996e743d75b8aa907a4b34ab14695a9cb7b6c0e3462c85c987ce30",
-  "geography_version": "1ddc1c2d09d392671b0b482a97bfc7225de4e21385ae7d52072250f564bbc686",
+  "geography_version": "44924dd722fa85961f33cf81a0c29c1e3362d13f05536292249b7cdba480c4d0",
   "company_geographies": {
     "dr-u-00070cc8a41d994e884f": {
       "geography_status": "unknown",
@@ -14209,10 +14209,51 @@
       "located_status": "unknown"
     },
     "dr-u-2bad4708139d29fd2b58": {
-      "geography_status": "unknown",
-      "classification": "unknown",
-      "display_location": "地点待核",
-      "located_status": "unknown"
+      "geography_status": "confirmed",
+      "classification": "hangzhou",
+      "display_location": "浙江省 / 杭州市 / 滨江区 / 东冠路611号金盛科技园",
+      "located_status": "discovery_confirmed",
+      "display_basis": [
+        "geo-487fd40697d7e88ea9e34018"
+      ],
+      "subject_evidence_ids": [],
+      "needs_review": false,
+      "next_action": null,
+      "subject": "杭州铂科电子股份有限公司",
+      "subject_locality": {
+        "status": "unknown",
+        "classification": "unknown",
+        "basis_roles": [],
+        "evidence_ids": []
+      },
+      "basis": [
+        {
+          "evidence_id": "geo-487fd40697d7e88ea9e34018",
+          "source_url": "https://mp.weixin.qq.com/s/FnHeAktTAKLRr35GTTkF-Q",
+          "checked_at": "2026-12-20T03:17:42.719638+00:00",
+          "subject": "杭州铂科电子股份有限公司",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "浙江省",
+            "city": "杭州市",
+            "district": "滨江区",
+            "address": "东冠路611号金盛科技园"
+          }
+        }
+      ],
+      "discovery_locality": {
+        "status": "confirmed",
+        "classification": "hangzhou",
+        "country": "CN",
+        "province": "浙江省",
+        "city": "杭州市",
+        "district": "滨江区",
+        "evidence_ids": [
+          "geo-487fd40697d7e88ea9e34018"
+        ]
+      }
     },
     "dr-u-2bd809528eb2f6c113fe": {
       "geography_status": "unknown",
@@ -80680,7 +80721,7 @@
     ]
   },
   "briefing_aliases": {},
-  "history_version": "a042bafa214f5ddf4aa3900ff78f799496f859280ffd79ab2c8a6787850ef44e",
+  "history_version": "8d8318ef3340d8c5346ab32a6f2c63b5f616e9d94c206b1bd8097ad51bb4128b",
   "company_history_buckets": {
     "00": "ddf12f7ca59fd4c295435618f004bb28ca462ab76cadb4e77f39928ced019f30",
     "01": "4178dda1bfc118e27a4cdd815f265f44b8c25bd4fe153f4cf4c047295633bc16",
@@ -80692,7 +80733,7 @@
     "07": "ce9ee52a8bf68c4af1c59e68efe47b1116dc9dbd84212f6d2a7346d358d4ce24",
     "08": "73988fb851162bbf3de37310650387dc26096569744bda1e117aa026f8eef781",
     "09": "a94c0f298d32636b2cdb8403cde8dc56880e7955f3ff2b923229df3e35be6876",
-    "0a": "21b4a77109a393f11abb9ee9c332f2696334efffae40469062e69e7669248e32",
+    "0a": "ec4a0e34c58626068d99543f868f48d220bfc1f3817603f9edf420bfa4672ce7",
     "0b": "33802ab11fd43459af38263f9e119acb2b5e6d2cbc6679eb2a4dd384aa78579e",
     "0c": "34a2227bfe81769b533217aebdb3055b6be999dc8d138e373a129315605fa09f",
     "0d": "61622c2206c6e93e62c5caff222836149180f23c9f6d63d682bd700d8f1c83bc",
@@ -80747,7 +80788,7 @@
     "3e": "4ab4f6c7824be62aa8f900af2b367d0f860c2bd6577c6b27b21df0c8a64d8db3",
     "3f": "52a0a6c8eb26de250481f800e091974a6a00e1d3fc0d8fbb46c432e477a27062"
   },
-  "history_search_version": "8cbf0cc776f6c450bf5b75841db2ec9ca757231dbab6fec2e4e3e03176ab6560",
+  "history_search_version": "37e0f7ccd5ba7d0e87b774285f31a62e844207d34f9b251d53da4229519350b2",
   "company_interpretations": {
     "强脑科技": {
       "source_version": "08f05b48e6ad2138376f46021d67e1cf1c851f1b1a4b1238a110afc1760efa37",

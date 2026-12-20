@@ -239731,16 +239731,18 @@
       "event_type": "其他",
       "link": "https://mp.weixin.qq.com/s/FnHeAktTAKLRr35GTTkF-Q",
       "sector": "算力基础设施／电源",
-      "location": "地点线索：杭州市滨江区金盛科技园，东冠路611号（经营、生产及研发办公地）",
+      "location": "浙江省 / 杭州市 / 滨江区 / 东冠路611号金盛科技园",
       "geography": {
-        "geography_status": "unknown",
-        "classification": "unknown",
-        "display_location": "地点待核",
-        "located_status": "unknown",
-        "display_basis": [],
+        "geography_status": "confirmed",
+        "classification": "hangzhou",
+        "display_location": "浙江省 / 杭州市 / 滨江区 / 东冠路611号金盛科技园",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-487fd40697d7e88ea9e34018"
+        ],
         "subject_evidence_ids": [],
-        "needs_review": true,
-        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "needs_review": false,
+        "next_action": null,
         "subject": "杭州铂科电子股份有限公司",
         "subject_locality": {
           "status": "unknown",
@@ -239748,7 +239750,34 @@
           "basis_roles": [],
           "evidence_ids": []
         },
-        "basis": []
+        "basis": [
+          {
+            "evidence_id": "geo-487fd40697d7e88ea9e34018",
+            "source_url": "https://mp.weixin.qq.com/s/FnHeAktTAKLRr35GTTkF-Q",
+            "checked_at": "2026-12-20T03:17:42.719638+00:00",
+            "subject": "杭州铂科电子股份有限公司",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "浙江省",
+              "city": "杭州市",
+              "district": "滨江区",
+              "address": "东冠路611号金盛科技园"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "hangzhou",
+          "country": "CN",
+          "province": "浙江省",
+          "city": "杭州市",
+          "district": "滨江区",
+          "evidence_ids": [
+            "geo-487fd40697d7e88ea9e34018"
+          ]
+        }
       },
       "article_location": "杭州市滨江区金盛科技园，东冠路611号（经营、生产及研发办公地）",
       "source": "滨江发布",
