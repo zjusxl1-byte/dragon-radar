@@ -4675,24 +4675,62 @@
       "event_type": "技术突破",
       "link": "https://mp.weixin.qq.com/s/IZcSCiCObsouZsI-6fWXHw",
       "sector": "半导体／数据处理器（DPU）／智能网卡",
-      "location": "地点线索：杭州临平（总部落地签约所指区域）",
+      "location": "浙江省 / 杭州市 / 余杭区 / 五常街道西溪八方城11幢307、308、309室",
       "geography": {
-        "geography_status": "unknown",
-        "classification": "unknown",
-        "display_location": "地点待核",
-        "located_status": "unknown",
-        "display_basis": [],
-        "subject_evidence_ids": [],
-        "needs_review": true,
-        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "geography_status": "confirmed",
+        "classification": "hangzhou",
+        "display_location": "浙江省 / 杭州市 / 余杭区 / 五常街道西溪八方城11幢307、308、309室",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-71287d677c7bef907750cb19"
+        ],
+        "subject_evidence_ids": [
+          "geo-e9ce6be848461eeb1d0b1271"
+        ],
+        "needs_review": false,
+        "next_action": null,
         "subject": "益思芯科技",
         "subject_locality": {
-          "status": "unknown",
-          "classification": "unknown",
-          "basis_roles": [],
-          "evidence_ids": []
+          "status": "confirmed",
+          "classification": "domestic_non_hangzhou",
+          "country": "CN",
+          "province": "上海市",
+          "city": "上海市",
+          "basis_roles": [
+            "hq"
+          ],
+          "evidence_ids": [
+            "geo-e9ce6be848461eeb1d0b1271"
+          ]
         },
-        "basis": []
+        "basis": [
+          {
+            "evidence_id": "geo-71287d677c7bef907750cb19",
+            "source_url": "https://www.resnics.com/about/",
+            "checked_at": "2026-12-20T18:47:22.509427+00:00",
+            "subject": "益思芯科技",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "浙江省",
+              "city": "杭州市",
+              "district": "余杭区",
+              "address": "五常街道西溪八方城11幢307、308、309室"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "hangzhou",
+          "country": "CN",
+          "province": "浙江省",
+          "city": "杭州市",
+          "district": "余杭区",
+          "evidence_ids": [
+            "geo-71287d677c7bef907750cb19"
+          ]
+        }
       },
       "article_location": "杭州临平（总部落地签约所指区域）",
       "source": "浙商杂志",
