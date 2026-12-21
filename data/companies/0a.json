@@ -3244,5 +3244,70 @@
       "event_signal": "material",
       "discovery_status": "first_seen"
     }
+  ],
+  "苏州凌存科技": [
+    {
+      "date": "2026-12-22",
+      "title": "据报道，凌存科技深度参与的三篇VCMA-MRAM相关论文获IEDM 2026录用，其中两篇与复旦大学刘明院士团队合作完成，公司受邀参会并作现场演讲。第一项工作基于4Kb测试阵列，在同一存储阵列内实现真随机数发生器（TRNG）与物理不可克隆函数（PUF）的可重构切换；器件实测随机比特生成时间小于2.5ns、单比特能耗低于80fJ、循环耐久超过10¹²次，TRNG通过NIST SP800-22、SP800-90B测试，PUF在25℃时原生比特误码率为1.0%。原文称联合模式功耗相比独立TRNG“降低3倍”，吞吐相比独立PUF提升超30倍。凌存参与器件工程定义、流片落地、硬件测试平台搭建和可靠性评估。第二项工作流片实现VCMA-MRAM宏单元，包含24个64×64存储子阵列及片上译码器、脉冲发生器；器件写入时间0.55ns、写入能耗30fJ/bit、耐久大于10¹²次，采用写错误容忍脉冲注意力方案，使动态矩阵刷新可跳过写校验。引擎由FPGA顶层控制，两片宏单元分别承担静态和动态存内计算；硬件实测CIFAR-100识别精度75.6%、DVS128手势识别精度96.2%。70亿参数脉冲大模型以仿真形式验证，该段另报告0.27pJ/SOP运算能效及同等时延下较CPU/GPU降低30倍以上的功耗。凌存参与器件选型、电路工程设计、流片方案及板级调试。第三项工作依据714颗实测器件数据，建立无外场电压控制磁隧道结的Verilog-A紧凑模型，可接入28nm标准CMOS工艺设计包；后布局仿真速度较传统微观自旋动力学仿真提升65倍，并完成256kb概率比特阵列的器件—电路协同设计全流程仿真，报告相较传统STT-MRAM单元面积密度提升34.5%，模型代码对外开源。凌存提出工程仿真需求，协同评估模型可用性并对照实际流片阵列检验器件行为。公司后续拟面向端侧大模型、边缘AI、高安全物联网和概率优化计算推动原型工程化落地。",
+      "article_title": "不止Interposer与硅电容！凌存科技展露VCMA‑MRAM硬实力",
+      "event_type": "技术进展",
+      "link": "https://mp.weixin.qq.com/s/_2Em4JojEBV4mgMnxuvPTA",
+      "sector": "半导体／新型存储与存内计算",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "苏州凌存科技",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "半导体行业观察",
+      "kind": "event",
+      "canonical_name": "苏州凌存科技",
+      "company_entity_id": "dr-u-2d450ba7ecc3c79aa514",
+      "company_raw_name": "苏州凌存科技（INSTON）",
+      "identity_status": "unresolved",
+      "identity_mentions": [
+        {
+          "name": "凌存科技",
+          "relation": "same_entity",
+          "evidence": "本次IEDM 2026，凌存科技(INSTON)受邀出席大会并做现场演讲"
+        },
+        {
+          "name": "INSTON",
+          "relation": "same_entity",
+          "evidence": "合作单位：复旦大学集成电路与微纳电子学院、苏州凌存科技（INSTON）。"
+        }
+      ],
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "当前证据支持具体研发及工程参与，但尚未建立企业行业地位、规模化应用或足以授予全国标杆资格的独立依据；会议录用不自动等于标杆认定。",
+        "evidence_ids": [
+          "article:87125e4c0f9187c5"
+        ]
+      },
+      "published_date": "2026-12-21",
+      "insight": "这次进展显示，凌存参与的新型存储研发已覆盖器件定义、存储电路、流片和板级验证，而非仅提供单一器件方案。静态与动态计算由同类存储宏单元分别承担，并以写错误容忍方案减少动态刷新中的校验环节，呈现了VCMA-MRAM用于注意力计算的工程路径；目前对应的是原型硬件与部分仿真验证，尚非已披露的商业产品交付。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "凌存科技参与三项VCMA-MRAM研究，推进芯片与系统验证",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
   ]
 }
