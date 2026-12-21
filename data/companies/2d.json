@@ -7177,5 +7177,58 @@
       "event_signal": "material",
       "discovery_status": "first_seen"
     }
+  ],
+  "牛芯半导体": [
+    {
+      "date": "2026-12-22",
+      "title": "文章披露，牛芯半导体自主完成Multi-Mode SerDes PHY IP研发并实现流片验证，在国产12nm工艺上实现单通道1.25–112Gbps速率覆盖，支持PAM4调制。该IP采用可配置PMA架构，每Quad支持4通道，由PCS层控制速率、通道数和接口位宽；发送端采用自适应前馈均衡与低功耗驱动器，接收端采用连续时间线性均衡和判决反馈均衡。文章沿用其既有口径，称可在0.75mV rms串扰条件下实现40dB信道损耗补偿，并展示112G PAM4实测眼图。协议支持范围包括CEI-112G-PAM4的VSR/MR/LR应用、Ethernet 1.25G–112Gbps、PCIe Gen1–6、JESD204D及CPRI/OBSAI。产品内置片上眼图监测、PRBS码型发生与误码检测工具，面向AI加速器、交换芯片、超节点互联、企业级存储主控、高速数据采集及电信设备。",
+      "article_title": "牛芯Multi-Mode SerDes PHY：12nm国产工艺突破112Gbps，释放AI时代超高速互联潜能",
+      "event_type": "技术进展",
+      "link": "https://mp.weixin.qq.com/s/QrnmGDhX88C8PZerucoT_w",
+      "sector": "半导体／高速互联IP",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "牛芯半导体",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "半导体行业观察",
+      "kind": "event",
+      "canonical_name": "牛芯半导体",
+      "company_entity_id": "dr-u-e0dfe5e0cdd37d98f1c6",
+      "company_raw_name": "牛芯半导体",
+      "identity_status": "unresolved",
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "当前证据支持具体IP流片验证，但“率先”没有独立比较依据，也未提供足以建立全国行业地位及杭州对标代表性的已核证据。",
+        "evidence_ids": [
+          "article:aab63fc6f2523f49"
+        ]
+      },
+      "published_date": "2026-12-21",
+      "insight": "报道披露的流片验证，为国产12nm工艺上的112G高速互联IP提供了具体工程线索。其多协议复用、可配置通道与位宽及内置链路诊断，便于研究不同SoC的接口集成和调试需求；原文未证明客户导入或量产，40dB损耗补偿亦为沿用的既有口径，不作为本次新增性能。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "牛芯半导体完成国产12nm工艺112G互联IP流片验证",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
   ]
 }
