@@ -2374,5 +2374,111 @@
       "event_signal": "material",
       "discovery_status": "first_seen"
     }
+  ],
+  "火山引擎AICC": [
+    {
+      "date": "2026-12-22",
+      "title": "在vLLM Meetup上海站的安全主题分享中，研究员介绍火山引擎AICC构建从硬件信任根到应用层的完整信任链，并以芯片研发场景展示具有共享长前缀、长上下文特点的敏感请求在TEE机密推理集群中的流转。该实践依托MindIE Motor完成集群内调度，兼容vLLM等推理引擎，支持KV缓存亲和调度与实例管理。分享团队在长上下文方案中选择KV Offload，披露四机测试中吞吐较DCP提升20%以上；正文未提供具体模型、硬件配置及完整测试条件。",
+      "article_title": "GitHub破9.6万星！vLLM上海年度收官：3700+贡献者、23款新模型Day 0支持，昇腾已成核心共建方",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/C3TvTY1rfhOGRyIEFuTzKQ",
+      "sector": "人工智能基础设施与机密计算",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "火山引擎AICC",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "火山引擎AICC",
+      "company_entity_id": "dr-u-a20e6e49eda2d851cdbb",
+      "company_raw_name": "火山引擎AICC",
+      "identity_status": "unresolved",
+      "score": 35,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "当前仅建立具体方案实践及团队测试的阅读价值，未建立独立企业主体的行业地位、广泛采用或可比领先能力，不能据此授予全国标杆标签。",
+        "evidence_ids": [
+          "article:ff2a3c09f64110dc"
+        ]
+      },
+      "published_date": "2026-12-21",
+      "insight": "这项实践把敏感数据保护与长上下文推理调度放进同一部署方案：可信执行环境承担数据保护，缓存亲和调度和缓存卸载处理共享长前缀请求的资源使用问题。四机测试提供了特定条件下的吞吐改善依据，值得进一步研究其在芯片研发类敏感工作负载中的适用条件。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "火山引擎AICC机密推理实践展示安全与长上下文调度方案",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
+  ],
+  "华硕": [
+    {
+      "date": "2026-12-22",
+      "title": "文章转述《日经亚洲》报道，华硕正在将此前迁往泰国、越南的部分电脑产能迁回中国，未披露华硕对应的具体迁出地、工厂、产能规模及实施日期。",
+      "article_title": "他们把工厂搬回中国",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/3x4AdZIMACMFH92qZdqy2A",
+      "sector": "个人电脑",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "华硕",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "投资界",
+      "kind": "event",
+      "canonical_name": "华硕",
+      "company_entity_id": "dr-u-c4bba98352bb5619a6a6",
+      "company_raw_name": "华硕",
+      "identity_status": "unresolved",
+      "score": 0,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本条证明生产布局调整，未建立华硕在相关制造能力上的独立领先地位或全国标杆资格。",
+        "evidence_ids": [
+          "article:8f5d114350959de9"
+        ]
+      },
+      "published_date": "2026-12-21",
+      "insight": "华硕的变化在于部分生产布局回调，而非文中披露了新的电脑技术。研究重点应是哪些机型或工序更依赖中国的配套效率，以区分局部生产优化与长期布局改变。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "华硕据报道正将部分电脑产能迁回中国",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
   ]
 }
