@@ -2897,6 +2897,172 @@
       "event_headline": "华为与智谱于2026年1月联合开源GLM-Image",
       "event_signal": "material",
       "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "文章介绍华为HUAWEI XMC数字底盘引擎的协同控制能力。其中，全维转向稳定控制X-ASC与华为乾崑智驾HUAWEI ADS融合，由智驾系统结合多传感器感知判断路况、计算可行驶轨迹，再将轨迹回传底盘引擎。识别转向失控或碰撞隐患后，系统依托线控转向架构，在毫秒级内解耦方向盘输入与轮端执行，并通过动力、制动、转向、悬架、车身及热管理的6合1全域融合架构和多输入多输出稳定控制算法，协调驱动电机扭矩分配、制动及全主动悬架。文章援引华为官方实地测试称，在智驾状态下约60 km/h的低附着路面紧急变道场景中，相关场景下转向误差降低30%至50%；正文未说明该降幅的比较基准及完整测试条件。",
+      "article_title": "高端车的底气，藏在看不见的底盘里",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/tBNtfkdJvMXaLd_awCaksA",
+      "sector": "智能汽车／智能底盘与整车运动控制",
+      "location": "广东省 / 深圳市龙岗区坂田华为基地",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "domestic_non_hangzhou",
+        "display_location": "广东省 / 深圳市龙岗区坂田华为基地",
+        "located_status": "subject_confirmed",
+        "display_basis": [
+          "geo-3a4c9ae28ffec2813559bade"
+        ],
+        "subject_evidence_ids": [
+          "geo-3a4c9ae28ffec2813559bade"
+        ],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "华为",
+        "subject_locality": {
+          "status": "confirmed",
+          "classification": "domestic_non_hangzhou",
+          "country": "CN",
+          "province": "广东省",
+          "city": "深圳市",
+          "basis_roles": [
+            "hq"
+          ],
+          "evidence_ids": [
+            "geo-3a4c9ae28ffec2813559bade"
+          ]
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-3a4c9ae28ffec2813559bade",
+            "source_url": "https://www.huawei.com/cn/contact-us",
+            "checked_at": "2026-10-12T03:39:57.997902+00:00",
+            "subject": "华为",
+            "role": "hq",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "广东省",
+              "city": "深圳市",
+              "address": "深圳市龙岗区坂田华为基地"
+            }
+          }
+        ]
+      },
+      "article_location": "",
+      "source": "晚点 LatePost",
+      "kind": "event",
+      "canonical_name": "华为",
+      "company_entity_id": "dr-u-82eaaba81d9dcc54deab",
+      "company_raw_name": "华为",
+      "identity_status": "confirmed",
+      "identity_mentions": [
+        {
+          "name": "HUAWEI XMC数字底盘引擎",
+          "relation": "product",
+          "evidence": "HUAWEI XMC 数字底盘引擎，正是顺应这场底盘智能化变革的一次创新探索。"
+        },
+        {
+          "name": "华为乾崑智驾（HUAWEI ADS）",
+          "relation": "product",
+          "evidence": "这套系统与华为乾崑智驾（HUAWEI ADS）深度融合。"
+        }
+      ],
+      "score": 35,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "当前证据足以支持具体系统能力及工程路径对标，但没有独立建立行业领先地位的比较材料，也未提供可复用的已审标杆裁决。",
+        "evidence_ids": [
+          "article:31d75c7cb03e0fb7"
+        ]
+      },
+      "published_date": "2026-12-20",
+      "insight": "华为展示的重点不是单独提升悬架性能，而是把智驾获得的道路信息和轨迹规划接入底盘，让转向、驱动、制动与悬架围绕同一稳定目标配合。其产业价值在于从单部件功能走向整车运动协调；跨车型复用和降低开发成本仍是文章提出的潜在路径，并非已经证实的结果。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "华为数字底盘融合智驾感知，协同控制转向与车身稳定",
+      "event_signal": "material",
+      "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "华为盘古团队升级并开源Indexer、Grouped SFA和mHC算子，针对昇腾硬件重新分配矩阵与向量计算、减少数据搬运。Indexer通过块对角矩阵乘、动态流量亲和及动态剪枝Top-K，在Atlas A3上实现2.1至2.6倍加速，Cube利用率达到96%；文中给出的典型训推场景整网耗时降幅为预估3%至11%。昇腾950上的Indexer保留Vector加权求和、采用动态剪枝，实现1.3至1.5倍加速。Grouped SFA合并相邻位置的取数名单并去重，在一组38K token样本中，四份相邻名单可去除65%至70%的重复项，A3实测加速比为2.04至3.02。mHC将多流混合改写为矩阵乘法，把FP32权重拆成三个BF16分量，并融合相邻层操作；相较三段式FP32方案，在A3和昇腾950上的加速比分别为3.53和3.34。文章称相关细节与代码自11月起陆续开源，Indexer已合入昇腾CANN公共算子库。",
+      "article_title": "华为盘古重写三大核心算子！昇腾上最高加速3.5倍，全开源了！",
+      "event_type": "算子优化与开源进展",
+      "link": "https://mp.weixin.qq.com/s/adXl4SJOc9vB859eglbsXg",
+      "sector": "人工智能基础设施与算子软件",
+      "location": "广东省 / 深圳市龙岗区坂田华为基地",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "domestic_non_hangzhou",
+        "display_location": "广东省 / 深圳市龙岗区坂田华为基地",
+        "located_status": "subject_confirmed",
+        "display_basis": [
+          "geo-3a4c9ae28ffec2813559bade"
+        ],
+        "subject_evidence_ids": [
+          "geo-3a4c9ae28ffec2813559bade"
+        ],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "华为",
+        "subject_locality": {
+          "status": "confirmed",
+          "classification": "domestic_non_hangzhou",
+          "country": "CN",
+          "province": "广东省",
+          "city": "深圳市",
+          "basis_roles": [
+            "hq"
+          ],
+          "evidence_ids": [
+            "geo-3a4c9ae28ffec2813559bade"
+          ]
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-3a4c9ae28ffec2813559bade",
+            "source_url": "https://www.huawei.com/cn/contact-us",
+            "checked_at": "2026-10-12T03:39:57.997902+00:00",
+            "subject": "华为",
+            "role": "hq",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "广东省",
+              "city": "深圳市",
+              "address": "深圳市龙岗区坂田华为基地"
+            }
+          }
+        ]
+      },
+      "article_location": "",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "华为",
+      "company_entity_id": "dr-u-82eaaba81d9dcc54deab",
+      "company_raw_name": "华为",
+      "identity_status": "confirmed",
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本条足以证明具体算子优化及生态复用价值，但尚未提供可独立核对的行业地位比较依据；不能凭企业知名度或加速比自动授予全国标杆资格。",
+        "evidence_ids": [
+          "article:4546800b46ca76e8"
+        ]
+      },
+      "published_date": "2026-12-20",
+      "insight": "这次优化的关键不是单纯减少运算量，而是让计算和数据搬运更适合具体芯片：A3与昇腾950的Indexer采用不同任务分配，说明算子实现需要随硬件结构调整。成果开源且Indexer进入公共算子库，为采用相近模型架构的开发者提供了可复用实现，但文中加速比仍对应各自算子、硬件和基线。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "华为盘古开源三类优化算子，提升昇腾训推效率",
+      "event_signal": "material",
+      "discovery_status": "update"
     }
   ],
   "思流之光科技（杭州）有限责任公司": [
@@ -6255,6 +6421,59 @@
       "financing": "",
       "event_date": "",
       "event_headline": "欣兴电子上调2026年资本支出，新增投资重点投向ABF基板",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
+  ],
+  "上海聿凡领光通信有限公司": [
+    {
+      "date": "2026-12-22",
+      "title": "正文称，上海聿凡领光通信有限公司近日完成Pre-A+连续多轮融资，累计获得近亿元资金支持。企业聚焦星上激光通信单机、光传输子系统及硅光异质集成。上海厚毅资本、合肥产投、合肥兴泰、一元航天新进，广州科学城、誉华资本跟投。",
+      "article_title": "尊界汽车发布召回补偿方案；懂车帝尊界V800测试人发声；追觅确认退出CES 2027；顺丰同城回应王自如丢件丨邦早报",
+      "event_type": "融资",
+      "link": "https://mp.weixin.qq.com/s/OipTc9i4WhtGSVLfkXLcXg",
+      "sector": "商业航天与光通信",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "上海聿凡领光通信有限公司",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "创业邦",
+      "kind": "event",
+      "canonical_name": "上海聿凡领光通信有限公司",
+      "company_entity_id": "dr-u-4485fcb02ff4426aca80",
+      "company_raw_name": "上海聿凡领光通信有限公司",
+      "identity_status": "unresolved",
+      "score": 60,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "材料支持技术业务方向及早期融资成长，但未提供行业地位、代表性应用或其他足以独立建立全国标杆资格的依据。",
+        "evidence_ids": [
+          "article:92b81cad03113163"
+        ]
+      },
+      "published_date": "2026-12-20",
+      "insight": "企业布局覆盖卫星激光通信设备、光传输子系统和芯片集成环节，本轮资本进展值得结合这些具体业务跟踪。正文没有披露在轨应用、交付数量或融资资金用途。",
+      "financing": "Pre-A+连续多轮融资累计近亿元；上海厚毅资本、合肥产投、合肥兴泰、一元航天新进，广州科学城、誉华资本跟投；未披露资金用途。",
+      "event_date": "",
+      "event_headline": "聿凡领光完成Pre-A+连续多轮融资，累计近亿元",
       "event_signal": "material",
       "discovery_status": "first_seen"
     }
