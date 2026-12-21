@@ -5215,7 +5215,7 @@
     "2026-12-21": "77bff56996aa96d7c17d7d030a8601c5e19f7eb3d42283345897259b60db7bc9"
   },
   "approved_history_supplement_version": "0649d297db996e743d75b8aa907a4b34ab14695a9cb7b6c0e3462c85c987ce30",
-  "geography_version": "bb46c68efccd985f48a7fa0d4076e9c729d5863010ac0554ec762b6c5138b656",
+  "geography_version": "63e99e3d299aa5fcb213420870ebb977815ee4915710936a24760d27cdf96669",
   "company_geographies": {
     "dr-u-00070cc8a41d994e884f": {
       "geography_status": "unknown",
@@ -41555,10 +41555,51 @@
       "located_status": "unknown"
     },
     "dr-u-dfe270dcc2557ff33e9d": {
-      "geography_status": "unknown",
-      "classification": "unknown",
-      "display_location": "地点待核",
-      "located_status": "unknown"
+      "geography_status": "confirmed",
+      "classification": "hangzhou",
+      "display_location": "浙江省 / 杭州市滨江区滨安路688号天和高科产业园",
+      "located_status": "discovery_confirmed",
+      "display_basis": [
+        "geo-089e14a679878a35707db75c"
+      ],
+      "subject_evidence_ids": [],
+      "needs_review": false,
+      "next_action": null,
+      "subject": "浙江康佰裕生物科技有限公司",
+      "subject_locality": {
+        "status": "unknown",
+        "classification": "unknown",
+        "basis_roles": [],
+        "evidence_ids": []
+      },
+      "basis": [
+        {
+          "evidence_id": "geo-089e14a679878a35707db75c",
+          "source_url": "https://compvss.com/contact.php",
+          "checked_at": "2026-12-21T01:47:47.733515+00:00",
+          "subject": "浙江康佰裕生物科技有限公司",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "浙江省",
+            "city": "杭州市",
+            "district": "滨江区",
+            "address": "杭州市滨江区滨安路688号天和高科产业园"
+          }
+        }
+      ],
+      "discovery_locality": {
+        "status": "confirmed",
+        "classification": "hangzhou",
+        "country": "CN",
+        "province": "浙江省",
+        "city": "杭州市",
+        "district": "滨江区",
+        "evidence_ids": [
+          "geo-089e14a679878a35707db75c"
+        ]
+      }
     },
     "dr-u-dfff30d188055f20aaa1": {
       "geography_status": "unknown",
@@ -78924,7 +78965,7 @@
     ]
   },
   "briefing_aliases": {},
-  "history_version": "53ba92900db2944ffdf088e7d04846fcf640376a9cadcde28a32a40aed4a2766",
+  "history_version": "b9534a98dd35232ccf07d0bc1b09b844ed20f61664f773344bac70a0036c0814",
   "company_history_buckets": {
     "00": "ddf12f7ca59fd4c295435618f004bb28ca462ab76cadb4e77f39928ced019f30",
     "01": "4178dda1bfc118e27a4cdd815f265f44b8c25bd4fe153f4cf4c047295633bc16",
@@ -78960,7 +79001,7 @@
     "1f": "a1fd4fc583915fec2924540eedcd7fbd12a861f788022e9245a0812692b8d8bc",
     "20": "3384759e5333e7ef36d9a44a0f01e0c0449faa7e7e1ac9de515dc8d0da80738c",
     "21": "9d6ec9849c48f9bbb61280d7c317b49f485e1bda4ca501857c6a56db3103bb55",
-    "22": "462bb18374f3d6a37431ac128190670b6b441b0dca64e98460271ecee24af172",
+    "22": "579e18d35bc8ef5ff3e95dcb379c278f2b46b769bf66f627dd0b0871af7e2fda",
     "23": "b5e95467c4ddf0c4e96fc313cb5e8e7b45b46a8de8ee151b1a5216a7b2ac08ae",
     "24": "01dad47fb18424eb02aa0e85d4b417bb2aa04881bf5994ce1d7e7745d760f96b",
     "25": "4ada6068048b603affaa0cb12b4148d677ada1449ae552d82c12454490a26055",
@@ -78991,7 +79032,7 @@
     "3e": "61ea6c8e9421e7d570303cd1d102f74a338509d800fb380e1bfa10c2f62578db",
     "3f": "3cce9c7349c855f11c5a0b4e9aeb2072f727250ff5b0478001c29772398c3112"
   },
-  "history_search_version": "f0badc32380c72e8eb978102e370ac8ea1caa4296538ec0b5f9dc6a5690c9a73",
+  "history_search_version": "95a5fba5f889bfcf4eae7b7663b847776699f51b7e115e60fc813d85fab8b5e1",
   "company_interpretations": {
     "强脑科技": {
       "source_version": "08f05b48e6ad2138376f46021d67e1cf1c851f1b1a4b1238a110afc1760efa37",

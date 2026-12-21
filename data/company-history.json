@@ -245765,16 +245765,18 @@
       "event_type": "研究成果展示",
       "link": "https://mp.weixin.qq.com/s/d0suXDTtfI42yHGJlUZHyw",
       "sector": "生物医药／细胞与基因治疗",
-      "location": "地点待核",
+      "location": "浙江省 / 杭州市滨江区滨安路688号天和高科产业园",
       "geography": {
-        "geography_status": "unknown",
-        "classification": "unknown",
-        "display_location": "地点待核",
-        "located_status": "unknown",
-        "display_basis": [],
+        "geography_status": "confirmed",
+        "classification": "hangzhou",
+        "display_location": "浙江省 / 杭州市滨江区滨安路688号天和高科产业园",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-089e14a679878a35707db75c"
+        ],
         "subject_evidence_ids": [],
-        "needs_review": true,
-        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "needs_review": false,
+        "next_action": null,
         "subject": "浙江康佰裕生物科技有限公司",
         "subject_locality": {
           "status": "unknown",
@@ -245782,7 +245784,34 @@
           "basis_roles": [],
           "evidence_ids": []
         },
-        "basis": []
+        "basis": [
+          {
+            "evidence_id": "geo-089e14a679878a35707db75c",
+            "source_url": "https://compvss.com/contact.php",
+            "checked_at": "2026-12-21T01:47:47.733515+00:00",
+            "subject": "浙江康佰裕生物科技有限公司",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "浙江省",
+              "city": "杭州市",
+              "district": "滨江区",
+              "address": "杭州市滨江区滨安路688号天和高科产业园"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "hangzhou",
+          "country": "CN",
+          "province": "浙江省",
+          "city": "杭州市",
+          "district": "滨江区",
+          "evidence_ids": [
+            "geo-089e14a679878a35707db75c"
+          ]
+        }
       },
       "article_location": "",
       "source": "浙商杂志",
