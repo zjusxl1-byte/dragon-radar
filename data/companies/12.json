@@ -3883,6 +3883,71 @@
       "event_headline": "OpenAI披露智能体产品占企业客户输出Token比重升至76%",
       "event_signal": "material",
       "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-23",
+      "title": "据文中披露，OpenAI推出OpenAI Voyager计划，使用GPT-Ada根据书面规格，从零设计高性能64位RISC-V CPU核，由模型选择微架构并编写寄存器传输级（RTL）代码。任务要求在固定芯片面积上限内超过一个乱序执行参考核，正确执行RV64GC指令集，并遵守系统内数据共享规则。评估使用电子设计自动化（EDA）工具检查设计、估算性能，并将仿真行为与RISC-V参考模拟器Spike比较。在最高推理强度下，90%的生成设计满足文中所称全部三项标准，且在每个留出测试工作负载上超过参考核；合格设计的平均估算吞吐量为参考核的5.0倍，计算口径为仿真中的每周期完成指令数乘以估算最高时钟频率。文中还展示了所设计内核在仿真中启动Linux并通过内存测试。成果处于RTL设计、仿真验证与性能估算阶段，未披露实际流片和硅后验证结果。",
+      "article_title": "OpenAI放大招，AI从零设计RISC-V CPU！",
+      "event_type": "技术突破",
+      "link": "https://mp.weixin.qq.com/s/qSp7wYEzEii9_QkvMLg4nw",
+      "sector": "人工智能辅助芯片设计",
+      "location": "US",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "foreign",
+        "display_location": "US",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-94ce9cff8088e9a375b2bc71"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "OpenAI",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-94ce9cff8088e9a375b2bc71",
+            "source_url": "https://www.news.cn/world/20260401/5ec1e5b7aeca431aa45f15b14d749381/c.html",
+            "checked_at": "2026-10-20T02:18:43.852910+00:00",
+            "subject": "OpenAI",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "US"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "foreign",
+          "country": "US",
+          "evidence_ids": [
+            "geo-94ce9cff8088e9a375b2bc71"
+          ]
+        }
+      },
+      "article_location": "美国（复用已审经营地证据，仅确认国家）",
+      "source": "半导体行业观察",
+      "kind": "event",
+      "canonical_name": "OpenAI",
+      "company_entity_id": "dr-u-7d3194f79e645c42e439",
+      "company_raw_name": "OpenAI",
+      "identity_status": "confirmed",
+      "score": 50,
+      "is_national_star": false,
+      "published_date": "2026-12-21",
+      "insight": "这项成果展示的能力变化，是模型开始同时承担CPU微架构选择、RTL实现与工具反馈驱动的优化，而不只是辅助编写局部代码；EDA工具则提供检查与性能评估，使设计探索形成反馈闭环。其产业对标价值在于复杂设计任务的自动化范围扩大，但文中的5倍指特定参考核和测试负载下的估算吞吐量，不能据此判断已具备同等幅度的商业芯片性能优势。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "OpenAI披露GPT-Ada设计64位CPU的仿真成果",
+      "event_signal": "major",
+      "discovery_status": "update"
     }
   ],
   "启元（Q1；法人全称待核实）": [
@@ -5736,6 +5801,59 @@
       "financing": "",
       "event_date": "",
       "event_headline": "宏碁据报道正将部分电脑产能迁回中国",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
+  ],
+  "珠海天成先进半导体科技有限公司": [
+    {
+      "date": "2026-12-23",
+      "title": "天成先进宣布推出九重异构平台2.0，覆盖2.5D集成、3D立体集成和高端封装。纵横系列分别采用硅中介层、无硅RDL中介层和混合中介层路线：纵横界TSV深宽比提升至15:1；纵横图线宽线距达到1μm/1μm，面向UCIe 3.0互连通道；纵横域支持4颗计算芯粒与12—16颗堆栈HBM异构集成，转接板面积≥8×Reticle size。洞天系列通过TSV、晶圆重构和芯片堆叠实现垂直互连，其中洞天汇布局CPO光电共封装，规划轻量化和算力型两类产品，面向交换机及AI集群高速互连；洞天合据介绍已由消费级3D WLCSP升级至车规级。方圆络面向高算力系统级封装，打通2.5D集成与后端大尺寸FCBGA封装，提供一站式交付，最大封装尺寸可达150mm×150mm。总经理姚华表示，公司已具备规模化交付能力，并在自动驾驶、传感与成像、射频与通信、生物医学等领域与多家头部、上市企业建立长期战略合作。",
+      "article_title": "竞逐先进封装，天成先进：国家队的产业化突围之路",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/Wk_0E2-NY9UrDYYOpdsKuA",
+      "sector": "半导体先进封装与异构集成",
+      "location": "地点线索：珠海",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "珠海天成先进半导体科技有限公司",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "珠海",
+      "source": "半导体行业观察",
+      "kind": "event",
+      "canonical_name": "珠海天成先进半导体科技有限公司",
+      "company_entity_id": "dr-u-99a86fcf6cdbf710055b",
+      "company_raw_name": "天成先进",
+      "identity_status": "unresolved",
+      "score": 60,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "具体平台参数和交付链能力足以支持事件保留，但行业领先及国内稀缺性主要来自报道评价和公司表述，尚未建立授予全国标杆资格所需的独立行业比较依据。",
+        "evidence_ids": [
+          "article:375851f8559c4e93"
+        ]
+      },
+      "published_date": "2026-12-22",
+      "insight": "此次升级的关键是把芯粒互连、垂直堆叠与后端大尺寸封装串成一站式交付链，减少客户跨厂协调工艺、接口和可靠性的环节。其对本土算力芯片的价值不仅在于互连参数提升，还在于能否将大尺寸、多芯粒与HBM集成方案转化为稳定交付；报道中的既有规模化交付表述尚未对应到这些新增配置。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "天成先进发布九重异构平台2.0，打通集成与后端封装",
       "event_signal": "material",
       "discovery_status": "first_seen"
     }
