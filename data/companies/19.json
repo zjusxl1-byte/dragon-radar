@@ -1554,6 +1554,92 @@
       "event_headline": "Google TPU据预测出现代际分化，2028年封装需求获上调",
       "event_signal": "context",
       "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-25",
+      "title": "据报道，Google在一篇获IEEE接收的论文中披露了TPU加速器的垂直供电设计。方案将集成智能功率级、电感和去耦电容的供电模块置于芯片正下方，缩短横向电流路径，并用高密度互连电路板的填铜微孔降低垂直通路电阻。论文报告，在所述设计对比中，采用双层压电路板的基线模块，其电阻发热损耗最高约为改进方案的6倍。论文另展示一款约60×60毫米的模块，集成64颗智能功率级，总热设计电流为2560安培。",
+      "article_title": "AI芯片供电，逼近10000A，谷歌最新撰文！",
+      "event_type": "技术突破",
+      "link": "https://mp.weixin.qq.com/s/OxiKwlf_V9JFTL8_SNDPjg",
+      "sector": "AI加速器供电与高密度电路板",
+      "location": "US / 1600 Amphitheatre Parkway, Mountain View, California 94043, USA",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "foreign",
+        "display_location": "US / 1600 Amphitheatre Parkway, Mountain View, California 94043, USA",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-29710c9669df4bc3ab8c6a16"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "Google",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-29710c9669df4bc3ab8c6a16",
+            "source_url": "https://policies.google.com/terms?hl=en",
+            "checked_at": "2026-10-12T03:53:52.842268+00:00",
+            "subject": "Google",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "US",
+              "province": "California",
+              "city": "Mountain View",
+              "address": "1600 Amphitheatre Parkway, Mountain View, California 94043, USA"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "foreign",
+          "country": "US",
+          "province": "California",
+          "city": "Mountain View",
+          "evidence_ids": [
+            "geo-29710c9669df4bc3ab8c6a16"
+          ]
+        }
+      },
+      "article_location": "",
+      "source": "半导体行业观察",
+      "kind": "event",
+      "canonical_name": "Google",
+      "company_entity_id": "dr-u-bbdefa2950f49882f295",
+      "company_raw_name": "Google",
+      "identity_status": "unresolved",
+      "identity_mentions": [
+        {
+          "name": "TPU",
+          "relation": "product",
+          "evidence": "图 12 展示了 Google TPU 的几种前沿 VPM 硬件实现。"
+        }
+      ],
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本篇足以支持海外板级供电技术对标，但未提供独立的全国标杆资格依据。",
+        "evidence_ids": [
+          "article:894d5fa87bd86a75",
+          "geo-29710c9669df4bc3ab8c6a16"
+        ]
+      },
+      "published_date": "2026-12-24",
+      "insight": "谷歌把供电模块从芯片周边移到正下方，既缩短了大电流的传输路径，也为高速信号布线腾出了空间。芯片电流密度继续上升时，模块若不能在芯片投影面积内提供足够电流，就会重新引入横向导通损耗，因此供电密度、板级互连与双面散热需要一起设计。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "谷歌披露TPU高密度垂直供电设计及硬件演示",
+      "event_signal": "material",
+      "discovery_status": "update"
     }
   ],
   "硅芯科技": [
