@@ -4975,5 +4975,65 @@
       "event_signal": "major",
       "discovery_status": "first_seen"
     }
+  ],
+  "中国联通": [
+    {
+      "date": "2026-12-26",
+      "title": "量子位使用中国联通打造的元景数字员工及其内置的DeepSeek V4.1 Flash模型，完成三项模拟办公测试。①培训数据核对：用Python脚本按工号去重并交叉核对报名、签到表，用时22分30秒，输出可追溯至原始记录的Excel和单页PPT；测试样本总参训率为62.5%，缺工号的同名记录被列入待核实表。②会议排期：用时6分31秒生成可检测共享设备冲突的单文件网页；追加约束后，可对不足15分钟的设备转场间隔告警并建议最早可用时段。③搬迁通知：用时49秒整理通知并单列未决事项，但加入了原沟通记录未确认的工位号提供方。报道还介绍了产品的智能体运行底座，负责拆解任务、调度工具和管理权限；桌面端支持本地执行与文件处理，可接入私有化部署的模型。配套管理平台支持按组织和岗位配置工具、统一调度任务、留存操作日志并计量模型用量。",
+      "article_title": "谁也没想到，最懂中国企业安全的数字员工，竟被中国联通搞出来了",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/nEEfINW203XRBOMSgOqVSA",
+      "sector": "企业级AI智能体与办公自动化",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "中国联通",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "中国联通",
+      "company_entity_id": "dr-u-7b88db32109256770f78",
+      "company_raw_name": "中国联通",
+      "identity_status": "unresolved",
+      "identity_mentions": [
+        {
+          "name": "元景数字员工",
+          "relation": "product",
+          "evidence": "中国联通打造的「元景数字员工」"
+        }
+      ],
+      "score": 35,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "三项媒体模拟任务有产品对照价值，但没有同类产品横向测试或真实部署证据，不能据此确立主体在企业智能体领域的全国标杆资格。",
+        "evidence_ids": [
+          "article:813ef98199dc13a9"
+        ]
+      },
+      "published_date": "2026-12-25",
+      "insight": "从跨表核对到排期规则更新，元景数字员工在模拟任务中交付了可复核的表格和可直接运行的网页。对企业采购而言，值得对标的是能否把这些执行能力纳入现有岗位权限和操作审计；三项媒体测试验证的是办公任务，尚未检验真实系统中的权限隔离效果。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "中国联通元景数字员工完成三项媒体模拟测试",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
   ]
 }
