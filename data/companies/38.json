@@ -1727,6 +1727,89 @@
       "event_headline": "亚马逊计划于2027至2028年再部署200万颗英伟达GPU",
       "event_signal": "material",
       "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-25",
+      "title": "据报道，亚马逊FAR团队发布机器人操作模型Ora。团队在通用视觉语言模型中引入机器人操作数据，将感知、语言推理与离散化动作纳入同一训练流程。模型在需要切换任务步骤或纠错时进行语言推理，其余大部分时间直接生成动作。",
+      "article_title": "OpenAI算法专家具身创业，突破对齐范式，2个月实现跨本体泛化",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/lAqIDP1UrH6V4F5At9BWkQ",
+      "sector": "具身智能／机器人操作基础模型",
+      "location": "US / Washington / 410 Terry Avenue North, Seattle, WA 98109",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "foreign",
+        "display_location": "US / Washington / 410 Terry Avenue North, Seattle, WA 98109",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-39890f67458e2076302bb0f8"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "亚马逊",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-39890f67458e2076302bb0f8",
+            "source_url": "https://data.sec.gov/submissions/CIK0001018724.json",
+            "checked_at": "2026-10-12T03:46:27.981321+00:00",
+            "subject": "亚马逊",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "US",
+              "province": "Washington",
+              "city": "Seattle",
+              "address": "410 Terry Avenue North, Seattle, WA 98109"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "foreign",
+          "country": "US",
+          "evidence_ids": [
+            "geo-39890f67458e2076302bb0f8"
+          ]
+        }
+      },
+      "article_location": "",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "亚马逊",
+      "company_entity_id": "dr-u-6d37feda49a46792456d",
+      "company_raw_name": "亚马逊",
+      "identity_status": "unresolved",
+      "identity_mentions": [
+        {
+          "name": "Ora",
+          "relation": "product",
+          "evidence": "亚马逊FAR团队最新发布的机器人操作模型Ora，同样选择了全自回归、纯离散Token的技术路线。"
+        }
+      ],
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "Ora可作为全球技术案例比较，但本文没有建立亚马逊FAR在机器人操作领域的企业级领先依据，不授全国标杆标签。",
+        "evidence_ids": [
+          "article:8b692e0e7bcd3ec6"
+        ]
+      },
+      "published_date": "2026-12-24",
+      "insight": "Ora在换步骤或纠错时才调用语言推理，常规执行则直接生成动作。与亮源新创的产品可以比较的是两者怎样把规划与动作接入同一模型，而不是在不同任务上横比成功率。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "亚马逊FAR团队发布可按需推理的机器人操作模型",
+      "event_signal": "material",
+      "discovery_status": "update"
     }
   ],
   "无问芯穹": [
