@@ -4585,5 +4585,58 @@
       "event_signal": "material",
       "discovery_status": "first_seen"
     }
+  ],
+  "腾讯云": [
+    {
+      "date": "2026-12-26",
+      "title": "腾讯云发布《企业级Token治理实践指南》，介绍如何通过TokenHub把模型调用开销归到具体任务和工作流，按任务难度与时效要求分配不同模型，并按业务服务设置调用配额和限流阈值。据报道，一家未具名的教育科技企业用TokenHub将基础题交给经济型模型批量处理，将主观题和作文留给能力更强的模型，并把部分任务移至离峰时段；项目阶段性统计显示，单题成本下降60%以上。另一家未具名的互联网保险企业用TokenHub统一多模型入口，按业务服务区分配额和调用明细、隔离生产与测试链路，并为关键服务设置备用模型和人工切换预案。",
+      "article_title": "20%任务吃掉80%Token预算！大模型算账指南来了",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/f5-vZDfW2SSylrNzUQuD5Q",
+      "sector": "企业级大模型推理服务与成本治理",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "腾讯云",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "腾讯云",
+      "company_entity_id": "dr-u-a7baed72c308ce887da9",
+      "company_raw_name": "腾讯云",
+      "identity_status": "unresolved",
+      "score": 35,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "能确认具体治理能力及报道中的应用，不足以核定行业地位或全国范围的可比结果。",
+        "evidence_ids": [
+          "article:3c558cd09bdb78ee"
+        ]
+      },
+      "published_date": "2026-12-25",
+      "insight": "TokenHub把原先汇总在部门账单里的模型开销拆到任务层，让企业能针对具体工作调整模型和调用时段，而不是统一限额。批改案例的单题降本来自模型分档和离峰调度的组合，不能单独归功于换用低价模型。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "腾讯云发布企业级Token治理指南并披露应用案例",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
   ]
 }
