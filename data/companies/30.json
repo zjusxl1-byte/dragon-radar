@@ -2870,6 +2870,84 @@
       "event_headline": "英伟达拟在合规存疑情形以租赁保留算力设备产权",
       "event_signal": "material",
       "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-25",
+      "title": "文章援引《纽约时报》所引知情人士称，英伟达曾向SpaceX提供芯片折扣，部分情况下给予优先采购权，SpaceX部分新产品的交付及维修等待较短。英伟达表示按订单安排交付优先级，已完成数据中心建设的客户可获得较高优先级。公司对排期的解释不等于确认个案返利或其原因。",
+      "article_title": "马斯克，斥资1.7万亿，抢购英伟达GPU？",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/445UW_UB4XBYG8hCMiG-iQ",
+      "sector": "AI芯片与数据中心供应链",
+      "location": "US / California / Santa Clara",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "foreign",
+        "display_location": "US / California / Santa Clara",
+        "located_status": "subject_confirmed",
+        "display_basis": [
+          "geo-4493064fe5737edf368c58ab"
+        ],
+        "subject_evidence_ids": [
+          "geo-4493064fe5737edf368c58ab"
+        ],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "英伟达",
+        "subject_locality": {
+          "status": "confirmed",
+          "classification": "foreign",
+          "country": "US",
+          "province": "California",
+          "city": "Santa Clara",
+          "basis_roles": [
+            "hq"
+          ],
+          "evidence_ids": [
+            "geo-4493064fe5737edf368c58ab"
+          ]
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-4493064fe5737edf368c58ab",
+            "source_url": "https://nvidianews.nvidia.com/multimedia/santa-clara-headquarters",
+            "checked_at": "2026-10-16T00:31:54.065917+00:00",
+            "subject": "英伟达",
+            "role": "hq",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "US",
+              "province": "California",
+              "city": "Santa Clara"
+            }
+          }
+        ]
+      },
+      "article_location": "美国加利福尼亚州圣克拉拉（总部）",
+      "source": "半导体行业观察",
+      "kind": "event",
+      "canonical_name": "英伟达",
+      "company_entity_id": "dr-u-60094bcf5292c4909fad",
+      "company_raw_name": "英伟达",
+      "identity_status": "confirmed",
+      "score": 35,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本条支持境外GPU供应机制观察，不建立全国标杆资格。",
+        "evidence_ids": [
+          "article:2792abd01ad9fb2b",
+          "geo-4493064fe5737edf368c58ab"
+        ]
+      },
+      "published_date": "2026-12-23",
+      "event_identity": {
+        "canonical_id": "文章援引《纽约时报》知情人士称，英伟达曾向SpaceX提供芯片折扣，部分情况下给予优先采购权；SpaceX部分新产品的交付及维修等待时间也缩短至标准周期的一小部分。据报道，在最近几个季度，SpaceX获得的芯片及其他产品返利超过英伟达其他所有客户返利之和。黄仁勋称公司按固定价格销售产品，并根据订单安排交付优先级；英伟达称已完成数据中心建设的客户会获得更高的交付优先级。"
+      },
+      "insight": "大客户获得GPU集群的速度，不只取决于芯片供货，还取决于机房是否已建成以及交付、维修如何排期。英伟达公开给出的排期解释与知情人士所述返利是两回事，不能单凭交付更快就推定是私人关系所致。",
+      "financing": "",
+      "event_date": "",
+      "discovery_status": "update"
     }
   ],
   "模式星河（北京）科技有限公司": [
@@ -4837,6 +4915,71 @@
       "event_date": "",
       "event_headline": "比博斯特实现智能底盘三轴自研量产，订单突破30亿元",
       "event_signal": "major",
+      "discovery_status": "first_seen"
+    }
+  ],
+  "厘清智能": [
+    {
+      "date": "2026-12-25",
+      "title": "厘清智能亮相首款重磅产品 Litchi World，面向具身智能训练，以编程智能体辅助编写、人工校验的方式扩充物理求解器库。求解器以代码计算流动、相变、接触等物理过程，可在不同任务间复用。底座 LitchiCore 基于 Warp 构建并兼容 Newton 生态，据公司介绍可同时兼容上百个求解器。其上三个训练空间共用底座：Litchi-Pangea 已覆盖纽约、伦敦、巴黎等八座城市，用于室内外连续导航和长程任务；Litchi-Agora 面向商场、机场、医院、餐厅等场景的移动与操作组合任务；Litchi-Forge 将首批24个任务归为六类接触任务，据公司白皮书可提供最高亚毫米级的精细接触操作仿真及多模态传感器仿真。仿真与真机共用观测、指令与任务终止接口。联合创始人称，团队曾在模型辅助下，仅凭产线视频在两天内搭出涉及流体和相变的焊锡仿真环境，过去两个月内部已编写100多个求解器。据报道转引的公司白皮书，75个任务中44个完整复用已有库，31个任务需要新增求解器；按每25个任务分组，需新增的任务占比分别为68%（17/25）、32%（8/25）和24%（6/25）。团队估计，库达到2000至3000个求解器后，需新编求解器的概率可能降至1%以下。公司已决定先开源含求解器库的 LitchiCore，再逐步开源各类场景。",
+      "article_title": "GPT-Ada 之后、Litchi World 亮相，物理世界的 Coding 时刻",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/xTFpuUYRZGqO0r569mbw1g",
+      "sector": "具身智能／机器人仿真与训练基础设施",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "厘清智能",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "晚点 LatePost",
+      "kind": "event",
+      "canonical_name": "厘清智能",
+      "company_entity_id": "dr-u-a244384ccfb8ec4809cf",
+      "company_raw_name": "厘清智能",
+      "identity_status": "unresolved",
+      "identity_mentions": [
+        {
+          "name": "Litchi",
+          "relation": "same_entity",
+          "evidence": "厘清智能的英文名 Litchi 本义是 “荔枝”。"
+        },
+        {
+          "name": "Litchi World",
+          "relation": "product",
+          "evidence": "李一鸣告诉晚点 LatePost，Litchi World 是厘清智能成立以来的第一个重磅产品。"
+        }
+      ],
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "创始人访谈和公司白皮书样本支持平台探索的具体价值，尚未建立全国行业地位，亦未提供独立跨企业对比或规模采用证据。",
+        "evidence_ids": [
+          "article:2de3afc64badb217"
+        ]
+      },
+      "published_date": "2026-12-23",
+      "insight": "Litchi World 的新意不只是场景更多，而是让不同任务共用可校验的物理计算模块：焊锡案例展示了如何从产线视频快速搭建涉及流动和相变的场景，75项任务的样本则显示，已有模块能覆盖其中一部分新任务。判断这条路线能否扩大机器人训练的覆盖范围，关键是换一批新任务后还能复用多少模块，以及仿真训练的结果能否迁移到真机。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "厘清智能亮相机器人仿真平台Litchi World，披露求解器复用样本",
+      "event_signal": "material",
       "discovery_status": "first_seen"
     }
   ]
