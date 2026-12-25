@@ -3140,6 +3140,169 @@
       "event_headline": "华为在乌兰察布部署昇腾384超节点",
       "event_signal": "material",
       "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "华为诺亚研究院与清华大学团队提出QRAE，用模型在生成答案前对检索片段的注意力信号筛选证据。团队用100条HotpotQA校准轨迹为目标模型定位2至5个注意力头；在线对比有无用户问题时的注意力分布，以响应在片段内的分布广度打分。高分片段以原文保留在推理上下文中，其余暂存并可在后续搜索中重新评分召回。该方法无需微调、额外生成摘要或修改底层注意力算子。据团队投稿，在DeepDiver系统的openPangu-2.0-Flash-92B评测中，端到端推理速度为基线的1.23倍，词元（Token）消耗降低38.7%，评测精度未下降；该模型的200轮长轨迹评测中，主推理峰值上下文长度缩短34.8%至44.3%。另在OpenResearcher-30B上，端到端推理速度为基线的1.14倍，词元消耗降低26.7%，精度基本持平。",
+      "article_title": "推理快23%，Token还省38.7%！华为×清华给搜索Agent的上下文瘦身",
+      "event_type": "技术研究与实验验证",
+      "link": "https://mp.weixin.qq.com/s/yf-u28qSVAredfcp9shMsA",
+      "sector": "人工智能／深度搜索智能体／大模型推理优化",
+      "location": "广东省 / 深圳市龙岗区坂田华为基地",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "domestic_non_hangzhou",
+        "display_location": "广东省 / 深圳市龙岗区坂田华为基地",
+        "located_status": "subject_confirmed",
+        "display_basis": [
+          "geo-3a4c9ae28ffec2813559bade"
+        ],
+        "subject_evidence_ids": [
+          "geo-3a4c9ae28ffec2813559bade"
+        ],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "华为",
+        "subject_locality": {
+          "status": "confirmed",
+          "classification": "domestic_non_hangzhou",
+          "country": "CN",
+          "province": "广东省",
+          "city": "深圳市",
+          "basis_roles": [
+            "hq"
+          ],
+          "evidence_ids": [
+            "geo-3a4c9ae28ffec2813559bade"
+          ]
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-3a4c9ae28ffec2813559bade",
+            "source_url": "https://www.huawei.com/cn/contact-us",
+            "checked_at": "2026-10-12T03:39:57.997902+00:00",
+            "subject": "华为",
+            "role": "hq",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "广东省",
+              "city": "深圳市",
+              "address": "深圳市龙岗区坂田华为基地"
+            }
+          }
+        ]
+      },
+      "article_location": "",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "华为",
+      "company_entity_id": "dr-u-82eaaba81d9dcc54deab",
+      "company_raw_name": "华为",
+      "identity_status": "confirmed",
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本轮证据支持具体研究方案作为产业对照案例，不足以独立核定全国标杆资格；历史单条评语不是独立标杆裁决。",
+        "evidence_ids": [
+          "article:800b05c88cf5443b"
+        ]
+      },
+      "published_date": "2026-12-25",
+      "insight": "深度搜索不必在反复处理全部检索结果和永久丢弃低分线索之间二选一：QRAE把暂时用不到的原文移出推理上下文，后续仍可按需召回。DeepDiver上的评测表明，在所测任务中，少处理重复上下文带来的收益足以抵消在线筛选的额外开销。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "华为诺亚研究院联合清华验证深度搜索上下文压缩方法",
+      "event_signal": "material",
+      "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "12月21日，无锡首个搭载昇腾950DT芯片的智能算力集群在梁溪科技城数智经济产业园上线。集群部署华为Atlas650E算力服务器，每台搭载8颗昇腾950DT芯片，面向大模型训练、行业智能体开发、长文本处理和代码生成等任务。",
+      "article_title": "“追觅系”机器人公司魔法原子否认“被变卖”传闻；韩国“超级人形机器人”亮相：身高2.9米、重达2吨丨智能制造日报",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/jlrVtBLzxARgIH1WLrKGXw",
+      "sector": "人工智能算力基础设施",
+      "location": "广东省 / 深圳市龙岗区坂田华为基地",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "domestic_non_hangzhou",
+        "display_location": "广东省 / 深圳市龙岗区坂田华为基地",
+        "located_status": "subject_confirmed",
+        "display_basis": [
+          "geo-3a4c9ae28ffec2813559bade"
+        ],
+        "subject_evidence_ids": [
+          "geo-3a4c9ae28ffec2813559bade"
+        ],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "华为",
+        "subject_locality": {
+          "status": "confirmed",
+          "classification": "domestic_non_hangzhou",
+          "country": "CN",
+          "province": "广东省",
+          "city": "深圳市",
+          "basis_roles": [
+            "hq"
+          ],
+          "evidence_ids": [
+            "geo-3a4c9ae28ffec2813559bade"
+          ]
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-3a4c9ae28ffec2813559bade",
+            "source_url": "https://www.huawei.com/cn/contact-us",
+            "checked_at": "2026-10-12T03:39:57.997902+00:00",
+            "subject": "华为",
+            "role": "hq",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "广东省",
+              "city": "深圳市",
+              "address": "深圳市龙岗区坂田华为基地"
+            }
+          }
+        ]
+      },
+      "article_location": "",
+      "source": "创业邦",
+      "kind": "event",
+      "canonical_name": "华为",
+      "company_entity_id": "dr-u-82eaaba81d9dcc54deab",
+      "company_raw_name": "华为",
+      "identity_status": "confirmed",
+      "identity_mentions": [
+        {
+          "name": "Atlas650E",
+          "relation": "product",
+          "evidence": "此次上线的智能算力集群部署华为Atlas650E算力服务器"
+        }
+      ],
+      "score": 70,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "无锡项目提供可比较的硬件选型案例，但本轮证据未建立该企业在相关市场的全国比较口径或独立行业地位依据，不授标杆标签。",
+        "evidence_ids": [
+          "article:2b4be16b1ccef480",
+          "accepted_history:6da8d449cb36ea2e",
+          "accepted_history:f894e49c957618d6"
+        ]
+      },
+      "published_date": "2026-12-25",
+      "insight": "这个项目把昇腾950DT从单颗芯片带入了可部署的八芯服务器和集群。对算力项目选型而言，这提供了一个可跟踪的本土训练与推理硬件部署案例。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "华为昇腾950DT进入无锡首个同型号算力集群",
+      "event_signal": "material",
+      "discovery_status": "update"
     }
   ],
   "思流之光科技（杭州）有限责任公司": [
