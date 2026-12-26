@@ -2762,5 +2762,65 @@
       "event_signal": "major",
       "discovery_status": "first_seen"
     }
+  ],
+  "斗象科技": [
+    {
+      "date": "2026-12-27",
+      "title": "12月21日，斗象科技正式认领此前于11月27日匿名亮相的扫地僧模型，并披露其基准评测与授权安全研究成果。模型基于 DeepSeek-V4.1-Flash 进行领域训练，在未加装定制安全工具的条件下，于含869项任务的 ExploitGym 基准中取得211分，通过率24.3%。对比原版基座配定制工具与训练后模型在通用环境运行两套配置，在均通过的195道题中，单题平均输出量由524万降至68.5万个词元（模型处理的文本单位），平均工具调用由2279次降至406次。截至2026年12月18日，斗象科技在授权研究中累计提交704个漏洞，308个获确认，33个已推动厂商修复，30个已公开披露。另据报道，2026年第四季度，由斗象研究员与 MopMonk Agent 协同运营的账号用32天登顶 HackerOne 全球公益漏洞榜和中国区榜；该账号阶段性提交1256份报告，其中545份获正向验证，推动厂商上线64个生产补丁。模型权重保持闭源，仅向通过审核的机构和研究人员受控开放。",
+      "article_title": "生态企业 | ［斗象科技］认领“扫地僧”，32天登顶全球榜首，获多国企业官方致谢",
+      "event_type": "技术突破",
+      "link": "https://mp.weixin.qq.com/s/F0b9rvh9mSAuF3g2DIIcPQ",
+      "sector": "AI网络安全／漏洞验证与安全运营",
+      "location": "地点线索：上海市（总部）",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "斗象科技",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "上海市（总部）",
+      "source": "银杏谷资本",
+      "kind": "event",
+      "canonical_name": "斗象科技",
+      "company_entity_id": "dr-u-deda1db88f8c1869ed25",
+      "company_raw_name": "斗象科技",
+      "identity_status": "unresolved",
+      "identity_mentions": [
+        {
+          "name": "扫地僧模型 MopMonk-DS-1.0-Preview",
+          "relation": "product",
+          "evidence": "银杏谷生态企业斗象科技正式认领此前在业界引发广泛关注的网络安全大模型（Cyber Model）——扫地僧模型 MopMonk-DS-1.0-Preview。"
+        }
+      ],
+      "score": 60,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "授权研究及厂商修复足以支持本次应用进展；单篇生态机构报道和特定榜单表现不足以独立认定企业的全国性行业地位。",
+        "evidence_ids": [
+          "article:2696d30d36abf9ab"
+        ]
+      },
+      "published_date": "2026-12-26",
+      "insight": "斗象科技把模型用于协助研究员验证和整理漏洞报告，厂商确认和补丁上线显示，这项能力已从基准评测进入实际修复流程。两套配置在共同通过的题目上消耗差异明显，但模型和工具环境同时改变，尚不能把差异全部归因于领域训练。",
+      "financing": "",
+      "event_date": "2026-12-21",
+      "event_headline": "斗象科技确认扫地僧模型归属并披露漏洞验证成果",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
   ]
 }
