@@ -4364,5 +4364,65 @@
       "event_signal": "major",
       "discovery_status": "first_seen"
     }
+  ],
+  "Agnes AI": [
+    {
+      "date": "2026-12-27",
+      "title": "Agnes AI联合创始人兼首席运营官张毅泷在MEET2027大会上披露，Agnes Harness已在GitHub开源。该底座负责组织模型和工具协同工作，前线部署工程师可以独立定制前端，无需同步修改后端代码，也可以通过插件接入行业业务模块。底座支持通过模型硬件标准（MHS）连接物理设备；Agnes AI披露已在与天创机器人的合作中用它连接通用模型和可编程硬件，用于工业现场的自然语言交互。公司还用该底座重构了内部模型训练管线，已实现全流程自动化。据张毅泷披露，重构前多个训练环节依赖人工衔接，模型浮点运算利用率（MFU）约为30%，重构后训练期间达到90%。公司计划将这套训练能力作为服务开放，并在探索从先进模型执行重复任务的过程中提炼提示词和可复用技能。",
+      "article_title": "产业AI的下一站，是让每家企业拥有自己的智能｜Agnes AI张毅泷@MEET2027",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/JLPessMgoC3UofUy4Dlc9w",
+      "sector": "企业级AI基础设施／大模型部署与训练",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "Agnes AI",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "Agnes AI",
+      "company_entity_id": "dr-u-4ba68a0605ad3c6ef6d3",
+      "company_raw_name": "Agnes AI",
+      "identity_status": "unresolved",
+      "identity_mentions": [
+        {
+          "name": "Agnes Harness",
+          "relation": "product",
+          "evidence": "接下来重点介绍一下我们的产品Agnes Harness。"
+        }
+      ],
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "当前证据支持开源和具体技术实践；内部训练指标是公司自述，文中另述的视频预览版单项榜单也不足以建立该主体在企业AI部署基础设施领域的全国标杆地位。",
+        "evidence_ids": [
+          "article:39a9c959b8c3e29a"
+        ]
+      },
+      "published_date": "2026-12-26",
+      "insight": "Agnes Harness把模型和工具协同所需的通用能力做成了可复用的底座，让部署团队不必为每个项目重写后端，可以把精力用在行业界面、业务模块和设备接入上。内部训练管线的变化展示了底座的另一种用法：把原先靠人工衔接的步骤接成自动流程，公司报告训练期间的算力利用率随之提高。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "Agnes AI披露开源部署底座及内部训练自动化进展",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
   ]
 }
