@@ -4424,5 +4424,65 @@
       "event_signal": "material",
       "discovery_status": "first_seen"
     }
+  ],
+  "Dataify": [
+    {
+      "date": "2026-12-28",
+      "title": "据报道，Dataify已推出AI Web API并开放免费测试入口。报道展示了三项接口的调用示例：Search可按结果数量、地区和语言筛选，返回去重排序后的标题、网址和摘要，部分结果带日期；开启extract_content后可在同一次调用中返回网页正文。Extract支持提取Markdown、原始或清洗后的HTML及页面外链，报道以Dataify官网演示了仅提取正文并返回Markdown。Map以起始网址为入口，可设置域名范围、结果上限及是否使用站点地图，报道以Dataify官网演示了站内页面链接发现。",
+      "article_title": "下一代Agent想要打开世界的大门？得需要这把钥匙！",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/9I_5c0ueziF_OuVfR7CYyA",
+      "sector": "AI智能体数据基础设施",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "Dataify",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "Dataify",
+      "company_entity_id": "dr-u-bfb53581d34151daea42",
+      "company_raw_name": "Dataify",
+      "identity_status": "unresolved",
+      "identity_mentions": [
+        {
+          "name": "AI Web API",
+          "relation": "product",
+          "evidence": "全链路AI数据服务品牌Dataify，正在探索这一全新领域。\n\n其推出的AI Web API，已经将搜索、网页提取、站点发现等能力封装成了AI可以直接调用的工具。"
+        }
+      ],
+      "score": 35,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "证据可支持接口与开放测试线索，尚不足以建立全国行业地位或经验证的规模化交付标杆资格。",
+        "evidence_ids": [
+          "article:6dfb32897cb8964a"
+        ]
+      },
+      "published_date": "2026-12-26",
+      "insight": "对需要定期更新竞品资料的智能体，搜索时直接返回正文，可省去开发者另行串接网页抓取和正文解析的步骤；站内页面发现则能把检索从搜索结果扩展到产品文档等相关页面。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "Dataify开放智能体网页数据接口免费测试",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
   ]
 }
