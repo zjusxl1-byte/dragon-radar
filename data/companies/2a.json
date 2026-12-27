@@ -4015,5 +4015,65 @@
       "event_signal": "material",
       "discovery_status": "first_seen"
     }
+  ],
+  "北坡": [
+    {
+      "date": "2026-12-28",
+      "title": "上海创智学院联合北坡及多家未具名的半导体产业合作伙伴，发布并开源Nex-IC和Nex-IC-Flash，参数量分别约为500B和100B，均可在企业本地服务器部署。按报道采用的11个工程环节口径（不含晶圆制造本身），智能体任务验证已覆盖其中9个，包括模拟芯片设计、数字芯片设计与验证、布局布线、光刻图形校正和芯片测试。报道指出，Nex-IC在六项半导体工程评测中超过其他开放权重模型，并在多项评测中达到或接近报道所列前沿闭源模型的水平。训练以公开芯片说明书、论文、教材、开源设计和工艺库为基础，由芯片专家补齐工程约束、校准验证规则，再用智能体的仿真结果构建训练数据。北坡曾在一家晶圆厂的本地隔离环境中，用数千条内部真实数据与外部合成数据开展光刻相关任务的对照实验，据报道，两类数据训练的模型在该任务上的表现接近。北坡还将推理、后训练和任务执行与验证框架打包为本地服务方案，供客户用自己的数据在厂内继续优化。",
+      "article_title": "“2027年AI+芯片会像Vibe Coding一样爆发”｜对话北坡",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/-WKkOnxTkuTWn6UW3fpG5w",
+      "sector": "人工智能与集成电路工程",
+      "location": "地点线索：上海市",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "北坡",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "上海市",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "北坡",
+      "company_entity_id": "dr-u-2d678181a40747f79399",
+      "company_raw_name": "北坡",
+      "identity_status": "unresolved",
+      "identity_mentions": [
+        {
+          "name": "奇绩智峰",
+          "relation": "same_entity",
+          "evidence": "他们行事低调，早期以「奇绩智峰」的名字对外活动，专注大模型后训练与持续学习，曾参与上海创智学院Nex系列多款模型联合研发。"
+        }
+      ],
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "报道足以支持产品发布与工程对标线索，尚不足以独立认定北坡的全国行业地位或可复核的规模化应用表现。",
+        "evidence_ids": [
+          "article:08ff522e0a600c1b"
+        ]
+      },
+      "published_date": "2026-12-26",
+      "insight": "北坡这次发布的并非只做电路代码生成的工具：专家把说明书里省略的工程约束变成验证规则，同一系列模型因而能在设计、布局和测试等不同环节验证任务。厂内后训练让客户有条件用自己的数据继续改进模型，而不必把原始生产数据带出隔离环境。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "北坡参与联合开源Nex-IC系列模型，任务验证覆盖9个芯片工程环节",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
   ]
 }
