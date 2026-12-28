@@ -120,6 +120,91 @@
   function orderDaily(records,options={}){
     return records.map(row=>{const projected=currentRow(row,options);return {...projected,region:region(projected)};}).sort(compareDaily);
   }
+  // The date of a report is not evidence for the date of its subject.
+  const DAY_MS=86400000;
+  function calendarDay(value){
+    const text=formatDate(value);
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(text))return '';
+    const time=Date.parse(text+'T00:00:00Z');
+    return Number.isFinite(time)&&new Date(time).toISOString().slice(0,10)===text?text:'';
+  }
+  function reportedMonth(row,evidence){
+    const month=row.event_month||evidence.event_month||evidence.event_date||row.event_date;
+    if(/^\d{4}-(?:0[1-9]|1[0-2])$/.test(month))return month;
+    // Only accept an unambiguous event-month statement in the reviewed time field.
+    // Never pull dates from the article body or subsequent publication notes.
+    const clause=String(evidence.description||'').split(/[；;。]/)[0];
+    if(/新闻|发布日|报道日|发布时间|首次收录|尚未|计划|预计|可能/.test(clause))return '';
+    const match=clause.match(/(?:发生于|定位于|明确.{1,20}于|公布于|^.{1,16}于)(\d{4})年(1[0-2]|0?[1-9])月(?!\d)/);
+    if(!match||clause.match(/\d{4}年/g)?.length!==1)return '';
+    if(!/^(?:reported_event_month|month_known|historical)$/.test(evidence.status)&&!clause.includes('发生于'))return '';
+    return match[1]+'-'+match[2].padStart(2,'0');
+  }
+  function eventTiming(row,edition){
+    const evidence=row.event_time_evidence||{},status=String(evidence.status||'');
+    const day=calendarDay(edition),event=calendarDay(row.event_date)||calendarDay(evidence.event_date);
+    const published=calendarDay(row.published_date),month=event?'':reportedMonth(row,evidence);
+    const age=day&&event?(Date.parse(day)-Date.parse(event))/DAY_MS:null;
+    const earliest=day?new Date(Date.parse(day)-6*DAY_MS).toISOString().slice(0,7):'';
+    const retrospective=/^historical(?:_|$)/.test(status)||/回顾/.test(row.event_headline||'')
+      ||/^报道回顾/.test(evidence.description||'')||(age!==null&&age>=7)||(month&&month<earliest);
+    const planned=status==='upcoming'||(age!==null&&age<0)||(day&&month>day.slice(0,7));
+    const kind=retrospective?'history':planned?'plan':age!==null?'recent':month?'month':'unknown';
+    const label=({history:'历史回顾',plan:'计划中',recent:'近7日进展',month:'仅知月份',unknown:'事件日期未明'})[kind];
+    return {kind,label,event:event||month,published};
+  }
+  function editionOrder(records,day){
+    const priority={recent:0,month:1,unknown:2,plan:3,history:4};
+    // Keep risks first, and retain locality, signal, score and deterministic ties within a tier.
+    return orderDaily(records).map(row=>({row,tier:priority[eventTiming(row,day).kind]}))
+      .sort((a,b)=>Number(risk(b.row))-Number(risk(a.row))||a.tier-b.tier).map(item=>item.row);
+  }
+  function featured(records,day){
+    const seen=new Set(),selected=[];
+    for(const row of editionOrder(records,day)){
+      const href=safeURL(row.link),headline=row.article_title||row.event_description||row.title;
+      const article=href?href.split('#')[0]:headline?JSON.stringify([row.source,headline]):eventKey(row);
+      if(seen.has(article))continue;
+      // A day containing only retrospective material has a separately labelled section.
+      if(selected.length&&eventTiming(row,day).kind==='history'&&eventTiming(selected[0],day).kind!=='history')continue;
+      seen.add(article);selected.push(row);
+      if(selected.length===5)break;
+    }
+    return selected;
+  }
+  function calendarStats(dates,month){
+    const editions=new Map(),result={editions,days:0,total:0,risks:0};
+    for(const row of dates||[]){
+      if(row.date.slice(0,7)!==month)continue;
+      const risks=Number(row.negative_count)||0;
+      editions.set(row.date,{...row,count:(Number(row.count)||0)+risks,negative_count:risks});
+    }
+    for(const row of editions.values()){
+      result.total+=row.count;
+      result.risks+=row.negative_count;
+      if(row.count>0)result.days++;
+    }
+    return result;
+  }
+  function shanghaiClock(now=Date.now()){
+    return new Date(Number(now)+8*3600000);
+  }
+  function expectedBriefing(type,now=Date.now()){
+    const local=shanghaiClock(now),minutes=local.getUTCHours()*60+local.getUTCMinutes();
+    const pad=value=>String(value).padStart(2,'0');
+    if(type==='monthly'){
+      // First day at 09:15, reporting the preceding calendar month.
+      const offset=local.getUTCDate()===1&&minutes<555?2:1;
+      local.setUTCMonth(local.getUTCMonth()-offset,1);
+      return local.getUTCFullYear()+'-M'+pad(local.getUTCMonth()+1);
+    }
+    // Sunday at 08:30. The Thursday in that ISO week determines its year.
+    const sinceSunday=local.getUTCDay()||(minutes<510?7:0);
+    local.setUTCDate(local.getUTCDate()-sinceSunday-3);
+    local.setUTCHours(0,0,0,0);
+    const year=local.getUTCFullYear();
+    return year+'-W'+pad(1+Math.floor((local-Date.UTC(year,0,1))/(7*DAY_MS)));
+  }
   function orderHistory(records){
     return orderDaily(records).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||compareDaily(a,b));
   }
@@ -167,5 +252,6 @@
     const from=d.toISOString().slice(0,10);d.setUTCDate(d.getUTCDate()+6);return {from,to:d.toISOString().slice(0,10)};
   }
   function safeURL(link){try{const u=new URL(link);return /^https?:$/.test(u.protocol)?u.href:'';}catch{return '';}}
-  window.RadarHistory={region,canonical,sectors,rows,search,anchor,grouped,weekRange,safeURL,bucket,formatDate,currentRow,currentDaily,orderDaily,orderHistory,eventKey};
+  window.RadarHistory={region,canonical,sectors,rows,search,anchor,grouped,weekRange,safeURL,bucket,formatDate,currentRow,currentDaily,orderDaily,orderHistory,eventKey,
+    eventTiming,editionOrder,featured,calendarStats,expectedBriefing,shanghaiClock};
 })();
