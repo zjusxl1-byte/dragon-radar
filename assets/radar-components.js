@@ -186,7 +186,11 @@
       const column=document.createElement('ion-picker-column');column.setAttribute('aria-label','收录月份');column.value=s.month;
       months.forEach(key=>{const option=document.createElement('ion-picker-column-option');option.value=key;option.textContent=key.slice(0,4)+'年'+Number(key.slice(5))+'月';column.append(option);});picker.append(column);s.body.append(picker);
       s.footer.innerHTML='<button type="button" class="radar-sheet-primary" data-month-apply>查看所选月份</button>';
-      const update=()=>{const items=window.RadarData.manifest.available_dates.filter(d=>d.date.startsWith(s.month));s.frame.querySelector('.radar-sheet-meta').textContent=items.length+' 天有收录 · '+items.reduce((a,d)=>a+(d.count||0)+(d.negative_count||0),0)+' 条动态';s.footer.querySelector('button').textContent='查看 '+s.month.slice(0,4)+'年'+Number(s.month.slice(5))+'月';};
+      const update=()=>{
+        const stats=window.RadarHistory.calendarStats(window.RadarData.manifest.available_dates,s.month);
+        s.frame.querySelector('.radar-sheet-meta').textContent=stats.days+' 天有收录 · '+stats.total+' 条动态'+(stats.risks?'（含 '+stats.risks+' 条风险）':'');
+        s.footer.querySelector('button').textContent='查看 '+s.month.slice(0,4)+'年'+Number(s.month.slice(5))+'月';
+      };
       column.addEventListener('ionChange',event=>{s.month=String(event.detail.value);update();});update();await s.present;
     }catch(error){if(error.name!=='AbortError'&&source.isConnected){const select=document.createElement('select');select.setAttribute('aria-label','选择收录月份');for(const key of archivedMonths()){const option=document.createElement('option');option.value=key;option.textContent=key;select.append(option);}select.value=Router.getQueryParams().month||window.RadarData.manifest.today.slice(0,7);select.addEventListener('change',()=>Router.navigate('/calendar?month='+select.value));source.replaceWith(select);}}
     finally{opening=false;}
