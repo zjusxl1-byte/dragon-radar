@@ -17,16 +17,18 @@
     }
     if(route==='/topic')return (p.company?'企业观察':'产业专题')+suffix;
     if(route==='/observations')return (p.view==='topics'?'产业专题':p.view==='leads'?'进展线索':'企业观察')+suffix;
-    return ({'/':'寻龙雷达 - 杭州未来"六小龙"发现系统','/today':'企业动态'+suffix,'/calendar':'收录日历'+suffix,'/weekly':'收录分布'+suffix})[route]||'寻龙雷达';
+    return ({'/':'寻龙雷达 - 杭州未来"六小龙"发现系统','/today':'企业动态'+suffix,'/calendar':'采集日历'+suffix,'/weekly':'收录分布'+suffix})[route]||'寻龙雷达';
   }
   const shanghaiDay=()=>A.shanghaiClock().toISOString().slice(0,10);
   function editionNotice(data){
     const notes=[];
     if(data.today<shanghaiDay())notes.push('最新一期为 '+data.today+'，今日数据尚未发布。');
-    if(data.dailyLoadError)notes.push('暂时无法读取完整日报，首页仅显示目录摘要。');
-    return notes.length?'<p class="radar-edition-note" role="status">'+esc(notes.join(' '))+'</p>':'';
+    if(data.dailyLoadError)notes.push((data.dailyLoadError==='timeout'?'完整日报读取超时':'暂时无法读取完整日报')+'，首页仅显示目录摘要。');
+    const retry=data.dailyLoadError?' <button type="button" class="radar-retry" onclick="location.reload()">重新加载</button>':'';
+    return notes.length?'<p class="radar-edition-note" role="status">'+esc(notes.join(' '))+retry+'</p>':'';
   }
   function briefingNotice(type,available,id,now=Date.now()){
+    if(!A.expectedBriefing)return '';
     const label=type==='monthly'?'月报':'周报',due=A.expectedBriefing(type,now);
     if(available.some(value=>value.replace(/^(\d{4})-(\d{2})$/,'$1-M$2')===due))return '';
     return '<p class="radar-edition-note" role="status">'+esc(due)+' '+label+'尚未刊出。'+(id?'当前显示 '+esc(id)+'。':'')+'</p>';
@@ -92,7 +94,7 @@
     const snapshot=window.RadarData.manifest?.snapshot_versions?.[day]?.[version]??version;
     if(typeof snapshot!=='string'||!/^[a-f0-9]{64}$/.test(snapshot))return Promise.reject(Error('版本链接不正确'));
     // Cache raw snapshots; current views and fixed shares derive separate copies.
-    return reuseRequest(dataRequests,'day:'+day+':'+snapshot,()=>fetch('./data/releases/'+day+'/'+snapshot+'.json').then(r=>{if(!r.ok)throw Error('该期内容暂时无法读取，请稍后重试');return r.json();})).then(project);
+    return reuseRequest(dataRequests,'day:'+day+':'+snapshot,()=>readRadarJSON('./data/releases/'+day+'/'+snapshot+'.json','该期内容暂时无法读取，请稍后重试',20000)).then(project);
   };
   const originalWeeklyLoad=loadWeeklyData,originalBriefingLoad=loadBriefingData;
   loadWeeklyData=week=>reuseRequest(dataRequests,'week:'+week,()=>originalWeeklyLoad(week));
@@ -398,8 +400,8 @@
     document.title=routeTitle(r,p,window.RadarData.manifest||{});
     const saved=screenStates.get(key);let autoReading=null;visibleCount=saved?.count||20;
     Router.updateNavActive();syncHeader();
+    if(window.RadarData.error){app.innerHTML=Views.error(window.RadarData.error.message);return;}
     if(!window.RadarData.loaded){app.innerHTML=Views.loading();return;}
-    if(window.RadarData.error){app.innerHTML=Views.error(esc(window.RadarData.error.message));return;}
     const m=window.RadarData.manifest;
     const mount=html=>{if(seq!==renderSequence)return false;app.innerHTML=html;return true;};
     window.scrollTo({top:0,behavior:'instant'});
