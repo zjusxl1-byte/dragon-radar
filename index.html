@@ -99,7 +99,7 @@
     <link rel="stylesheet" href="./assets/radar-refinements.css?v=edition-status-v1">
 <link rel="stylesheet" href="./assets/radar-interactions.css">
 <link rel="stylesheet" href="./assets/radar-components.css">
-<link rel="stylesheet" href="./assets/radar-editorial.css">
+<link rel="stylesheet" href="./assets/radar-editorial.css?v=digest-v1">
 <link rel="stylesheet" href="./assets/radar-journal.css?v=20261025-corpus-r3">
 </head>
 <body class="bg-[#F4F5F7] text-gray-800 antialiased relative min-h-screen pb-[calc(3.5rem+env(safe-area-inset-bottom))]">
@@ -927,11 +927,11 @@
                             '<div class="flex flex-col items-end gap-1.5 shrink-0">' +
                                 '<div class="flex items-center gap-1.5">' +
                                     '<div class="relative inline-block">' +
-                                        '<select class="absolute inset-0 w-full h-full opacity-0" onchange="Router.navigate(\'/briefing?type=\' + this.value + \'&id=\')">' + typeOptions + '</select>' +
+                                        '<select aria-label="简报类型" class="absolute inset-0 w-full h-full opacity-0" onchange="Router.navigate(\'/briefing?type=\' + this.value + \'&id=\')">' + typeOptions + '</select>' +
                                         '<div class="flex items-center gap-0.5 text-red-700 font-bold bg-red-50 px-1.5 py-0.5 rounded border border-red-100 text-[11px]"><span>' + (briefType==='weekly'?'周简报':'月刊') + '</span><span>▼</span></div>' +
                                     '</div>' +
                                     '<div class="relative inline-block">' +
-                                        '<select class="absolute inset-0 w-full h-full opacity-0" onchange="Router.navigate(\'/briefing?type=' + briefType + '&id=\' + this.value)">' + timeOptions + '</select>' +
+                                        '<select aria-label="简报期次" class="absolute inset-0 w-full h-full opacity-0" onchange="Router.navigate(\'/briefing?type=' + briefType + '&id=\' + this.value)">' + timeOptions + '</select>' +
                                         '<div class="flex items-center gap-0.5 text-gray-600 font-bold bg-gray-50 px-1.5 py-0.5 rounded border border-gray-200 text-[11px]"><span>第 ' + reportId + ' 期</span><span>▼</span></div>' +
                                     '</div>' +
                                 '</div>' +
@@ -1198,6 +1198,7 @@
                         var targets = dailyData.targets || [];
                         var negatives = dailyData.negatives || [];
                         
+                        if (manifestData.company_first_seen) manifestData.summary.today.fullEdition = {targets: targets, negatives: negatives};
                         if (targets.length > 0 || negatives.length > 0) {
                             var finCount = 0;
                             var milestoneCountLocal = 0;
@@ -1274,10 +1275,10 @@
         document.addEventListener('DOMContentLoaded', initApp);
     </script>
     <script src="./assets/radar-share.js?v=20261015-editorial-release-r3"></script>
-    <script src="./assets/radar-history.js?v=edition-status-v1"></script>
+    <script src="./assets/radar-history.js?v=digest-v1"></script>
     <script src="./assets/radar-interpretation.js?v=20261025-corpus-r3"></script>
     <script src="./assets/radar-observations.js?v=20261109-article-updates-r1"></script>
-    <script src="./assets/radar-refinements.js?v=edition-startup-v2"></script>
+    <script src="./assets/radar-refinements.js?v=digest-v1"></script>
 <script src="./assets/radar-interactions.js"></script>
 <script src="./assets/radar-components.js?v=edition-status-v1"></script>
 <script src="./assets/radar-editorial.js"></script>

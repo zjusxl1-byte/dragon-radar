@@ -172,6 +172,119 @@
     }
     return selected;
   }
+  // The digest only allocates space. It never rewrites a company ID, a
+  // historical decision, a dated release or a source. Lists retain every row.
+  function discovery(row,day){
+    const name=row.company_name||row.company, first=window.RadarData?.manifest?.company_first_seen||{};
+    const key=canonical(name), date=first[key]||first[row.company_canonical_name]||first[name];
+    return !calendarDay(date)||date>day?'unknown':date===day?'first':'follow';
+  }
+  function localEvidence(row){
+    const geo=row.geography||{},subject=geo.subject_locality;
+    if(row.identity_conflict||row.identity_status==='ambiguous'||geo.geography_status==='conflict'||subject?.status==='conflict')
+      return /杭州/.test(row.article_location||'')?'hint':'';
+    if(subject?.status==='confirmed'&&subject.classification==='hangzhou')return 'subject';
+    if(geo.geography_status==='confirmed'&&geo.classification==='hangzhou')return 'link';
+    // An article location alone can be a conference, project or branch.
+    return /杭州/.test(row.article_location||'')?'hint':'';
+  }
+  function articleKey(row){
+    const href=safeURL(row.link),headline=row.article_title||row.event_description||row.title;
+    return href?href.split('#')[0]:headline?JSON.stringify([row.source,headline]):eventKey(row);
+  }
+  function profile(row,day){
+    const name=row.company_name||row.company||'';
+    const entity=row.company_entity_id||canonical(name)||eventKey(row);
+    const timing=eventTiming(row,day),local=localEvidence(row),stage=discovery(row,day);
+    const caption=nameKey(row.event_headline),facts=nameKey(row.event_desc||row.reason);
+    const text=caption+' '+facts;
+    const issuer=text.match(/(?:股票代码|证券代码|股票代号|股份代号|代码为)[为: ]*(\d{5,6})(?!\d)|\b(\d{5,6})\.(?:sh|sz|hk)\b/);
+    const market=text.match(/科创板|创业板|港交所|北交所|沪市主板|深市主板/)?.[0];
+    const price=text.match(/发行价(?:为|格为?)?\s*([\d.]+(?:港元|美元|元))/)?.[1];
+    const listed=row.event_type==='IPO'&&/(?:挂牌上市|正式登陆|完成首次公开发行|完成.{1,8}ipo|在.{1,8}上市|登陆.{1,6}所)/.test(text)
+      &&!/(?:拟|或将|将于|有望|预计|计划|启动招股|聆讯|获批|提交|注册)/.test(caption.split(/[,，。]/)[0]);
+    const normalized=nameKey(name);
+    return {row,name:normalized,entity,caption,facts,timing,local,stage,article:articleKey(row),
+      listed,market,price,code:issuer?.[1]||issuer?.[2],conflict:row.identity_conflict||row.identity_status==='ambiguous'};
+  }
+  // Conservative corroboration. Don't use similarity, the news date, an
+  // ambiguous alias or a related company's participation as proof of sameness.
+  function corroborates(a,b){
+    if(a.conflict||b.conflict||risk(a.row)!==risk(b.row))return false;
+    const date=a.timing.event;
+    if(date!==b.timing.event||a.timing.kind!==b.timing.kind)return false;
+    if(a.entity===b.entity&&a.facts&&a.facts===b.facts&&a.row.event_type===b.row.event_type)return true;
+    if(!a.listed||!b.listed||!date||date.length!==10||!a.market||a.market!==b.market)return false;
+    if(a.code&&b.code&&a.code!==b.code||a.price&&b.price&&a.price!==b.price)return false;
+    const short=a.name.length<b.name.length?a.name:b.name;
+    const shared=short.length>=4&&[a,b].every(p=>p.name.includes(short)&&p.caption.startsWith(short));
+    return !!((a.code&&a.code===b.code)||(shared&&a.price&&a.price===b.price));
+  }
+  // Related coverage competes for a single front-page position only. Keep
+  // each row independently accessible, even for a different legal entity.
+  function relatedTopic(a,b){
+    if(corroborates(a,b))return true;
+    if(a.conflict||b.conflict||!a.caption||!b.caption||a.row.event_type!==b.row.event_type)return false;
+    if(a.timing.kind!==b.timing.kind||a.timing.event!==b.timing.event||['history','plan'].includes(a.timing.kind))return false;
+    if(a.listed||b.listed||a.row.event_type==='IPO')return false;
+    const short=a.name.length<b.name.length?a.name:b.name;
+    if(short.length<4||![a,b].every(p=>p.caption.startsWith(short)))return false;
+    const terms=p=>new Set((p.caption.replace(short,'')+' '+p.facts).match(/[a-z][a-z0-9.+-]{2,}|\d+(?:\.\d+)?(?:台|万|亿元|家|%|次)|[\u4e00-\u9fff]{3,}/g)||[]);
+    const x=terms(a),y=terms(b);
+    if(!a.timing.event)return [...x].filter(w=>y.has(w)&&!w.includes(short)&&/[a-z0-9]/.test(w)).length>=3;
+    const grams=p=>{
+      const text=p.facts.replaceAll(short,'').replace(/[^\u4e00-\u9fff0-9a-z]/g,'');
+      return new Set(Array.from({length:Math.max(0,text.length-2)},(_,i)=>text.slice(i,i+3)));
+    };
+    const left=grams(a),right=grams(b);
+    const common=[...left].filter(g=>right.has(g)).length;
+    return common>=10&&common>=Math.min(left.size,right.size)*.12;
+  }
+  function digest(records,negatives,day){
+    const all=editionOrder(records,day).map(row=>profile(row,day));
+    const risks=editionOrder(negatives.map(row=>({...row,kind:'risk'})),day);
+    const groups={first:[],follow:[],unknown:[],local:[]};
+    const ranked=[...all].sort((a,b)=>{
+      const rank=p=>p.local==='subject'?0:p.local==='link'?1:p.local==='hint'?2:3;
+      return rank(a)-rank(b);
+    });
+    for(const p of ranked){
+      groups[p.stage].push(p);
+      if(p.local)groups.local.push(p);
+    }
+    const timely=all.filter(p=>p.timing.kind!=='history');
+    const pool=timely.length?timely:all;
+    const current=pool.filter(p=>p.timing.kind!=='plan');
+    const local=p=>p.local==='subject'||p.local==='link';
+    const selected=[],used=new Set(),entities=new Set(),sources=new Set();
+    function take(items,limit=5,diversify=false){
+      for(const p of items){
+        if(selected.length===5||!limit)break;
+        if(used.has(p.article)||entities.has(p.entity)||diversify&&p.row.source&&sources.has(p.row.source))continue;
+        if(selected.some(other=>relatedTopic(p,other)))continue;
+        selected.push(p);used.add(p.article);entities.add(p.entity);sources.add(p.row.source);limit--;
+      }
+    }
+    // Retain high-signal and local stories visible in the existing ranking.
+    // Then allow a local debut and a verified-date story to compete before
+    // filling by the edition order. Source diversity is a tie-breaker only.
+    const leading=featured(records,day);
+    const prior=leading.map(row=>pool.find(p=>eventKey(p.row)===eventKey(row))).filter(Boolean);
+    take(prior.filter(p=>local(p)||p.row.event_signal==='major'));
+    take(current.filter(p=>local(p)&&p.stage==='first'),1);
+    if(!selected.some(p=>local(p)))take(current.filter(local),1);
+    const recent=current.filter(p=>p.timing.kind==='recent');
+    take(recent.filter(p=>p.row.event_signal==='major'),5);
+    take(recent,Math.max(0,4-selected.length),true);
+    if(!selected.some(p=>p.local&&p.stage==='first'))take(current.filter(p=>p.local==='hint'&&p.stage==='first'),1);
+    take(recent,5,true);take(recent);
+    take(current.filter(p=>p.row.event_signal==='major'),1,true);
+    take(current,5,true);take(pool);
+    const highlights=selected.map(p=>({...p,related:pool.filter(q=>p!==q&&!selected.includes(q)&&relatedTopic(p,q))}));
+    const covered=new Set([...selected,...highlights.flatMap(p=>p.related)]);
+    const extra=[...new Set([...prior,...current.filter(p=>p.row.event_signal==='major')])].filter(p=>!covered.has(p));
+    return {groups,all,risks,highlights,extra,retrospective:!!all.length&&!timely.length};
+  }
   function calendarStats(dates,month){
     const editions=new Map(),result={editions,days:0,total:0,risks:0};
     for(const row of dates||[]){
@@ -253,5 +366,5 @@
   }
   function safeURL(link){try{const u=new URL(link);return /^https?:$/.test(u.protocol)?u.href:'';}catch{return '';}}
   window.RadarHistory={region,canonical,sectors,rows,search,anchor,grouped,weekRange,safeURL,bucket,formatDate,currentRow,currentDaily,orderDaily,orderHistory,eventKey,
-    eventTiming,editionOrder,featured,calendarStats,expectedBriefing,shanghaiClock};
+    eventTiming,editionOrder,featured,digest,discovery,localEvidence,calendarStats,expectedBriefing,shanghaiClock};
 })();
