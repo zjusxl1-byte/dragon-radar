@@ -5,14 +5,367 @@
   "start_date": "2026-12-28",
   "end_date": "2027-01-03",
   "summary": {
-    "total_companies": 19,
-    "financing_events": 0,
-    "ipo_events": 0,
-    "milestone_events": 9,
+    "total_companies": 59,
+    "financing_events": 10,
+    "ipo_events": 1,
+    "milestone_events": 23,
     "negative_events": 0,
     "active_days": 1
   },
   "top10": [
+    {
+      "company_raw_name": "蚂蚁",
+      "company": "蚂蚁",
+      "source": "创业邦",
+      "link": "https://mp.weixin.qq.com/s/frHmD8wppWt8VHhJE_vi6g",
+      "title": "斯坦福大学博士生：Claude擅自删除蛋白质数据；英伟达开源新AI智能体丨AIGC日报",
+      "article_title": "斯坦福大学博士生：Claude擅自删除蛋白质数据；英伟达开源新AI智能体丨AIGC日报",
+      "company_entity_id": "dr-u-7853225b8ee4cd6c6519",
+      "company_canonical_name": "蚂蚁",
+      "identity_status": "unresolved",
+      "sector": "通用大模型与AI推理",
+      "location": "浙江省 / 杭州市 / 西湖区 / 西溪路569号蚂蚁A空间",
+      "article_location": "",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "hangzhou",
+        "display_location": "浙江省 / 杭州市 / 西湖区 / 西溪路569号蚂蚁A空间",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-495b22c1304d6939e669db47"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "蚂蚁",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-495b22c1304d6939e669db47",
+            "source_url": "https://app.dahecube.com/nweb/news/20240327/195150n8049b2723de.htm?artid=195150",
+            "checked_at": "2026-10-20T02:20:14.385596+00:00",
+            "subject": "蚂蚁",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "浙江省",
+              "city": "杭州市",
+              "district": "西湖区",
+              "address": "西溪路569号蚂蚁A空间"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "hangzhou",
+          "country": "CN",
+          "province": "浙江省",
+          "city": "杭州市",
+          "district": "西湖区",
+          "evidence_ids": [
+            "geo-495b22c1304d6939e669db47"
+          ]
+        }
+      },
+      "event_type": "重磅发布",
+      "event_desc": "12月26日，蚂蚁百灵发布并开源Ling-3.3-flash。模型延续上一代5600亿总参数、250亿激活参数的规模，支持100万词元上下文。每百万词元输入价2.2元、输出价8.8元、缓存命中价0.22元。报道援引消息称，该模型已完成对平头哥真武系列AI芯片的适配。",
+      "insight": "这代模型在延续参数规模的同时，提供了百万词元的上下文窗口和真武芯片这一部署选项。前者扩大单次请求可处理的材料范围，后者为在该系列芯片上运行模型提供了基础。",
+      "event_headline": "蚂蚁开源Ling-3.3-flash，模型据报已适配真武芯片",
+      "event_signal": "material",
+      "event_time_evidence": {
+        "status": "recent_event",
+        "description": "事件日期在最近7个自然日内: 2026-12-26",
+        "event_date": "2026-12-26",
+        "observed_date": "2026-12-27",
+        "review_required": true
+      },
+      "published_date": "2026-12-27",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "创业邦所供完整正文第5条明确将Ling-3.3-flash的发布、开源归于蚂蚁百灵，并转述该模型已完成对平头哥真武系列AI芯片的适配。沿用蚂蚁既有主体ID，百灵是发布团队，Ling-3.3-flash和真武分别是模型与芯片产品，适配工作的具体分工未披露。新版本发布及具名硬件适配有独立日报价值，适配事实与平头哥候选共享，平头哥条的独立事实是芯片在具名应用中的生产部署。复用蚂蚁杭州经营地证据，注册地及主要总部仍待核。",
+      "score": 100,
+      "financing": "",
+      "is_national_star": false,
+      "event_headline_source": "d3c393e0128cf587c38fa47e99b332c17f34aa904b622fac05d78b84aa3ed75a",
+      "location_status": "discovery_confirmed",
+      "location_basis": [
+        {
+          "evidence_id": "geo-495b22c1304d6939e669db47",
+          "source_url": "https://app.dahecube.com/nweb/news/20240327/195150n8049b2723de.htm?artid=195150",
+          "checked_at": "2026-10-20T02:20:14.385596+00:00",
+          "subject": "蚂蚁",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "浙江省",
+            "city": "杭州市",
+            "district": "西湖区",
+            "address": "西溪路569号蚂蚁A空间"
+          }
+        }
+      ],
+      "location_next_action": null,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本条建立了模型产品与硬件适配的观察价值，所供证据未建立企业全国标杆所需的独立行业地位依据。",
+        "evidence_ids": [
+          "article:750aedb69511e075"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "98a69ffc9b1240fe94b91adbda7ca08ca756709da746ba896e8eaa601a3306d7",
+        "input_row_sha256": "79fdb93eba43e8b8a48808bab6a3589092b4a93ccfec6a91ee82edf20e4832d3",
+        "reason": "创业邦所供完整正文第5条明确将Ling-3.3-flash的发布、开源归于蚂蚁百灵，并转述该模型已完成对平头哥真武系列AI芯片的适配。沿用蚂蚁既有主体ID，百灵是发布团队，Ling-3.3-flash和真武分别是模型与芯片产品，适配工作的具体分工未披露。新版本发布及具名硬件适配有独立日报价值，适配事实与平头哥候选共享，平头哥条的独立事实是芯片在具名应用中的生产部署。复用蚂蚁杭州经营地证据，注册地及主要总部仍待核。",
+        "scope": {
+          "technology_evidence": "Ling-3.3-flash已发布并开源，延续5600亿总参数和250亿激活参数规模，支持100万词元上下文，据报道已适配真武系列AI芯片。",
+          "value_reason": "在模型参数规模延续的背景下，新版本的开源及真武适配提供了可跟踪的长上下文模型部署选项。百万词元上下文是规格依据，现有材料未提供相对上一版的性能提升或真武实测结果。"
+        },
+        "stage": {
+          "status": "已发布并开源，适配据报道已完成",
+          "reason": "正文将发布与开源定位于2026-12-26，所审文章的留存发布时间为2026-12-27T01:05:00Z，符合七日窗口。适配的独立完成日期和项目首次收录时间未知。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "accepted_history:3526417d894d3ef6",
+            "accepted_history:2fdfa25ea0558727",
+            "accepted_history:ac1680487287b754",
+            "prior_decision:2c0f21ce7f278fc5",
+            "prior_decision:7d964cdab6677ccb",
+            "prior_decision:1a35269daedb9e0a",
+            "prior_decision:bbd59aa5df1a0d07",
+            "prior_decision:4d32d1d32db4dcf8",
+            "prior_decision:da5c080ddc73b71e",
+            "history_lookup:53114de3ec4014e7"
+          ],
+          "change_reason": "所供已收录记录和旧裁决中未见Ling-3.3-flash发布或其真武适配。旧版已有相近规格，本次新增依据是具体版本开源及适配，未确认全库首次发现。",
+          "new_evidence_ids": [
+            "article:750aedb69511e075"
+          ]
+        },
+        "evidence_ids": [
+          "article:750aedb69511e075",
+          "geo-495b22c1304d6939e669db47"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "本条建立了模型产品与硬件适配的观察价值，所供证据未建立企业全国标杆所需的独立行业地位依据。",
+          "evidence_ids": [
+            "article:750aedb69511e075"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "SK 海力士",
+      "company": "SK海力士",
+      "source": "半导体行业观察",
+      "link": "https://mp.weixin.qq.com/s/p26C08_owzztoNgu0tbmUQ",
+      "title": "HBM4E，SK海力士首发量产！",
+      "article_title": "HBM4E，SK海力士首发量产！",
+      "company_entity_id": "dr-u-84d3d2c2ce3acc9d8318",
+      "company_canonical_name": "SK海力士",
+      "identity_status": "confirmed",
+      "sector": "半导体存储芯片／AI加速器用高带宽内存",
+      "location": "KR / Icheon",
+      "article_location": "韩国利川（总部）",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "foreign",
+        "display_location": "KR / Icheon",
+        "located_status": "subject_confirmed",
+        "display_basis": [
+          "geo-844ec77b7ec22f21a718b719"
+        ],
+        "subject_evidence_ids": [
+          "geo-844ec77b7ec22f21a718b719"
+        ],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "SK海力士",
+        "subject_locality": {
+          "status": "confirmed",
+          "classification": "foreign",
+          "country": "KR",
+          "city": "Icheon",
+          "basis_roles": [
+            "hq"
+          ],
+          "evidence_ids": [
+            "geo-844ec77b7ec22f21a718b719"
+          ]
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-844ec77b7ec22f21a718b719",
+            "source_url": "https://news.skhynix.com/en/past-10-years-we-built-together-next-100-years-we-will-build-together-10th-anniversary-of-sk-hynix/",
+            "checked_at": "2026-10-20T01:44:22.197731+00:00",
+            "subject": "SK海力士",
+            "role": "hq",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "KR",
+              "city": "Icheon"
+            }
+          }
+        ]
+      },
+      "event_type": "技术突破",
+      "event_desc": "SK海力士宣布已完成8层32GB HBM4E的开发，并较原计划提前启动量产。该产品将8颗采用10纳米级第六代（1c）工艺的32Gb DRAM芯片堆叠在一起，采用控制堆叠芯片与外部系统间数据传输的12纳米基底裸片，并使用以保护材料填充芯片间隙的Advanced MR-MUF封装工艺。公司称，该产品每引脚数据传输速率达到16Gbps以上，能效较上一代HBM4提升20%以上。公司自初期样品阶段起与大型科技客户共同验证，称产品性能与稳定性超出预期。公司计划向多家全球客户批量提供量产产品用于验证和系统优化，并按各客户的产品上市节奏开展大规模供应。",
+      "insight": "随着客户需求向32GB规格集中，SK海力士提前把这一规格推进到量产阶段，可以为多家客户批量提供量产件，用于各自AI系统的验证和优化。后续大规模供货将配合各客户的产品上市节奏。",
+      "event_headline": "SK海力士提前量产8层32GB HBM4E",
+      "event_signal": "major",
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "2026年12月27日发布的正文称SK海力士当日宣布8层32GB HBM4E已启动量产。实际起产日及首次收录时间未知。后续扩大供货属计划。",
+        "event_date": null,
+        "observed_date": "2026-12-27",
+        "review_required": false
+      },
+      "published_date": "2026-12-27",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "半导体行业观察候选链接的完整正文明确SK海力士是HBM4E开发和量产主体。该公司于12月27日宣布8层32GB规格已完成开发并提前启动量产，披露1c DRAM、12纳米基底裸片及Advanced MR-MUF封装组合，并称已与大型科技客户开展验证。相较此前HBM4E展会预告及封装路线披露，新增已量产的明确规格和制造节点，可供AI加速器存储产业观察。候选文章于2026年12月27日发布，符合七日窗口。12月27日是宣布日期，实际起产日及首次收录时间未知。面向多家客户提供量产件以开展系统优化、按客户节奏扩大供货仍属后续安排。复用已核韩国利川总部证据。",
+      "score": 70,
+      "financing": "",
+      "is_national_star": false,
+      "event_headline_source": "3fa5bad4c90938a6a192c93a6955e9f98688c3f5211a399ed213a03c8b0e05ab",
+      "location_status": "subject_confirmed",
+      "location_basis": [
+        {
+          "evidence_id": "geo-844ec77b7ec22f21a718b719",
+          "source_url": "https://news.skhynix.com/en/past-10-years-we-built-together-next-100-years-we-will-build-together-10th-anniversary-of-sk-hynix/",
+          "checked_at": "2026-10-20T01:44:22.197731+00:00",
+          "subject": "SK海力士",
+          "role": "hq",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "KR",
+            "city": "Icheon"
+          }
+        }
+      ],
+      "location_next_action": null,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本次证据可用于比较HBM4E规格与制造进度。公司对速率的行业领先表述缺少独立同口径对照，所供材料亦无已审企业标杆结论。",
+        "evidence_ids": [
+          "article:e0a8ec2609960350"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "3259ddd03936d20be94775bf48c928193a6556cf69dcc13fbb0a9c8ccc4b0391",
+        "input_row_sha256": "24acb7408d384fcd723deb55b9aa4088012de9eb5506283f11e78ac9213d37d1",
+        "reason": "半导体行业观察候选链接的完整正文明确SK海力士是HBM4E开发和量产主体。该公司于12月27日宣布8层32GB规格已完成开发并提前启动量产，披露1c DRAM、12纳米基底裸片及Advanced MR-MUF封装组合，并称已与大型科技客户开展验证。相较此前HBM4E展会预告及封装路线披露，新增已量产的明确规格和制造节点，可供AI加速器存储产业观察。候选文章于2026年12月27日发布，符合七日窗口。12月27日是宣布日期，实际起产日及首次收录时间未知。面向多家客户提供量产件以开展系统优化、按客户节奏扩大供货仍属后续安排。复用已核韩国利川总部证据。",
+        "scope": {
+          "technology_evidence": "8层32GB HBM4E已启动量产，采用1c工艺32Gb DRAM芯片、12纳米基底裸片及Advanced MR-MUF封装。公司称每引脚速率超过或达到16Gbps，能效较HBM4提升20%以上。",
+          "value_reason": "特定堆叠规格从客户共同验证推进到量产，提供了AI加速器高带宽内存的可比制造节点，也说明厂商如何根据客户容量需求调整量产顺序。"
+        },
+        "stage": {
+          "status": "mass_production_started",
+          "reason": "依据12月27日报道转述的公司宣布，8层产品已启动量产。向多家客户批量提供验证产品、开展系统优化及扩大供货仍按计划表述。"
+        },
+        "history": {
+          "result": "new_progress",
+          "evidence_ids": [
+            "accepted_history:99291c831872269f",
+            "accepted_history:6b8594e816177e30",
+            "accepted_history:805d286e18e8f496",
+            "accepted_history:701e54c0c4fcb242",
+            "accepted_history:ef64647dc9d20d68",
+            "accepted_history:5297133d2d00c2de",
+            "accepted_history:e30baf32f07e8dfd",
+            "accepted_history:71bb504bed2b5946",
+            "accepted_history:62d067d10fe176b2",
+            "accepted_history:943be4751309fe99",
+            "accepted_history:f8806633db2c1089",
+            "accepted_history:8e6f436950383d23",
+            "accepted_history:a50030a8532f9347",
+            "accepted_history:e3d2023e970ff398",
+            "accepted_history:86dba0b109c3b34d",
+            "accepted_history:80278be525138e9f",
+            "accepted_history:86c15a330d4d349e",
+            "accepted_history:adeb8a67e28fed1e",
+            "accepted_history:c47dca8d344f4e6c",
+            "prior_decision:5747552da81dc613",
+            "prior_decision:4d0b1f72623b2555",
+            "prior_decision:a5c7d36640ab20a4",
+            "prior_decision:14f2b0978c785f3e",
+            "prior_decision:50e815d90c68ceac",
+            "prior_decision:4056491e70ec4845",
+            "prior_decision:5e48761b0c9d548c",
+            "prior_decision:8242ef0d462a1e6a",
+            "prior_decision:36320f7a21a9d66d",
+            "prior_decision:b00d1dd0d4bbe9c9",
+            "prior_decision:491f29252aecbe08",
+            "prior_decision:c97a699fafd24211",
+            "prior_decision:c886310243143860",
+            "prior_decision:e2e193576084340e",
+            "prior_decision:2e0a356edb242d4d",
+            "prior_decision:2c75fbad920d612e",
+            "prior_decision:cff8ad53af599adb",
+            "prior_decision:b31185ae26cdb6c2",
+            "prior_decision:56722b55f8c09df4",
+            "prior_decision:4b1893523c362d24",
+            "prior_decision:d4bff870d862d9ba",
+            "prior_decision:b6c6c5e6fb28d4e1",
+            "prior_decision:23b4e0be457a5364",
+            "prior_decision:958476cb761a9e03",
+            "prior_decision:76fe2469c79909ab",
+            "prior_decision:89a2c9d1c27d57cc",
+            "prior_decision:843048e6fc18d4e9",
+            "prior_decision:b36325b4801f546b",
+            "prior_decision:d98674551807b339",
+            "prior_decision:0bb6cd7d4aada6d1",
+            "prior_decision:7c389b909068c854",
+            "prior_decision:e389000129cb4eba",
+            "prior_decision:2adebab562f05d75",
+            "prior_decision:300bf66a0600fc4e",
+            "prior_decision:8562a527a4f8e69f",
+            "prior_decision:e04bbeddf97ab9b7",
+            "prior_decision:1e62684297ebbfb2",
+            "prior_decision:858cfe2a2ada8640",
+            "prior_decision:7bbd111b40a2bca3",
+            "prior_decision:15009c284344055f",
+            "history_lookup:53114de3ec4014e7"
+          ],
+          "change_reason": "此前HBM4E仅见展会预告及封装路线相关披露。当前正文新增8层32GB产品已完成开发并启动量产，并将具体基底裸片和封装工艺绑定到量产规格。同主体的HBM4长协与M15X增产、器件研究、设备采购、厂房规划和资本安排均属于其他事项。所供历史未见该8层规格已量产的记录。",
+          "new_evidence_ids": [
+            "article:e0a8ec2609960350"
+          ]
+        },
+        "evidence_ids": [
+          "article:e0a8ec2609960350",
+          "geo-844ec77b7ec22f21a718b719",
+          "accepted_history:701e54c0c4fcb242",
+          "accepted_history:adeb8a67e28fed1e"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "本次证据可用于比较HBM4E规格与制造进度。公司对速率的行业领先表述缺少独立同口径对照，所供材料亦无已审企业标杆结论。",
+          "evidence_ids": [
+            "article:e0a8ec2609960350"
+          ]
+        }
+      }
+    },
     {
       "company_raw_name": "北坡",
       "identity_mentions": [
@@ -113,7 +466,6 @@
           "evidence_ids": [
             "history_lookup:37a95f4927fecba0"
           ],
-          "prior_decisions": [],
           "change_reason": "按输入稳定ID对照所供已收录、待核和排除记录，检索未返回Nex-IC系列联合发布及本次跨环节任务验证的匹配项。正文所述曾参与Nex系列其他模型研发仅为背景，不据空检索结果宣称首次发现。",
           "new_evidence_ids": [
             "article:08ff522e0a600c1b"
@@ -227,7 +579,6 @@
             "accepted_history:0fcf134743be252d",
             "history_lookup:37a95f4927fecba0"
           ],
-          "prior_decisions": [],
           "change_reason": "所给唯一收录是港股IPO及AP301等管线背景，未载AP308美国IND许可；检索包无同事项旧裁决。不宣称全库首次发现。",
           "new_evidence_ids": [
             "article:6743ca6bd2424be4"
@@ -422,728 +773,6 @@
             "accepted_history:695676d3219a2c0b",
             "history_lookup:37a95f4927fecba0"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:98796d7b80204373",
-              "comparison": "different_event",
-              "reason": "旧待核为三季度经营数据的出处和口径，本篇不补证。"
-            },
-            {
-              "evidence_id": "prior_decision:f4c677f50813f832",
-              "comparison": "different_event",
-              "reason": "北极星TPU债务融资，不是科研项目发布。"
-            },
-            {
-              "evidence_id": "prior_decision:af34ae94ced590be",
-              "comparison": "different_event",
-              "reason": "北极星融资的优先级债务和担保条款更新。"
-            },
-            {
-              "evidence_id": "prior_decision:10aad19c4c1f1ec4",
-              "comparison": "different_event",
-              "reason": "北极星债务结构补充，与猜想库无关。"
-            },
-            {
-              "evidence_id": "prior_decision:edfebee72ccb1b08",
-              "comparison": "different_event",
-              "reason": "联创演讲的编码和评测口径待核，实验设施当时只是建议。"
-            },
-            {
-              "evidence_id": "prior_decision:54c7f37adfb28ca6",
-              "comparison": "different_event",
-              "reason": "公开递表和招股数字的早期待核。"
-            },
-            {
-              "evidence_id": "prior_decision:10e36ef622f6463e",
-              "comparison": "different_event",
-              "reason": "S-1及客户和算力数据的早期待核。"
-            },
-            {
-              "evidence_id": "prior_decision:b36eb0d024722a65",
-              "comparison": "different_event",
-              "reason": "招股书衍生经营与采购指标待核。"
-            },
-            {
-              "evidence_id": "prior_decision:ca4ac49a61a304d5",
-              "comparison": "different_event",
-              "reason": "模型目录截图及版本归属待核。"
-            },
-            {
-              "evidence_id": "prior_decision:0de4750355b08fbb",
-              "comparison": "different_event",
-              "reason": "推理收入及Claude Code用户分组口径待核。"
-            },
-            {
-              "evidence_id": "prior_decision:acdf157b51b7afa2",
-              "comparison": "different_event",
-              "reason": "S-1修订所引客户分层和合同细节待核。"
-            },
-            {
-              "evidence_id": "prior_decision:f5d8add45c2d7efc",
-              "comparison": "different_event",
-              "reason": "经营和渠道数据待核，非猜想库披露。"
-            },
-            {
-              "evidence_id": "prior_decision:0e77ec2efc663006",
-              "comparison": "different_event",
-              "reason": "已补证的季度收入与付费客户分层。"
-            },
-            {
-              "evidence_id": "prior_decision:77161d76e40cdc97",
-              "comparison": "different_event",
-              "reason": "METR内部研发模型评估及访谈。"
-            },
-            {
-              "evidence_id": "prior_decision:d0bd2e0203c6fd67",
-              "comparison": "different_event",
-              "reason": "Claude排查内部训练故障的应用案例。"
-            },
-            {
-              "evidence_id": "prior_decision:c0a80e74665d120c",
-              "comparison": "different_event",
-              "reason": "Dreaming记忆机制和企业文档实验。"
-            },
-            {
-              "evidence_id": "prior_decision:cb3db8393266092e",
-              "comparison": "different_event",
-              "reason": "旧项仅为内部采用规模等背景，本篇有具名公开项目及验证安排。"
-            },
-            {
-              "evidence_id": "prior_decision:b6d7e484f871d5eb",
-              "comparison": "different_event",
-              "reason": "旧排除针对采用计数、工时及岗位描述，非本次科研发布。"
-            },
-            {
-              "evidence_id": "prior_decision:be063220a36c2398",
-              "comparison": "different_event",
-              "reason": "旧排除针对内部使用规模，不能覆盖本次独立项目。"
-            },
-            {
-              "evidence_id": "prior_decision:eb9d57c65acb825a",
-              "comparison": "different_event",
-              "reason": "OnePWR发电设备采购。"
-            },
-            {
-              "evidence_id": "prior_decision:9e557021bdc8d344",
-              "comparison": "different_event",
-              "reason": "重复回顾2021年A轮融资。"
-            },
-            {
-              "evidence_id": "prior_decision:10e6a7252b19c72d",
-              "comparison": "different_event",
-              "reason": "SpaceX算力可能停租的待核传闻。"
-            },
-            {
-              "evidence_id": "prior_decision:a96e0874a9a55fca",
-              "comparison": "different_event",
-              "reason": "旧项为未具名并购及内部新药研发待核；公开猜想及资助不证明那些交易或内部药研项目。"
-            },
-            {
-              "evidence_id": "prior_decision:8df0a9ca0898ff3f",
-              "comparison": "different_event",
-              "reason": "IPO预期及发行安排待核。"
-            },
-            {
-              "evidence_id": "prior_decision:0266e7f738ed3db9",
-              "comparison": "different_event",
-              "reason": "OnePWR发电设备采购。"
-            },
-            {
-              "evidence_id": "prior_decision:d067705b7508c6d4",
-              "comparison": "different_event",
-              "reason": "OnePWR发电设备采购。"
-            },
-            {
-              "evidence_id": "prior_decision:4daeb9b07ac75633",
-              "comparison": "different_event",
-              "reason": "OnePWR发电设备采购。"
-            },
-            {
-              "evidence_id": "prior_decision:5f0801bf55f146df",
-              "comparison": "different_event",
-              "reason": "Alameda早期出资与FTX持股链条待核。"
-            },
-            {
-              "evidence_id": "prior_decision:3163a8d4ce785850",
-              "comparison": "different_event",
-              "reason": "旧双臂机器人演示版本与控制方式待核。"
-            },
-            {
-              "evidence_id": "prior_decision:c91352413b384dac",
-              "comparison": "different_event",
-              "reason": "Fable及Mythos具体版本发布与交付内容待核。"
-            },
-            {
-              "evidence_id": "prior_decision:1bfae01f46b79a49",
-              "comparison": "different_event",
-              "reason": "旧并发Agent数不说明具体任务；本篇的猜想库可独立识别。"
-            },
-            {
-              "evidence_id": "prior_decision:9e90023463ad5dde",
-              "comparison": "different_event",
-              "reason": "IPO更新申报及拟发行数量和价格。"
-            },
-            {
-              "evidence_id": "prior_decision:ad987fa38bf1bcf6",
-              "comparison": "different_event",
-              "reason": "台积电拟认购归并同一IPO，不是本次项目。"
-            },
-            {
-              "evidence_id": "prior_decision:6a6b19881f4df86b",
-              "comparison": "different_event",
-              "reason": "旧排除为同源重复报道OnePWR采购。"
-            },
-            {
-              "evidence_id": "prior_decision:28cbe637f01ad2fa",
-              "comparison": "different_event",
-              "reason": "A轮历史回顾无足够新增。"
-            },
-            {
-              "evidence_id": "prior_decision:737da1591c85d745",
-              "comparison": "different_event",
-              "reason": "旧项为早期投资与股东退出背景。"
-            },
-            {
-              "evidence_id": "prior_decision:303ecf070865e915",
-              "comparison": "different_event",
-              "reason": "内部研究与工程平台的并发使用规模。"
-            },
-            {
-              "evidence_id": "prior_decision:126aaa7093fb336b",
-              "comparison": "different_event",
-              "reason": "SpaceX停租计划未获确认。"
-            },
-            {
-              "evidence_id": "prior_decision:37360dcf0b6699e4",
-              "comparison": "different_event",
-              "reason": "旧内部药研与并购缺少具名项目或原披露；本篇不补齐。"
-            },
-            {
-              "evidence_id": "prior_decision:8f467754dfe82c3a",
-              "comparison": "different_event",
-              "reason": "旧项为拟上市日期和价格依据待核。"
-            },
-            {
-              "evidence_id": "prior_decision:1a1f88b325bb3d0e",
-              "comparison": "different_event",
-              "reason": "IPO发行安排的阶段更新。"
-            },
-            {
-              "evidence_id": "prior_decision:772df9d61cff1a34",
-              "comparison": "different_event",
-              "reason": "台积电董事会批准拟认购。"
-            },
-            {
-              "evidence_id": "prior_decision:4a1ae371b393e109",
-              "comparison": "different_event",
-              "reason": "旧并发数量缺少任务和产出说明；当前有明确发布物。"
-            },
-            {
-              "evidence_id": "prior_decision:478413149fecfb12",
-              "comparison": "different_event",
-              "reason": "IPO更新申报及拟发行条款。"
-            },
-            {
-              "evidence_id": "prior_decision:2d198045d274b3a2",
-              "comparison": "different_event",
-              "reason": "台积电IPO拟认购安排。"
-            },
-            {
-              "evidence_id": "prior_decision:0803179e0d456082",
-              "comparison": "different_event",
-              "reason": "旧项仅有内部平台并发规模，不是公开科研项目。"
-            },
-            {
-              "evidence_id": "prior_decision:029efebeb3f4d0a7",
-              "comparison": "different_event",
-              "reason": "谷歌TPU协议扩充及与旧合同的关系待核。"
-            },
-            {
-              "evidence_id": "prior_decision:d47353e1067b4c19",
-              "comparison": "different_event",
-              "reason": "递表及创始人经济权益和表决权待核。"
-            },
-            {
-              "evidence_id": "prior_decision:eeaec098f1f7d36f",
-              "comparison": "different_event",
-              "reason": "重复的英伟达潜在锚定认购消息。"
-            },
-            {
-              "evidence_id": "prior_decision:05a4246972518dc4",
-              "comparison": "different_event",
-              "reason": "同轮纳斯达克上市的重复报道。"
-            },
-            {
-              "evidence_id": "prior_decision:736058553320992f",
-              "comparison": "different_event",
-              "reason": "内部编码贡献及具体工程岗位应用。"
-            },
-            {
-              "evidence_id": "prior_decision:81ca283f7079c60d",
-              "comparison": "different_event",
-              "reason": "纳斯达克上市及发行结果。"
-            },
-            {
-              "evidence_id": "prior_decision:c912cee8c1586cde",
-              "comparison": "different_event",
-              "reason": "博通关联的设备租赁可转债条款。"
-            },
-            {
-              "evidence_id": "prior_decision:7c96560cbaa94d46",
-              "comparison": "different_event",
-              "reason": "具名Mithril Medicine收购及标的应用，不是猜想库或本次资助。"
-            },
-            {
-              "evidence_id": "prior_decision:3bbc1e35aeaafcba",
-              "comparison": "different_event",
-              "reason": "同次IPO重复刊发，已有更完整的公开代表。"
-            },
-            {
-              "evidence_id": "prior_decision:73a2bf5dd9eebfcb",
-              "comparison": "different_event",
-              "reason": "Fable机器人演示与仿真评测条件待核。"
-            },
-            {
-              "evidence_id": "prior_decision:4708fc24b33be10c",
-              "comparison": "different_event",
-              "reason": "研究人员的数学证明声明待核，与本次猜想发布无关。"
-            },
-            {
-              "evidence_id": "prior_decision:984e998d0dca844f",
-              "comparison": "different_event",
-              "reason": "旧项是数学证明代码及其对应命题待核。"
-            },
-            {
-              "evidence_id": "prior_decision:45cc33f2f5a4ccfa",
-              "comparison": "different_event",
-              "reason": "上市重述加闭门会宣传，无新资本阶段。"
-            },
-            {
-              "evidence_id": "prior_decision:612859e5a7101873",
-              "comparison": "different_event",
-              "reason": "IPO收盘估值与创始人叙事，不是当前科研事项。"
-            },
-            {
-              "evidence_id": "prior_decision:2e18788345f7dcd2",
-              "comparison": "different_event",
-              "reason": "IPO发行及同期私募口径补充，未证明新交割。"
-            },
-            {
-              "evidence_id": "prior_decision:917f355646cc9abd",
-              "comparison": "different_event",
-              "reason": "同一E轮融资的历史回顾。"
-            },
-            {
-              "evidence_id": "prior_decision:b65f3b1f4adb1b48",
-              "comparison": "different_event",
-              "reason": "同一F轮融资的领投方补充。"
-            },
-            {
-              "evidence_id": "prior_decision:ffdb5274e6b0c519",
-              "comparison": "different_event",
-              "reason": "同一G轮融资回顾。"
-            },
-            {
-              "evidence_id": "prior_decision:565c04009cdb41a3",
-              "comparison": "different_event",
-              "reason": "同一H轮融资回顾。"
-            },
-            {
-              "evidence_id": "prior_decision:ebbbb3a0f6fc8cec",
-              "comparison": "different_event",
-              "reason": "亚马逊算力采购承诺的期限补充。"
-            },
-            {
-              "evidence_id": "prior_decision:7d5ca0adc3687d92",
-              "comparison": "different_event",
-              "reason": "与Salesforce合作推出Claudeforce。"
-            },
-            {
-              "evidence_id": "prior_decision:2d5fca10f947ec37",
-              "comparison": "different_event",
-              "reason": "收入类型、渠道及利润调整口径待核。"
-            },
-            {
-              "evidence_id": "prior_decision:d4fa78e54030689b",
-              "comparison": "different_event",
-              "reason": "IPO首日交易及募资用途概述，无独立增量。"
-            },
-            {
-              "evidence_id": "prior_decision:52771da13f63e9eb",
-              "comparison": "different_event",
-              "reason": "上市与员工财富报道，重复同次发行。"
-            },
-            {
-              "evidence_id": "prior_decision:ca0a2f77c93ad924",
-              "comparison": "different_event",
-              "reason": "KubeCon调度系统分享缺独立实施内容，不是本次研究项目。"
-            },
-            {
-              "evidence_id": "prior_decision:ed05b4cc2f887139",
-              "comparison": "different_event",
-              "reason": "旧数学声明增加评论但未解决验证缺口。"
-            },
-            {
-              "evidence_id": "prior_decision:5cf34382c792952d",
-              "comparison": "different_event",
-              "reason": "上市重述和股东账面持股价值。"
-            },
-            {
-              "evidence_id": "prior_decision:3e2c3d5aaf5cacd2",
-              "comparison": "uncertain",
-              "reason": "旧访谈所称旧金山实验室建设计划与本篇所称湾区自有实验室可能相关，但无法确认同一设施、开建或投用时间，也未补入旧公告。猜想库发布本身可独立识别。"
-            },
-            {
-              "evidence_id": "prior_decision:27de7137786dd879",
-              "comparison": "different_event",
-              "reason": "Mithril Medicine同次收购重述，非公开猜想库。"
-            },
-            {
-              "evidence_id": "prior_decision:16bda02956457469",
-              "comparison": "different_event",
-              "reason": "较晚报道仍重述已上市事项的旧预期。"
-            },
-            {
-              "evidence_id": "prior_decision:1f3b310c7655902f",
-              "comparison": "different_event",
-              "reason": "同次IPO与Sound Ventures持股回报叙事。"
-            },
-            {
-              "evidence_id": "prior_decision:ba6b45390a63053b",
-              "comparison": "different_event",
-              "reason": "Sound Ventures参与旧C轮的资本档案补充。"
-            },
-            {
-              "evidence_id": "prior_decision:5edc385d26148eed",
-              "comparison": "different_event",
-              "reason": "同一数学声明和验证范围续审，本篇不涉及。"
-            },
-            {
-              "evidence_id": "prior_decision:40d1355516f232ac",
-              "comparison": "different_event",
-              "reason": "IPO及同期配售的重复报道与交割口径。"
-            },
-            {
-              "evidence_id": "prior_decision:851aa911dfc4a643",
-              "comparison": "different_event",
-              "reason": "Claude API访问规则调整。"
-            },
-            {
-              "evidence_id": "prior_decision:967c8a441e86b155",
-              "comparison": "different_event",
-              "reason": "ARK二级市场增持并非新产业进展。"
-            },
-            {
-              "evidence_id": "prior_decision:d10e23203528f458",
-              "comparison": "different_event",
-              "reason": "旧数学证明的社区验证及仓库清理主张待核。"
-            },
-            {
-              "evidence_id": "prior_decision:5ce01556d14a1934",
-              "comparison": "different_event",
-              "reason": "同一METR调查的内部模型用途及研发归因补充。"
-            },
-            {
-              "evidence_id": "prior_decision:1fa01657e960f0d7",
-              "comparison": "different_event",
-              "reason": "旧模型发布与系统卡中的研发能力限制待核。"
-            },
-            {
-              "evidence_id": "prior_decision:20003a5ac8f18513",
-              "comparison": "different_event",
-              "reason": "公司自述达到AI研发能力治理阈值。"
-            },
-            {
-              "evidence_id": "prior_decision:d4b915f50ae518b6",
-              "comparison": "different_event",
-              "reason": "IPO后第二个交易日的证券价格变化。"
-            },
-            {
-              "evidence_id": "prior_decision:078e691fb290aa8a",
-              "comparison": "different_event",
-              "reason": "同次IPO及首日行情重述。"
-            },
-            {
-              "evidence_id": "prior_decision:a93e2a8f73e715c1",
-              "comparison": "different_event",
-              "reason": "多年采购和租赁承诺合计口径待核。"
-            },
-            {
-              "evidence_id": "prior_decision:391ee57e0d7781dc",
-              "comparison": "different_event",
-              "reason": "旧报道为Claude在军方机构的应用，不是本次发布。"
-            },
-            {
-              "evidence_id": "prior_decision:35a1aa46a0b5d0ea",
-              "comparison": "different_event",
-              "reason": "旧数学证明声明的机器验证范围待核。"
-            },
-            {
-              "evidence_id": "prior_decision:eabb891b9d425c75",
-              "comparison": "different_event",
-              "reason": "机器人模型身份和演示对象待核。"
-            },
-            {
-              "evidence_id": "prior_decision:99e829274e497815",
-              "comparison": "different_event",
-              "reason": "代数复杂性论文的命题对应性待核，非生物学猜想库。"
-            },
-            {
-              "evidence_id": "prior_decision:978a40a9ca6eeef4",
-              "comparison": "different_event",
-              "reason": "Claude生成软件的桌面安装能力。"
-            },
-            {
-              "evidence_id": "prior_decision:b402f43e9cc4b683",
-              "comparison": "different_event",
-              "reason": "数学证明的社区验证声明及覆盖范围仍待核。"
-            },
-            {
-              "evidence_id": "prior_decision:fc7961d6946ab3a5",
-              "comparison": "different_event",
-              "reason": "上市及ARK增持重述。"
-            },
-            {
-              "evidence_id": "prior_decision:53d061f9e41b4057",
-              "comparison": "different_event",
-              "reason": "训练与推理的芯片负载配置迁移待核。"
-            },
-            {
-              "evidence_id": "prior_decision:2a37d15d0b4e1b7b",
-              "comparison": "different_event",
-              "reason": "旧项为代数复杂性研究主张及未证归属的传闻。"
-            },
-            {
-              "evidence_id": "prior_decision:dcce943ab2df142d",
-              "comparison": "different_event",
-              "reason": "同一代数复杂性论文发布主张未补到决定性依据。"
-            },
-            {
-              "evidence_id": "prior_decision:053e637f887b62a7",
-              "comparison": "different_event",
-              "reason": "旧项为数学证明精简版及独立验证主张。"
-            },
-            {
-              "evidence_id": "prior_decision:2fe4c1c2ef1dcd0f",
-              "comparison": "different_event",
-              "reason": "联创个人研究回顾与IPO重述。"
-            },
-            {
-              "evidence_id": "prior_decision:9bcff49ff4e332b7",
-              "comparison": "different_event",
-              "reason": "COBOL能力概述无具体迁移案例，本篇是具名公开项目。"
-            },
-            {
-              "evidence_id": "prior_decision:c50a73e66859d49c",
-              "comparison": "different_event",
-              "reason": "导语重述数学证明，未补齐其验证范围。"
-            },
-            {
-              "evidence_id": "prior_decision:1d6883c67bb1fba5",
-              "comparison": "different_event",
-              "reason": "投资人长信所述内部研发流程及统计口径待核；本篇不验证该流程或效率。"
-            },
-            {
-              "evidence_id": "prior_decision:d24f8e7702b54235",
-              "comparison": "different_event",
-              "reason": "旧项是对研究干扰指责的回应，无具体修复动作。"
-            },
-            {
-              "evidence_id": "prior_decision:ebeb0f5e219729d4",
-              "comparison": "different_event",
-              "reason": "下一代模型训练延期及等待期的另一来源裁决。"
-            },
-            {
-              "evidence_id": "prior_decision:b06127321c4aa1cf",
-              "comparison": "different_event",
-              "reason": "Claude生成浏览器交互演示的具体案例。"
-            },
-            {
-              "evidence_id": "prior_decision:6a8f53578088bffa",
-              "comparison": "different_event",
-              "reason": "下一代模型排期调整及等待期试验。"
-            },
-            {
-              "evidence_id": "prior_decision:9e75c5c69df063f8",
-              "comparison": "different_event",
-              "reason": "同一次纳斯达克发行的重述。"
-            },
-            {
-              "evidence_id": "prior_decision:b862ead81ca98a6f",
-              "comparison": "different_event",
-              "reason": "Fable机器人应用缺可定位演示，仍待核。"
-            },
-            {
-              "evidence_id": "prior_decision:4db046387b4984d4",
-              "comparison": "different_event",
-              "reason": "软件审计研究的归属和出处待核。"
-            },
-            {
-              "evidence_id": "prior_decision:97b5a30d09418187",
-              "comparison": "different_event",
-              "reason": "Kaplan披露模型预训练损失及计算量数据。"
-            },
-            {
-              "evidence_id": "prior_decision:fde9aa76b41e8612",
-              "comparison": "different_event",
-              "reason": "外部演讲重引已核营收和客户分层。"
-            },
-            {
-              "evidence_id": "prior_decision:818f5c627b75a7dd",
-              "comparison": "different_event",
-              "reason": "不变子空间论文主张待核，不是本次发布物。"
-            },
-            {
-              "evidence_id": "prior_decision:260b1c5ee2a61304",
-              "comparison": "different_event",
-              "reason": "非技术岗位以Claude自建销售工具。"
-            },
-            {
-              "evidence_id": "prior_decision:126ba4280bc5cb65",
-              "comparison": "different_event",
-              "reason": "博士生同时用Claude和Codex做数学形式化，不是Anthropic开展的本次发布。"
-            },
-            {
-              "evidence_id": "prior_decision:55fc80ea88eff0f9",
-              "comparison": "different_event",
-              "reason": "数学证明的原始记录和验证范围仍缺证。"
-            },
-            {
-              "evidence_id": "prior_decision:a37facb66d90069d",
-              "comparison": "different_event",
-              "reason": "研究人员另述数学成果，所述验证不能跨主体归因。"
-            },
-            {
-              "evidence_id": "prior_decision:566d7e1d12b0d7b9",
-              "comparison": "different_event",
-              "reason": "圆桌转述机器人基准，模型和评测口径待核。"
-            },
-            {
-              "evidence_id": "prior_decision:a86b612a5c5e3ff7",
-              "comparison": "different_event",
-              "reason": "旧机器人仿真成绩重述，未补设置或出处。"
-            },
-            {
-              "evidence_id": "prior_decision:160d00a2f7614123",
-              "comparison": "different_event",
-              "reason": "谷歌算力合作的TPU拟采用规模。"
-            },
-            {
-              "evidence_id": "prior_decision:1988631190f621e6",
-              "comparison": "different_event",
-              "reason": "英伟达芯片采购融资洽谈和定制芯片组队。"
-            },
-            {
-              "evidence_id": "prior_decision:f726d0c3b2995391",
-              "comparison": "different_event",
-              "reason": "与Arm推进实体设备接口标准，旧来源不完整。"
-            },
-            {
-              "evidence_id": "prior_decision:c20213dd6996b12c",
-              "comparison": "different_event",
-              "reason": "同一Arm接口标准的另一篇来源，旧正文缺口与本篇无关。"
-            },
-            {
-              "evidence_id": "prior_decision:ebb98ec3bb5b564a",
-              "comparison": "different_event",
-              "reason": "首款ASIC产业路线图及制造安排。"
-            },
-            {
-              "evidence_id": "prior_decision:40c972c43f08a9ea",
-              "comparison": "different_event",
-              "reason": "Claude Duet结束研究预览并开放。"
-            },
-            {
-              "evidence_id": "prior_decision:40596e141b863ba0",
-              "comparison": "different_event",
-              "reason": "Quick Write与LiveTranslation功能测试，即使同日也不是猜想库。"
-            },
-            {
-              "evidence_id": "prior_decision:f1342eb626e5a521",
-              "comparison": "different_event",
-              "reason": "下一代Opus的服务限制与回退规则。"
-            },
-            {
-              "evidence_id": "prior_decision:febe4be887e8de70",
-              "comparison": "different_event",
-              "reason": "定制芯片招聘重述，无新工程节点。"
-            },
-            {
-              "evidence_id": "prior_decision:03d1b8f324e84096",
-              "comparison": "different_event",
-              "reason": "内部AI研发自动化分级与任务分母待核，本篇不提供同口径统计。"
-            },
-            {
-              "evidence_id": "prior_decision:1b381b0d79ac723e",
-              "comparison": "different_event",
-              "reason": "旧项是另一批研究草稿的公开披露，不是Claude Conjectures，也未载本次验证资助。"
-            },
-            {
-              "evidence_id": "prior_decision:3f58d159568471ad",
-              "comparison": "different_event",
-              "reason": "旧项为产品预训练规则，企业绑定冲突不迁入本条。"
-            },
-            {
-              "evidence_id": "prior_decision:032f3d646302afc4",
-              "comparison": "different_event",
-              "reason": "内部AI编程延伸至软件交付。"
-            },
-            {
-              "evidence_id": "prior_decision:e2d2d99b41ce3840",
-              "comparison": "different_event",
-              "reason": "下一代Opus限制的适用任务和回退版本增量。"
-            },
-            {
-              "evidence_id": "prior_decision:586657b9a442e5a3",
-              "comparison": "different_event",
-              "reason": "Claude与Claude Code跨项目消息和任务交接测试。"
-            },
-            {
-              "evidence_id": "prior_decision:047d2adbaf681fa9",
-              "comparison": "different_event",
-              "reason": "三季度利润、现金流及经营来源的旧待核仍不由本篇解除。"
-            },
-            {
-              "evidence_id": "prior_decision:e92be670145d913c",
-              "comparison": "different_event",
-              "reason": "北极星融资的优先级债务与博通担保。"
-            },
-            {
-              "evidence_id": "prior_decision:b7c53372f07d7337",
-              "comparison": "different_event",
-              "reason": "已补原稿的联创演讲；科研设施是建议，不是此次具名项目。"
-            },
-            {
-              "evidence_id": "prior_decision:64bc0e0547e43406",
-              "comparison": "different_event",
-              "reason": "经官网公告补证的公开递表节点。"
-            },
-            {
-              "evidence_id": "prior_decision:ba72bf78dfcfdca1",
-              "comparison": "different_event",
-              "reason": "收入分类和编程用户分组原始数据仍未定位。"
-            },
-            {
-              "evidence_id": "prior_decision:238dafb2edea0de1",
-              "comparison": "different_event",
-              "reason": "经SEC片段补证的季度收入及客户分层。"
-            },
-            {
-              "evidence_id": "prior_decision:5c05f67beb547ee7",
-              "comparison": "different_event",
-              "reason": "内部训练故障排查案例。"
-            },
-            {
-              "evidence_id": "prior_decision:6c099fb0dbaa2667",
-              "comparison": "different_event",
-              "reason": "同一S-1修订所引人员成本未提供独立技术业务变化。"
-            },
-            {
-              "evidence_id": "prior_decision:d5dd6347b52803ea",
-              "comparison": "different_event",
-              "reason": "个人理财功能仅有产品方向，不是本次已发布的科研项目。"
-            }
-          ],
           "change_reason": "历史中最接近的是科研设施倡议、自有实验室规划线索、Mithril Medicine收购及另一批研究草稿的发布。当前正文新增具名猜想库的上线、公开内容和对外验证资助安排，足以识别为独立发布事件，不把设施规划或内部药研改判为已完成，也不宣称全库首次发现。",
           "new_evidence_ids": [
             "article:6743ca6bd2424be4"
@@ -1264,7 +893,6 @@
           "evidence_ids": [
             "history_lookup:37a95f4927fecba0"
           ],
-          "prior_decisions": [],
           "change_reason": "所给检索无已收录或旧裁决。当前全文另述3月的单器件和开关验证、10月的功率放大电路；这些是研发背景，不是12月的15A器件及半桥转换验证。未见同一节点，不宣称全库首次发现。",
           "new_evidence_ids": [
             "article:45b1a94e163c4d9c"
@@ -1373,7 +1001,6 @@
           "evidence_ids": [
             "history_lookup:37a95f4927fecba0"
           ],
-          "prior_decisions": [],
           "change_reason": "按候选主体核对，未检出该200毫米连续单晶成果的已收录、待核或排除记录。文中欧洲工厂援助是另一事件；本结论不宣称首次发现。",
           "new_evidence_ids": []
         },
@@ -1479,7 +1106,6 @@
           "evidence_ids": [
             "history_lookup:37a95f4927fecba0"
           ],
-          "prior_decisions": [],
           "change_reason": "按候选主体核对，未检出Orbray参与该3英寸制备工艺的已收录、待核或排除记录。Element Six与Entegris的11月封装合作不含Orbray，也不是本联合制备事件的后续进展；不宣称首次发现。",
           "new_evidence_ids": []
         },
@@ -1585,7 +1211,6 @@
           "evidence_ids": [
             "history_lookup:37a95f4927fecba0"
           ],
-          "prior_decisions": [],
           "change_reason": "按本候选主体检索，未见同一5月晶体开发事项的收录、待核或排除记录。正文中的2月EDP与AIST复合晶圆验证及3月与本田技术研究所签署意向书是不同事件；此处不宣称全库首次发现。",
           "new_evidence_ids": []
         },
@@ -1699,7 +1324,6 @@
           "evidence_ids": [
             "history_lookup:37a95f4927fecba0"
           ],
-          "prior_decisions": [],
           "change_reason": "本候选历史检索未返回同一大熊町工厂竣工的收录、待核或排除记录。正文中的生产销售预期不是已完成的另一节点；不宣称全库首次发现。",
           "new_evidence_ids": []
         },
@@ -1712,545 +1336,6 @@
           "reason": "专用工厂竣工可供产业对照，但全球首个的表述来自公司，现有证据未独立建立其全国标杆资格。",
           "evidence_ids": [
             "article:45b1a94e163c4d9c"
-          ]
-        }
-      }
-    },
-    {
-      "company_raw_name": "神达计算（MiTAC Computing）",
-      "identity_mentions": [
-        {
-          "name": "MiTAC Computing",
-          "relation": "same_entity",
-          "evidence": "神达计算（MiTAC Computing）"
-        },
-        {
-          "name": "AMD Instinct MI350X GPU",
-          "relation": "product",
-          "evidence": "搭载AMD Instinct MI350X GPU的金刚石散热AI服务器"
-        }
-      ],
-      "title": "钻石芯片，更近了！",
-      "company": "神达计算",
-      "score": 50,
-      "sector": "AI服务器／整机热管理",
-      "financing": "",
-      "source": "半导体行业观察",
-      "location": "地点待核",
-      "article_location": "",
-      "geography": {
-        "geography_status": "unknown",
-        "classification": "unknown",
-        "display_location": "地点待核",
-        "located_status": "unknown",
-        "display_basis": [],
-        "subject_evidence_ids": [],
-        "needs_review": true,
-        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
-        "subject": "神达计算",
-        "subject_locality": {
-          "status": "unknown",
-          "classification": "unknown",
-          "basis_roles": [],
-          "evidence_ids": []
-        },
-        "basis": []
-      },
-      "company_entity_id": "dr-u-8ee3f8cf7921d752d472",
-      "company_canonical_name": "神达计算",
-      "identity_status": "unresolved",
-      "event_type": "重磅发布",
-      "link": "https://mp.weixin.qq.com/s/f0PovbnX3PVjqqxGQSrOog",
-      "article_title": "钻石芯片，更近了！",
-      "event_desc": "2026年3月，神达计算与Akash Systems共同推出一款采用金刚石散热技术、搭载AMD Instinct MI350X GPU的AI服务器。",
-      "insight": "这次联合发布把金刚石散热带到一款采用AMD GPU的整机上，提供了另一种平台集成实例。其价值在于走进了具体机型，运行表现仍需看该机型自己的热测试。",
-      "event_headline": "神达计算联合推出搭载AMD芯片的金刚石散热服务器",
-      "event_signal": "material",
-      "is_national_star": false,
-      "event_time_evidence": {
-        "status": "date_unknown_recent_report",
-        "description": "联合发布发生于2026年3月，具体日未知；文章发布于2026-12-27。",
-        "event_date": null,
-        "observed_date": "2026-12-27",
-        "review_required": false
-      },
-      "published_date": "2026-12-27",
-      "publication_basis": "采集源保留的发布时间",
-      "selection_recommendation": "keep",
-      "selection_reason": "采集留存的文章发布时间为2026-12-27，符合7天窗口。完整正文明确神达计算（MiTAC Computing）是3月整机的联合发布方，Akash Systems是合作方，AMD Instinct MI350X是所搭载的GPU。具体机型集成具有独立日报价值，不借用Akash Systems在2月的H200交付证明本机型已交付。首次收录时间未提供；主体城市未核，不影响正面采信，地点可另查神达计算官网的主要总部或注册资料。",
-      "event_headline_source": "a116e8314283a48acd180aee8f3a4f8138ae4dca016b5b79b24fba0a1e057450",
-      "location_status": "unknown",
-      "location_basis": [],
-      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
-      "benchmark_review": {
-        "status": "not_qualified",
-        "eligible": false,
-        "reason": "单款联合发布机型提供了应用对照，未建立神达计算的全国标杆地位。",
-        "evidence_ids": [
-          "article:45b1a94e163c4d9c"
-        ]
-      },
-      "quality_review": {
-        "schema_version": "dragon-overnight-review.v2",
-        "decision": "keep",
-        "reviewer": "quality_inspector Agent",
-        "candidate_id": "985e9bdbd6b2306508e07750c4728e43ab63efd47fa91ee25f09969aabcfbf61",
-        "input_row_sha256": "98c35d548fe96dd06894de84ed7b06a6128556a0cf099b406be3f44a279e8be4",
-        "reason": "采集留存的文章发布时间为2026-12-27，符合7天窗口。完整正文明确神达计算（MiTAC Computing）是3月整机的联合发布方，Akash Systems是合作方，AMD Instinct MI350X是所搭载的GPU。具体机型集成具有独立日报价值，不借用Akash Systems在2月的H200交付证明本机型已交付。首次收录时间未提供；主体城市未核，不影响正面采信，地点可另查神达计算官网的主要总部或注册资料。",
-        "scope": {
-          "technology_evidence": "神达计算与Akash Systems共同推出搭载AMD Instinct MI350X GPU、采用金刚石散热技术的AI服务器；原文未将散热技术研发归于神达计算。",
-          "value_reason": "这是金刚石散热集成到具体AMD GPU服务器的案例，可供杭州服务器和热管理企业对照整机集成路线；本机型的散热收益仍须以其自身测试验证。"
-        },
-        "stage": {
-          "status": "已联合发布",
-          "reason": "正文将联合推出明确为2026年3月，具体日未知；未证明该机型已交付、量产或披露热测试结果。"
-        },
-        "history": {
-          "result": "new_event",
-          "evidence_ids": [
-            "history_lookup:37a95f4927fecba0"
-          ],
-          "prior_decisions": [],
-          "change_reason": "已供检索未返回3月MI350X整机发布的收录或旧裁决。正文中的2月H200服务器是不同平台、不同阶段的事件；本结论不宣称全库首次发现。",
-          "new_evidence_ids": []
-        },
-        "evidence_ids": [
-          "article:45b1a94e163c4d9c"
-        ],
-        "benchmark_review": {
-          "status": "not_qualified",
-          "eligible": false,
-          "reason": "单款联合发布机型提供了应用对照，未建立神达计算的全国标杆地位。",
-          "evidence_ids": [
-            "article:45b1a94e163c4d9c"
-          ]
-        }
-      }
-    },
-    {
-      "company_raw_name": "字节跳动",
-      "title": "给汽车电池筛电解液，给哈勃老照片提清晰度，国产AI搞科研这么全能了？！",
-      "company": "字节跳动",
-      "score": 35,
-      "sector": "人工智能科研工具与联合研发",
-      "financing": "",
-      "source": "量子位",
-      "location": "北京市 / 海淀区",
-      "article_location": "北京市 / 海淀区（经营地）",
-      "geography": {
-        "geography_status": "confirmed",
-        "classification": "domestic_non_hangzhou",
-        "display_location": "北京市 / 海淀区",
-        "located_status": "discovery_confirmed",
-        "display_basis": [
-          "geo-eeb80ea6f0e8952ff8f4183b",
-          "geo-0bdd2570513f06e17fbf1244"
-        ],
-        "subject_evidence_ids": [],
-        "needs_review": false,
-        "next_action": null,
-        "subject": "字节跳动",
-        "subject_locality": {
-          "status": "unknown",
-          "classification": "unknown",
-          "basis_roles": [],
-          "evidence_ids": []
-        },
-        "basis": [
-          {
-            "evidence_id": "geo-eeb80ea6f0e8952ff8f4183b",
-            "source_url": "https://www.stcn.com/article/detail/3732485.html",
-            "checked_at": "2026-10-20T18:21:47.689511+00:00",
-            "subject": "字节跳动",
-            "role": "business",
-            "subject_relation": "same_subject",
-            "place": {
-              "country": "CN",
-              "province": "北京市",
-              "city": "北京市",
-              "district": "海淀区"
-            }
-          },
-          {
-            "evidence_id": "geo-0bdd2570513f06e17fbf1244",
-            "source_url": "https://www.beijing.gov.cn/fuwu/lqfw/gggs/202104/t20210413_2353328.html",
-            "checked_at": "2026-10-20T02:29:16.687727+00:00",
-            "subject": "字节跳动",
-            "role": "business",
-            "subject_relation": "same_subject",
-            "place": {
-              "country": "CN",
-              "province": "北京市",
-              "city": "北京市",
-              "district": "海淀区"
-            }
-          }
-        ],
-        "discovery_locality": {
-          "status": "confirmed",
-          "classification": "domestic_non_hangzhou",
-          "country": "CN",
-          "province": "北京市",
-          "city": "北京市",
-          "district": "海淀区",
-          "evidence_ids": [
-            "geo-eeb80ea6f0e8952ff8f4183b",
-            "geo-0bdd2570513f06e17fbf1244"
-          ]
-        }
-      },
-      "company_entity_id": "dr-u-702c213feab1671de4c5",
-      "company_canonical_name": "字节跳动",
-      "identity_status": "confirmed",
-      "event_type": "其他",
-      "link": "https://mp.weixin.qq.com/s/EMMcJwT-J40kh_ANN2nfqA",
-      "article_title": "给汽车电池筛电解液，给哈勃老照片提清晰度，国产AI搞科研这么全能了？！",
-      "event_desc": "报道以“今年7月”记述字节跳动发起Seed STEM科学家计划，面向数学、物理、化学、生物、材料和天文等领域，计划邀请100位学者。申请者需提出一到两个希望解决的科学问题，字节跳动可提供模型、算力和AI研究团队。报道列举的计划内天文项目，利用哈勃与韦伯望远镜对同一天区拍摄的配对图像训练算法，将哈勃历史观测图像的清晰度提升了数倍；正文未给出清晰度指标的定义。",
-      "insight": "这项计划把字节跳动的角色从提供通用工具延伸到参与科研问题的求解。以天文图像为例，配对观测为训练提供了参照，但让图像更清楚与确认增强细节有真实观测依据，是两项不同的工作。",
-      "event_headline": "字节跳动发起Seed STEM科学家计划，已有天文图像研究案例",
-      "event_signal": "material",
-      "is_national_star": false,
-      "event_time_evidence": {
-        "status": "reported_launch_period_known",
-        "event_date": null,
-        "event_period": "2026年7月（计划发起）",
-        "observed_date": "2026-12-27",
-        "description": "报道回顾当年7月计划发起；精确启动日、天文项目实施及结果日期和首次收录时点未提供。",
-        "review_required": false,
-        "evidence_ids": [
-          "article:5b1dace995018705"
-        ]
-      },
-      "published_date": "2026-12-27",
-      "publication_basis": "采集源保留的发布时间",
-      "selection_recommendation": "keep",
-      "selection_reason": "已读量子位 https://mp.weixin.qq.com/s/EMMcJwT-J40kh_ANN2nfqA 对应的完整正文。沿用字节跳动已确认稳定身份：字节是Seed STEM科学家计划发起方和模型、算力及研究团队的提供方；Seed是内部团队，天文项目是计划内研究案例，正文未披露团队分工，不将成果独归字节。保留的是已经发起的科研协作机制及具体开展的图像研究，不是央视节目展示、豆包产品总览或一组旧工具的重新发布。采集保留的原始发布时间为2026-12-27T10:37:00Z，符合七日窗口；报道回顾7月已发生的事项，不把它写成12月新启动。北京海淀仅复用已核经营地，不升级为注册地、主要总部或杭州预警资格。",
-      "event_headline_source": "4e70f131b6db2e70ca7da7ec1031e5837b3d0caecfe3762b76f82dba34ed3970",
-      "location_status": "discovery_confirmed",
-      "location_basis": [
-        {
-          "evidence_id": "geo-eeb80ea6f0e8952ff8f4183b",
-          "source_url": "https://www.stcn.com/article/detail/3732485.html",
-          "checked_at": "2026-10-20T18:21:47.689511+00:00",
-          "subject": "字节跳动",
-          "role": "business",
-          "subject_relation": "same_subject",
-          "place": {
-            "country": "CN",
-            "province": "北京市",
-            "city": "北京市",
-            "district": "海淀区"
-          }
-        },
-        {
-          "evidence_id": "geo-0bdd2570513f06e17fbf1244",
-          "source_url": "https://www.beijing.gov.cn/fuwu/lqfw/gggs/202104/t20210413_2353328.html",
-          "checked_at": "2026-10-20T02:29:16.687727+00:00",
-          "subject": "字节跳动",
-          "role": "business",
-          "subject_relation": "same_subject",
-          "place": {
-            "country": "CN",
-            "province": "北京市",
-            "city": "北京市",
-            "district": "海淀区"
-          }
-        }
-      ],
-      "location_next_action": null,
-      "benchmark_review": {
-        "status": "not_qualified",
-        "eligible": false,
-        "reason": "科研协作方式和具体任务可供杭州对标，但本条未独立建立该主体在科研AI领域的全国地位，也没有足以外推的验证结果。",
-        "evidence_ids": [
-          "article:5b1dace995018705"
-        ]
-      },
-      "quality_review": {
-        "schema_version": "dragon-overnight-review.v2",
-        "decision": "keep",
-        "reviewer": "quality_inspector Agent",
-        "candidate_id": "7e2d52fbc6f0e7c8a8334fb59108f14fd9c73972ef5b3428b530a233560715f0",
-        "input_row_sha256": "1e68142a11a715c7a989e5a44cab56f7b826467f687d11b24b7c081bdad8e51e",
-        "reason": "已读量子位 https://mp.weixin.qq.com/s/EMMcJwT-J40kh_ANN2nfqA 对应的完整正文。沿用字节跳动已确认稳定身份：字节是Seed STEM科学家计划发起方和模型、算力及研究团队的提供方；Seed是内部团队，天文项目是计划内研究案例，正文未披露团队分工，不将成果独归字节。保留的是已经发起的科研协作机制及具体开展的图像研究，不是央视节目展示、豆包产品总览或一组旧工具的重新发布。采集保留的原始发布时间为2026-12-27T10:37:00Z，符合七日窗口；报道回顾7月已发生的事项，不把它写成12月新启动。北京海淀仅复用已核经营地，不升级为注册地、主要总部或杭州预警资格。",
-        "scope": {
-          "technology_evidence": "报道明确字节发起Seed STEM科学家计划，由学者提出具体问题，字节可提供模型、算力和AI研究团队。计划内天文项目已使用哈勃与韦伯望远镜对同一天区拍摄的配对图像训练算法；清晰度提升数倍为报道表述，未给指标定义。",
-          "value_reason": "这一案例把企业参与科研的方式具体落实到研究问题、配对观测数据和算法验证，可供杭州设计科研AI联合研发机制时参考。图像更清楚不等于增强细节已有真实观测依据，两项结果不能混写。"
-        },
-        "stage": {
-          "status": "计划已发起，已有计划内研究案例",
-          "reason": "结合原始新闻年份，「今年7月」指2026年7月，精确启动日、天文项目结果日期和首次收录时间均未知。100位学者是计划邀请目标，不是已招募人数；报道未证明该算法已部署、商业化或通过独立科学验证。"
-        },
-        "history": {
-          "result": "new_event",
-          "evidence_ids": [
-            "history_lookup:37a95f4927fecba0",
-            "accepted_history:dc02e6bc3bd5263c",
-            "accepted_history:8644a9b1a36d6e39",
-            "accepted_history:1520f0b05a3a5bfa",
-            "accepted_history:c323200fdedb1353",
-            "accepted_history:9ba4a8c8674dd491",
-            "accepted_history:dfde22d89ba82ba8",
-            "accepted_history:fd2f040307a68db6",
-            "accepted_history:3a66bd90d5ee7197",
-            "accepted_history:86edfd57fa180c65",
-            "accepted_history:03773a94d55c303f",
-            "accepted_history:109c49bcc6a5529a",
-            "accepted_history:8a1a4ef0d77eb2d3",
-            "accepted_history:1151a85e874f5c0e",
-            "accepted_history:6bd05a6eb476a7e3",
-            "accepted_history:069d6509a23733e6",
-            "accepted_history:71b4639995061d1f",
-            "accepted_history:cb5b0a69e7947411",
-            "accepted_history:219eaa4796d216e0",
-            "accepted_history:7b2aad0b0db572cd",
-            "accepted_history:d64be38bcebff719",
-            "accepted_history:f4c5e7cc2ec6a3fb",
-            "accepted_history:a7ab68157a5e7b04",
-            "accepted_history:b879bc164f749668",
-            "accepted_history:4e2b0ddfe6c2e3ab",
-            "accepted_history:ea1203fecf718b9d",
-            "accepted_history:906905967dffe8c1",
-            "accepted_history:c455efbe4e1d2d8e",
-            "accepted_history:d65b235c20aafef5",
-            "accepted_history:f5e839eb7da83c4e",
-            "accepted_history:a426349b4ae91e64",
-            "accepted_history:a4ca381d127b8579",
-            "accepted_history:92bc57e9f85152e7",
-            "accepted_history:4c41c28d52445e5f",
-            "prior_decision:af1fa9232b0227c2",
-            "prior_decision:c8282c0c1b9d0bb9",
-            "prior_decision:9d73440bcd01cc09",
-            "prior_decision:654e65101ddb14d4",
-            "prior_decision:d355beac24f31dbe",
-            "prior_decision:5b53547137ec92a8",
-            "prior_decision:a658726b3a569e78",
-            "prior_decision:68c063c7f4819e79",
-            "prior_decision:22477d2ac0b93dd7",
-            "prior_decision:3b94c17ba9bf2aa2",
-            "prior_decision:45f94409ebc00353",
-            "prior_decision:8384e19e10a41e13",
-            "prior_decision:7c473269d9e87026",
-            "prior_decision:fb896943ca32b793",
-            "prior_decision:581322b90dce258f",
-            "prior_decision:e08782b39ed1a1b8",
-            "prior_decision:1102bfd5564529fd",
-            "prior_decision:a5d4f0e36d40bacc",
-            "prior_decision:20e26cc765389561",
-            "prior_decision:1b4e72edc62286b3",
-            "prior_decision:185ddb6c2f5290fe",
-            "prior_decision:5f0ec6a3dedef6de",
-            "prior_decision:1797eef3e10643c7",
-            "prior_decision:054aba893ff868a8",
-            "prior_decision:96d5e10f9c2cd1db",
-            "prior_decision:8c7e37951c89e247",
-            "prior_decision:443cb6885091c8db",
-            "prior_decision:497703940ccc10d9",
-            "prior_decision:88b9ec0bb15e306e",
-            "prior_decision:d63fab65e717eb8a",
-            "prior_decision:ec977b5a18d48b6f",
-            "prior_decision:06048dc3b6bd18c3",
-            "prior_decision:092aa6ffbfa493f6",
-            "prior_decision:2c2874fcf2cd8209",
-            "prior_decision:47ccc060f05ec02f",
-            "prior_decision:6aede89b5c7bade8",
-            "prior_decision:913e926f6e9a906f",
-            "prior_decision:a0477148527d8d9c",
-            "prior_decision:babec4dbe06177fe",
-            "prior_decision:5588c282b38782d9",
-            "prior_decision:963af4c5da9dabf1",
-            "prior_decision:4e1443bea9896c75",
-            "prior_decision:dc64e4bb6afa8788",
-            "prior_decision:2b64553009cfdd4a",
-            "prior_decision:d3272b27f3c45f0c",
-            "prior_decision:c5ec08aec62b2ff2",
-            "prior_decision:ce090d6ab0eeaa10",
-            "prior_decision:ef9e257dc04114cd",
-            "prior_decision:170566348909c70d",
-            "prior_decision:ef06c75cab0829b0",
-            "prior_decision:54fa3b250323be1b",
-            "prior_decision:57d7f370825a18cb",
-            "prior_decision:826405082bffd3ed",
-            "prior_decision:8d760c3b717e88b1",
-            "prior_decision:b452a6d324ce6c9d",
-            "prior_decision:154186f8551dce6a",
-            "prior_decision:4b49986fa526792b",
-            "prior_decision:4f0ce7501f4d6fd9",
-            "prior_decision:836151639c9e32c3",
-            "prior_decision:923fdf59de39ef89",
-            "prior_decision:b876d6d8ca281fa2",
-            "prior_decision:c5c3a7dcdfce15d6",
-            "prior_decision:0e20fe0f83a96ca2",
-            "prior_decision:5558f106af506b51",
-            "prior_decision:86223254d9775f31",
-            "prior_decision:00a2b1bf3a790b79",
-            "prior_decision:3d015516b92699a4",
-            "prior_decision:a5a1bce7049e4235",
-            "prior_decision:d7b9d9c6f0da2f8e",
-            "prior_decision:107e09ab71c53835",
-            "prior_decision:31b3ffb668189e16",
-            "prior_decision:75535709f6270259",
-            "prior_decision:ad46026bd6486136",
-            "prior_decision:b3e7ff643a44bfa0",
-            "prior_decision:59f42ebd03500b6e",
-            "prior_decision:2af6ef421ca87687",
-            "prior_decision:ccd5b4b5b65d39e2"
-          ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:d355beac24f31dbe",
-              "comparison": "different_event",
-              "reason": "旧待核针对联发科定制ASIC洽谈及旧回执归一化异常；本篇不补证芯片采购，也不依赖该异常回执。"
-            },
-            {
-              "evidence_id": "prior_decision:5b53547137ec92a8",
-              "comparison": "different_event",
-              "reason": "旧待核针对应用拒绝豆包手机助手自动化、实际功能影响及杭州属地缺证；天文科研计划不改变旧结论。"
-            },
-            {
-              "evidence_id": "prior_decision:7c473269d9e87026",
-              "comparison": "different_event",
-              "reason": "旧排除实际针对11月3日Seedance商业化数据重复，不是科研计划或观测图像案例。"
-            },
-            {
-              "evidence_id": "prior_decision:fb896943ca32b793",
-              "comparison": "different_event",
-              "reason": "旧排除为同一Seedance收入和客户段落重复拆卡，本条不重报其客户或收入。"
-            },
-            {
-              "evidence_id": "prior_decision:581322b90dce258f",
-              "comparison": "different_event",
-              "reason": "旧待核的关键缺口为外媒转述的最高10万亿参数模型预训练状态及口径；本篇不补证该项。"
-            },
-            {
-              "evidence_id": "prior_decision:1b4e72edc62286b3",
-              "comparison": "different_event",
-              "reason": "旧待核要求确定Seedance商业化数据的同批公开代表；本条与该数据组无关。"
-            },
-            {
-              "evidence_id": "prior_decision:185ddb6c2f5290fe",
-              "comparison": "different_event",
-              "reason": "旧排除归并的是同一Seedance海外收入及客户披露，本条是独立科研计划。"
-            },
-            {
-              "evidence_id": "prior_decision:96d5e10f9c2cd1db",
-              "comparison": "different_event",
-              "reason": "旧排除针对同源商业数据及服务渠道的重复，不涉及本次科研机制。"
-            },
-            {
-              "evidence_id": "prior_decision:443cb6885091c8db",
-              "comparison": "different_event",
-              "reason": "旧排除的比较对象是11月3日Seedance海外收入、增长和客户排序；本篇没有重述该披露。"
-            },
-            {
-              "evidence_id": "prior_decision:ec977b5a18d48b6f",
-              "comparison": "different_event",
-              "reason": "旧排除针对收入、客户及实体行业占比重复，本条不以商业化统计为事件事实。"
-            },
-            {
-              "evidence_id": "prior_decision:092aa6ffbfa493f6",
-              "comparison": "different_event",
-              "reason": "旧待核针对Seedance同一商业化数据的跨批代表尚未确认，本篇不用于指定其代表。"
-            },
-            {
-              "evidence_id": "prior_decision:2c2874fcf2cd8209",
-              "comparison": "different_event",
-              "reason": "旧待核要求归并同一Seedance收入和采购数据并确定代表，本条并非其中一篇报道。"
-            },
-            {
-              "evidence_id": "prior_decision:913e926f6e9a906f",
-              "comparison": "different_event",
-              "reason": "旧排除针对已收录的Seedream 5.5发布及接入；天文科研图像研究并非该创作产品更新。"
-            },
-            {
-              "evidence_id": "prior_decision:a0477148527d8d9c",
-              "comparison": "different_event",
-              "reason": "旧排除涉及历史Seedance 2.0发布和已收录商业化数据，二者均非本候选事项。"
-            },
-            {
-              "evidence_id": "prior_decision:babec4dbe06177fe",
-              "comparison": "different_event",
-              "reason": "旧待核的候选身份绑定矛盾及商业化重复只针对旧Seedance候选；本候选的同主体身份由当前名录确认，不改写旧回执。"
-            },
-            {
-              "evidence_id": "prior_decision:4e1443bea9896c75",
-              "comparison": "different_event",
-              "reason": "旧排除针对同次股份回购及AI员工股份激励重复披露，不涉及学者合作。"
-            },
-            {
-              "evidence_id": "prior_decision:ef9e257dc04114cd",
-              "comparison": "different_event",
-              "reason": "旧排除针对豆包与飞书产品和企业服务团队整合重复，不涉及Seed STEM的外部科研协作。"
-            },
-            {
-              "evidence_id": "prior_decision:ef06c75cab0829b0",
-              "comparison": "different_event",
-              "reason": "旧排除针对Seedance 1.0及早期视频研发沿革，无本次天文任务。"
-            },
-            {
-              "evidence_id": "prior_decision:54fa3b250323be1b",
-              "comparison": "different_event",
-              "reason": "旧排除针对Seedance 2.0及训练提案的回顾，不是科研计划或图像研究。"
-            },
-            {
-              "evidence_id": "prior_decision:4b49986fa526792b",
-              "comparison": "different_event",
-              "reason": "旧排除归并的是剪映系管理和即梦算法团队汇报调整，不是科研合作。"
-            },
-            {
-              "evidence_id": "prior_decision:923fdf59de39ef89",
-              "comparison": "different_event",
-              "reason": "旧裁决缺字节单独的预算调整、采购或替代方案验证证据；科研计划不补足该预算事项。"
-            },
-            {
-              "evidence_id": "prior_decision:d7b9d9c6f0da2f8e",
-              "comparison": "different_event",
-              "reason": "旧排除归并的是Seed3D 3.0发布与即梦入口，本条不是三维资产生成更新。"
-            },
-            {
-              "evidence_id": "prior_decision:107e09ab71c53835",
-              "comparison": "different_event",
-              "reason": "旧排除归并的是Seedance 2.6发布，本条无该版本新增或复述。"
-            },
-            {
-              "evidence_id": "prior_decision:ad46026bd6486136",
-              "comparison": "different_event",
-              "reason": "旧排除针对既有大模型业务ARR、调用规模等披露；本条不重报商业指标。"
-            },
-            {
-              "evidence_id": "prior_decision:b3e7ff643a44bfa0",
-              "comparison": "different_event",
-              "reason": "旧排除针对PineDrama流量、广告及制片网络缺乏具体科技进展。本篇有不同的主体角色、科研任务与实施证据，不撤销旧排除。"
-            },
-            {
-              "evidence_id": "prior_decision:59f42ebd03500b6e",
-              "comparison": "different_event",
-              "reason": "旧材料针对PineDrama广告变现及运营，其归一化异常回执不作已验证裁决；按所供正文命题也与本次天文研究不同。"
-            },
-            {
-              "evidence_id": "prior_decision:ccd5b4b5b65d39e2",
-              "comparison": "different_event",
-              "reason": "旧待核针对豆包手机助手自动化限制的范围、功能影响、属地及旧回执问题，本篇不改变这些证据缺口。"
-            }
-          ],
-          "change_reason": "对照所供历史未发现Seed STEM计划发起及该配对观测图像项目的已收录、待核或排除匹配。Live Assistant和ALIVE分别是直播理解及流式视频主动交互研究，不因同为联合研究或同涉图像而判重；Seed Infra是内部基础设施组织整合，不是面向学者的科研计划。办公、创作工具及其采用、算力租赁与采购、组织和商业化披露也不覆盖此事。本候选检索无当前读取错误，个别旧候选的归一化异常与本事件无关，不作为其旧裁决已验证的依据。结论仅限所供历史，不宣称首次发现。",
-          "new_evidence_ids": [
-            "article:5b1dace995018705"
-          ]
-        },
-        "evidence_ids": [
-          "article:5b1dace995018705",
-          "identity_registry:2dcd4f408df25406",
-          "geo-eeb80ea6f0e8952ff8f4183b",
-          "geo-0bdd2570513f06e17fbf1244",
-          "history_lookup:37a95f4927fecba0"
-        ],
-        "benchmark_review": {
-          "status": "not_qualified",
-          "eligible": false,
-          "reason": "科研协作方式和具体任务可供杭州对标，但本条未独立建立该主体在科研AI领域的全国地位，也没有足以外推的验证结果。",
-          "evidence_ids": [
-            "article:5b1dace995018705"
           ]
         }
       }
@@ -2276,13 +1361,53 @@
     "AI服务器／整机热管理": 1,
     "先进材料／多晶金刚石晶圆制造": 1,
     "先进封装／金刚石散热衬底": 1,
-    "先进热管理材料／金刚石散热片": 1
+    "先进热管理材料／金刚石散热片": 1,
+    "智能电动汽车与主动安全": 1,
+    "云计算、企业级多智能体研发协作": 1,
+    "新能源汽车与汽车内饰制造": 1,
+    "具身智能、高危工业作业机器人": 1,
+    "家电制造": 1,
+    "跨境支付": 1,
+    "自动驾驶出行": 1,
+    "家电制造与售后服务": 1,
+    "锂电池制造与交付": 1,
+    "半导体超声": 1,
+    "眼科医疗器械": 1,
+    "空间感知人工智能": 1,
+    "跨境电商平台与履约服务": 1,
+    "新能源商用车": 1,
+    "汽车辅助驾驶": 1,
+    "汽车电动化与整车制造": 1,
+    "人工智能大模型与企业应用": 1,
+    "智慧停车与车场数字化运营": 1,
+    "人工智能、代码生成与计算机视觉": 1,
+    "具身智能与服务机器人": 1,
+    "工业人形机器人": 1,
+    "冶金矿山装备": 1,
+    "半导体存储芯片／AI加速器用高带宽内存": 1,
+    "通用大模型与生成式三维设计": 1,
+    "移动端AI助手": 1,
+    "消费级AI智能体": 1,
+    "清洁机器人": 1,
+    "云计算与数据中心": 1,
+    "生成式AI与3D内容制作": 1,
+    "通用大模型与AI推理": 1,
+    "AI推理芯片与算力基础设施": 1,
+    "低空航空装备": 1,
+    "机器人核心零部件": 1,
+    "半导体测试零部件": 1,
+    "先进材料与功率电子": 1,
+    "锂电池负极材料": 1,
+    "先进特种材料": 1,
+    "新能源汽车补能基础设施": 1,
+    "大模型训练基础设施": 1,
+    "AI内容生产与分发平台": 1
   },
   "daily_details": {
     "2026-12-28": {
-      "count": 19,
+      "count": 59,
       "negatives": 0
     }
   },
-  "created": "2026-12-28 02:22:12"
+  "created": "2026-12-28 23:08:50"
 }
