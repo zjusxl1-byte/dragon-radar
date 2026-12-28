@@ -83,7 +83,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "本候选所给历史检索无同事件记录，accepted_history及prior_decisions均为空；按当前可见历史作为未匹配的新事件处理，不声称历史从未报道或首次发现。",
           "new_evidence_ids": [
             "article:7a430def9e662d66"
@@ -235,18 +234,6 @@
               "reason": "旧记录为SCA客户由16家增至26家、预计预付款由220亿美元增至320亿美元，未载本次苹果LPDDR5X合作及马纳萨斯投产安排。不能无证据认定本次承诺已计入旧金额，也不能将两者相加。"
             }
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:c7e3f57b675ca94e",
-              "comparison": "different_event",
-              "reason": "旧watch针对SCA客户和预付款事项，当时地点缺证不构成本次合作事实的待核理由；当前已有可复用总部证据。"
-            },
-            {
-              "evidence_id": "prior_decision:4434a5d03aa64151",
-              "comparison": "different_event",
-              "reason": "旧keep批准的是SCA采购承诺线索，不是对本次苹果合作的预先批准；两者产品、客户披露和制造安排不同。"
-            }
-          ],
           "change_reason": "不改写旧SCA裁决。本条新增的是明确客户苹果、LPDDR5X供应及马纳萨斯制造计划；当前所供历史无同一合作记录，不宣称首次发现。",
           "new_evidence_ids": [
             "article:ca65bc411d97d6c9"
@@ -361,7 +348,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "本候选所供检索未返回已收录或旧裁决记录，未发现可认定重复的同事件；仅限本次历史检索范围，不宣称市场首次。",
           "new_evidence_ids": [
             "article:08c6d9ec587f32e6"
@@ -462,7 +448,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "本候选所供检索未返回同主体同事件的历史收录或旧裁决，未发现重复；不将旧产品发布日期误写为本次新发布，也不宣称首次发现该企业。",
           "new_evidence_ids": [
             "article:08c6d9ec587f32e6"
@@ -573,7 +558,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "本候选的历史检索结果未提供已收录事件或旧裁决，当前按具体研发与PV发布线索保留，不声称项目首次公开。上游待核所称发布时间和历史材料缺失，已分别由本包发布时间与检索结果补足。",
           "new_evidence_ids": [
             "article:b1ea76626d4425d4"
@@ -744,408 +728,6 @@
             "prior_decision:b91a1d2d8d546b17",
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:6ca2cbb54ddfc0b0",
-              "comparison": "different_event",
-              "reason": "旧项为人员与信息外流指控，本次为机械故障音频实验，不继承其排除结论。"
-            },
-            {
-              "evidence_id": "prior_decision:bc0b2f2a7c76aa96",
-              "comparison": "different_event",
-              "reason": "旧项为数学研究方法重释，与汽车音频实验不同。"
-            },
-            {
-              "evidence_id": "prior_decision:25ae63b5ee9392e4",
-              "comparison": "different_event",
-              "reason": "旧项为PHP漏洞发现及修复协调，不是本次音频应用。"
-            },
-            {
-              "evidence_id": "prior_decision:0e173a3434ba3826",
-              "comparison": "different_event",
-              "reason": "同属PHP安全应用裁决，不涉及当前汽车实验。"
-            },
-            {
-              "evidence_id": "prior_decision:53074a337be35ee8",
-              "comparison": "different_event",
-              "reason": "旧项为训练联网限制与隔离环境，不是模型音频应用实验。"
-            },
-            {
-              "evidence_id": "prior_decision:3a9aea1fc3119247",
-              "comparison": "different_event",
-              "reason": "旧项为Model Spec更新；其闭包当前无错误，但本篇不补证该规范事件。"
-            },
-            {
-              "evidence_id": "prior_decision:40ab5e3997b58ac1",
-              "comparison": "different_event",
-              "reason": "旧项为身份及能力尚待核的Astra-6机器人线索，不能按名称近似合并；当前闭包无错误不等于其业务获批。"
-            },
-            {
-              "evidence_id": "prior_decision:859ef602ac53b0a8",
-              "comparison": "different_event",
-              "reason": "旧项为Cyber安全产品发布；当时读取故障当前未复现，但与本次汽车实验不同。"
-            },
-            {
-              "evidence_id": "prior_decision:c8198df9697fedb6",
-              "comparison": "different_event",
-              "reason": "旧项为内部编程智能体研发应用，其披露版本及历史增量问题不由本篇解决。"
-            },
-            {
-              "evidence_id": "prior_decision:d1f2f7c3b13a72fb",
-              "comparison": "different_event",
-              "reason": "另一条Cyber发布待核裁决，当前验证无读取错误，不适用于本次实验取舍。"
-            },
-            {
-              "evidence_id": "prior_decision:4c3b46d17e417ae5",
-              "comparison": "different_event",
-              "reason": "旧项为110亿美元首笔交割，历史闭包当前无错误；资本事件不是汽车实验。"
-            },
-            {
-              "evidence_id": "prior_decision:bd369d3f2320dd6d",
-              "comparison": "different_event",
-              "reason": "旧项为Pierre拟收购及Pando代码基础设施，不是本次模型应用。"
-            },
-            {
-              "evidence_id": "prior_decision:acefecf0d83751a6",
-              "comparison": "different_event",
-              "reason": "旧项为2月融资回顾，和当前实验没有同事件关系。"
-            },
-            {
-              "evidence_id": "prior_decision:1dd5968ff42e97d4",
-              "comparison": "different_event",
-              "reason": "旧项为IPO延期说法，其时间表缺口不由当前实验补足。"
-            },
-            {
-              "evidence_id": "prior_decision:7478aacd07244323",
-              "comparison": "different_event",
-              "reason": "旧项为模型评估访问外部系统的指控，不是当前音频测试，授权及影响缺口保持独立。"
-            },
-            {
-              "evidence_id": "prior_decision:9491a9e3a8052c60",
-              "comparison": "different_event",
-              "reason": "旧排除针对软银投资履行明细的重复刊发，不是公司级排除。"
-            },
-            {
-              "evidence_id": "prior_decision:635af802d3f25d41",
-              "comparison": "different_event",
-              "reason": "旧项为110亿美元E++轮与既有交割身份不明，本篇没有新增融资事实。"
-            },
-            {
-              "evidence_id": "prior_decision:bf7e50648538d8ad",
-              "comparison": "different_event",
-              "reason": "旧排除同样针对软银投资明细重复，不限制本次独立应用增量。"
-            },
-            {
-              "evidence_id": "prior_decision:e50c942121085bfb",
-              "comparison": "different_event",
-              "reason": "旧项为软银资本承诺兑现，与本次实验不同；不在本轮重裁其历史分歧。"
-            },
-            {
-              "evidence_id": "prior_decision:856c8da3fa525f2b",
-              "comparison": "different_event",
-              "reason": "另一条软银投资兑现裁决，不涉及汽车音频应用。"
-            },
-            {
-              "evidence_id": "prior_decision:83d28f7e5de6ecb8",
-              "comparison": "different_event",
-              "reason": "旧排除为机器人团队汇报关系调整缺少独立业务变化，不适用于当前具体实验。"
-            },
-            {
-              "evidence_id": "prior_decision:26b5b3fff837cfb0",
-              "comparison": "different_event",
-              "reason": "旧项为台积电投资批准，不是技术应用实验。"
-            },
-            {
-              "evidence_id": "prior_decision:e10f7c9d5c997ceb",
-              "comparison": "different_event",
-              "reason": "旧项为机器人仿真测试，任务及成本口径缺口仍独立，不与汽车六例测试合并。"
-            },
-            {
-              "evidence_id": "prior_decision:847f248a142ddadc",
-              "comparison": "different_event",
-              "reason": "旧项为模型延期传闻，本篇不证明该传闻或其原因。"
-            },
-            {
-              "evidence_id": "prior_decision:39523996aa6d17a5",
-              "comparison": "different_event",
-              "reason": "旧项为机器人组织调整待核，本次不提供调整实施或项目变化证据。"
-            },
-            {
-              "evidence_id": "prior_decision:d55eac02e834e877",
-              "comparison": "different_event",
-              "reason": "旧项为机器人测试配置与比较口径待核，不是汽车音频实验。"
-            },
-            {
-              "evidence_id": "prior_decision:c2b9411200a5392d",
-              "comparison": "different_event",
-              "reason": "旧项为台积电拟投资审批，和当前应用增量不同。"
-            },
-            {
-              "evidence_id": "prior_decision:50a6b55752149bcb",
-              "comparison": "different_event",
-              "reason": "同一台积电投资审批的另一裁决，不涉及本次实验。"
-            },
-            {
-              "evidence_id": "prior_decision:6bfd137b7744b127",
-              "comparison": "different_event",
-              "reason": "旧排除针对已收录软银交割事实重复，本次没有重复该资本事项。"
-            },
-            {
-              "evidence_id": "prior_decision:8c60403f1afc3c21",
-              "comparison": "different_event",
-              "reason": "旧项为融资轮次身份待核，不能延伸为当前模型应用待核。"
-            },
-            {
-              "evidence_id": "prior_decision:00dd886450849894",
-              "comparison": "different_event",
-              "reason": "旧项为季度亏损说法，期间、口径和业务影响缺口均与本次不同。"
-            },
-            {
-              "evidence_id": "prior_decision:83c6b88e12eadb44",
-              "comparison": "different_event",
-              "reason": "旧项为Sora停止范围待核，本篇不提供该项目状态证据。"
-            },
-            {
-              "evidence_id": "prior_decision:b323422a2f2a7c85",
-              "comparison": "different_event",
-              "reason": "旧项为台积电投资批准，与汽车实验不同。"
-            },
-            {
-              "evidence_id": "prior_decision:125b8e328edf570c",
-              "comparison": "different_event",
-              "reason": "旧项仍为台积电投资批准，不涉及当前技术应用。"
-            },
-            {
-              "evidence_id": "prior_decision:c7ec1b4f666441f7",
-              "comparison": "different_event",
-              "reason": "旧项仍为台积电资本安排，不是同一事件。"
-            },
-            {
-              "evidence_id": "prior_decision:395e57ffb78eb429",
-              "comparison": "different_event",
-              "reason": "旧项为RoboDojo机器人仿真及真机实验；本次为另一版本模型的汽车音频测试，不混用指标。"
-            },
-            {
-              "evidence_id": "prior_decision:1965405379d41fd5",
-              "comparison": "different_event",
-              "reason": "旧项为组织调整与RoboLab测试的评论转述，其原始实验缺口不由本篇解除。"
-            },
-            {
-              "evidence_id": "prior_decision:16063ab586234ba4",
-              "comparison": "different_event",
-              "reason": "旧项为首款硬件可能出货的供应链消息，不是模型汽车应用。"
-            },
-            {
-              "evidence_id": "prior_decision:d12ac9a7b45f00e5",
-              "comparison": "different_event",
-              "reason": "旧项为训练指标及研发上限建议披露，与本次实验不同。"
-            },
-            {
-              "evidence_id": "prior_decision:16390a7d36c31563",
-              "comparison": "different_event",
-              "reason": "旧项为上市意向与新增性待核，本次不提供上市安排。"
-            },
-            {
-              "evidence_id": "prior_decision:c6dfb982b009f016",
-              "comparison": "different_event",
-              "reason": "旧项为同一硬件出货消息换源，产品与排期关系缺口保持独立。"
-            },
-            {
-              "evidence_id": "prior_decision:7e22a8eb37e50ac8",
-              "comparison": "different_event",
-              "reason": "旧项为账号反蒸馏治理措施，不是音频实验。"
-            },
-            {
-              "evidence_id": "prior_decision:bdd4b76a2b7181ef",
-              "comparison": "different_event",
-              "reason": "旧排除针对人员加入而无具体任务进展，本次已有可辨认任务与实验结果。"
-            },
-            {
-              "evidence_id": "prior_decision:2889d5835da8cf90",
-              "comparison": "different_event",
-              "reason": "旧项为GPT-6.2双产品发布，不是本次GPT-6.3汽车应用增量。"
-            },
-            {
-              "evidence_id": "prior_decision:9a85ae30cd0a2e9e",
-              "comparison": "different_event",
-              "reason": "旧排除为110亿美元首批交割回顾重复，不适用于本次实验。"
-            },
-            {
-              "evidence_id": "prior_decision:29e3a76f6a602383",
-              "comparison": "different_event",
-              "reason": "旧项为另一数学研究披露，其材料核验缺口不适用于汽车实验。"
-            },
-            {
-              "evidence_id": "prior_decision:b5ad079fde20b7ee",
-              "comparison": "different_event",
-              "reason": "旧项为另一理论研究发布，当前不重裁该研究结论。"
-            },
-            {
-              "evidence_id": "prior_decision:ce4c7f6ece9e4d2e",
-              "comparison": "different_event",
-              "reason": "旧项为蛋白质设计研究，不是机械故障音频应用。"
-            },
-            {
-              "evidence_id": "prior_decision:6914293ae593c401",
-              "comparison": "different_event",
-              "reason": "旧项为数学成果与未证实传闻汇总，与当前可辨认的汽车测试不同。"
-            },
-            {
-              "evidence_id": "prior_decision:10979fd39fc0ecbb",
-              "comparison": "different_event",
-              "reason": "旧项为客户推理期数据隔离测试，与本次汽车诊断实验不同。"
-            },
-            {
-              "evidence_id": "prior_decision:58a52a284530883a",
-              "comparison": "different_event",
-              "reason": "旧排除针对Dots仅有名称和类别，本次有具体输入、任务、结果及失败案例。"
-            },
-            {
-              "evidence_id": "prior_decision:214c1daf269faa15",
-              "comparison": "different_event",
-              "reason": "旧项为对苹果反诉及争议指控，不涉及本次实验，不能转移其风险判断。"
-            },
-            {
-              "evidence_id": "prior_decision:6f0df9f264c03d01",
-              "comparison": "different_event",
-              "reason": "旧排除针对Dots概括性定位不足，本次不是Dots产品，也非泛称任务能力。"
-            },
-            {
-              "evidence_id": "prior_decision:8de2208d0a34c67b",
-              "comparison": "different_event",
-              "reason": "旧排除为机器人组织调整的重复背景，本次具独立汽车应用事实。"
-            },
-            {
-              "evidence_id": "prior_decision:e75e99bddcfb1d36",
-              "comparison": "different_event",
-              "reason": "旧排除为既有数学手稿回顾重复，本次未重述为新的数学成果。"
-            },
-            {
-              "evidence_id": "prior_decision:897ae3ea327f7540",
-              "comparison": "different_event",
-              "reason": "旧排除为内部智能体采用数量缺少可辨认任务，本次明确机械故障排查任务及实验。"
-            },
-            {
-              "evidence_id": "prior_decision:c580dec57120d114",
-              "comparison": "different_event",
-              "reason": "旧项为十国数据接洽身份和实施状态待核，本篇不补足对应项目证据。"
-            },
-            {
-              "evidence_id": "prior_decision:73f65fdfadcfa5c1",
-              "comparison": "different_event",
-              "reason": "旧项为自研机器人计划及岗位招聘，不是汽车音频测试。"
-            },
-            {
-              "evidence_id": "prior_decision:859f0601617ece4e",
-              "comparison": "different_event",
-              "reason": "旧项为技术工种数据采集要求，具体采购项目归属缺口仍独立。"
-            },
-            {
-              "evidence_id": "prior_decision:6ce36774319c3fa0",
-              "comparison": "different_event",
-              "reason": "旧项为四维拓扑研究材料公开，与当前应用实验不同。"
-            },
-            {
-              "evidence_id": "prior_decision:39cb17794717969a",
-              "comparison": "different_event",
-              "reason": "旧排除为机器人路线及组织调整背景重复，本次不据此推断路线替代。"
-            },
-            {
-              "evidence_id": "prior_decision:97c6995352e94d29",
-              "comparison": "different_event",
-              "reason": "旧项为ChatGPT用户及付费规模披露，本次没有用户规模或收入结论。"
-            },
-            {
-              "evidence_id": "prior_decision:6fbcfa132e303d79",
-              "comparison": "different_event",
-              "reason": "旧项为具身数据采购及本体研发，不是汽车实验。"
-            },
-            {
-              "evidence_id": "prior_decision:93eb3523d923d6bc",
-              "comparison": "different_event",
-              "reason": "旧排除针对GPT-6.2 Cyber预览缺少任务与访问增量，本次产品版本和具体应用均不同。"
-            },
-            {
-              "evidence_id": "prior_decision:95cd754b3a1ae125",
-              "comparison": "different_event",
-              "reason": "旧排除为722篇数学手稿回顾无新增，本次不是该研究事项。"
-            },
-            {
-              "evidence_id": "prior_decision:65247fc645b944ed",
-              "comparison": "different_event",
-              "reason": "旧排除为数据中心担保交易的同批拆分重复，不涉及当前实验。"
-            },
-            {
-              "evidence_id": "prior_decision:b91a1d2d8d546b17",
-              "comparison": "new_progress",
-              "reason": "同一GPT-6.3 Astra产品的发布及音视频机制已经收录；本次新增六例汽车音频实验的设置、具体判断及失败案例，不另立第二次模型发布。"
-            },
-            {
-              "evidence_id": "prior_decision:a86a78df7ca42e93",
-              "comparison": "different_event",
-              "reason": "旧项为数学研究及具名检查报道，与汽车实验不同。"
-            },
-            {
-              "evidence_id": "prior_decision:5215e7c913946230",
-              "comparison": "different_event",
-              "reason": "旧项为基于GPT-6.1 Terra的Skydive桌面产品，不是Astra汽车音频实验。"
-            },
-            {
-              "evidence_id": "prior_decision:b600e351bf318df9",
-              "comparison": "different_event",
-              "reason": "旧项为RoboLab机器人测试及延迟比较，版本与计时缺口不能借本次六例测试解除。"
-            },
-            {
-              "evidence_id": "prior_decision:5747453d3678ab23",
-              "comparison": "different_event",
-              "reason": "旧项为TPU拟采购与适配招聘，不是本次应用实验。"
-            },
-            {
-              "evidence_id": "prior_decision:8dcacd951d39524c",
-              "comparison": "different_event",
-              "reason": "旧排除为同批Skydive短讯重复，本次不是该产品发布。"
-            },
-            {
-              "evidence_id": "prior_decision:a5ff4cab8e30c338",
-              "comparison": "different_event",
-              "reason": "旧项为Skydive新增反应测试指标待核，本次不是同一测试或同一产品。"
-            },
-            {
-              "evidence_id": "prior_decision:ee543d0a48646926",
-              "comparison": "different_event",
-              "reason": "旧项为消费硬件量产预测，不是模型音频应用，不据本篇更新其排期。"
-            },
-            {
-              "evidence_id": "prior_decision:ea25ebfaedcc7095",
-              "comparison": "different_event",
-              "reason": "旧排除为Skydive一句提及无新增，本次有独立任务与实验信息。"
-            },
-            {
-              "evidence_id": "prior_decision:7d5678aad9223d2d",
-              "comparison": "different_event",
-              "reason": "旧排除为数学手稿周回顾重复，本次不是该研究事件。"
-            },
-            {
-              "evidence_id": "prior_decision:fa83dce96092df14",
-              "comparison": "different_event",
-              "reason": "旧项为Aurora图像模型身份与发布传闻待核，不涉及已明确归属的Astra汽车实验。"
-            },
-            {
-              "evidence_id": "prior_decision:f02d28ff06f0b9ee",
-              "comparison": "different_event",
-              "reason": "旧项为首笔融资交割恢复采信，与本次实验不同，不重复计数资本事项。"
-            },
-            {
-              "evidence_id": "prior_decision:77dd28bfd7e2207b",
-              "comparison": "different_event",
-              "reason": "旧项为数据中心社区契约，不是模型汽车应用。"
-            },
-            {
-              "evidence_id": "prior_decision:c860f6290a48e0b9",
-              "comparison": "different_event",
-              "reason": "旧项为Cyber访问范围和生效阶段待核，缺口并非当前读取故障，本篇也未补足。"
-            }
-          ],
           "change_reason": "与已收录GPT-6.3 Astra发布相比，音视频处理机制属于既有信息，本次仅保留新报道的机械故障辅助排查实验及其失败边界。已收录机器人测试、Skydive、科研、安全、资本和算力事项均不能替代本次实验，也不构成公司级排除。当前历史闭包无读取错误，不沿用旧技术故障；旧事项的实质缺口保持各自状态。",
           "new_evidence_ids": [
             "article:5ac474cff66ce8fc"
@@ -1254,7 +836,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "本候选检索未提供同事件历史收录或旧裁决。当前正文已经明确产品与开发者关系，并披露具体工作流和收费安排，足以按产品线索保留；无需将未确认的运营法人编造为已确认公司。与同批OpenAI模型实验关联但不合并主体，保留各自独立事实。",
           "new_evidence_ids": [
             "article:5ac474cff66ce8fc"
@@ -1363,7 +944,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "本候选所供已收历史和旧裁决均为空，检索未报告错误；在提供的历史范围内未见同一融资事件，不将未命中扩大为确定的首次发现。",
           "new_evidence_ids": [
             "article:cb6d3804d57671f1"
@@ -1506,18 +1086,6 @@
             "prior_decision:c7e3f57b675ca94e",
             "prior_decision:4434a5d03aa64151",
             "history_lookup:14fcd107d08b40e3"
-          ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:c7e3f57b675ca94e",
-              "comparison": "different_event",
-              "reason": "旧watch针对SCA签约客户及预计预付款，当时的地点缺口不覆盖本次HBM产品事件；当前另有已核总部证据。"
-            },
-            {
-              "evidence_id": "prior_decision:4434a5d03aa64151",
-              "comparison": "different_event",
-              "reason": "旧keep保留SCA长期采购安排，不包含本次HBM4E送样、NVHBM合作及HBM5定制项目。"
-            }
           ],
           "change_reason": "已收录的SCA客户数量及预计预付款事件与本次产品送样和定制项目不同。所供检索未见同事件收录或旧排除，不撤销旧裁决，也不据此宣称全网首次发现。",
           "new_evidence_ids": [
@@ -1803,173 +1371,6 @@
               "reason": "HS高速NAND外围电路研发，与泰勒投资不同。"
             }
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:8fc0303154fa108b",
-              "comparison": "different_event",
-              "reason": "Exynos量产及定制SoC项目，不是泰勒投资。"
-            },
-            {
-              "evidence_id": "prior_decision:ab7481ac8ddc5ce8",
-              "comparison": "different_event",
-              "reason": "同一Exynos产品裁决，不覆盖本次工厂决定。"
-            },
-            {
-              "evidence_id": "prior_decision:03cf5da55673f698",
-              "comparison": "different_event",
-              "reason": "平泽P5光刻设备订购，项目不同。"
-            },
-            {
-              "evidence_id": "prior_decision:614a82a8634c6896",
-              "comparison": "different_event",
-              "reason": "旧watch针对EUV订单金额及相对P5采购的增量，当前不能解除该口径缺口，也不影响泰勒独立事实。"
-            },
-            {
-              "evidence_id": "prior_decision:1617747f47a2c935",
-              "comparison": "different_event",
-              "reason": "旧排除针对薪酬报道中的平泽建设背景缺乏独立增量；本条明确另一项目的投资和制造安排。"
-            },
-            {
-              "evidence_id": "prior_decision:5f6fa29b452c5168",
-              "comparison": "different_event",
-              "reason": "旧排除为龙仁六厂规划及历史土地比例，不覆盖泰勒。"
-            },
-            {
-              "evidence_id": "prior_decision:8b0c8590153aeddb",
-              "comparison": "different_event",
-              "reason": "韩国HBM封装产线建设，与泰勒不同。"
-            },
-            {
-              "evidence_id": "prior_decision:04e2c5ef8479900c",
-              "comparison": "different_event",
-              "reason": "旧watch为光州建厂主体及项目事实待核，当前不能解除该缺口。"
-            },
-            {
-              "evidence_id": "prior_decision:6fcbbeec2cdaa001",
-              "comparison": "different_event",
-              "reason": "龙仁土地比例重复排除，不是泰勒事件。"
-            },
-            {
-              "evidence_id": "prior_decision:c00454e88436eb55",
-              "comparison": "different_event",
-              "reason": "韩国HBM封装在建事实，不是泰勒投资。"
-            },
-            {
-              "evidence_id": "prior_decision:3715dbcf4b682727",
-              "comparison": "different_event",
-              "reason": "龙仁规划及旧土地状态，不覆盖本次决定。"
-            },
-            {
-              "evidence_id": "prior_decision:92a126adc43edf29",
-              "comparison": "different_event",
-              "reason": "韩国HBM封装产线裁决，与本项目不同。"
-            },
-            {
-              "evidence_id": "prior_decision:5eaaecd40f4a5a5b",
-              "comparison": "different_event",
-              "reason": "奥斯汀星链微控制器拟扩建，不因同在得州而合并为泰勒。"
-            },
-            {
-              "evidence_id": "prior_decision:57282e58192109d6",
-              "comparison": "different_event",
-              "reason": "AI眼镜预售因独立功能及采用依据不足被排，不覆盖本次具体制造投入。"
-            },
-            {
-              "evidence_id": "prior_decision:39c23bfc9eea0511",
-              "comparison": "different_event",
-              "reason": "旧正文缺失涉及机器人团队；后续已由该事件完整来源补足，既非当前来源缺失，也非泰勒事件。"
-            },
-            {
-              "evidence_id": "prior_decision:9319874a7e623892",
-              "comparison": "different_event",
-              "reason": "三条DRAM开发路线，不是泰勒投资。"
-            },
-            {
-              "evidence_id": "prior_decision:71104cf252632d18",
-              "comparison": "different_event",
-              "reason": "机器人团队启动及应用计划，不是本次工厂决定。"
-            },
-            {
-              "evidence_id": "prior_decision:9d11b5f0b814fd6d",
-              "comparison": "different_event",
-              "reason": "旧排除为机器人团队重复报道，当前不是该事项换源。"
-            },
-            {
-              "evidence_id": "prior_decision:2b2e72fbd399a3ca",
-              "comparison": "different_event",
-              "reason": "机器人团队同事件无新增的排除，不覆盖泰勒。"
-            },
-            {
-              "evidence_id": "prior_decision:1f158615c91f541b",
-              "comparison": "different_event",
-              "reason": "人形机器人未来发布计划，与本次投资不同。"
-            },
-            {
-              "evidence_id": "prior_decision:7238dec68011a06f",
-              "comparison": "different_event",
-              "reason": "机器人团队重复排除，不是泰勒同事件。"
-            },
-            {
-              "evidence_id": "prior_decision:80d78fd978e7184c",
-              "comparison": "different_event",
-              "reason": "人形机器人发布计划重复排除，与本次制造布局不同。"
-            },
-            {
-              "evidence_id": "prior_decision:a559b9ae0c6bddd4",
-              "comparison": "different_event",
-              "reason": "整体出口及奖项缺少独立产品供给变化；本条有明确制造能力建设安排，不是对旧经营事件改判。"
-            },
-            {
-              "evidence_id": "prior_decision:8212ca682db6d9f7",
-              "comparison": "different_event",
-              "reason": "新一代堆叠内存研发，不等于本次泰勒投资。"
-            },
-            {
-              "evidence_id": "prior_decision:567d8e33dff96f93",
-              "comparison": "different_event",
-              "reason": "长期供货协议覆盖目标，不是工厂投资决定。"
-            },
-            {
-              "evidence_id": "prior_decision:b01dd844cc9aff82",
-              "comparison": "different_event",
-              "reason": "韩国湖南园区共同事项因缺三星独立建设动作而合并处理；本条直接披露三星泰勒投资安排。"
-            },
-            {
-              "evidence_id": "prior_decision:a498cfe5fee085c2",
-              "comparison": "different_event",
-              "reason": "旧文只泛称2028年新厂投产，未辨项目；不能据此认定已收录泰勒本次投资，也不能断言该旧句必指泰勒。"
-            },
-            {
-              "evidence_id": "prior_decision:5e946f2cf2f70475",
-              "comparison": "different_event",
-              "reason": "HBM份额年份及统计口径待核，当前不补齐该统计，也不影响独立投资事件。"
-            },
-            {
-              "evidence_id": "prior_decision:1ff4492f3070e1e0",
-              "comparison": "different_event",
-              "reason": "HS高速NAND研发，与本次投资不同。"
-            },
-            {
-              "evidence_id": "prior_decision:21e0051dfe2c1888",
-              "comparison": "different_event",
-              "reason": "展会技术增量待核，本条不是展会预告，不能借此解除旧待核。"
-            },
-            {
-              "evidence_id": "prior_decision:f1b24c82c2d2d9bc",
-              "comparison": "different_event",
-              "reason": "特定NVHBM基础芯片代工方案，不是本次泰勒制造投资。"
-            },
-            {
-              "evidence_id": "prior_decision:5cbc474571cf62b3",
-              "comparison": "different_event",
-              "reason": "旧财报分部营收利润矛盾仍未由本条解决；本次独立制造事实不依赖该财务数字。"
-            },
-            {
-              "evidence_id": "prior_decision:94c611b307780d17",
-              "comparison": "different_event",
-              "reason": "平泽P5设备采购裁决，不是泰勒投资。"
-            }
-          ],
           "change_reason": "相对既有泰勒工厂背景，当前正文具体披露扩大至960亿美元及同步建设2纳米代工和先进封装的安排，构成可保留的项目内容增量；历史未提供可比投资基数，不能计算增资差额。不是因更换URL或报道日期而重置旧裁决。",
           "new_evidence_ids": [
             "article:718b91fe615f318d"
@@ -2071,7 +1472,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "本候选没有提供已收录历史或旧裁决，历史检索无报错且未返回匹配。按所供记录视为未收录事件，不据此断言外部首次披露或首次发现。",
           "new_evidence_ids": [
             "article:718b91fe615f318d"
@@ -2179,7 +1579,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "所供检索记录下未提供同主体已收录事件或旧裁决，可按当前材料判为新事件；不据此宣称全量历史首次发现。本项与东芝出售工厂候选为同一交易，不重复计算并购次数。",
           "new_evidence_ids": [
             "article:718b91fe615f318d"
@@ -2340,288 +1739,6 @@
             "accepted_history:38a98f27975cbdb2",
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:3834319df1d0daa5",
-              "comparison": "different_event",
-              "reason": "旧项为印度汽车销量及杭州负面预警属地排除，与储能设备制造节点不同，不形成企业禁入。"
-            },
-            {
-              "evidence_id": "prior_decision:4731a8723061cd8d",
-              "comparison": "different_event",
-              "reason": "旧项为欧洲辅助驾驶命名及审批延期，与储能制造节点不同；非杭州预警资格边界继续独立适用。"
-            },
-            {
-              "evidence_id": "prior_decision:c4ed56d9ef2162f7",
-              "comparison": "different_event",
-              "reason": "旧项为Cybercab奥斯汀运营规模及扩城计划，非Megapack制造。"
-            },
-            {
-              "evidence_id": "prior_decision:d942ca7c8d278ab6",
-              "comparison": "different_event",
-              "reason": "旧项复审Cybercab运营及部署，不覆盖本次储能设备下线。"
-            },
-            {
-              "evidence_id": "prior_decision:1421e98df4e67373",
-              "comparison": "different_event",
-              "reason": "旧项为Roadster发布、演示及生产计划，与储能产品不同。"
-            },
-            {
-              "evidence_id": "prior_decision:d9157f11f7550f39",
-              "comparison": "different_event",
-              "reason": "旧项为Roadster推进配置和道路使用限制增量，不是本制造节点。"
-            },
-            {
-              "evidence_id": "prior_decision:0318cfa1b6260c5e",
-              "comparison": "different_event",
-              "reason": "旧项为Roadster风扇抽吸与推进技术披露，不覆盖储能制造。"
-            },
-            {
-              "evidence_id": "prior_decision:ead855a3ade93192",
-              "comparison": "different_event",
-              "reason": "旧项为Roadster推进器及预设演示程序信息，与Megapack无同事件关系。"
-            },
-            {
-              "evidence_id": "prior_decision:2a32e5c6a7a8c7b5",
-              "comparison": "different_event",
-              "reason": "旧项因Roadster发布重复且未证明实质增量被排除，与本条储能制造节点不同。"
-            },
-            {
-              "evidence_id": "prior_decision:c59faef9f472bf3b",
-              "comparison": "different_event",
-              "reason": "旧项为得州工厂Cybertruck与Cybercab生产空间调整计划，产品、工厂及节点均不同。"
-            },
-            {
-              "evidence_id": "prior_decision:9c27480ffd540864",
-              "comparison": "different_event",
-              "reason": "旧项为Cybercab进博会展示，不是储能设备产出。"
-            },
-            {
-              "evidence_id": "prior_decision:2df73cdd9050807c",
-              "comparison": "different_event",
-              "reason": "旧项为D3与SI6芯片路线图，与储能制造无同事件关系。"
-            },
-            {
-              "evidence_id": "prior_decision:7cc8d48d407a8527",
-              "comparison": "different_event",
-              "reason": "旧项待核Terafab参与方及三年建厂目标；本条不涉及也未解决这些缺口，原待核理由保留。"
-            },
-            {
-              "evidence_id": "prior_decision:55773b9632fe2a66",
-              "comparison": "different_event",
-              "reason": "旧项为与SpaceX合并谈判的重复拆条排除，与本次储能制造不同。"
-            },
-            {
-              "evidence_id": "prior_decision:55793cbc63564f9a",
-              "comparison": "different_event",
-              "reason": "旧项排除同一合并交易的特斯拉侧重复条目，不影响独立储能事件。"
-            },
-            {
-              "evidence_id": "prior_decision:3b5ee3ba6efeb149",
-              "comparison": "different_event",
-              "reason": "旧项为同一合并谈判的重复刊发裁决，非本事件。"
-            },
-            {
-              "evidence_id": "prior_decision:20bcfbf8f6f25dec",
-              "comparison": "different_event",
-              "reason": "旧项待核基础版Autopilot取消的适用市场和配置，本条未补足该产品安排缺口，继续分别处理。"
-            },
-            {
-              "evidence_id": "prior_decision:8b2e7b17a6799c43",
-              "comparison": "different_event",
-              "reason": "旧项将合并委员会、换股及治理信息归并交易代表条目，与储能制造不同。"
-            },
-            {
-              "evidence_id": "prior_decision:425e4f93b5aa986f",
-              "comparison": "different_event",
-              "reason": "旧项为合并谈判重复条目排除，不构成本事件的历史否决。"
-            },
-            {
-              "evidence_id": "prior_decision:515aa64d3a22f28c",
-              "comparison": "different_event",
-              "reason": "旧项为Cybercab受邀个人购买与预计交付安排，非储能制造节点。"
-            },
-            {
-              "evidence_id": "prior_decision:7499759a6c6652af",
-              "comparison": "different_event",
-              "reason": "旧项复审Cybercab个人购买安排，不覆盖Megapack产出。"
-            },
-            {
-              "evidence_id": "prior_decision:3dc327f3c89aff38",
-              "comparison": "different_event",
-              "reason": "旧项为同一Cybercab个人销售安排的采信裁决，与本条不同。"
-            },
-            {
-              "evidence_id": "prior_decision:96aa2ac69804f22f",
-              "comparison": "different_event",
-              "reason": "旧项认可Cybercab购买渠道线索，并非本次制造事件。"
-            },
-            {
-              "evidence_id": "prior_decision:5c46c1456216f3ff",
-              "comparison": "different_event",
-              "reason": "旧项因Cybercab个人销售安排已收录而去重，本条没有该重复关系。"
-            },
-            {
-              "evidence_id": "prior_decision:5356453cae83ae42",
-              "comparison": "different_event",
-              "reason": "旧项为个人车主车辆接入Robotaxi网络的未来商业安排，不是储能设备下线。"
-            },
-            {
-              "evidence_id": "prior_decision:0885375b17490bbb",
-              "comparison": "different_event",
-              "reason": "旧项复审车主Robotaxi试运营计划，与本事件不同。"
-            },
-            {
-              "evidence_id": "prior_decision:b7e9facebd7d8f0f",
-              "comparison": "different_event",
-              "reason": "旧项为车主运力接入网络计划，不覆盖本条储能制造。"
-            },
-            {
-              "evidence_id": "prior_decision:7790d529a32631f2",
-              "comparison": "different_event",
-              "reason": "旧项认可车主Robotaxi参与模式线索，非本节点。"
-            },
-            {
-              "evidence_id": "prior_decision:b566f2be1d1d7f18",
-              "comparison": "different_event",
-              "reason": "旧项为Robotaxi车主接入及拟启动时间，不是储能制造事件。"
-            },
-            {
-              "evidence_id": "prior_decision:1f46f3226093e2e0",
-              "comparison": "different_event",
-              "reason": "旧项复审Robotaxi计划，与本次Megapack产出不同。"
-            },
-            {
-              "evidence_id": "prior_decision:50cc15ec03756d4d",
-              "comparison": "different_event",
-              "reason": "旧项为德国Cybercab工厂投资计划，与拉斯罗普储能工厂不同。"
-            },
-            {
-              "evidence_id": "prior_decision:9be3358381505b5a",
-              "comparison": "different_event",
-              "reason": "旧项涉及Megapack在Colossus的应用及项目建设、运营角色混淆，实为内部待核；本条是另一工厂的累计制造节点，未解决Colossus角色问题，也不沿用其排除状态。"
-            },
-            {
-              "evidence_id": "prior_decision:53c569d0ebe82368",
-              "comparison": "different_event",
-              "reason": "旧项因Optimus家务能力预期缺少足以独立刊发的实施信息而排除，与储能制造实绩不同。"
-            },
-            {
-              "evidence_id": "prior_decision:c5245a566d3099e5",
-              "comparison": "different_event",
-              "reason": "旧项为仅有版本和推送月份的FSD V15预告，非本事件。"
-            },
-            {
-              "evidence_id": "prior_decision:c8cc7d0da5be1b6e",
-              "comparison": "different_event",
-              "reason": "旧项新增美国FSD V15首批推送和功能信息，与储能制造不同。"
-            },
-            {
-              "evidence_id": "prior_decision:ae4d7b92cf5e064c",
-              "comparison": "different_event",
-              "reason": "旧项为德国Cybercab扩建计划的重复补充排除，与本条产品和工厂均不同。"
-            },
-            {
-              "evidence_id": "prior_decision:7a70232d260e556c",
-              "comparison": "different_event",
-              "reason": "旧项为已刊FSD V15推送的界面实现细节去重，不覆盖本制造节点。"
-            },
-            {
-              "evidence_id": "prior_decision:aa88d9a6a7a7ad06",
-              "comparison": "different_event",
-              "reason": "旧项因合并谈判董事姓名不构成独立增量而排除，非储能事件。"
-            },
-            {
-              "evidence_id": "prior_decision:2c499953c6f2c684",
-              "comparison": "different_event",
-              "reason": "旧项为同一合并交易董事委派的重复刊发裁决，与本条不同。"
-            },
-            {
-              "evidence_id": "prior_decision:9b9d4c3adaed8e63",
-              "comparison": "different_event",
-              "reason": "旧项为拟收购EMAG及Optimus精密制造布局，与储能产出不同。"
-            },
-            {
-              "evidence_id": "prior_decision:5bc2ecb566b183aa",
-              "comparison": "different_event",
-              "reason": "旧项因合并谈判顾问名称不足以另立事件而排除，不影响本条制造实绩。"
-            },
-            {
-              "evidence_id": "prior_decision:69c94f169bede379",
-              "comparison": "different_event",
-              "reason": "旧项为弗里蒙特累计400万辆整车节点，虽同为制造里程碑，但产品、工厂和累计对象不同。"
-            },
-            {
-              "evidence_id": "prior_decision:2c8d3ed10ebdbcb3",
-              "comparison": "different_event",
-              "reason": "旧项为Groktimus联合开发与屏幕操作演示，非储能制造。"
-            },
-            {
-              "evidence_id": "prior_decision:3813abf0bc39f014",
-              "comparison": "different_event",
-              "reason": "旧项将特斯拉与英特尔的同轮芯片工程评估归并另一代表条目，与本条不同。"
-            },
-            {
-              "evidence_id": "prior_decision:51dae940900336d8",
-              "comparison": "different_event",
-              "reason": "旧项为合并谈判具名确认但无新交易条款的去重裁决，非本事件。"
-            },
-            {
-              "evidence_id": "prior_decision:9dd67b5109143132",
-              "comparison": "different_event",
-              "reason": "旧项为Terafab设备调试及测试芯片时间表，与储能产品下线不同。"
-            },
-            {
-              "evidence_id": "prior_decision:5f191f06ba230bd5",
-              "comparison": "different_event",
-              "reason": "旧项因迈阿密预告未明确展示、测试或运营性质而内部待核；本条不涉及该预告，缺口未被解决。"
-            },
-            {
-              "evidence_id": "prior_decision:d52bed3e37aa6300",
-              "comparison": "different_event",
-              "reason": "旧项涉及中国V14推送的同批代表条目归并状态，与储能制造没有同事件关系。"
-            },
-            {
-              "evidence_id": "prior_decision:803d1302904c93a4",
-              "comparison": "different_event",
-              "reason": "旧项为上海工厂累计500万辆整车完成节点，非拉斯罗普Megapack节点。"
-            },
-            {
-              "evidence_id": "prior_decision:717e8094b85e5c21",
-              "comparison": "different_event",
-              "reason": "旧项为中国大陆V14辅助驾驶功能分批部署，不覆盖储能制造。"
-            },
-            {
-              "evidence_id": "prior_decision:793fccd48d660ba9",
-              "comparison": "different_event",
-              "reason": "旧项为上海生产的Model Y L进入沙特市场，与本条不同。"
-            },
-            {
-              "evidence_id": "prior_decision:3be1126ca515bc13",
-              "comparison": "different_event",
-              "reason": "旧项因中国FSD订阅名单不等于实际开放而待核，本条没有补足订阅入口或条款。"
-            },
-            {
-              "evidence_id": "prior_decision:369cdf12a1a3d34c",
-              "comparison": "different_event",
-              "reason": "旧项沿用中国FSD订阅安排未明的待核结论，非储能事件，缺口继续保留。"
-            },
-            {
-              "evidence_id": "prior_decision:374ef8af37c7c64e",
-              "comparison": "different_event",
-              "reason": "旧项为Terafab年度芯片制造测试规划，与本条不同。"
-            },
-            {
-              "evidence_id": "prior_decision:c11cdf65770aefe5",
-              "comparison": "different_event",
-              "reason": "旧项复审Roadster发布及未来生产计划，非本节点。"
-            },
-            {
-              "evidence_id": "prior_decision:dd99fe9b73434e0f",
-              "comparison": "different_event",
-              "reason": "旧项待核Roadster储气及喷嘴参数的原始出处和增量，本条未解决该问题，不因本次keep一并批准。"
-            }
-          ],
           "change_reason": "逐项对照24条已收录历史：AI5样品、芯片份额及路线图、Terafab规划、韩国汽车销量、Cybercab运营展示销售及制造安排、四条Roadster报道、FSD更新、EMAG交易、Groktimus、弗里蒙特和上海整车节点、Model Y L进入沙特，均未覆盖拉斯罗普第30000台Megapack 2 XL下线。与旧Colossus储能应用线索仅产品相关，实际事件及所需角色证据不同。本次是所供历史中未见匹配的独立制造事件，不撤销其他事件的旧裁决，不宣称已证明全项目首次收录。",
           "new_evidence_ids": [
             "article:718b91fe615f318d"
@@ -2738,7 +1855,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "所供同主体已收录及旧裁决为空，检索记录未显示本次追加5040亿韩元的匹配事件。原文提到此前三笔投资，但不代表这次追加已被项目收录；也不能将年度合计另算一项新增投资。本轮源级发布时间已补足上游待核理由，不是依靠换来源重置业务裁决。",
           "new_evidence_ids": [
             "article:7db30dc7cac52c07"
@@ -2853,7 +1969,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "本候选提供的同主体已收录与旧裁决列表均为空，检索记录未提供匹配事件，按本轮可见历史作为独立候选保留；不将未检出等同于确定首次发现。",
           "new_evidence_ids": [
             "article:7db30dc7cac52c07"
@@ -2969,7 +2084,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "本候选的已收录和旧裁决列表均为空，已给检索记录未提供预算调整的匹配事件；按本轮可见历史保留，不声称历史上首次出现。",
           "new_evidence_ids": [
             "article:7db30dc7cac52c07"
@@ -3134,18 +2248,6 @@
               "reason": "拟增资规模及中微参与属于同一已收录事件；当前新增可采信内容是C2W/W2W兼容能力及超原子束装备的具体披露，而非融资状态变化。"
             }
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:3f65dff21563d898",
-              "comparison": "same_event",
-              "reason": "旧watch针对Pre-IPO融资是否为此前拟增资落地以及二手快讯证据不足。当前正文仍只称拟增资，未补足完成证据；旧来源闭包本次无读取错误也不能证明融资完成，该项待核不被本次产品信息保留所覆盖。"
-            },
-            {
-              "evidence_id": "prior_decision:69f075e7da0181b8",
-              "comparison": "new_progress",
-              "reason": "继承旧裁决对拟增资及设备业务的事实判断，不重复发布该融资。当前正文补充了具体工艺兼容能力和配套装备，支持改以产品能力披露作为本轮阅读重点。"
-            }
-          ],
           "change_reason": "新增的是所供历史材料未具体披露的产品与工艺能力信息，不是已证明近期发生的产品发布或融资完成；据此保留技术产品线索，并移除以重复拟融资作为新事件的标题。",
           "new_evidence_ids": [
             "article:27c227fd033418d4"
@@ -3294,7 +2396,6 @@
             "accepted_history:af857eba9725f33b",
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "历史记录是Besi与应用材料扩大Kinex相关合作；当前是混合键合设备订单和客户数据，属于另一事件，不是对合作消息换源重发。现有材料未显示同事件已收录，首次收录时间未提供。",
           "new_evidence_ids": [
             "article:27c227fd033418d4"
@@ -3438,18 +2539,6 @@
             "prior_decision:4e2e7fc39ff13e4b",
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:654d46d2a5439215",
-              "comparison": "different_event",
-              "reason": "旧排除针对Terafab专门团队缺乏明确任务或产品事实；当前为与Besi签署购股协议，交易角色、目标比例及相关技术合作均有正文依据。旧事项的信息不足仍不能由本条补足，但不限制当前独立事件。"
-            },
-            {
-              "evidence_id": "prior_decision:4e2e7fc39ff13e4b",
-              "comparison": "different_event",
-              "reason": "旧保留项为与英特尔开发面向背面供电的新键合层，与Besi股权安排的合作方、技术对象及事件性质均不同，不构成重复，也不借用其性能数据证明本条价值。"
-            }
-          ],
           "change_reason": "10月已收录的是扩大Kinex工艺合作，本条可独立保留的新增信息是随后签署购股协议及约20%的目标持股比例。12月已收录的新键合层研发和此前排除的Terafab团队均属另一事件。本次不是推翻旧排除裁决，亦不重复发布既有合作作为新成果；首次收录时间未提供。",
           "new_evidence_ids": [
             "article:27c227fd033418d4"
@@ -3565,13 +2654,6 @@
           "evidence_ids": [
             "prior_decision:14505aaba1b6524b",
             "history_lookup:14fcd107d08b40e3"
-          ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:14505aaba1b6524b",
-              "comparison": "different_event",
-              "reason": "旧事项仅证明EVG已有相关真空腔体平台并被列作备选，缺乏具体设计、应用或研发推进；当前明确另一项联合技术展示的互连间距、W2W路径与测试载体验证，不能视为原CPO平台已解决对准顾虑，也不受旧排除自动约束。"
-            }
           ],
           "change_reason": "当前依据是200nm W2W联合验证，与旧CPO真空平台背景不是同一事件。保留源于本条具体技术事实，而非报道日期或URL变化；旧排除事项不改判。所供检索未见当前同事件已收录，首次收录时间未提供。",
           "new_evidence_ids": [
@@ -3797,118 +2879,6 @@
             "prior_decision:5376eea6e82c9961",
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:0665910da2769c1b",
-              "comparison": "different_event",
-              "reason": "旧项是总体月度营收及重复扩产背景；本条是具体SoIC技术路线。"
-            },
-            {
-              "evidence_id": "prior_decision:e2a19f476a7906c0",
-              "comparison": "different_event",
-              "reason": "旧项是全球工厂数量与设备协调概述，不涉及本次堆叠制程组合及密度目标。"
-            },
-            {
-              "evidence_id": "prior_decision:1b5e26acd67e477f",
-              "comparison": "different_event",
-              "reason": "旧营收稿没有独立技术增量的排除理由，不适用于本条明确的三维互连规划。"
-            },
-            {
-              "evidence_id": "prior_decision:6d4313dce5231606",
-              "comparison": "different_event",
-              "reason": "旧项为A14 CMOS平台会议预告，未见具体增量；本条是A14对A14 SoIC堆叠路线，并非重报A14晶圆量产年份。"
-            },
-            {
-              "evidence_id": "prior_decision:e5583445ccf65b42",
-              "comparison": "different_event",
-              "reason": "旧项为美国第二厂N3建设及量产规划的重复报道。"
-            },
-            {
-              "evidence_id": "prior_decision:770907122bbe4cbb",
-              "comparison": "different_event",
-              "reason": "旧项待核部分中国客户供货暂停；本条不涉及该限制，不解决或重置其待核事项。"
-            },
-            {
-              "evidence_id": "prior_decision:f614d38069b5215e",
-              "comparison": "different_event",
-              "reason": "旧项因与索尼代表稿重复而排除，涉及图像传感器制造合资协议。"
-            },
-            {
-              "evidence_id": "prior_decision:5552150f792f9267",
-              "comparison": "different_event",
-              "reason": "旧项是COUPE客户光引擎流片的重复拆卡，所述接口间距为平台背景，不能等同本次A14对A14 SoIC规划。"
-            },
-            {
-              "evidence_id": "prior_decision:2fe1bb8a819133fa",
-              "comparison": "different_event",
-              "reason": "旧项是Terafab产能利用洽谈，缺独立实施安排。"
-            },
-            {
-              "evidence_id": "prior_decision:d371e77d06e60356",
-              "comparison": "different_event",
-              "reason": "旧项待核对华先进制程订单限制及其历史关系；与本条技术路线无关。"
-            },
-            {
-              "evidence_id": "prior_decision:e5fff1f6ad899f82",
-              "comparison": "different_event",
-              "reason": "旧项待核车规芯片项目暂停，本条不提供其通知、客户或实施阶段补证。"
-            },
-            {
-              "evidence_id": "prior_decision:67e2690532783fcb",
-              "comparison": "different_event",
-              "reason": "旧项重复CoWoS封装尺寸生产及路线；SoIC垂直互连密度不是CoWoS中介层面积。"
-            },
-            {
-              "evidence_id": "prior_decision:404da9919be9a6ad",
-              "comparison": "different_event",
-              "reason": "旧项为车规芯片暂停报道的转载摘要，原待核事项不因本条改变。"
-            },
-            {
-              "evidence_id": "prior_decision:5daaa862df6fdcf9",
-              "comparison": "different_event",
-              "reason": "旧项是与美光HBM4E逻辑基底合作的同轮重复拆卡。"
-            },
-            {
-              "evidence_id": "prior_decision:ea2be0ec10a3a603",
-              "comparison": "different_event",
-              "reason": "旧项是大尺寸光罩联盟的同轮重复拆卡，不是芯片垂直键合路线。"
-            },
-            {
-              "evidence_id": "prior_decision:bb8c7b9731daa7e9",
-              "comparison": "different_event",
-              "reason": "旧项重复财报会全球扩产概述，本条提供独立技术对象和明确比较基准。"
-            },
-            {
-              "evidence_id": "prior_decision:3cd8382e018835fe",
-              "comparison": "different_event",
-              "reason": "旧项为得州申请稿中的美国投资沿革，因当期编选合并；不覆盖本条SoIC路线。"
-            },
-            {
-              "evidence_id": "prior_decision:c3cda2a0a73e57df",
-              "comparison": "different_event",
-              "reason": "旧项为美国首厂N4量产沿革的编选合并。"
-            },
-            {
-              "evidence_id": "prior_decision:030cf0d179a88c4b",
-              "comparison": "different_event",
-              "reason": "旧项为美国第三厂N2及A16建设沿革的编选合并。"
-            },
-            {
-              "evidence_id": "prior_decision:5376eea6e82c9961",
-              "comparison": "different_event",
-              "reason": "旧项为美国第四厂及首座封装厂初建沿革的编选合并。"
-            },
-            {
-              "evidence_id": "prior_decision:5312c6c32bb01674",
-              "comparison": "different_event",
-              "reason": "已收A14晶圆制造路线，不代表已收A14对A14堆叠及其I/O密度规划。"
-            },
-            {
-              "evidence_id": "prior_decision:b31a82a3bcb32587",
-              "comparison": "different_event",
-              "reason": "已收存储基片工艺、架构带宽预测及SRAM展示，未明确覆盖本条A14对A14 SoIC技术组合。"
-            }
-          ],
           "change_reason": "逐项对照所供历史，未见本次A14对A14 SoIC规划的明确同事件记录；不改判任何旧排除。当前原文与发布时间已提供，上游所称缺少新闻发布时间和历史材料不再成立。按既有路线的近期报道保留，不宣称本周新宣布或全库首次发现。",
           "new_evidence_ids": [
             "article:27c227fd033418d4"
@@ -4087,48 +3057,6 @@
             "prior_decision:3ad4d79151489ac2",
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:002b705ee4752089",
-              "comparison": "different_event",
-              "reason": "旧项是火山引擎云实例联合发布的同轮重复拆卡，与本条产品垂直集成案例不同。"
-            },
-            {
-              "evidence_id": "prior_decision:123629c50d1ce405",
-              "comparison": "different_event",
-              "reason": "旧项合并的是同一云实例供应商视角，并未排除AMD其他独立产品应用。"
-            },
-            {
-              "evidence_id": "prior_decision:dacb27572a246365",
-              "comparison": "different_event",
-              "reason": "旧项待核MI400及MI450-MC放量前移是否为模型预测；本条是MI300等既有产品的具体架构应用，不解决旧排产缺口。"
-            },
-            {
-              "evidence_id": "prior_decision:a689257047de4d23",
-              "comparison": "different_event",
-              "reason": "旧项为World Labs收购无增量重述，与混合键合产品应用无关。"
-            },
-            {
-              "evidence_id": "prior_decision:607ce62bb172d0b3",
-              "comparison": "different_event",
-              "reason": "旧项待核Waymo协议报道的主体关系异常；本条无该关系，不据此解除旧待核。"
-            },
-            {
-              "evidence_id": "prior_decision:1f62b33b72f8edad",
-              "comparison": "different_event",
-              "reason": "旧项是人物稿中的营收和既有平台概述；本条提供缓存与计算/I/O垂直集成的具体实现。"
-            },
-            {
-              "evidence_id": "prior_decision:cd59f8b9b414e2f7",
-              "comparison": "different_event",
-              "reason": "Venice多供应商封装规划与3D V-Cache、MI300混合键合应用不是同一产品事实。"
-            },
-            {
-              "evidence_id": "prior_decision:0e9183efda30d15e",
-              "comparison": "different_event",
-              "reason": "Helios机架、Token路由与CPU/GPU资源组织不同于芯片内部的垂直互连。"
-            }
-          ],
           "change_reason": "所供历史分别涉及Venice、内存供应及价格、FPGA、Helios、MLCC、制造来源和并购，未明确收录本条3D V-Cache及MI300混合键合应用。不改判旧排除；纠正上游必须找到近期新增发布节点才能保留的倾向，按近期报道中的具体既有应用发现采信，不宣称全库首次发现。",
           "new_evidence_ids": [
             "article:27c227fd033418d4"
@@ -4282,168 +3210,6 @@
             "accepted_history:86c15a330d4d349e",
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:5747552da81dc613",
-              "comparison": "different_event",
-              "reason": "旧项为EUV采购背景及1c DRAM光刻层数安排，不是HBM混合键合导入路线。"
-            },
-            {
-              "evidence_id": "prior_decision:4d0b1f72623b2555",
-              "comparison": "different_event",
-              "reason": "旧watch针对追加EUV采购范围不明；本篇没有补证该采购，旧缺口不因本次取舍解除，也不适用于本条。"
-            },
-            {
-              "evidence_id": "prior_decision:a5c7d36640ab20a4",
-              "comparison": "different_event",
-              "reason": "旧排除针对M15X扩产与HBM4供应无新增，本次为封装技术导入节奏。"
-            },
-            {
-              "evidence_id": "prior_decision:14f2b0978c785f3e",
-              "comparison": "different_event",
-              "reason": "旧排除针对M15X扩产重述，与本次技术路线表述不同。"
-            },
-            {
-              "evidence_id": "prior_decision:50e815d90c68ceac",
-              "comparison": "different_event",
-              "reason": "旧项无新增制造爬坡结果，不构成本次封装路线事件的排除依据。"
-            },
-            {
-              "evidence_id": "prior_decision:4056491e70ec4845",
-              "comparison": "different_event",
-              "reason": "旧watch涉及财务数字与产能预订范围，当前正文未补齐这些口径；与本次封装路线无关。"
-            },
-            {
-              "evidence_id": "prior_decision:5e48761b0c9d548c",
-              "comparison": "different_event",
-              "reason": "旧watch针对Rubin平台七成HBM4订单的来源与统计口径，本次不涉及该订单份额。"
-            },
-            {
-              "evidence_id": "prior_decision:8242ef0d462a1e6a",
-              "comparison": "different_event",
-              "reason": "旧项为龙仁Y1建设及Trinity供应商测试平台。"
-            },
-            {
-              "evidence_id": "prior_decision:36320f7a21a9d66d",
-              "comparison": "different_event",
-              "reason": "旧项为光州拟建晶圆厂，不是封装工艺选择。"
-            },
-            {
-              "evidence_id": "prior_decision:b00d1dd0d4bbe9c9",
-              "comparison": "different_event",
-              "reason": "旧项为176层铁电NAND研究展示，与HBM封装路线不同。"
-            },
-            {
-              "evidence_id": "prior_decision:491f29252aecbe08",
-              "comparison": "different_event",
-              "reason": "旧项为龙仁Y1与Trinity规划。"
-            },
-            {
-              "evidence_id": "prior_decision:c97a699fafd24211",
-              "comparison": "different_event",
-              "reason": "旧排除针对光州建厂信息仅支持布局方向，本次另有具体封装路线及采用约束，不沿用旧价值不足结论。"
-            },
-            {
-              "evidence_id": "prior_decision:c886310243143860",
-              "comparison": "different_event",
-              "reason": "旧项为铁电NAND器件节能方案。"
-            },
-            {
-              "evidence_id": "prior_decision:e2e193576084340e",
-              "comparison": "different_event",
-              "reason": "旧项为龙仁建设与供应商验证平台。"
-            },
-            {
-              "evidence_id": "prior_decision:2e0a356edb242d4d",
-              "comparison": "different_event",
-              "reason": "旧项为Y2、M17双厂投资及洁净室规划，不是混合键合导入安排。"
-            },
-            {
-              "evidence_id": "prior_decision:2c75fbad920d612e",
-              "comparison": "different_event",
-              "reason": "旧项为可转债转股及SPC2股份购买计划。"
-            },
-            {
-              "evidence_id": "prior_decision:cff8ad53af599adb",
-              "comparison": "different_event",
-              "reason": "旧项为100层3D DRAM存储单元架构规划；其中远期混合键合设想不等于本次HBM产品封装导入路线。"
-            },
-            {
-              "evidence_id": "prior_decision:b31185ae26cdb6c2",
-              "comparison": "different_event",
-              "reason": "旧项为晶栈技术交叉授权消息，原裁决还保留主体安排未明及合并待核说明；本次未补证该授权，不据其decision字段外推公司级排除。"
-            },
-            {
-              "evidence_id": "prior_decision:56722b55f8c09df4",
-              "comparison": "different_event",
-              "reason": "旧排除针对共同FinFET研究被重复拆卡，本次为SK海力士自身HBM封装路线表述。"
-            },
-            {
-              "evidence_id": "prior_decision:4b1893523c362d24",
-              "comparison": "different_event",
-              "reason": "旧项为HBM底层芯片承担计算的功能设计探索，不是芯片间键合工艺采用节奏。"
-            },
-            {
-              "evidence_id": "prior_decision:d4bff870d862d9ba",
-              "comparison": "different_event",
-              "reason": "旧排除针对长期供货协议无实质增量，本次未重述该合同事项。"
-            },
-            {
-              "evidence_id": "prior_decision:b6c6c5e6fb28d4e1",
-              "comparison": "different_event",
-              "reason": "旧项为湖南园区调查设计及配套推进。"
-            },
-            {
-              "evidence_id": "prior_decision:23b4e0be457a5364",
-              "comparison": "different_event",
-              "reason": "旧项为4F²垂直栅DRAM电学验证，其晶圆集成研究不能与HBM混合键合路线混同。"
-            },
-            {
-              "evidence_id": "prior_decision:958476cb761a9e03",
-              "comparison": "different_event",
-              "reason": "旧排除涉及考虑英特尔代工HBM4E基底裸片，未形成独立合作进展；本次涉及封装互连方式，虽同涉HBM4E但不是同一事项。"
-            },
-            {
-              "evidence_id": "prior_decision:76fe2469c79909ab",
-              "comparison": "different_event",
-              "reason": "旧排除为无法绑定具体项目的2028年新厂投产背景，本次有明确工艺路线事实。"
-            },
-            {
-              "evidence_id": "prior_decision:89a2c9d1c27d57cc",
-              "comparison": "different_event",
-              "reason": "旧项为加入大尺寸光罩联盟。"
-            },
-            {
-              "evidence_id": "prior_decision:843048e6fc18d4e9",
-              "comparison": "different_event",
-              "reason": "旧排除针对HBS功能及HBF合作独立贡献不足，本次提供了另一产品体系的具体封装路线信息。"
-            },
-            {
-              "evidence_id": "prior_decision:b36325b4801f546b",
-              "comparison": "different_event",
-              "reason": "旧项为赴日建厂与研发中心报道的合并处理，原合并说明不适用于本次技术路线。"
-            },
-            {
-              "evidence_id": "prior_decision:d98674551807b339",
-              "comparison": "different_event",
-              "reason": "旧项为日本宫城县封测厂计划；同属封装领域不等于同一项目或导入事件。"
-            },
-            {
-              "evidence_id": "prior_decision:858cfe2a2ada8640",
-              "comparison": "different_event",
-              "reason": "旧项为HBM4E与HBF展会发布预告，并未收录本次混合键合导入预期。"
-            },
-            {
-              "evidence_id": "prior_decision:7bbd111b40a2bca3",
-              "comparison": "different_event",
-              "reason": "旧项为HBM4供货、客户长协及M15X扩产。"
-            },
-            {
-              "evidence_id": "prior_decision:15009c284344055f",
-              "comparison": "different_event",
-              "reason": "旧项为1c DRAM的EUV工艺安排。"
-            }
-          ],
           "change_reason": "逐项核对16条已收录历史：EUV设备采购及光刻层数、ADR申请、HBM4E/HBF展会预告、客户长协与HBM4增产、龙仁Y1及Trinity、光州建厂、铁电NAND、Y2/M17投资、SPC2持股、100层3D DRAM、HBM底层计算、湖南园区、4F²垂直栅DRAM、大尺寸光罩入盟、日本宫城县封测厂均不是本次HBM混合键合导入路线。3D DRAM历史虽提混合键合，但对象是远期存储单元堆叠，不能据关键词判重复。全部旧裁决均属其他事项，本次不是对旧排除改判；仅确认所供历史未见匹配，不宣称全库首次发现。",
           "new_evidence_ids": [
             "article:27c227fd033418d4"
@@ -4545,7 +3311,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "所供本主体accepted_history与prior_decisions均为空，检索记录未提供同事件匹配，故按本批新事件保留；没有可据以推断全库首次收录的证据，也不存在需要改判的旧排除。",
           "new_evidence_ids": [
             "article:23076bc4673dfb52"
@@ -4705,153 +3470,6 @@
             "accepted_history:06f149a819bb29d5",
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:62fbefeaf5fa4f16",
-              "comparison": "different_event",
-              "reason": "旧项是M3.1 Flash模型发布，不是金融评测FLE发布。"
-            },
-            {
-              "evidence_id": "prior_decision:554feae88b57c00c",
-              "comparison": "different_event",
-              "reason": "旧项同为M3.1 Flash发布审核，其保留结论不自动批准本事件。"
-            },
-            {
-              "evidence_id": "prior_decision:79368aceee424bfd",
-              "comparison": "different_event",
-              "reason": "旧待核项是H3-Image发布，企业与产品被拼入混合主体；本候选绑定既有MiniMax主体，FLE明确为评测产品，不存在相同字段矛盾。"
-            },
-            {
-              "evidence_id": "prior_decision:3fa678b2088c8836",
-              "comparison": "different_event",
-              "reason": "旧待核涉及H3-Image混合主体归档，不是本次FLE的主体或事实缺口，不据此宣称旧归档已修复。"
-            },
-            {
-              "evidence_id": "prior_decision:37870831bb0d30d8",
-              "comparison": "different_event",
-              "reason": "旧项是H3-Image开放权重及具名图像榜单增量，与金融任务评测不同。"
-            },
-            {
-              "evidence_id": "prior_decision:11013af708f5f4df",
-              "comparison": "different_event",
-              "reason": "旧项审核H3-Image榜单增量，不覆盖FLE。"
-            },
-            {
-              "evidence_id": "prior_decision:48281399c2f74960",
-              "comparison": "different_event",
-              "reason": "旧项审核H3-Image发布与排名，不覆盖本次评测供给。"
-            },
-            {
-              "evidence_id": "prior_decision:8148bbf556f4c3d4",
-              "comparison": "different_event",
-              "reason": "旧项是图像模型同事件增量，不是FLE发布。"
-            },
-            {
-              "evidence_id": "prior_decision:2c2d0e2289981f25",
-              "comparison": "different_event",
-              "reason": "旧项保留的是图像模型榜单信息，与本次金融评测设计不同。"
-            },
-            {
-              "evidence_id": "prior_decision:0d06a88c6ffbef71",
-              "comparison": "different_event",
-              "reason": "旧排除针对已刊H3-Image发布和排名的重复报道，本次没有重刊该事件。"
-            },
-            {
-              "evidence_id": "prior_decision:5d33a8f9296ab721",
-              "comparison": "different_event",
-              "reason": "旧排除针对股价和目标价变化缺少具体业务不利事实；FLE具有独立评测产品内容，不沿用行情事件的排除。"
-            },
-            {
-              "evidence_id": "prior_decision:8fce4a04ad335a33",
-              "comparison": "different_event",
-              "reason": "旧项缺口是统计报告中的大额投资能否识别为独立资本节点，本次不涉及该融资认定，也不解除其待核缺口。"
-            },
-            {
-              "evidence_id": "prior_decision:9d3afd7c30dd27dc",
-              "comparison": "different_event",
-              "reason": "旧项为阿里云年度采购上限补充协议，与FLE发布不同。"
-            },
-            {
-              "evidence_id": "prior_decision:146c610af88cfd15",
-              "comparison": "different_event",
-              "reason": "旧项是Pro版本排期和发布状态待核，本次不证明或否定该延期事项。"
-            },
-            {
-              "evidence_id": "prior_decision:752ea90045da95a0",
-              "comparison": "different_event",
-              "reason": "旧排除针对云采购补充协议无新增事实的转载，不覆盖FLE。"
-            },
-            {
-              "evidence_id": "prior_decision:99d41761d9f9300d",
-              "comparison": "different_event",
-              "reason": "旧项为内部软件工程模型评估，本次为金融专业任务评测发布，任务对象及新增供给不同。"
-            },
-            {
-              "evidence_id": "prior_decision:cc538c4c58a03472",
-              "comparison": "different_event",
-              "reason": "旧排除针对缺少具体任务和研发行动的具身招聘，本次已提供评测规则与结果，不以企业身份补价值。"
-            },
-            {
-              "evidence_id": "prior_decision:08796a4e0ad22b8b",
-              "comparison": "different_event",
-              "reason": "旧项披露M4研发、存储和强化学习基础设施，不覆盖FLE发布及金融验收规则。"
-            },
-            {
-              "evidence_id": "prior_decision:53893c8f6df95e5a",
-              "comparison": "different_event",
-              "reason": "旧排除针对M4伙伴日复盘重复报道，本次不是再次发布M4。"
-            },
-            {
-              "evidence_id": "prior_decision:33ee1395d46034d1",
-              "comparison": "different_event",
-              "reason": "旧排除针对同期间企业及开发者收入数据的重复补充，本次独立事实不是收入规模。"
-            },
-            {
-              "evidence_id": "prior_decision:a1866ddb05bd20ad",
-              "comparison": "different_event",
-              "reason": "旧排除涉及已覆盖的伙伴日及H3生态披露，本次金融任务、核验项与硬性标准未见于所供旧记录。"
-            },
-            {
-              "evidence_id": "prior_decision:566edf937ac7472c",
-              "comparison": "different_event",
-              "reason": "旧项是效率优化前移至模型结构设计及经营归因，本次是专业评测供给。"
-            },
-            {
-              "evidence_id": "prior_decision:022f4a35a2246e90",
-              "comparison": "different_event",
-              "reason": "旧项为M4在昇腾和平头哥平台的推理部署优化，与金融评测不同。"
-            },
-            {
-              "evidence_id": "prior_decision:c21f0b2211e809d3",
-              "comparison": "different_event",
-              "reason": "旧排除针对M4部署及配套软件报道缺少足以另刊的增量，本次不重复该部署事项。"
-            },
-            {
-              "evidence_id": "prior_decision:34fc5dc53ac98dfc",
-              "comparison": "different_event",
-              "reason": "旧排除针对具身人才真机经验要求不足以形成独立进展，本次已发布评测的具体事实不同。"
-            },
-            {
-              "evidence_id": "prior_decision:49988b8242cdd83f",
-              "comparison": "different_event",
-              "reason": "旧排除针对天猫订阅套餐渠道标价消息，本次有具体技术评测供给，不是一般零售渠道事件。"
-            },
-            {
-              "evidence_id": "prior_decision:2e9169038894a56d",
-              "comparison": "different_event",
-              "reason": "旧项为H3衍生开发生态及模型路线访谈，不覆盖FLE发布。"
-            },
-            {
-              "evidence_id": "prior_decision:0dfedeb459b29964",
-              "comparison": "different_event",
-              "reason": "旧排除针对同一H3访谈全文事实的重复候选，本次文章和实质事件均不同。"
-            },
-            {
-              "evidence_id": "prior_decision:b06ab6d32cb4fd07",
-              "comparison": "different_event",
-              "reason": "旧待核项缺少周Token榜对应模型及统计区间，本次金融评测正文已给出具体任务和测试条件，不借此补认旧榜单。"
-            }
-          ],
           "change_reason": "逐项核对11条已收录历史：IPO、MaxHermes、M3、M3.1 Flash、H3生态访谈、H3-Image、云采购协议、内部软件工程评估、M4研发路径、效率研发组织和国产平台部署均为其他事件。29条旧裁决中的保留、待核和排除亦未覆盖FLE。当前正文新增的是金融评测发布及其验收机制，不是对旧排除事项改判；上游本候选缺发布时间和缺历史的理由已由本包补足。",
           "new_evidence_ids": [
             "article:f9b4e22a30f28bf1"
@@ -4971,7 +3589,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "本候选所附历史检索结果中accepted_history及prior_decisions均为空，未发现同主体同设备发布、量产交付或本轮融资的匹配记录，且无历史读取错误。按本次可见检索范围认定为新事件，不声称此前从未报道或全库首次发现。",
           "new_evidence_ids": [
             "article:4eb95a41ca483ca0"
@@ -5126,43 +3743,6 @@
             "accepted_history:bc3c2d00323d31cf",
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:1030c2853b65bdfc",
-              "comparison": "different_event",
-              "reason": "旧项为阿福健康咨询及就医提醒规模，不是迪士尼客户场景部署。"
-            },
-            {
-              "evidence_id": "prior_decision:0ac484530b35ba06",
-              "comparison": "different_event",
-              "reason": "旧项同为阿福应用数据审核，其保留不自动批准本次合作事件。"
-            },
-            {
-              "evidence_id": "prior_decision:80430ff7b00ceb7c",
-              "comparison": "different_event",
-              "reason": "旧项是LingSante模型发布和开源，与碰一下设备应用不同。"
-            },
-            {
-              "evidence_id": "prior_decision:cefb9d8c9b16c2e5",
-              "comparison": "different_event",
-              "reason": "旧项为衢州生活卡上线，虽同属数字生活服务，但客户、产品安排和应用事实不同。"
-            },
-            {
-              "evidence_id": "prior_decision:a876fe228943d160",
-              "comparison": "different_event",
-              "reason": "旧项为Pulse开源和医疗音视频情景感知，不覆盖本次迪士尼联盟及设备部署。"
-            },
-            {
-              "evidence_id": "prior_decision:2987c749951dfb6d",
-              "comparison": "different_event",
-              "reason": "旧项为灵光新版小范围内测。本篇灵光内容仅作背景，不据此重复计数。"
-            },
-            {
-              "evidence_id": "prior_decision:633b8fab3c5cc066",
-              "comparison": "different_event",
-              "reason": "旧排除针对灵光同一次内测的重复转载，不是企业黑名单；本次独立依据为迪士尼联盟和已部署设备，不重刊旧内测。"
-            }
-          ],
           "change_reason": "逐项核对8条已收录历史：灵光圈社区、TRACE、LLaDA、灵光内测、阿福应用数据、LingSante发布、衢州生活卡和Pulse及医疗交互均未覆盖此次迪士尼联盟。7条旧裁决亦无同事件匹配。原文回顾的既往迪士尼皮肤、福卡及其他AI服务不作为本次新增事实；当前新增限于多年联盟、具名项目设备投入使用和本次互动体验，不涉及推翻旧排除。",
           "new_evidence_ids": [
             "article:2176f10f0d8cd807"
@@ -5266,7 +3846,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "本候选没有提供匹配的已收录记录或此前裁决，检索结果无读取错误，暂按未匹配历史的独立上市事件处理；不据此断言项目首次收录或市场首次披露。",
           "new_evidence_ids": [
             "article:96253e34c786a0d7"
@@ -5367,7 +3946,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "所供accepted_history与prior_decisions均为空，检索记录未提供同事件匹配，当前没有重复或旧排除裁决可复用；不据此宣称全库首次发现。",
           "new_evidence_ids": []
         },
@@ -5466,7 +4044,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "所供历史检索未列出电科思仪同事件收录或旧裁决，没有重复依据；本轮按新事件线索处理，不把新报道日期等同事件日期或宣称首次发现。",
           "new_evidence_ids": []
         },
@@ -5565,7 +4142,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "所供accepted_history与prior_decisions均为空，检索未返回可匹配的同事件记录，按当前返回范围作为新增候选处理；首次收录时间未知，不认定为首次发现。",
           "new_evidence_ids": []
         },
@@ -5664,13 +4240,6 @@
           "evidence_ids": [
             "prior_decision:fc9fcb03017d1e0e",
             "history_lookup:14fcd107d08b40e3"
-          ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:fc9fcb03017d1e0e",
-              "comparison": "new_progress",
-              "reason": "旧裁决针对同一IPO审核事项，因仅知中止、缺少技术业务及中止原因而排除。本次正文补充碳化硅晶片业务、2026年受理及财报更新原因，足以重新判断正面日报价值。旧中止状态没有被证明发生新的阶段变化；来源闭包验证本身不构成改判依据。"
-            }
           ],
           "change_reason": "改判依据是同一事项新增的实质信息补证：明确技术业务、已受理节点和程序性中止原因，而非更换URL或刷新报道日期。new_progress表示本轮信息增量，不表示企业审核已恢复或向前推进。",
           "new_evidence_ids": [
@@ -5773,7 +4342,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "本候选所供accepted_history及prior_decisions均为空，历史检索未提供同事项记录；按可见历史作为新增收录候选，不宣称首次公开披露或当日发生。",
           "new_evidence_ids": [
             "article:96253e34c786a0d7"
@@ -5881,7 +4449,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "所供历史检索未返回扩散智能或DiffuSpace的匹配收录及旧裁决，按当前可见历史保留，不宣称项目首次发现。",
           "new_evidence_ids": []
         },
@@ -6054,68 +4621,6 @@
             "prior_decision:8669fe86f709d58d",
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:afd4072533d0545b",
-              "comparison": "different_event",
-              "reason": "旧排除针对近百亿估值的重复叙述；当前有3月、6月具体融资事实，不以估值作为保留依据。"
-            },
-            {
-              "evidence_id": "prior_decision:5d2de734a6d6b45a",
-              "comparison": "different_event",
-              "reason": "旧排除针对MoWorld 2.0发布的独立增量；当前保留历史融资，不重新刊发模型能力。"
-            },
-            {
-              "evidence_id": "prior_decision:a6a4929565ffdc2c",
-              "comparison": "different_event",
-              "reason": "旧判断涉及2.0版本及物理模拟能力，不覆盖当前两笔具名轮次融资。"
-            },
-            {
-              "evidence_id": "prior_decision:3413dbbed919a085",
-              "comparison": "different_event",
-              "reason": "旧排除针对版本名和功能列举的重复；当前融资事实不依赖这些功能构成新增。"
-            },
-            {
-              "evidence_id": "prior_decision:2d64871b8d690e70",
-              "comparison": "different_event",
-              "reason": "旧判断针对产品版本报道价值，当前是不同时间和阶段的资本事件。"
-            },
-            {
-              "evidence_id": "prior_decision:6e03979a4d6ba794",
-              "comparison": "different_event",
-              "reason": "不重报旧国产NPU、动态模拟和成本主张；当前保留依据为明确融资轮次及哈勃参与。"
-            },
-            {
-              "evidence_id": "prior_decision:9f5db4bfbd7c0a5f",
-              "comparison": "different_event",
-              "reason": "旧排除针对商业化概述及尚在推进的融资，未覆盖当前披露的3月、6月已完成融资。"
-            },
-            {
-              "evidence_id": "prior_decision:d289c17f3ce4f4cc",
-              "comparison": "different_event",
-              "reason": "旧采信的是2.0产品发布，予以保留；当前不将MoWorld旧能力包装为另一技术突破。"
-            },
-            {
-              "evidence_id": "prior_decision:ce2f3732d42c6fe6",
-              "comparison": "different_event",
-              "reason": "旧排除针对客户导入与系统集成汇总缺少独立增量，不等于排除其他已完成融资事件。"
-            },
-            {
-              "evidence_id": "prior_decision:e322a6061123c351",
-              "comparison": "different_event",
-              "reason": "旧采信针对2.0发布及物理要素能力，与当前两笔历史融资分别留痕，不撤销或重复该产品采信。"
-            },
-            {
-              "evidence_id": "prior_decision:a3051edfad68a4bb",
-              "comparison": "different_event",
-              "reason": "旧排除针对11月演讲中的空间资产交付概述；当前不是新增交付主张。"
-            },
-            {
-              "evidence_id": "prior_decision:8669fe86f709d58d",
-              "comparison": "different_event",
-              "reason": "旧排除针对12月重复介绍MoWorld 2.0及成本，当前不依赖该产品重复信息。"
-            }
-          ],
           "change_reason": "不推翻产品、估值和商业化旧裁决。7月历史仅概述近期融资及此前投资方，9月、10月对应后续融资状态，均未明确记载当前3月Pre-A+轮和6月A轮的完整对应信息。本次作为具体历史资本事件补充保留，不宣称企业首次被发现或12月新完成融资。旧来源闭包验证均未报错，无须沿用技术读取待核理由。",
           "new_evidence_ids": [
             "article:96253e34c786a0d7"
@@ -6223,7 +4728,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "本候选已供历史检索没有匹配的已收录事件或旧裁决，亦无检索错误；据当前证据作为未见既有收录的历史融资线索保留，不将此表述为企业首次融资、首次报道或首次发现。",
           "new_evidence_ids": [
             "article:96253e34c786a0d7"
@@ -6334,18 +4838,6 @@
             "prior_decision:4d8201d70dabbf1f",
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:46af58065a066bcb",
-              "comparison": "new_progress",
-              "reason": "旧候选主要是模型榜单名次和六轮融资累计描述，缺少可理解的任务能力及可识别交易。当前没有补足榜单技术价值，但新增1月、1亿元、天使+轮这一具体融资节点，能够独立判断资本成长价值。"
-            },
-            {
-              "evidence_id": "prior_decision:4d8201d70dabbf1f",
-              "comparison": "new_progress",
-              "reason": "旧访谈未增加累计六轮之外的具体交易，因无增量排除；当前新增单轮金额、轮次及月份，不是只更换报道URL。不能确定该轮与旧累计六轮的逐轮对应关系，也不宣称融资轮数增加。"
-            }
-          ],
           "change_reason": "此前排除的是缺乏独立增量的榜单及累计融资叙述；本次正文提供可单独识别的天使+轮交易信息，支持保留本次融资线索，不追溯改写旧裁决。",
           "new_evidence_ids": [
             "article:96253e34c786a0d7"
@@ -6449,7 +4941,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "本候选提供的历史检索无已收录、待核或排除匹配，按本次提供的历史范围作为新事件保留；不宣称这是企业首次公开融资或全网首次报道。"
         },
         "evidence_ids": [
@@ -6657,78 +5148,6 @@
               "reason": "充换电网络累计规模，不是ET5T发布及交付安排。"
             }
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:8e0cb7ae869ee21c",
-              "comparison": "different_event",
-              "reason": "旧watch针对ES9销量口径及地点待核，不涉及ET5T；其缺口不自动传递，本条也不重审该销量事项。"
-            },
-            {
-              "evidence_id": "prior_decision:c2e8f737aca4cb9e",
-              "comparison": "different_event",
-              "reason": "ES9销量后续keep，不为ET5T自动授予资格。"
-            },
-            {
-              "evidence_id": "prior_decision:8233c6ae6b9bcd53",
-              "comparison": "different_event",
-              "reason": "排除的是第三代ES6外观谍照及预测，本条有ET5T明确产品和商业实施计划，不是该旧事项换来源。"
-            },
-            {
-              "evidence_id": "prior_decision:bab94a1345dd4072",
-              "comparison": "different_event",
-              "reason": "再次排除ES6谍照，不适用于另一车型的企业正式预告。"
-            },
-            {
-              "evidence_id": "prior_decision:cdfb9e7befaf0be4",
-              "comparison": "different_event",
-              "reason": "算力租卡经营方式，与本条产品安排不同。"
-            },
-            {
-              "evidence_id": "prior_decision:5d15c6620b9aba48",
-              "comparison": "different_event",
-              "reason": "NOMI 4.0因未说明功能变化而排除；本条并非软件版本适配，已有具体车型预订交付安排。"
-            },
-            {
-              "evidence_id": "prior_decision:b5898897b9d2d814",
-              "comparison": "different_event",
-              "reason": "ES8累计交付采信，不是本次ET5T计划。"
-            },
-            {
-              "evidence_id": "prior_decision:2d5adee01a3cc7ec",
-              "comparison": "different_event",
-              "reason": "排除的是ES8同一17万台交付节点的重复报道，本条车型、事实和阶段均不同。"
-            },
-            {
-              "evidence_id": "prior_decision:51497bb1f2c00ec7",
-              "comparison": "different_event",
-              "reason": "NWM3.0版本背景因独立信息不足被排除，不是本次车型商业安排。"
-            },
-            {
-              "evidence_id": "prior_decision:d24af6d2017a0f70",
-              "comparison": "different_event",
-              "reason": "神玑芯片装车及跨品牌部署，与ET5T计划不同。"
-            },
-            {
-              "evidence_id": "prior_decision:d97068d5d06f7018",
-              "comparison": "different_event",
-              "reason": "旧裁决涉及ES6的NOP+订阅与同批方案归并，是否归并的缺口不影响本次ET5T事件。"
-            },
-            {
-              "evidence_id": "prior_decision:e66e1711a6952fea",
-              "comparison": "different_event",
-              "reason": "两档辅助驾驶订阅，不是本次整车预订。"
-            },
-            {
-              "evidence_id": "prior_decision:c253e5387724278b",
-              "comparison": "different_event",
-              "reason": "芯片CCATS裁定，不是本次产品计划。"
-            },
-            {
-              "evidence_id": "prior_decision:b3da64a622b7b80f",
-              "comparison": "different_event",
-              "reason": "补能网络累计节点，与本次车型事件不同。"
-            }
-          ],
           "change_reason": "可见历史均为其他车型、芯片、软件、订阅或补能事项，未发现ET5T同事件裁决。本次独立采信，不撤销任何旧裁决，也不据此认定首次收录。",
           "new_evidence_ids": [
             "article:d9a3b67b12264399"
@@ -6837,7 +5256,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "该主体的accepted_history及prior_decisions均为空，已给检索记录未返回匹配。仅在所供历史范围内认定未见同事件，不认定首次上线、首次报道或首次收录。",
           "new_evidence_ids": [
             "article:d9a3b67b12264399"
@@ -7034,43 +5452,6 @@
               "reason": "已覆盖全系在售车型搭载、大众采用及开放外售态度；当前新增具体搭载对象、斑马座舱联合方案及其外供联系、拆分与拟融资消息，不能把旧部署信息重新称为首次进展。"
             }
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:0eabae4712588ce1",
-              "comparison": "different_event",
-              "reason": "碳积分合作及主体纠正，与本次芯片外供事项不同。"
-            },
-            {
-              "evidence_id": "prior_decision:286cbf5c8419bd37",
-              "comparison": "different_event",
-              "reason": "同一碳积分交易旧采信，不为本次事件自动提供资格。"
-            },
-            {
-              "evidence_id": "prior_decision:5a08d793abc3d224",
-              "comparison": "different_event",
-              "reason": "GX整车发运及订单，不是芯片客户应用或联合方案。"
-            },
-            {
-              "evidence_id": "prior_decision:123af61a6a37cf82",
-              "comparison": "different_event",
-              "reason": "WorldGPT模型发布，不是本次端侧芯片及座舱外供。"
-            },
-            {
-              "evidence_id": "prior_decision:d8d00de6b58e6d3d",
-              "comparison": "different_event",
-              "reason": "旧reject涉及IRON硬件量产、正式发布计划与同批条目的归并不明，不是否定机器人或芯片价值。本条仅以IRON作为芯片搭载产品，不重发该制造计划，旧归并缺口不阻断本条。"
-            },
-            {
-              "evidence_id": "prior_decision:da9926f8679c45d8",
-              "comparison": "new_progress",
-              "reason": "旧keep已采信全系搭载及大众采用，并明确外售开放态度不等于订单。当前保留联合座舱方案、具名搭载对象和组织调整消息的增量，仍不将客户洽谈认定为订单。"
-            },
-            {
-              "evidence_id": "prior_decision:fc7032cbf04bcc40",
-              "comparison": "different_event",
-              "reason": "巴黎参展、G9L及欧洲智驾体验预告，不是本次芯片外供合作及拆分线索。"
-            }
-          ],
           "change_reason": "相对于12月8日已收录的图灵部署及开放外售态度，本次增加与斑马智能联合打造座舱端侧模型方案、该方案被知情人士指向芯片外供及客户洽谈、具名搭载对象和芯片业务组织调整消息。按实质信息增量保留，不因文章更新重置旧记录，不把较晚报道等同上述事实较晚发生。",
           "new_evidence_ids": [
             "article:d9a3b67b12264399"
@@ -7175,7 +5556,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "所供同主体历史检索没有返回已收录事件或旧裁决，本条按未发现同事件记录处理；确认别名为空，不宣称首次发现或历史覆盖完整。",
           "new_evidence_ids": [
             "article:d9a3b67b12264399"
@@ -7329,98 +5709,6 @@
             "accepted_history:3c6e9e636073174e",
             "accepted_history:e5159a9513a3137b",
             "history_lookup:14fcd107d08b40e3"
-          ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:614a82a8634c6896",
-              "comparison": "different_event",
-              "reason": "旧watch针对EUV采购金额与P5既有采购的增量关系，不覆盖背面供电研究。"
-            },
-            {
-              "evidence_id": "prior_decision:1617747f47a2c935",
-              "comparison": "different_event",
-              "reason": "薪酬报道中的泛称建厂背景缺少独立项目进展，与本条具体架构结果不同。"
-            },
-            {
-              "evidence_id": "prior_decision:5f6fa29b452c5168",
-              "comparison": "different_event",
-              "reason": "龙仁六厂项目历史土地比例的重复排除，不涉及背面供电。"
-            },
-            {
-              "evidence_id": "prior_decision:04e2c5ef8479900c",
-              "comparison": "different_event",
-              "reason": "光州建厂主体与项目安排待核，不覆盖本项研发部门明确归属的研究。"
-            },
-            {
-              "evidence_id": "prior_decision:6fcbbeec2cdaa001",
-              "comparison": "different_event",
-              "reason": "同一龙仁六厂土地状态旧排除，与本项无关。"
-            },
-            {
-              "evidence_id": "prior_decision:3715dbcf4b682727",
-              "comparison": "different_event",
-              "reason": "另一条龙仁历史土地比例裁决，不构成背面供电研究的排除依据。"
-            },
-            {
-              "evidence_id": "prior_decision:57282e58192109d6",
-              "comparison": "different_event",
-              "reason": "AI眼镜预售缺少具体功能及采用规模，不是本条架构研究。"
-            },
-            {
-              "evidence_id": "prior_decision:39c23bfc9eea0511",
-              "comparison": "different_event",
-              "reason": "旧来源正文不完整针对工厂机器人团队，后续同事件已补足；不影响本篇完整正文。"
-            },
-            {
-              "evidence_id": "prior_decision:9d11b5f0b814fd6d",
-              "comparison": "different_event",
-              "reason": "工厂机器人团队及部署路线重复，不涉及本项。"
-            },
-            {
-              "evidence_id": "prior_decision:2b2e72fbd399a3ca",
-              "comparison": "different_event",
-              "reason": "另一URL机器人团队重刊排除，与背面供电不同。"
-            },
-            {
-              "evidence_id": "prior_decision:7238dec68011a06f",
-              "comparison": "different_event",
-              "reason": "工厂机器人团队重复刊发裁决，不覆盖本项技术研究。"
-            },
-            {
-              "evidence_id": "prior_decision:80d78fd978e7184c",
-              "comparison": "different_event",
-              "reason": "CES人形机器人计划与手部工艺内容重刊，与芯片背面供电无关。"
-            },
-            {
-              "evidence_id": "prior_decision:a559b9ae0c6bddd4",
-              "comparison": "different_event",
-              "reason": "公司整体出口额及奖项缺少独立技术商业化增量，不是本项。"
-            },
-            {
-              "evidence_id": "prior_decision:b01dd844cc9aff82",
-              "comparison": "different_event",
-              "reason": "湖南园区前期准备的同轮合并，与本项研究展示不同。"
-            },
-            {
-              "evidence_id": "prior_decision:a498cfe5fee085c2",
-              "comparison": "different_event",
-              "reason": "泛称2028年新工厂投产仅为行业背景，不覆盖本条明确的研究结果。"
-            },
-            {
-              "evidence_id": "prior_decision:5e946f2cf2f70475",
-              "comparison": "different_event",
-              "reason": "旧记录实质待核HBM份额统计年份及口径，与背面供电研究不同；本篇不补齐该统计缺口。"
-            },
-            {
-              "evidence_id": "prior_decision:21e0051dfe2c1888",
-              "comparison": "different_event",
-              "reason": "旧watch是韩国半导体展HBM及3D内存展项缺少具体增量，不是IEDM背面供电展示。"
-            },
-            {
-              "evidence_id": "prior_decision:5cbc474571cf62b3",
-              "comparison": "different_event",
-              "reason": "旧watch针对分部财务矛盾与HBM既有节点，本篇不解除其问题，也不受其自动排除。"
-            }
           ],
           "change_reason": "所供历史分别涉及SSD控制器、财务与经营、晶圆厂布局、HBM键合和代工、移动SoC、设备采购、DRAM路线、机器人及NAND研发，未见本次背面供电架构及密度、速度、功耗取舍的同事件记录。本项作为另一事件保留，不改判旧事件。",
           "new_evidence_ids": [
@@ -7581,148 +5869,6 @@
             "prior_decision:dd4b375ed01edab6",
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:ad6ad42b2414dd45",
-              "comparison": "different_event",
-              "reason": "EMIB及Foveros封装路线和产品应用，与本条光刻工艺及曝光布局不同。"
-            },
-            {
-              "evidence_id": "prior_decision:213f0a4b79197574",
-              "comparison": "different_event",
-              "reason": "旧项为VLSI的CFET反相器研究，不是High-NA应用。"
-            },
-            {
-              "evidence_id": "prior_decision:27824e6668a68414",
-              "comparison": "different_event",
-              "reason": "同一CFET研究的另一裁决，未覆盖本条曝光案例。"
-            },
-            {
-              "evidence_id": "prior_decision:9ce00c4dfe8c9616",
-              "comparison": "different_event",
-              "reason": "旧项为OCI光互连及硅光制造平台，不是光刻应用事件。"
-            },
-            {
-              "evidence_id": "prior_decision:fa4db31555dafff6",
-              "comparison": "different_event",
-              "reason": "旧锗晶体管预告因缺少栅极堆叠具体贡献而排除；本条明确给出曝光步骤对比及布局实现，不能继承其排除。"
-            },
-            {
-              "evidence_id": "prior_decision:44bf2d8c8f6c0679",
-              "comparison": "different_event",
-              "reason": "同一锗晶体管预告的排除裁决，与本条具体制造案例无关，不作公司级排除。"
-            },
-            {
-              "evidence_id": "prior_decision:97dd87e0938b090d",
-              "comparison": "different_event",
-              "reason": "旧项为美国政府投资宣布，与本条工艺实施不同。"
-            },
-            {
-              "evidence_id": "prior_decision:05f94694f4219869",
-              "comparison": "different_event",
-              "reason": "旧项为Altera股权出售，与光刻工艺不同。"
-            },
-            {
-              "evidence_id": "prior_decision:cde087dabf22e788",
-              "comparison": "different_event",
-              "reason": "旧项为报道中的公开增发融资，不为本条技术事实背书，也不构成重复。"
-            },
-            {
-              "evidence_id": "prior_decision:1ee57260208c4eb3",
-              "comparison": "new_progress",
-              "reason": "旧项只覆盖18A量产和酷睿产品上市，本篇增加特定图案化步骤及免拼接布局，不重报一般量产事实。"
-            },
-            {
-              "evidence_id": "prior_decision:8f863df87dde1ca8",
-              "comparison": "different_event",
-              "reason": "旧项为软银投资宣布，与制造实施不同。"
-            },
-            {
-              "evidence_id": "prior_decision:a9bac2b35e64569d",
-              "comparison": "different_event",
-              "reason": "旧项仍为美国政府投资事项，不是本条应用事件。"
-            },
-            {
-              "evidence_id": "prior_decision:af8933b8b8c1272e",
-              "comparison": "different_event",
-              "reason": "旧项仍为Altera股权出售。"
-            },
-            {
-              "evidence_id": "prior_decision:fbc082fbe58bceeb",
-              "comparison": "different_event",
-              "reason": "旧项仍为美国政府投资事项。"
-            },
-            {
-              "evidence_id": "prior_decision:8e624e7ce6676a1b",
-              "comparison": "different_event",
-              "reason": "旧项仍为Altera股权出售。"
-            },
-            {
-              "evidence_id": "prior_decision:0a05caeba8121c3e",
-              "comparison": "different_event",
-              "reason": "旧项仍为美国政府投资事项。"
-            },
-            {
-              "evidence_id": "prior_decision:6d5d7fa71ca6ca0e",
-              "comparison": "different_event",
-              "reason": "旧项仍为Altera股权出售。"
-            },
-            {
-              "evidence_id": "prior_decision:73924f0d6b2c6044",
-              "comparison": "different_event",
-              "reason": "旧IT人员调整因境外主体不具杭州预警资格且缺具体制造影响而排除；本条是独立正面工艺事实，不改变旧裁决。"
-            },
-            {
-              "evidence_id": "prior_decision:a57f174fa3984321",
-              "comparison": "different_event",
-              "reason": "旧项为研究机构预计EMIB用于客户产品的安排，不是High-NA光刻应用。"
-            },
-            {
-              "evidence_id": "prior_decision:c69179412b4e7357",
-              "comparison": "different_event",
-              "reason": "旧项为洽谈收购SambaNova，不是制造工艺事实。"
-            },
-            {
-              "evidence_id": "prior_decision:4bf19f6b740a6a66",
-              "comparison": "different_event",
-              "reason": "旧项为Terafab资料获取及工程评估，不是18A曝光案例。"
-            },
-            {
-              "evidence_id": "prior_decision:dd4b375ed01edab6",
-              "comparison": "new_progress",
-              "reason": "同一High-NA用于18A的应用事项已收录；新增的是具体曝光步骤对比和免拼接布局，不是再次确认采用或设备验收。"
-            },
-            {
-              "evidence_id": "prior_decision:995a801753b3cd92",
-              "comparison": "different_event",
-              "reason": "旧项为18A-P风险试产及PowerBoost接触方案，不能与本条18A光刻案例混为同一突破。"
-            },
-            {
-              "evidence_id": "prior_decision:6e4518e43730e498",
-              "comparison": "different_event",
-              "reason": "旧ZAM项因同项目历史已覆盖且不宜拆分英特尔角色而排除；本条不涉及ZAM堆栈或其测试数据，不推翻旧排除。"
-            },
-            {
-              "evidence_id": "prior_decision:133b713ffd352642",
-              "comparison": "different_event",
-              "reason": "旧玻璃封装项存在样机、EMIB-T参数与商用产品对应关系缺口；当前正文不补足该缺口，也不依赖该关系。其decision为reject但理由及标记保留待核，本次不改旧状态。"
-            },
-            {
-              "evidence_id": "prior_decision:cc40539ed90b3ca2",
-              "comparison": "different_event",
-              "reason": "旧客户项目watch针对分析师转述的客户、技术和导入阶段缺证；当前曝光案例不是客户订单，不能替旧项目解锁，也不继承其待核理由。"
-            },
-            {
-              "evidence_id": "prior_decision:41477fbc5cd96fb5",
-              "comparison": "different_event",
-              "reason": "旧项为硅光制造及光源集成，与本条曝光工艺不同。"
-            },
-            {
-              "evidence_id": "prior_decision:9736248dcfe245bf",
-              "comparison": "different_event",
-              "reason": "旧项为OCI产品方案增量，不是High-NA应用。"
-            }
-          ],
           "change_reason": "逐项对照已收录记录：Terafab合作及后续评估、封装路线及预计客户应用、硅光平台及OCI增量、CFET研究、三项融资、Altera出售、SambaNova洽谈和18A-P均不是本条实际事件。18A量产记录提供相邻背景；12月9日High-NA应用记录是直接同事件历史。本次仅保留其未覆盖的特定图案化步骤对比与18A曝光边界布局，属于信息实质增量，不声称12月新完成技术突破。与本轮阿斯麦候选共享同一应用事件，分别记录技术使用方和设备提供方。",
           "new_evidence_ids": [
             "article:7eb4b28f320180d0"
@@ -7824,7 +5970,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "本候选未提供已收录或旧裁决，检索记录无读取错误且未返回匹配项；可作为当前检索范围内未见收录的关键部件技术事项保留，不宣称首次发明或全库首次发现。与同文阿斯麦、英特尔事项关联，保留投影光学开发这一独立角色，不重复计算整机商业化次数。",
           "new_evidence_ids": [
             "article:7eb4b28f320180d0"
@@ -7925,7 +6070,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "所供检索记录未附泛林同事件已收录或旧裁决，当前可作为独立研究线索保留；这只表示本次可见历史未发现匹配，不证明全库首次发现。",
           "new_evidence_ids": [
             "article:7eb4b28f320180d0"
@@ -8070,118 +6214,6 @@
             "accepted_history:11764a9cf332359a",
             "accepted_history:b227d5aa2dd81b57",
             "history_lookup:14fcd107d08b40e3"
-          ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:9d6a50b64c0b9725",
-              "comparison": "different_event",
-              "reason": "旧项为Galaxy OS传闻，研发启动与具体主体待核；当前High-NA安装报道不解决该操作系统证据缺口，也不受其待核限制。"
-            },
-            {
-              "evidence_id": "prior_decision:fd2c03cdcac6b85c",
-              "comparison": "different_event",
-              "reason": "旧项为42纳米栅极间距3DSFET研究，不是High-NA设备安装或DRAM应用计划。"
-            },
-            {
-              "evidence_id": "prior_decision:d4ad939726c74ea8",
-              "comparison": "different_event",
-              "reason": "旧项重复审阅同一3DSFET研究，其研究采信不等于本次设备事项已收录。"
-            },
-            {
-              "evidence_id": "prior_decision:fc2dae4a3bd03dff",
-              "comparison": "different_event",
-              "reason": "旧项为硅光代工、PDK及PIC内部评估，与DRAM光刻路线不同。"
-            },
-            {
-              "evidence_id": "prior_decision:e3001a1ac4474738",
-              "comparison": "different_event",
-              "reason": "旧项为储能电池排名，具体法人和统计期间待核；本次半导体设备事实不能补齐电池主体或排名依据。"
-            },
-            {
-              "evidence_id": "prior_decision:b2af8d95669e2c76",
-              "comparison": "different_event",
-              "reason": "旧项为多波长光引擎及器件产线制造测试，不是High-NA安装。"
-            },
-            {
-              "evidence_id": "prior_decision:04e2c5ef8479900c",
-              "comparison": "different_event",
-              "reason": "旧项为光州建厂计划，存在实施主体及项目事实缺口；本次不证明该建厂安排，也不批准三星与三星电子身份合并。"
-            },
-            {
-              "evidence_id": "prior_decision:795f240ac6a561a4",
-              "comparison": "different_event",
-              "reason": "旧项为同一光引擎研究展示及制造测试，技术对象与本次不同。"
-            },
-            {
-              "evidence_id": "prior_decision:00a3e55d451d9af6",
-              "comparison": "different_event",
-              "reason": "旧项为2027年HBM4客户锁产，不证明High-NA安装或2028年DRAM导入。"
-            },
-            {
-              "evidence_id": "prior_decision:8ba4de9c18d6f8ff",
-              "comparison": "different_event",
-              "reason": "旧项为温阳先进封装扩建，旧工程是否重复及产线数量口径待核；当前没有相关新证据，不解除旧缺口。"
-            },
-            {
-              "evidence_id": "prior_decision:9ec3ab8a3edb6d5a",
-              "comparison": "different_event",
-              "reason": "旧项为定制显存底层逻辑芯片委外制造安排，不是DRAM光刻设备部署。"
-            },
-            {
-              "evidence_id": "prior_decision:d1a9745f8b748f93",
-              "comparison": "different_event",
-              "reason": "旧项为折叠OLED优势及独家供应预测，供应主体和安排尚待补证；当前不提供面板供货证据。"
-            },
-            {
-              "evidence_id": "prior_decision:a508e44300c73235",
-              "comparison": "different_event",
-              "reason": "旧项为对部分中国客户暂停出货，具体主体、产品和许可范围待核；本次制造准备不是该事项进展，也不能恢复其公开资格。"
-            },
-            {
-              "evidence_id": "prior_decision:18ced8e6a19762fa",
-              "comparison": "different_event",
-              "reason": "旧封装综述因缺少独立产品实例被排除；本次明确设备安装与DRAM应用计划，不是封装类别罗列。"
-            },
-            {
-              "evidence_id": "prior_decision:f565dd64f645ac26",
-              "comparison": "different_event",
-              "reason": "旧项为八英寸产线停运及退出安排，与High-NA部署不同，不能据共同制造主题去重。"
-            },
-            {
-              "evidence_id": "prior_decision:2f91c945f0575e04",
-              "comparison": "different_event",
-              "reason": "旧项仍是等待许可的交货暂停，主体和产品缺口未由本次补齐；保留其原待核性质，不视为企业整体排除。"
-            },
-            {
-              "evidence_id": "prior_decision:0add93de3a567e7c",
-              "comparison": "different_event",
-              "reason": "旧项为先进制程车规项目暂停，各代工方产品与环节归属待核；当前不涉及该供给受阻事件。"
-            },
-            {
-              "evidence_id": "prior_decision:eb5d461b57a91d46",
-              "comparison": "different_event",
-              "reason": "旧项是车规暂停的转引再报道，原待核及同事项关系仍保留；不能用本次正面事实改判。"
-            },
-            {
-              "evidence_id": "prior_decision:cb762e1ca968d4c3",
-              "comparison": "different_event",
-              "reason": "旧项为SF2P器件优化及Hyper Cell结果，不是High-NA系统安装或DRAM导入计划。"
-            },
-            {
-              "evidence_id": "prior_decision:51fa51d05d1f428b",
-              "comparison": "different_event",
-              "reason": "旧项为zHBM垂直集成概念，与DRAM生产曝光工艺准备不同。"
-            },
-            {
-              "evidence_id": "prior_decision:8e78429ecb3613dc",
-              "comparison": "different_event",
-              "reason": "旧项为16层VS-DRAM验证结构及设计研究；同属DRAM不意味着与High-NA安装为同一事件。"
-            },
-            {
-              "evidence_id": "prior_decision:30cff3b1c3bd861e",
-              "comparison": "different_event",
-              "reason": "旧项为VLSI多阵列键合成果再报道，因无新增被排除；当前未重述该NAND成果，不借新URL恢复旧项。"
-            }
           ],
           "change_reason": "九条已收录分别涉及3DSFET、硅光代工、光引擎、HBM4锁产、定制显存逻辑委外、八英寸产线退出、SF2P、zHBM及VS-DRAM，均非当前High-NA安装与2028年DRAM应用计划。全部旧裁决亦未覆盖同一事项。本次是另一事件，不是对旧待核或排除事项的改判，不宣称全库首次披露。",
           "new_evidence_ids": [
@@ -8357,58 +6389,6 @@
             "prior_decision:147fe7637eeb0cf4",
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:ff03a14c308a8e16",
-              "comparison": "different_event",
-              "reason": "排除的是Cronus异构调度系统重刊，不是HappyWan。"
-            },
-            {
-              "evidence_id": "prior_decision:89f54059caedeb20",
-              "comparison": "different_event",
-              "reason": "排除的是快乐虾米AI音乐APP重刊，不是视频模型及MaaS指标。"
-            },
-            {
-              "evidence_id": "prior_decision:f5c795f9621a1ae1",
-              "comparison": "different_event",
-              "reason": "针对三年AI基础设施投资计划重刊，不是本次产品商业化披露。"
-            },
-            {
-              "evidence_id": "prior_decision:f9af4aed14d78ca9",
-              "comparison": "different_event",
-              "reason": "针对AI采购产品布局缺具体功能与应用信息；本篇明确视频输出模式和API可用性。"
-            },
-            {
-              "evidence_id": "prior_decision:e74be2193f0b4a25",
-              "comparison": "different_event",
-              "reason": "针对Qwen4-Max综合榜单测评，不是HappyWan供给与业务指标。"
-            },
-            {
-              "evidence_id": "prior_decision:7d3398b614daea6d",
-              "comparison": "different_event",
-              "reason": "针对东南亚训练租赁与既有算力客户关系的对应待核，不覆盖本次事件。"
-            },
-            {
-              "evidence_id": "prior_decision:7063786c194d8bf5",
-              "comparison": "different_event",
-              "reason": "针对新加坡子公司清单及母公司业务影响待核，不是本次正面商业化事件。"
-            },
-            {
-              "evidence_id": "prior_decision:12d5f1eef3a75d69",
-              "comparison": "different_event",
-              "reason": "针对视频编码专利资产交易正文缺失；不能把视频领域相同视为同一事件。"
-            },
-            {
-              "evidence_id": "prior_decision:0c9fb5ca36af2813",
-              "comparison": "different_event",
-              "reason": "针对游戏业务出售范围待核，不是模型服务业务。"
-            },
-            {
-              "evidence_id": "prior_decision:147fe7637eeb0cf4",
-              "comparison": "different_event",
-              "reason": "针对算力采购预算考虑缺具体供应安排，不是当前已发布能力和收入指标。"
-            }
-          ],
           "change_reason": "逐项对照16条收录历史：模型开源及榜单、既有云业务指标、检索框架、个人与办公Agent、玄铁、海外算力、AI音乐、Cronus、Accio、中天微收购、Qwen4-Max、荣耀终端平台、企业AI整合和苹果接入均为其他事项。未发现HappyWan本次商业化及4K能力披露的匹配记录，不宣称全库首次发现，也不撤销其他旧裁决。",
           "new_evidence_ids": [
             "article:90654df15fbf97d3"
@@ -8513,18 +6493,6 @@
             "prior_decision:74fbb64ae941339f",
             "prior_decision:30e6e393d53dfa05",
             "history_lookup:14fcd107d08b40e3"
-          ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:74fbb64ae941339f",
-              "comparison": "new_progress",
-              "reason": "旧记录为败诉及销售受限，公司当时仍推进许可和解、预计恢复；当前公司明确表示协议已达成、销售已恢复。旧杭州预警地点缺口未被补齐，但不阻断本次正面进展。"
-            },
-            {
-              "evidence_id": "prior_decision:30e6e393d53dfa05",
-              "comparison": "new_progress",
-              "reason": "同一无线充电专利事项的旧记录只支持限制及和解预期，当前增加完成许可安排和恢复销售的状态变化，不是单纯换来源重发。"
-            }
           ],
           "change_reason": "保留同一专利争议的事件关联，不把旧败诉风险改写为不曾发生。新正文将“正在推进、预计恢复”推进为公司所述“已达成协议、已恢复正常”，因此新增正面进展卡；不借此补授杭州属地或将旧待核风险自动公开。",
           "new_evidence_ids": [
@@ -8695,438 +6663,6 @@
             "prior_decision:6f47a87141c2e060",
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:5ba0ddf5a1e22334",
-              "comparison": "different_event",
-              "reason": "旧条为GPU抵押融资及残值安排，本条为服务器所有权保留与运营收入分成报价。"
-            },
-            {
-              "evidence_id": "prior_decision:dfcab69b66061ede",
-              "comparison": "different_event",
-              "reason": "旧条采信GPU抵押融资机制，不包含本次分层分成报价。"
-            },
-            {
-              "evidence_id": "prior_decision:9114b00c9e19806a",
-              "comparison": "different_event",
-              "reason": "旧条为Vera CPU设计专访，不是海外租赁方案。"
-            },
-            {
-              "evidence_id": "prior_decision:53e631e0348220fa",
-              "comparison": "different_event",
-              "reason": "旧条为CPU架构说明，与本次资产及收益安排不同。"
-            },
-            {
-              "evidence_id": "prior_decision:d54e36ba4a2d3d71",
-              "comparison": "different_event",
-              "reason": "旧条为Rubin及Rubin CPX设计信息，产品关联不等于同一商业事件。"
-            },
-            {
-              "evidence_id": "prior_decision:298c079e605bf516",
-              "comparison": "different_event",
-              "reason": "旧条为GPU负载定位及编解码配置，不包含租赁分成报价。"
-            },
-            {
-              "evidence_id": "prior_decision:270f3bd94c7b3fdc",
-              "comparison": "different_event",
-              "reason": "旧条为多供应商制造扩产及预付款安排，不是云端收入分成。"
-            },
-            {
-              "evidence_id": "prior_decision:19c2fae6f59850ca",
-              "comparison": "different_event",
-              "reason": "旧条为DSX POD产品发布及未来交付，与本次报价不同。"
-            },
-            {
-              "evidence_id": "prior_decision:fa158fa771bc0090",
-              "comparison": "different_event",
-              "reason": "旧条为制造供应链扩容，不涉及本次服务器资产持有安排。"
-            },
-            {
-              "evidence_id": "prior_decision:757dfa1e2d8ff22c",
-              "comparison": "different_event",
-              "reason": "旧条为模块化AI工厂产品，不能因同属算力基础设施而归并。"
-            },
-            {
-              "evidence_id": "prior_decision:8dccd94221239c1b",
-              "comparison": "different_event",
-              "reason": "旧条为Spectrum-X CPO交换机量产及光源配套。"
-            },
-            {
-              "evidence_id": "prior_decision:fc2e744f380fd265",
-              "comparison": "different_event",
-              "reason": "旧条为GPU租价及AWS提前采购机架；本条提供另一项供应商报价机制。旧来源闭包当前无错误，不继承当时的读取故障。"
-            },
-            {
-              "evidence_id": "prior_decision:ac0e98e664266dbd",
-              "comparison": "different_event",
-              "reason": "旧条为EgoScale训练研究，不是本次商业报价。"
-            },
-            {
-              "evidence_id": "prior_decision:d4b2a321a0fe864b",
-              "comparison": "different_event",
-              "reason": "旧条为OOI及DWDM研究。当前闭包无错误不等于批准研究事件，也不影响本条独立判断。"
-            },
-            {
-              "evidence_id": "prior_decision:f2e5e76081ea817d",
-              "comparison": "different_event",
-              "reason": "旧条续审同一光互连研究，不包含租赁报价；不将旧技术性读取问题延续至本条。"
-            },
-            {
-              "evidence_id": "prior_decision:1edf496ab3f59fad",
-              "comparison": "different_event",
-              "reason": "旧条为OOI研究的历史核对，不是本次资产持有及分成安排。"
-            },
-            {
-              "evidence_id": "prior_decision:779617f429e27171",
-              "comparison": "different_event",
-              "reason": "旧条为交换板PTFE材料评估；当前来源闭包无错误，不继承旧读取故障，亦不据此批准材料方案。"
-            },
-            {
-              "evidence_id": "prior_decision:b352e953ed2315d9",
-              "comparison": "different_event",
-              "reason": "旧排除针对制造扩产报道重复，不适用于独立租赁报价。"
-            },
-            {
-              "evidence_id": "prior_decision:1856cc2b1469481e",
-              "comparison": "different_event",
-              "reason": "旧待核针对NVHBM指定工艺安排的实质依据，其真实性缺口不由本条解决。"
-            },
-            {
-              "evidence_id": "prior_decision:55e5d5154e3ff2d3",
-              "comparison": "different_event",
-              "reason": "旧条为光子交换架构及光纤后装制造说明。"
-            },
-            {
-              "evidence_id": "prior_decision:0bcb187fb7022dda",
-              "comparison": "different_event",
-              "reason": "旧条采信光互连制造接口信息，不涉及本次报价。"
-            },
-            {
-              "evidence_id": "prior_decision:b1abf7bed6d0ecce",
-              "comparison": "different_event",
-              "reason": "旧条为Spectrum-X制造流程说明，与服务器收益分配不同。"
-            },
-            {
-              "evidence_id": "prior_decision:3666ab19a0ada618",
-              "comparison": "different_event",
-              "reason": "旧条为光引擎与光纤装配工艺信息。"
-            },
-            {
-              "evidence_id": "prior_decision:1a435ddfca30f273",
-              "comparison": "different_event",
-              "reason": "旧排除针对GPU与Groq组合信息过于概括；本条有具体资产和分成条款。"
-            },
-            {
-              "evidence_id": "prior_decision:d853b66c7ac99aa3",
-              "comparison": "different_event",
-              "reason": "旧条为据报道收购Kumo，不是租赁报价。"
-            },
-            {
-              "evidence_id": "prior_decision:3f13a4c0c5c1ffdb",
-              "comparison": "different_event",
-              "reason": "旧排除针对Groq组合缺少具体分工，不构成本条排除依据。"
-            },
-            {
-              "evidence_id": "prior_decision:2156a58218a9b441",
-              "comparison": "different_event",
-              "reason": "旧条为Kumo收购线索。"
-            },
-            {
-              "evidence_id": "prior_decision:05f70e348eee60a9",
-              "comparison": "different_event",
-              "reason": "旧条为Groq异构推理背景，非本次商业机制。"
-            },
-            {
-              "evidence_id": "prior_decision:712b2c8607ceae29",
-              "comparison": "different_event",
-              "reason": "旧条为结构化数据模型领域收购。"
-            },
-            {
-              "evidence_id": "prior_decision:10bf68491c96a1e6",
-              "comparison": "different_event",
-              "reason": "旧排除针对Kumo Tabular产品信息不足，不适用于本条具体报价。"
-            },
-            {
-              "evidence_id": "prior_decision:a385fd559fd532fb",
-              "comparison": "different_event",
-              "reason": "旧排除针对Groq硬件组合概括，不是同一事件。"
-            },
-            {
-              "evidence_id": "prior_decision:a9265ff12d68cfab",
-              "comparison": "different_event",
-              "reason": "旧条为Kumo交易，主体相同不构成重复。"
-            },
-            {
-              "evidence_id": "prior_decision:14663d1fd9693d04",
-              "comparison": "different_event",
-              "reason": "旧排除针对异构推理组合信息不足，不延伸至本条。"
-            },
-            {
-              "evidence_id": "prior_decision:ffdf30998ee31344",
-              "comparison": "different_event",
-              "reason": "旧条为Kumo收购，不涉及服务器租赁。"
-            },
-            {
-              "evidence_id": "prior_decision:6fc232eb8d25a191",
-              "comparison": "different_event",
-              "reason": "旧排除针对Kumo Tabular缺少独立产品内容。"
-            },
-            {
-              "evidence_id": "prior_decision:aa1e2ca9bb670141",
-              "comparison": "different_event",
-              "reason": "旧排除针对GPU与Groq组合缺少具体应用，不是本次报价。"
-            },
-            {
-              "evidence_id": "prior_decision:df2541619ae3574f",
-              "comparison": "different_event",
-              "reason": "旧条为Kumo收购事实链。"
-            },
-            {
-              "evidence_id": "prior_decision:1eb558420d0b2236",
-              "comparison": "different_event",
-              "reason": "旧排除针对Kumo Tabular仅有名称及比较动作，与本条不同。"
-            },
-            {
-              "evidence_id": "prior_decision:85c10ad5dc684371",
-              "comparison": "different_event",
-              "reason": "旧条为投资英特尔及产品合作宣布。"
-            },
-            {
-              "evidence_id": "prior_decision:637a62e4449b907b",
-              "comparison": "different_event",
-              "reason": "旧条为英特尔投资合作，不是本次租赁方案。"
-            },
-            {
-              "evidence_id": "prior_decision:ac8f7551094a1a60",
-              "comparison": "different_event",
-              "reason": "旧条为Rubin HPC GPU路线公布，不能与具体海外商业报价归为一事。"
-            },
-            {
-              "evidence_id": "prior_decision:1c04f83c8aca0349",
-              "comparison": "different_event",
-              "reason": "旧条为STM32传感桥接和机器人仿真合作。"
-            },
-            {
-              "evidence_id": "prior_decision:975ef81b12040316",
-              "comparison": "different_event",
-              "reason": "旧条为英特尔投资合作历史。"
-            },
-            {
-              "evidence_id": "prior_decision:6b1ed1fce3009e17",
-              "comparison": "different_event",
-              "reason": "旧条为数据中心及个人计算领域的投资合作。"
-            },
-            {
-              "evidence_id": "prior_decision:ec11cd1109c2af89",
-              "comparison": "different_event",
-              "reason": "旧排除针对制造合作汇总卡无独立增量，不涉及本次报价。"
-            },
-            {
-              "evidence_id": "prior_decision:003967539fc8c795",
-              "comparison": "different_event",
-              "reason": "旧条为Vera CPU机架平台及测试结果。"
-            },
-            {
-              "evidence_id": "prior_decision:6d9eac01676d8d0c",
-              "comparison": "different_event",
-              "reason": "旧条为季度数据中心业务业绩，不是本次报价机制。"
-            },
-            {
-              "evidence_id": "prior_decision:b8f2efd44b6dafa1",
-              "comparison": "different_event",
-              "reason": "旧暂缓针对NVL72及CPU出货新增范围修正；本条不主张首次出货，也不解除该旧范围问题。"
-            },
-            {
-              "evidence_id": "prior_decision:93c0522996811e9d",
-              "comparison": "different_event",
-              "reason": "旧排除针对同次财报重复，不涉及本次方案。"
-            },
-            {
-              "evidence_id": "prior_decision:0a1a6c54b6c7abb4",
-              "comparison": "different_event",
-              "reason": "旧暂缓针对系统出货与客户运行的历史增量区分，本条不借用这些事实。"
-            },
-            {
-              "evidence_id": "prior_decision:160e21f55acd5a98",
-              "comparison": "different_event",
-              "reason": "旧待核为潜在收购Inception的交易承诺，本条不是该交易，也不解除其缺口。"
-            },
-            {
-              "evidence_id": "prior_decision:a2346543574e0117",
-              "comparison": "different_event",
-              "reason": "旧条为Vera Rubin平台MLCC配置变化，不是租赁分成。"
-            },
-            {
-              "evidence_id": "prior_decision:2feb61bd5d935d4f",
-              "comparison": "different_event",
-              "reason": "旧条为Vera CPU规格、SMT及计算分工设计。"
-            },
-            {
-              "evidence_id": "prior_decision:fb383124f2a0ebca",
-              "comparison": "different_event",
-              "reason": "旧暂缓针对Lumentum投资背景与供应协议增量边界，本条不改变其裁决。"
-            },
-            {
-              "evidence_id": "prior_decision:2312b76bd8041964",
-              "comparison": "different_event",
-              "reason": "旧暂缓针对Coherent投资及供应协议的历史范围，不是本次报价。"
-            },
-            {
-              "evidence_id": "prior_decision:99ff126a85d8e52c",
-              "comparison": "different_event",
-              "reason": "旧排除针对NVL72出货无新增事实；本条不以出货作为新增依据。"
-            },
-            {
-              "evidence_id": "prior_decision:4cd845b9c3bef0c4",
-              "comparison": "different_event",
-              "reason": "旧条为云伙伴客户结构口头要求，与资产所有权及收入分配条款不同。"
-            },
-            {
-              "evidence_id": "prior_decision:9bdcd7695f9ea495",
-              "comparison": "different_event",
-              "reason": "旧暂缓为Lumentum交易新增范围修正，不适用于本条。"
-            },
-            {
-              "evidence_id": "prior_decision:50213b599768388b",
-              "comparison": "different_event",
-              "reason": "旧暂缓为Coherent交易新增范围修正，不适用于本条。"
-            },
-            {
-              "evidence_id": "prior_decision:c68927263e0eebe7",
-              "comparison": "different_event",
-              "reason": "旧排除针对CPO量产及扩产目标重复，本条为另一商业方案。"
-            },
-            {
-              "evidence_id": "prior_decision:5b9cade7365c3991",
-              "comparison": "different_event",
-              "reason": "旧排除针对机器人模型只有泛称发布信息，本条有明确商业安排。"
-            },
-            {
-              "evidence_id": "prior_decision:22bc484228cc7231",
-              "comparison": "different_event",
-              "reason": "旧条为Paradromics脑机接口技术合作。"
-            },
-            {
-              "evidence_id": "prior_decision:69ae19c8d1f2c1c5",
-              "comparison": "different_event",
-              "reason": "旧排除针对同一Paradromics合作的重复来源。"
-            },
-            {
-              "evidence_id": "prior_decision:9a95779ac793538e",
-              "comparison": "different_event",
-              "reason": "旧排除针对脑机接口合作拆报，与本条无关。"
-            },
-            {
-              "evidence_id": "prior_decision:d3e008221e1ac0bc",
-              "comparison": "different_event",
-              "reason": "旧待核为Vera封装供应方及工序不明；本次报价不解决或依赖该缺口。"
-            },
-            {
-              "evidence_id": "prior_decision:e0970a600b8b9b15",
-              "comparison": "different_event",
-              "reason": "旧待核为Hugging Face交易缺少可追溯依据，不因本条保留而批准。"
-            },
-            {
-              "evidence_id": "prior_decision:865331aa07a51221",
-              "comparison": "different_event",
-              "reason": "旧排除为Cerebras联合推理方案多主体拆报，不是本次报价。"
-            },
-            {
-              "evidence_id": "prior_decision:9e60e28016f68897",
-              "comparison": "different_event",
-              "reason": "旧条为GPU身份、位置及访问合规措施，与租赁收益安排不同。"
-            },
-            {
-              "evidence_id": "prior_decision:a3e2c1c91f984adb",
-              "comparison": "different_event",
-              "reason": "旧排除针对光器件投资、采购承诺及产能使用权重复，不涉及本次云端报价。"
-            },
-            {
-              "evidence_id": "prior_decision:2bb8435a530ccd6d",
-              "comparison": "different_event",
-              "reason": "旧待核针对Groq收购与许可交易范围冲突，本条没有解除该冲突的新证据。"
-            },
-            {
-              "evidence_id": "prior_decision:8779bdd9eed53e44",
-              "comparison": "different_event",
-              "reason": "旧排除针对铠侠SSD扩展GPU内存联合验证拆报。"
-            },
-            {
-              "evidence_id": "prior_decision:519fc6f47032926a",
-              "comparison": "different_event",
-              "reason": "旧排除针对Rapidus数字孪生项目拆报。"
-            },
-            {
-              "evidence_id": "prior_decision:6f47a87141c2e060",
-              "comparison": "different_event",
-              "reason": "旧条为OpenAI项目租赁及电力付款担保；本条为英伟达保留服务器产权并分配运营收入，不是同一承诺。"
-            },
-            {
-              "evidence_id": "prior_decision:c7cf4e77719a712d",
-              "comparison": "different_event",
-              "reason": "旧排除针对康宁协议缺少可独立阅读的具体承诺，不适用于本条明确报价。"
-            },
-            {
-              "evidence_id": "prior_decision:e1705ef24b1f03fa",
-              "comparison": "different_event",
-              "reason": "旧待核为NVHBM架构及指定工艺的原始依据，本条不解除该缺口。"
-            },
-            {
-              "evidence_id": "prior_decision:41fa18e5a812e19c",
-              "comparison": "different_event",
-              "reason": "旧待核为Hugging Face交易存在及范围，本条不构成交易补证。"
-            },
-            {
-              "evidence_id": "prior_decision:ae997cc5a4129b8b",
-              "comparison": "different_event",
-              "reason": "旧条为机器人控制仿真评测研究，不是租赁方案。"
-            },
-            {
-              "evidence_id": "prior_decision:f7560ad980665e4f",
-              "comparison": "different_event",
-              "reason": "旧排除为亚马逊364天GPU付款协议重复来源；账期不同于产权保留及运营分成。"
-            },
-            {
-              "evidence_id": "prior_decision:a76b7300ce7fc525",
-              "comparison": "different_event",
-              "reason": "旧条为亚马逊及Meta采购信用条款，本条提出不同的服务器持有和租赁收入分配方式。"
-            },
-            {
-              "evidence_id": "prior_decision:43f732435bf3ebe9",
-              "comparison": "different_event",
-              "reason": "旧watch为RTX 5090停产传闻，其后已有同事件地域及事实裁决；不作为本条待核理由。"
-            },
-            {
-              "evidence_id": "prior_decision:456d1942caca30cb",
-              "comparison": "different_event",
-              "reason": "旧排除为境外企业消费显卡负面传闻不具杭州预警资格；本条是独立正面商业观察。"
-            },
-            {
-              "evidence_id": "prior_decision:64a0d594f5a63ebb",
-              "comparison": "different_event",
-              "reason": "旧条为奔驰驾驶计算及工程仿真合作。"
-            },
-            {
-              "evidence_id": "prior_decision:f42057ffa875ad0a",
-              "comparison": "different_event",
-              "reason": "旧排除为RTX 5090供给约束及否认停产不构成杭州预警或独立正面进展，本条不改变该边界。"
-            },
-            {
-              "evidence_id": "prior_decision:0eabde4ba315cf60",
-              "comparison": "different_event",
-              "reason": "旧条为Rubin CPX设计说明及洞察修订。"
-            },
-            {
-              "evidence_id": "prior_decision:cf7d525915972447",
-              "comparison": "different_event",
-              "reason": "旧watch为GPU租价和AWS机架提前采购的历史字节核对。当前闭包无错误，不沿用旧读取故障，也不将旧行情当作本次报价。"
-            },
-            {
-              "evidence_id": "prior_decision:76d1bd0e5ce2f776",
-              "comparison": "different_event",
-              "reason": "旧排除为基板扩产重复报道，不适用于本次租赁分成方案。"
-            }
-          ],
           "change_reason": "逐项对照所供已收录及旧裁决，未见保留海外服务器所有权、争取多年使用承诺并按每小时收入分层分成的同事件。判为所供历史中未见的新事件，不宣称全库首次发现，也不改判其他旧排除或实质待核事项；当前历史检索和所供旧来源闭包无现存读取错误。",
           "new_evidence_ids": [
             "article:90654df15fbf97d3"
@@ -9232,13 +6768,6 @@
             "prior_decision:44da1691d5387912",
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:44da1691d5387912",
-              "comparison": "different_event",
-              "reason": "旧记录实际为长春工厂生产调整及亏损预测的内部待核，未最终否定企业资格；本条为美国新厂计划获批，项目、动作及性质均不同。当前旧来源闭包无读取错误，但工厂法人及杭州主体资格的旧实质缺口不由本条解决。"
-            }
-          ],
           "change_reason": "所供历史只有长春工厂生产调整，没有本次美国工厂计划获批记录。按独立制造事件保留，不将美国项目视为旧负面事件改善，也不宣称首次发现。",
           "new_evidence_ids": [
             "article:90654df15fbf97d3"
@@ -9341,7 +6870,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "本候选所供已收录历史及旧裁决均为空，历史检索无读取错误，未发现同事件。仅据当前证据认定为所供历史中未见的独立项目融资，不宣称首次收录。",
           "new_evidence_ids": [
             "article:90654df15fbf97d3"
@@ -9512,43 +7040,6 @@
               "reason": "已收录的是Pi API测试及去毛刺、装载机合作应用；本次π1发布和融资完成不是该API事件的重复。其附带的旧融资商谈也未覆盖本次完成状态。"
             }
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:0ff65323cb45c958",
-              "comparison": "new_progress",
-              "reason": "旧keep仅采信融资商谈，明确不支持完成；当前正文提供融资已完成及新模型发布，不沿用旧商谈阶段。"
-            },
-            {
-              "evidence_id": "prior_decision:da00c197763551f9",
-              "comparison": "new_progress",
-              "reason": "旧keep支持拟议规模、估值及潜在领投方，未确认交易完成。本次有完成状态与规模增量，轮次是否对应仍不作推定。"
-            },
-            {
-              "evidence_id": "prior_decision:5f376966d1bcf4b1",
-              "comparison": "new_progress",
-              "reason": "旧reject针对同一融资商谈的无增量转载；当前新增融资完成、超15亿美元规模、206亿美元估值及π1发布，原重复理由不覆盖这些新增事实，不撤销旧稿排除裁决。"
-            },
-            {
-              "evidence_id": "prior_decision:201845eed73573f8",
-              "comparison": "different_event",
-              "reason": "旧keep依据是Pi API测试和合作应用，不是π1发布或本次融资完成；其原有价值判断继续有效。"
-            },
-            {
-              "evidence_id": "prior_decision:cead6bf57cf0a02b",
-              "comparison": "different_event",
-              "reason": "旧reject针对重复报道10月开放API且无新增应用或商业安排，本次不是重报该API事件，不受该排除理由约束。"
-            },
-            {
-              "evidence_id": "prior_decision:eee78f2be78e9857",
-              "comparison": "different_event",
-              "reason": "旧keep采信2025年11月融资历史，不支持把2026年3月商谈写为完成；本次当前正文独立报道新的完成状态。"
-            },
-            {
-              "evidence_id": "prior_decision:61882a69b7098dd7",
-              "comparison": "different_event",
-              "reason": "该文字修复裁决保留Pi API测试和合作应用，要求旧融资比较留内部；本次仍独立审核融资完成及π1发布，不重复公开API旧事实。"
-            }
-          ],
           "change_reason": "保留依据是当前正文新增的融资完成状态、规模、估值及π1发布，而非报道日期或来源变化。现有证据不足以认定其与10月商谈属于同一轮或独立新轮，公开表述不作轮次推断。",
           "new_evidence_ids": [
             "article:90654df15fbf97d3"
@@ -9658,7 +7149,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "本候选已供accepted_history及prior_decisions均为空，检索未报告读取错误，未发现需要延续或改判的同事件裁决；该结果仅限所供检索范围。",
           "new_evidence_ids": [
             "article:90654df15fbf97d3"
@@ -9759,7 +7249,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "本候选的accepted_history和prior_decisions均为空，历史检索无错误且未返回同事件记录；按所供历史作为可独立收录事件，不据此宣称首次发现，当前首次收录时间未提供。",
           "new_evidence_ids": []
         },
@@ -9859,7 +7348,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "本候选的accepted_history和prior_decisions均为空，历史检索无错误且未返回同事件记录；按可见历史作为独立资本节点保留，不宣称首次发现，当前首次收录时间未提供。",
           "new_evidence_ids": []
         },
@@ -10011,178 +7499,6 @@
             "accepted_history:ac69b6917b0d2f72",
             "accepted_history:238bd6b3e28141bb",
             "history_lookup:14fcd107d08b40e3"
-          ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:dd35aa704da7d8a8",
-              "comparison": "different_event",
-              "reason": "旧项为V-JEPA2机器人操控研究，本次为实时语音API开放。"
-            },
-            {
-              "evidence_id": "prior_decision:1b2b6dfbb9b100ad",
-              "comparison": "different_event",
-              "reason": "旧项采信视频预训练与机器人数据路线，不涉及本次语音服务。"
-            },
-            {
-              "evidence_id": "prior_decision:193c9e9897d645cd",
-              "comparison": "different_event",
-              "reason": "旧项排除9月个人助理的引言式回顾；本次披露另一产品的接口及收费。"
-            },
-            {
-              "evidence_id": "prior_decision:4fa36445bd066e68",
-              "comparison": "different_event",
-              "reason": "旧项缺少个人助理发布的独立增量，不适用于本次语音模型开放。"
-            },
-            {
-              "evidence_id": "prior_decision:2fec57735809559f",
-              "comparison": "different_event",
-              "reason": "旧项仅补个人助理发布时间和通用任务，本次不是重述该发布。"
-            },
-            {
-              "evidence_id": "prior_decision:4425eac1541f48dd",
-              "comparison": "different_event",
-              "reason": "旧项为个人助理背景概述；当前有独立的语音API供给事实。"
-            },
-            {
-              "evidence_id": "prior_decision:3dd3840e3048f9ee",
-              "comparison": "different_event",
-              "reason": "旧项比较个人助理与Wonder报道，本次实时语音产品不属该回顾。"
-            },
-            {
-              "evidence_id": "prior_decision:2d6ade5b41c77c65",
-              "comparison": "different_event",
-              "reason": "旧项排除个人助理任务举例，本次不借用其购物或持续执行能力。"
-            },
-            {
-              "evidence_id": "prior_decision:56004af5a8173d70",
-              "comparison": "different_event",
-              "reason": "旧项缺少个人助理产品变化，本次明确开放实时语音接口。"
-            },
-            {
-              "evidence_id": "prior_decision:40cdd5c9698420c9",
-              "comparison": "different_event",
-              "reason": "旧项为Spark及个人Agent沿革，不是Realtime Voice发布。"
-            },
-            {
-              "evidence_id": "prior_decision:306188407c49485e",
-              "comparison": "different_event",
-              "reason": "旧项排除Spark训练体系的概括性背景，不影响本次具体服务开放。"
-            },
-            {
-              "evidence_id": "prior_decision:e60515a4ff1a493c",
-              "comparison": "different_event",
-              "reason": "旧项为谷歌TPU采用事件的重复拆卡，本次不涉及该采购关系。"
-            },
-            {
-              "evidence_id": "prior_decision:72eb81ccdea4c23f",
-              "comparison": "different_event",
-              "reason": "旧项为AI眼镜出货报告，与实时语音API供给不同。"
-            },
-            {
-              "evidence_id": "prior_decision:3cdceedf0f81fe7d",
-              "comparison": "different_event",
-              "reason": "旧项排除同一眼镜出货报告的换源重报，本次不是该统计事项。"
-            },
-            {
-              "evidence_id": "prior_decision:67bddac2ed14ae1d",
-              "comparison": "different_event",
-              "reason": "旧项仅提Muse Ember名称与轻量级标签；本次产品及功能作用均不同。"
-            },
-            {
-              "evidence_id": "prior_decision:eed750b1c9b13176",
-              "comparison": "different_event",
-              "reason": "旧项为Muse接入亚马逊的谈判，不能当成本次语音API开放历史。"
-            },
-            {
-              "evidence_id": "prior_decision:31b678b69cc9ff97",
-              "comparison": "different_event",
-              "reason": "旧项因沃尔玛合作已由代表卡承载而排除，不涉及语音模型发布。"
-            },
-            {
-              "evidence_id": "prior_decision:d64229bd330725dd",
-              "comparison": "different_event",
-              "reason": "旧项为个人助理发布回顾及时间矛盾，本次有明确的另一产品开放日。"
-            },
-            {
-              "evidence_id": "prior_decision:a2f9cb74e2b4f863",
-              "comparison": "different_event",
-              "reason": "旧项为个人助理设置与使用披露，不能证明或替代本次接口开放。"
-            },
-            {
-              "evidence_id": "prior_decision:d41731196e73da5f",
-              "comparison": "different_event",
-              "reason": "旧项为训练轨迹缩放研究，本次为商业语音接口。"
-            },
-            {
-              "evidence_id": "prior_decision:c3078bcdebd8a009",
-              "comparison": "different_event",
-              "reason": "旧项为奔驰与Meta眼镜合作的重复拆卡，本次不是车载整合。"
-            },
-            {
-              "evidence_id": "prior_decision:1b15c875b5fb283f",
-              "comparison": "different_event",
-              "reason": "旧项为技术工种数据需求的代表卡去重，不涉及实时语音服务。"
-            },
-            {
-              "evidence_id": "prior_decision:ad5b5ddf2f94a092",
-              "comparison": "different_event",
-              "reason": "旧项为尚未具体化的硬件探索，本次已有明确接口开放事实。"
-            },
-            {
-              "evidence_id": "prior_decision:4b64c99f4bcb41a4",
-              "comparison": "different_event",
-              "reason": "旧项为MTIA加速器以太网互联架构，不是语音模型。"
-            },
-            {
-              "evidence_id": "prior_decision:ae83297fcacfdc33",
-              "comparison": "different_event",
-              "reason": "旧项为Muse Video 2及图像创作能力，不能因同属Muse合并为语音发布。"
-            },
-            {
-              "evidence_id": "prior_decision:cfda1e8749e85700",
-              "comparison": "different_event",
-              "reason": "旧项为短信访问调查，仍有主体地域与调查补证缺口；本次不是该风险事项，也不据此解除旧待核。"
-            },
-            {
-              "evidence_id": "prior_decision:1bef01a4b2007001",
-              "comparison": "different_event",
-              "reason": "旧项为英伟达GPU九十天账期，与语音接口开放不同。"
-            },
-            {
-              "evidence_id": "prior_decision:03f5d206eb8347a1",
-              "comparison": "different_event",
-              "reason": "旧项为Wonder系列的记忆、持续执行与分层开放，不是Realtime Voice。"
-            },
-            {
-              "evidence_id": "prior_decision:3d1d0bb5f0f8d3c8",
-              "comparison": "different_event",
-              "reason": "旧项为Facebook自然语言信息流定制，不涉及本次语音服务。"
-            },
-            {
-              "evidence_id": "prior_decision:1d8931abce03e030",
-              "comparison": "different_event",
-              "reason": "旧项修订V-JEPA2路线洞察，与本次模型开放不同。"
-            },
-            {
-              "evidence_id": "prior_decision:3e6ef4d47b94d5e7",
-              "comparison": "different_event",
-              "reason": "旧项为Conductor收购的买方重复拆卡，不涉及语音模型。"
-            },
-            {
-              "evidence_id": "prior_decision:63fe33dc9e86e745",
-              "comparison": "different_event",
-              "reason": "旧项为Max机器人合作传闻，当前未补其来源与原型证据，待核不迁移至语音产品。"
-            },
-            {
-              "evidence_id": "prior_decision:93bd71bf2deaabd7",
-              "comparison": "different_event",
-              "reason": "旧项机器人共同研发来源缺口未由当前语音报道解决，仍为另一待核事件。"
-            },
-            {
-              "evidence_id": "prior_decision:8f040b8ccd8def5c",
-              "comparison": "different_event",
-              "reason": "旧项为2月宣布的多年GPU合作与部署计划，不涉及本次接口。"
-            }
           ],
           "change_reason": "逐项核对十二项已收录记录及全部旧裁决，未见Muse Realtime Voice开放。当前新增的是明确产品、实时交互用途、中文支持、API开放及计费边界，不是靠更换来源或同属Muse改判旧事件；不宣称全库首次。",
           "new_evidence_ids": [
@@ -10355,343 +7671,6 @@
             "accepted_history:f3ef690dde0a40f6",
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:2147b7747111bf09",
-              "comparison": "different_event",
-              "reason": "旧项为WorkBuddy自然语言创建小程序，不是图像模型发布。"
-            },
-            {
-              "evidence_id": "prior_decision:026fbe1ab8a16a53",
-              "comparison": "different_event",
-              "reason": "旧项采信小程序创建发布功能，不覆盖Hy Image3.5。"
-            },
-            {
-              "evidence_id": "prior_decision:2c1fa724538f1954",
-              "comparison": "different_event",
-              "reason": "旧项为ADP企业智能体开发交付平台升级。"
-            },
-            {
-              "evidence_id": "prior_decision:1b6561dd8fc9afb8",
-              "comparison": "different_event",
-              "reason": "旧项为Hy4正式版视觉理解与电脑操作，不能等同本次图像生成模型。"
-            },
-            {
-              "evidence_id": "prior_decision:deb459650206731a",
-              "comparison": "different_event",
-              "reason": "旧项为Hy4金融任务众测增量，不是Hy Image3.5内部盲测或发布。"
-            },
-            {
-              "evidence_id": "prior_decision:39c6630ea34abdeb",
-              "comparison": "different_event",
-              "reason": "旧项为混元3训练工程补充，不涉及当前图像产品功能。"
-            },
-            {
-              "evidence_id": "prior_decision:bfa71e50f6158d10",
-              "comparison": "different_event",
-              "reason": "旧项为Datasection算力合同，与图像模型发布不同。"
-            },
-            {
-              "evidence_id": "prior_decision:e7a2180347cadc80",
-              "comparison": "different_event",
-              "reason": "旧项排除H20采购与资源分配背景，本次有另一产品的具体功能变化。"
-            },
-            {
-              "evidence_id": "prior_decision:91aecb67062d6f27",
-              "comparison": "different_event",
-              "reason": "旧项为Hy3 Preview历史回顾无增量，不覆盖Hy Image3.5。"
-            },
-            {
-              "evidence_id": "prior_decision:df98d492c783ae9b",
-              "comparison": "different_event",
-              "reason": "旧项元宝搜索缺少功能作用证据；本次图像模型能力明确，且不解除旧项待核。"
-            },
-            {
-              "evidence_id": "prior_decision:200ece9fda2d13ec",
-              "comparison": "different_event",
-              "reason": "旧项采信H20型号与内部优先安排，属于算力资源事项。"
-            },
-            {
-              "evidence_id": "prior_decision:0545a3be06df56d3",
-              "comparison": "different_event",
-              "reason": "旧项H20配置背景排除，与图像产品发布不同。"
-            },
-            {
-              "evidence_id": "prior_decision:889f7cfdbc3e3825",
-              "comparison": "different_event",
-              "reason": "旧项为Hy Realtime语音模型与产品接入。"
-            },
-            {
-              "evidence_id": "prior_decision:1a83c7495bb8d9fe",
-              "comparison": "different_event",
-              "reason": "旧项因H20背景已由其他代表卡承载而排除，不涉及当前发布。"
-            },
-            {
-              "evidence_id": "prior_decision:2b287e91049eeb2f",
-              "comparison": "different_event",
-              "reason": "旧项为实时语音工具调用、唱歌及应用接入，不是生图模型。"
-            },
-            {
-              "evidence_id": "prior_decision:399f14ac434312ec",
-              "comparison": "different_event",
-              "reason": "旧项排除H20概括性配置描述，不决定当前图像事件资格。"
-            },
-            {
-              "evidence_id": "prior_decision:2162ed4466e74d93",
-              "comparison": "different_event",
-              "reason": "旧项为Hy Realtime已收录后无增量重报，本次不是同一模型。"
-            },
-            {
-              "evidence_id": "prior_decision:3f9ae5275d306f3b",
-              "comparison": "different_event",
-              "reason": "旧项排除Hy3 Preview沿革重述，不覆盖当前图像发布。"
-            },
-            {
-              "evidence_id": "prior_decision:49b914fe340b946a",
-              "comparison": "different_event",
-              "reason": "旧项为算力配置独立价值判断，与本次产品事件不同。"
-            },
-            {
-              "evidence_id": "prior_decision:39b0780db7388911",
-              "comparison": "different_event",
-              "reason": "旧项元宝搜索仅有名称与入口，本次给出明确功能及输入输出约束。"
-            },
-            {
-              "evidence_id": "prior_decision:dd6070e8e6f66be7",
-              "comparison": "different_event",
-              "reason": "旧项为H20采购配置背景排除，不适用于图像模型。"
-            },
-            {
-              "evidence_id": "prior_decision:ecb8eaa00c3074d3",
-              "comparison": "different_event",
-              "reason": "旧项采信H20配置安排，是另一基础设施事项。"
-            },
-            {
-              "evidence_id": "prior_decision:478d28b3e2d5217f",
-              "comparison": "different_event",
-              "reason": "旧项元宝搜索功能价值不足，不是同一次发布。"
-            },
-            {
-              "evidence_id": "prior_decision:e2c6bf0c68b199ec",
-              "comparison": "different_event",
-              "reason": "旧项为H20配置安排采信，与图像模型无同事件关系。"
-            },
-            {
-              "evidence_id": "prior_decision:ed5ed00474c0716c",
-              "comparison": "different_event",
-              "reason": "旧项Hy4正式版回顾没有增量，本次发布产品为Hy Image3.5。"
-            },
-            {
-              "evidence_id": "prior_decision:daf12a0aab4f331f",
-              "comparison": "different_event",
-              "reason": "旧项小微仅披露日活与定位，本次不依赖流量，存在具体创作功能。"
-            },
-            {
-              "evidence_id": "prior_decision:5c92af86223b681b",
-              "comparison": "different_event",
-              "reason": "旧项为元宝投入收缩且不具杭州预警资格，本次为正面产品发布。"
-            },
-            {
-              "evidence_id": "prior_decision:641c159fb7600510",
-              "comparison": "different_event",
-              "reason": "旧项为WorkBuddy财报披露的重复代表卡，不是图像模型。"
-            },
-            {
-              "evidence_id": "prior_decision:6d670928c3b95704",
-              "comparison": "different_event",
-              "reason": "旧项为WorkBuddy经营与客户采用披露。"
-            },
-            {
-              "evidence_id": "prior_decision:fc3bb666d46a98be",
-              "comparison": "different_event",
-              "reason": "旧项为QClaw整合及计划停服，不是本次生图发布。"
-            },
-            {
-              "evidence_id": "prior_decision:520586dc0726fc0a",
-              "comparison": "different_event",
-              "reason": "旧项为Buddy One办公资料连接能力。"
-            },
-            {
-              "evidence_id": "prior_decision:2d468893912fa2a6",
-              "comparison": "different_event",
-              "reason": "旧项为WorkBuddy技能买断订阅交易机制。"
-            },
-            {
-              "evidence_id": "prior_decision:0764788598019a12",
-              "comparison": "different_event",
-              "reason": "旧项为WorkBuddy双系统电脑操控公测。"
-            },
-            {
-              "evidence_id": "prior_decision:fb42daff73a21a1d",
-              "comparison": "different_event",
-              "reason": "旧项为Hy4开源阶段增量，不能据此认定Hy Image3.5也已开源。"
-            },
-            {
-              "evidence_id": "prior_decision:6d68f92d03a42ef2",
-              "comparison": "different_event",
-              "reason": "旧项排除Hy3 Preview发布回顾，本次属于另一模型。"
-            },
-            {
-              "evidence_id": "prior_decision:02a5a8ee399dbaef",
-              "comparison": "different_event",
-              "reason": "旧项为WorkBuddy用户选择Hy3的限定采用指标。"
-            },
-            {
-              "evidence_id": "prior_decision:9af5a3ef8d1ec46e",
-              "comparison": "different_event",
-              "reason": "旧项排除Hy4 Preview参数与发布时间重述，不是当前图像发布。"
-            },
-            {
-              "evidence_id": "prior_decision:89eebe148afbb5e2",
-              "comparison": "different_event",
-              "reason": "旧项为Hy4金融众测及榜单补充不足以另刊，本次有独立产品功能。"
-            },
-            {
-              "evidence_id": "prior_decision:541917761c91604e",
-              "comparison": "different_event",
-              "reason": "旧项为Hy4 Flash价格及限定任务成本测试。"
-            },
-            {
-              "evidence_id": "prior_decision:328869d6ace7bcd1",
-              "comparison": "different_event",
-              "reason": "旧项排除WorkBuddy历史上线回顾，与本次图像模型不同。"
-            },
-            {
-              "evidence_id": "prior_decision:51e89b39adaadf6a",
-              "comparison": "different_event",
-              "reason": "旧项为WorkBuddy已收录经营数据的换源重报。"
-            },
-            {
-              "evidence_id": "prior_decision:d31b2716f7bd5f19",
-              "comparison": "different_event",
-              "reason": "旧项算力预付款存在历史增量归类冲突，当前图像报道没有解决该缺口，也不受其牵连。"
-            },
-            {
-              "evidence_id": "prior_decision:629a0b2c4dc97cbf",
-              "comparison": "different_event",
-              "reason": "旧项Hy4综合测评只有分数名次，本次采信依据是具体图像功能而非内部涨分。"
-            },
-            {
-              "evidence_id": "prior_decision:3ac99199073c504b",
-              "comparison": "different_event",
-              "reason": "旧项专家招募缺少具体任务说明，本次不是人才或数据招募事项。"
-            },
-            {
-              "evidence_id": "prior_decision:05846db9ea429bd8",
-              "comparison": "different_event",
-              "reason": "旧项为贵安山洞数据中心工程案例。"
-            },
-            {
-              "evidence_id": "prior_decision:948917c123a98024",
-              "comparison": "different_event",
-              "reason": "旧项为HyMT3翻译模型发布开源，不是图像生成模型。"
-            },
-            {
-              "evidence_id": "prior_decision:e600ed3f8df25a22",
-              "comparison": "different_event",
-              "reason": "旧项为甲骨文算力租约终止且地域不符预警，本次为正面产品发布。"
-            },
-            {
-              "evidence_id": "prior_decision:bcd1bd55fe6f96f3",
-              "comparison": "different_event",
-              "reason": "旧项Hy3D 3.6生成三维资产及材质，本次Hy Image3.5生成编辑图像，不因同属混元合并。"
-            },
-            {
-              "evidence_id": "prior_decision:57e30602c9a19ac8",
-              "comparison": "different_event",
-              "reason": "旧项为DFly2草稿模型及训练代码开源。"
-            },
-            {
-              "evidence_id": "prior_decision:085acd2464d9eeed",
-              "comparison": "different_event",
-              "reason": "旧项为WorkBuddy企业协作、收费及底座复用机制。"
-            },
-            {
-              "evidence_id": "prior_decision:caccfc0f2899166f",
-              "comparison": "different_event",
-              "reason": "旧项因客户项目已由应用方卡片承载而排除，本次不是这些门店或导购应用。"
-            },
-            {
-              "evidence_id": "prior_decision:14aca2f1a5963c0b",
-              "comparison": "different_event",
-              "reason": "旧项为ORIDTP双靶点多肽临床前研究。"
-            },
-            {
-              "evidence_id": "prior_decision:838cceaa057cdfaf",
-              "comparison": "different_event",
-              "reason": "旧项为Hy3D 3.6同次发布规格补充，不覆盖Hy Image3.5二维图像能力。"
-            },
-            {
-              "evidence_id": "prior_decision:2eded907290ba0a9",
-              "comparison": "different_event",
-              "reason": "旧项HandyBot仅有定位、测试载体和形态，本次有明确图像功能及约束。"
-            },
-            {
-              "evidence_id": "prior_decision:ca7598605648775c",
-              "comparison": "different_event",
-              "reason": "旧项Chatterfly预告缺少具体任务机制，不是当前模型发布。"
-            },
-            {
-              "evidence_id": "prior_decision:1038df0df60e159f",
-              "comparison": "different_event",
-              "reason": "旧项排除Chatterfly常见功能泛述，不影响本次具体图像能力。"
-            },
-            {
-              "evidence_id": "prior_decision:2557768de29fd3d9",
-              "comparison": "different_event",
-              "reason": "旧项为游戏GNPC系统工程与应用落地。"
-            },
-            {
-              "evidence_id": "prior_decision:34b336ad9988cc62",
-              "comparison": "different_event",
-              "reason": "旧项为Chatterfly四端发布的独立价值判断，不是图像模型事件。"
-            },
-            {
-              "evidence_id": "prior_decision:526a1e5e970fa2cd",
-              "comparison": "different_event",
-              "reason": "旧项为WorkBuddy金融任务定制与渠道交付。"
-            },
-            {
-              "evidence_id": "prior_decision:bd9c4560e7f8ec05",
-              "comparison": "different_event",
-              "reason": "旧项为SuperPlay收购交易，不涉及当前模型。"
-            },
-            {
-              "evidence_id": "prior_decision:ef7bc65868cb78a2",
-              "comparison": "different_event",
-              "reason": "旧项预算转向仅有考虑方向，需补腾讯具体安排；当前图像发布未解决该缺口。"
-            },
-            {
-              "evidence_id": "prior_decision:8a23279cb8b52040",
-              "comparison": "different_event",
-              "reason": "旧项Chatterfly换源仍无任务机制增量，本次属于另一产品。"
-            },
-            {
-              "evidence_id": "prior_decision:f5ba0740f502db12",
-              "comparison": "different_event",
-              "reason": "旧项为腾讯视频跨端编译与渲染工程。"
-            },
-            {
-              "evidence_id": "prior_decision:4d10886c5c8eaa16",
-              "comparison": "different_event",
-              "reason": "旧项采购计划调整缺乏具体方向，不涉及Hy Image3.5功能发布。"
-            },
-            {
-              "evidence_id": "prior_decision:0c65a3d7185eb9a9",
-              "comparison": "different_event",
-              "reason": "旧项为WorkBuddy收入日活及沿革重述，本次不是经营数据重报。"
-            },
-            {
-              "evidence_id": "prior_decision:190244620e85959c",
-              "comparison": "different_event",
-              "reason": "旧项为WorkBuddy售出席位及代理商筛选增量。"
-            },
-            {
-              "evidence_id": "prior_decision:8322a7f9b0410852",
-              "comparison": "different_event",
-              "reason": "旧项为Hy4金融众测增量，与本次图像模型发布不同。"
-            }
-          ],
           "change_reason": "二十九项已收录记录分别涉及智能体、语言模型、翻译、三维生成、算力、游戏和其他应用；全部旧裁决亦未覆盖Hy Image3.5。当前新增发布与具体功能足以独立采信，不是对Hy4或Hy3D旧排除事项的换源改判，不宣称全库首次。",
           "new_evidence_ids": [
             "article:90654df15fbf97d3"
@@ -10841,28 +7820,6 @@
             "accepted_history:fa9c71860f1d106b",
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:81ec91cdfeb916fa",
-              "comparison": "different_event",
-              "reason": "旧项是投资人瓶子抓取回忆，未证明具体泛化进展；本次为明确系统组成、链路及评测的产品发布，不借旧演示证明性能。"
-            },
-            {
-              "evidence_id": "prior_decision:98830f72e794fba5",
-              "comparison": "different_event",
-              "reason": "旧项为黑客松开发者使用与既有WALL-OSS-1.0能力，本次系统复用该模型，但新增采集、治理、训练至跨本体部署的系统发布，不重复计算基础模型首发。"
-            },
-            {
-              "evidence_id": "prior_decision:74081982cd81a99d",
-              "comparison": "different_event",
-              "reason": "旧项为马来西亚邮政备忘录及此前小规模验证，不是XRZero-G1发布，也不能证明本系统已向邮政交付。"
-            },
-            {
-              "evidence_id": "prior_decision:0a227fe7458f069e",
-              "comparison": "different_event",
-              "reason": "旧项邮政订单与备忘录的关系仍需补证；当前系统报道未解决该订单缺口，不据此改判旧项，也不让其阻断独立系统事件。"
-            }
-          ],
           "change_reason": "六项收录分别为招聘背景、融资、WALL-B及家庭计划、WALL-WM、黑客松和邮政合作；四项旧裁决亦未覆盖本次XRZero-G1发布。与最相关黑客松历史相比，本次新增完整数据至执行系统及另组真机评测，WALL-OSS-1.0仅作为既有组件。属于另一事件，不是对旧邮政待核的改判，也不宣称全库首次。",
           "new_evidence_ids": [
             "article:90654df15fbf97d3"
@@ -10975,7 +7932,6 @@
           "evidence_ids": [
             "history_lookup:14fcd107d08b40e3"
           ],
-          "prior_decisions": [],
           "change_reason": "所供检索记录未返回该主体的已收录事件或旧裁决，本条无可比的同事件记录；仅据本次证据包判为新事件，不宣称首次公开或项目全历史首次发现。",
           "new_evidence_ids": [
             "article:90654df15fbf97d3"

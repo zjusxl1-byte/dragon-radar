@@ -90,7 +90,6 @@
           "evidence_ids": [
             "history_lookup:b052fccd76c1aa46"
           ],
-          "prior_decisions": [],
           "change_reason": "本候选的已收录历史和旧裁决均为空，检索未提供同事件匹配。本轮另一候选是27B Act、浏览器执行框架及评测集开放，与通用决策模型权重开放具有不同交付对象，可分别保留，但不据此推断两次发布的日期或先后。",
           "new_evidence_ids": [
             "article:24fe8fc2aec19187"
@@ -199,7 +198,6 @@
           "evidence_ids": [
             "history_lookup:b052fccd76c1aa46"
           ],
-          "prior_decisions": [],
           "change_reason": "本候选历史检索未提供已收录或旧裁决匹配。相较本轮通用决策模型候选，本条新增网页动作模型、执行框架、评测集和接入方式；属于可独立辨认的工具链开放事实，不重复计算通用模型榜单成绩，也不推断发布先后。",
           "new_evidence_ids": [
             "article:24fe8fc2aec19187"
@@ -313,7 +311,6 @@
           "evidence_ids": [
             "history_lookup:b052fccd76c1aa46"
           ],
-          "prior_decisions": [],
           "change_reason": "所供accepted_history及prior_decisions均为空，历史检索未返回同事件记录，按当前证据作为新收录事件处理；这不等于证明首次公开。无旧裁决需要改判。",
           "new_evidence_ids": []
         },
@@ -414,7 +411,6 @@
             "accepted_history:eed0f3db0335b7e1",
             "history_lookup:b052fccd76c1aa46"
           ],
-          "prior_decisions": [],
           "change_reason": "三月已收录的是超千万美元首轮融资；当前正文披露六月超亿美元融资及超过50亿元估值，属于不同时间、不同金额口径的融资节点。当前材料未明确轮次，不自行编号，也不将两笔金额相加。",
           "new_evidence_ids": [
             "article:5949a7145461458e"
@@ -517,7 +513,6 @@
           "evidence_ids": [
             "history_lookup:b052fccd76c1aa46"
           ],
-          "prior_decisions": [],
           "change_reason": "所给同主体历史检索无已收录项、待核项或排除裁决可匹配，本轮按未发现重复的独立融资线索保留，不宣称这是企业首次融资或首次公开报道。",
           "new_evidence_ids": [
             "article:5949a7145461458e"
@@ -626,7 +621,6 @@
           "evidence_ids": [
             "history_lookup:b052fccd76c1aa46"
           ],
-          "prior_decisions": [],
           "change_reason": "所供该稳定主体历史检索未返回已收录事项或旧裁决，按本次可见历史作为新事件线索处理，不宣称首次披露。本轮另一候选记录的是相关技术能力及制造条件，存在同一展会流程的关联，但没有已确认别名依据将两个稳定主体直接合并。",
           "new_evidence_ids": [
             "article:fe5a945a2dd42ef9"
@@ -735,7 +729,6 @@
           "evidence_ids": [
             "history_lookup:b052fccd76c1aa46"
           ],
-          "prior_decisions": [],
           "change_reason": "所供该主体已收录历史及旧裁决均为空，检索未返回可判定重复的事项。本轮将功能真丝展示作为新收录线索，不宣称这些技术或产品首次出现。",
           "new_evidence_ids": [
             "article:46f4b91485bbc3bf"
@@ -897,13 +890,6 @@
             "prior_decision:1dcaae09964021d8",
             "history_lookup:b052fccd76c1aa46"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:1dcaae09964021d8",
-              "comparison": "new_progress",
-              "reason": "旧报道已披露同主体AIGC花型设计及无水印染缩短生产流程，不能因更换URL认定全新突破。当前报道补充GBART设备名称、空间集成和一米起订等制造事实，属于同一技术应用事项的实质信息增量。旧watch提出的主体映射及地点缺口已有本轮所供官方披露证据补足，旧候选来源闭包验证本身不作为业务批准。"
-            }
-          ],
           "change_reason": "由旧watch转为本轮keep，依据是主体简称与法律主体、杭州注册及办公地址已有已审年报证据，同时当前正文直接归属业务并新增制造条件。此处new_progress指披露增量，不代表已证明发生了新的性能升级；本轮万事利展台候选的7分钟现场体验也不与2小时定制直接比较。",
           "new_evidence_ids": [
             "article:46f4b91485bbc3bf",
@@ -1058,73 +1044,6 @@
             "prior_decision:c1f85ad173d362ff",
             "history_lookup:b052fccd76c1aa46"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:002b705ee4752089",
-              "comparison": "different_event",
-              "reason": "旧项为与火山引擎联合发布Venice云实例时的镜像拆卡，不适用于World Labs收购。"
-            },
-            {
-              "evidence_id": "prior_decision:123629c50d1ce405",
-              "comparison": "different_event",
-              "reason": "旧项为同一云实例发布的供应商视角去重。"
-            },
-            {
-              "evidence_id": "prior_decision:dacb27572a246365",
-              "comparison": "different_event",
-              "reason": "旧项为MI400和MI450-MC放量预测与实际排产未区分；当前未补证该问题。"
-            },
-            {
-              "evidence_id": "prior_decision:92a29aece4176583",
-              "comparison": "different_event",
-              "reason": "旧项为芯片放量时间预测口径待核，不是并购。"
-            },
-            {
-              "evidence_id": "prior_decision:adccca678879bbc4",
-              "comparison": "different_event",
-              "reason": "旧项为芯片排产与研究机构预测关系待核。"
-            },
-            {
-              "evidence_id": "prior_decision:45636c2886a37375",
-              "comparison": "different_event",
-              "reason": "旧项为MI系列产品放量主张。"
-            },
-            {
-              "evidence_id": "prior_decision:9b118a15a47fa969",
-              "comparison": "different_event",
-              "reason": "旧项为放量预测来源缺口，不由本次并购解除。"
-            },
-            {
-              "evidence_id": "prior_decision:44725904c46048c0",
-              "comparison": "new_progress",
-              "reason": "同一收购，旧文仅重述9月签约；当前明确报道已完成及任职确认。"
-            },
-            {
-              "evidence_id": "prior_decision:212362422ec8bdfd",
-              "comparison": "new_progress",
-              "reason": "交易双方和金额相同，完成状态及管理整合是新增，不宣称新交易或首次发现。"
-            },
-            {
-              "evidence_id": "prior_decision:007b7c39260ed6ed",
-              "comparison": "new_progress",
-              "reason": "旧待核涉及签约重述的历史关联，本条已出现可辨认的后续阶段。"
-            },
-            {
-              "evidence_id": "prior_decision:624928f8ab9b358b",
-              "comparison": "new_progress",
-              "reason": "从拟议收购推进到媒体所述完成，沿共同交易身份更新。"
-            },
-            {
-              "evidence_id": "prior_decision:6f67b949415e66c5",
-              "comparison": "new_progress",
-              "reason": "当前不再只是9月协议背景，新增收购完成及履新。"
-            },
-            {
-              "evidence_id": "prior_decision:c1f85ad173d362ff",
-              "comparison": "new_progress",
-              "reason": "同一并购的报道阶段增量，不以换URL解除旧事项或另计交易。"
-            }
-          ],
           "change_reason": "旧材料只报道签署收购协议；当前完整正文明确报道收购已完成，并新增李飞飞于11月16日确认履新及汇报关系。以同一交易后续进展保留，不追认旧文为首次发现，也不声称已取得交易原始公告。",
           "new_evidence_ids": [
             "article:e86b428bcd8937b8"
@@ -1271,63 +1190,6 @@
             "history_lookup:b052fccd76c1aa46",
             "accepted_history:35f7b7ab635baa9b",
             "accepted_history:f6d8b155f87b4309"
-          ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:e8832231a14da1a3",
-              "comparison": "different_event",
-              "reason": "旧项是100天建设数据中心的孤立工期陈述，不是配售融资。"
-            },
-            {
-              "evidence_id": "prior_decision:d0a7cda99e5a8167",
-              "comparison": "different_event",
-              "reason": "旧项是阿里云向外部模型客户配置算力的重复报道，与资本补充不同。"
-            },
-            {
-              "evidence_id": "prior_decision:e5721f2dfbcc26f1",
-              "comparison": "different_event",
-              "reason": "旧项排除既有算力分配事实的重报，不涉及本次配售。"
-            },
-            {
-              "evidence_id": "prior_decision:bbc64fc537da8827",
-              "comparison": "different_event",
-              "reason": "旧项是外部模型客户算力配置重复，与融资事件不同。"
-            },
-            {
-              "evidence_id": "prior_decision:53af43d462f03c9b",
-              "comparison": "different_event",
-              "reason": "旧项因数据中心100天工期缺少工程边界而不单列，不适用于配售事实。"
-            },
-            {
-              "evidence_id": "prior_decision:ebffcf3f3409ee7e",
-              "comparison": "different_event",
-              "reason": "旧项为既有算力分配安排重复，本条为资本节点。"
-            },
-            {
-              "evidence_id": "prior_decision:e918801b4c2f792e",
-              "comparison": "different_event",
-              "reason": "旧项涉及数据中心施工周期及交付边界，不是本事件。"
-            },
-            {
-              "evidence_id": "prior_decision:db7608dae3b7bcf4",
-              "comparison": "different_event",
-              "reason": "旧项排除同一算力配置消息重报，没有覆盖配售。"
-            },
-            {
-              "evidence_id": "prior_decision:12bd1f0cb029b06f",
-              "comparison": "different_event",
-              "reason": "旧项是千问办公形成过程的组织背景，配售具有不同的资本事实。"
-            },
-            {
-              "evidence_id": "prior_decision:cc192949c5a33d70",
-              "comparison": "different_event",
-              "reason": "旧项涉及多个AI项目整合，不是配售融资。"
-            },
-            {
-              "evidence_id": "prior_decision:b2ec3824cdc5ea5c",
-              "comparison": "different_event",
-              "reason": "旧项为千问办公组织沿革及泛称电商渗透，不能扩展为本次融资排除依据。"
-            }
           ],
           "change_reason": "所供历史未见同一约800亿港元配售。既有外部算力分配及2030年国产芯片规划分别属于资源配置和供应链规划，本条增加资本补充事实，不改判其他事件，也不宣称全库首次发现。",
           "new_evidence_ids": [
@@ -1476,43 +1338,6 @@
             "accepted_history:7cf2502954c34d0d",
             "prior_decision:dacb27572a246365"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:002b705ee4752089",
-              "comparison": "different_event",
-              "reason": "旧项是AMD与火山引擎联合发布EPYC云实例的多方重复拆卡，不是MI450元件采购。"
-            },
-            {
-              "evidence_id": "prior_decision:123629c50d1ce405",
-              "comparison": "different_event",
-              "reason": "旧项排除同一云实例发布的供应商视角重复；本条有独立MLCC采购事实。"
-            },
-            {
-              "evidence_id": "prior_decision:dacb27572a246365",
-              "comparison": "different_event",
-              "reason": "旧项涉及MI400及Meta定制MI450-MC的放量时间预测与实际排产未区分，不能仅因型号相关而套用；本条是另一来源明确报道的MLCC采购，不证明或改判旧放量安排。"
-            },
-            {
-              "evidence_id": "prior_decision:92a29aece4176583",
-              "comparison": "different_event",
-              "reason": "旧项核心缺口为研究模型预测与企业排产事实的区别，本条不涉及该季度前移判断。"
-            },
-            {
-              "evidence_id": "prior_decision:adccca678879bbc4",
-              "comparison": "different_event",
-              "reason": "旧项为MI400及定制型号放量预测，当前元件采购不能用于解除其原有证据缺口。"
-            },
-            {
-              "evidence_id": "prior_decision:45636c2886a37375",
-              "comparison": "different_event",
-              "reason": "旧项涉及特定数量芯片的季度放量修订，本次没有重复或确认那些数量及排产日期。"
-            },
-            {
-              "evidence_id": "prior_decision:9b118a15a47fa969",
-              "comparison": "different_event",
-              "reason": "旧项为放量时间调整的证据不足裁决；本次有独立采购及设计验证报道，不将元件备货推成已量产或已交付。"
-            }
-          ],
           "change_reason": "既有HBM供应安排、Venice架构、服务器管理FPGA、Helios订单及放量预测均不是本次MI450高容量MLCC采购。当前提供另一项关键配套元件需求线索，不撤销旧待核或排除裁决，不宣称全库首次收录。",
           "new_evidence_ids": [
             "article:5958fae7b70f2fd4"
@@ -1659,148 +1484,6 @@
             "prior_decision:b8f2efd44b6dafa1",
             "prior_decision:0a1a6c54b6c7abb4"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:b352e953ed2315d9",
-              "comparison": "different_event",
-              "reason": "旧项为三星电机加入封装基板供应链的重复报道，本条为Vera Rubin的MLCC配置和放量预测，不是基板扩产回顾。"
-            },
-            {
-              "evidence_id": "prior_decision:6f399a95d7a0c6ef",
-              "comparison": "different_event",
-              "reason": "旧项重复10月多供应商封装基板扩产；本条披露另一类元件的具体配置，不撤销旧重复排除。"
-            },
-            {
-              "evidence_id": "prior_decision:a3469bf090252835",
-              "comparison": "different_event",
-              "reason": "封装基板合作与高容量MLCC配置并非同一事实，不能因同为英伟达供应链信息而合并。"
-            },
-            {
-              "evidence_id": "prior_decision:45547abdf8ece5e4",
-              "comparison": "different_event",
-              "reason": "旧项缺少基板扩产新增事实，本条的MLCC规格及配置变化未包含于该旧项。"
-            },
-            {
-              "evidence_id": "prior_decision:5b400bbcbc7fe9a6",
-              "comparison": "different_event",
-              "reason": "旧项为三星电机封装基板合作重复，本条不主张新增合作或新增供应商。"
-            },
-            {
-              "evidence_id": "prior_decision:ec7070422f54afda",
-              "comparison": "different_event",
-              "reason": "旧封装基板回顾继续排除，本次保留依据是平台MLCC配置的独立信息。"
-            },
-            {
-              "evidence_id": "prior_decision:1a435ddfca30f273",
-              "comparison": "different_event",
-              "reason": "旧项为GPU与Groq组合的概括性背景，本条有明确平台、元件规格及配置变化，不借旧异构推理背景补足价值。"
-            },
-            {
-              "evidence_id": "prior_decision:3f13a4c0c5c1ffdb",
-              "comparison": "different_event",
-              "reason": "Groq异构组合与平台MLCC需求属于不同事实链，旧信息不足裁决不适用于本条。"
-            },
-            {
-              "evidence_id": "prior_decision:05f70e348eee60a9",
-              "comparison": "different_event",
-              "reason": "旧项缺少可理解的推理分工，本条提供具体元件配置，不是旧组合的换来源报道。"
-            },
-            {
-              "evidence_id": "prior_decision:a385fd559fd532fb",
-              "comparison": "different_event",
-              "reason": "旧项涉及Groq组合，本条涉及Vera Rubin电源配套元件，主体相同不代表事件相同。"
-            },
-            {
-              "evidence_id": "prior_decision:14663d1fd9693d04",
-              "comparison": "different_event",
-              "reason": "旧异构推理背景仍不独立刊发；本条依据自身的规格及配置事实判断。"
-            },
-            {
-              "evidence_id": "prior_decision:aa1e2ca9bb670141",
-              "comparison": "different_event",
-              "reason": "本条没有新增Groq系统信息，也不改判该旧排除，属于另一项硬件配套观察。"
-            },
-            {
-              "evidence_id": "prior_decision:10bf68491c96a1e6",
-              "comparison": "different_event",
-              "reason": "旧项为Kumo Tabular发布信息不足，与Vera Rubin元件配置无关。"
-            },
-            {
-              "evidence_id": "prior_decision:6fc232eb8d25a191",
-              "comparison": "different_event",
-              "reason": "旧表格模型产品缺少具体能力说明，本条不涉及该产品或模型比较。"
-            },
-            {
-              "evidence_id": "prior_decision:1eb558420d0b2236",
-              "comparison": "different_event",
-              "reason": "Kumo Tabular发布与MLCC配置为独立事项，旧项继续保持原裁决。"
-            },
-            {
-              "evidence_id": "prior_decision:ec11cd1109c2af89",
-              "comparison": "different_event",
-              "reason": "旧项为多个制造合作协议的汇总卡，本条不是重复汇总，而是具体MLCC配置及需求预测。"
-            },
-            {
-              "evidence_id": "prior_decision:1ad8e160c332706f",
-              "comparison": "different_event",
-              "reason": "旧项未提供独立于各供应商协议的新事实，本条新增元件配置，且不声称出现新采购协议。"
-            },
-            {
-              "evidence_id": "prior_decision:dcab4129e9714591",
-              "comparison": "different_event",
-              "reason": "制造合作总览与本次高容量MLCC观察不同，不重开旧总览卡。"
-            },
-            {
-              "evidence_id": "prior_decision:b8f2efd44b6dafa1",
-              "comparison": "new_progress",
-              "reason": "同属Vera Rubin产品事实链，旧项已涉及第三季度批量出货及更早出货历史。本条新增MLCC规格、单板配置变化和后续放量预测；不将出货本身认作首次新增，也不据此解决旧项CPU与NVL72刊发范围问题。"
-            },
-            {
-              "evidence_id": "prior_decision:93c0522996811e9d",
-              "comparison": "different_event",
-              "reason": "旧项为同次季度财报的重复卡，本条不重复营收、利润或财务指引。"
-            },
-            {
-              "evidence_id": "prior_decision:0a1a6c54b6c7abb4",
-              "comparison": "new_progress",
-              "reason": "旧项涉及NVL72量产及具名云伙伴运行，本条没有新增客户运行事实，而是增加MLCC配置与需求路径。沿用既有出货背景，不重置旧项历史和公开范围裁决。"
-            },
-            {
-              "evidence_id": "prior_decision:160e21f55acd5a98",
-              "comparison": "different_event",
-              "reason": "旧项为拟收购Inception的单句报道，MLCC配置不构成其交易补证。"
-            },
-            {
-              "evidence_id": "prior_decision:9d6d4dbb235641db",
-              "comparison": "different_event",
-              "reason": "本条与Inception潜在交易无关，不改变旧项交易承诺和标的范围缺口。"
-            },
-            {
-              "evidence_id": "prior_decision:cf21c10df7edeeb6",
-              "comparison": "different_event",
-              "reason": "旧并购候选与本次平台元件观察不同，不因另一正面事件保留而批准旧交易报道。"
-            },
-            {
-              "evidence_id": "prior_decision:3cc9ce887d1c39e6",
-              "comparison": "different_event",
-              "reason": "旧项关于Inception的证据不足仍保持，本条没有提供并购新事实。"
-            },
-            {
-              "evidence_id": "prior_decision:456d1942caca30cb",
-              "comparison": "different_event",
-              "reason": "旧项是RTX 5090停产传闻及境外主体预警资格问题，本条不是该传闻，也不将预测性MLCC供给紧张列为杭州预警。"
-            },
-            {
-              "evidence_id": "prior_decision:f42057ffa875ad0a",
-              "comparison": "different_event",
-              "reason": "旧项为RTX 5090停产否认及供给限制，本条为另一平台的元件配置，不把旧供给约束转借为Vera Rubin已缺料的证据。"
-            },
-            {
-              "evidence_id": "prior_decision:76d1bd0e5ce2f776",
-              "comparison": "different_event",
-              "reason": "旧项重复基板三年扩产2.5倍安排，本条并无该安排，MLCC配置变化具有不同事实内容。"
-            }
-          ],
           "change_reason": "当前检索无读取错误，不能机械继承其他旧候选当时的历史来源故障。已供历史证明Vera Rubin并非仅处路线图阶段，已有出货报道；本条仅将新披露的高容量MLCC配置及放量预期作为该产品事实链的实质信息增量。所供Vera CPU设计、DSX POD、Rubin HPC及CPU机架发布各有不同产品或事件范围，不能据名称共现判为重复。未见当前MLCC配置的同事件旧裁决，不宣称首次发现，也不撤销其他旧排除。",
           "new_evidence_ids": [
             "article:5958fae7b70f2fd4"
@@ -1913,7 +1596,6 @@
           "evidence_ids": [
             "history_lookup:b052fccd76c1aa46"
           ],
-          "prior_decisions": [],
           "change_reason": "所供检索未返回村田已收录、待核或排除事件，当前材料中未见同事件匹配；无旧裁决需要改判，首次收录时间仍未知。",
           "new_evidence_ids": [
             "article:5958fae7b70f2fd4"
@@ -2022,7 +1704,6 @@
           "evidence_ids": [
             "history_lookup:b052fccd76c1aa46"
           ],
-          "prior_decisions": [],
           "change_reason": "所供检索记录未返回同主体已收录事件或此前裁决，按当前记录作为未匹配的新事件处理，不证明首次公开。与本批Redwood原型及测试芯片事件不同，也不等同于伙伴ASIC项目进展。",
           "new_evidence_ids": []
         },
@@ -2128,7 +1809,6 @@
           "evidence_ids": [
             "history_lookup:b052fccd76c1aa46"
           ],
-          "prior_decisions": [],
           "change_reason": "已提供的历史检索未返回Redwood同事件或旧裁决，按当前记录作为未匹配事件保留，不宣称首次披露。Redwood与Frostbite是不同项目，测试芯片事实不得跨项目合并。",
           "new_evidence_ids": []
         },
@@ -2227,7 +1907,6 @@
           "evidence_ids": [
             "history_lookup:b052fccd76c1aa46"
           ],
-          "prior_decisions": [],
           "change_reason": "所提供检索记录未返回该主体同事件已收录或旧裁决，按本轮未匹配历史的事件保留；不据此宣称该案例首次公开或项目绝对首次发现。",
           "new_evidence_ids": [
             "article:c96ee60b6d322635"
@@ -2394,123 +2073,6 @@
             "prior_decision:c801748812b94859",
             "prior_decision:34ee723cb5775531",
             "prior_decision:9fd227752dc6b32b"
-          ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:da3172a6176ae104",
-              "comparison": "different_event",
-              "reason": "旧项为英伟达合作及专线规划，本项为已披露分部经营结果，不重复计算合作准入。"
-            },
-            {
-              "evidence_id": "prior_decision:759b24aff9556c31",
-              "comparison": "different_event",
-              "reason": "旧项为玻璃基板试产线及RDL探索。当前旧源闭包验证无错误，不沿用读取故障阻断本项；玻璃项目增量判断不由本篇经营报道解决。"
-            },
-            {
-              "evidence_id": "prior_decision:e4de7a224586e083",
-              "comparison": "different_event",
-              "reason": "旧项因重复英伟达供应链准入而排除，本项新增分部经营结果，不推翻旧重复判断。"
-            },
-            {
-              "evidence_id": "prior_decision:21f602fba9d141e8",
-              "comparison": "different_event",
-              "reason": "旧项仅复述既有客户准入，本项披露不同期间的经营结果，旧排除不适用于本项。"
-            },
-            {
-              "evidence_id": "prior_decision:c5f8f041cc2d0e04",
-              "comparison": "different_event",
-              "reason": "旧排除针对同一英伟达准入事实，本项不以该准入作为新增依据。"
-            },
-            {
-              "evidence_id": "prior_decision:5e19582160de1376",
-              "comparison": "different_event",
-              "reason": "旧项无新增订单、交付或制造事实而去重，本项独立披露分部业绩及制造利用率。"
-            },
-            {
-              "evidence_id": "prior_decision:a751a6f3ebd750bf",
-              "comparison": "different_event",
-              "reason": "旧客户关系重复判断仍成立，不构成对本次分部经营事件的排除。"
-            },
-            {
-              "evidence_id": "prior_decision:f13574f8e1738073",
-              "comparison": "different_event",
-              "reason": "旧项为英伟达供应链准入重复报道，本项为不同事实，不因换来源恢复旧项。"
-            },
-            {
-              "evidence_id": "prior_decision:d5ff6572802934c0",
-              "comparison": "different_event",
-              "reason": "旧项保留世宗新厂开工和未来量产节点，本项不是该新厂已贡献收入的证明。"
-            },
-            {
-              "evidence_id": "prior_decision:6f7d917640849857",
-              "comparison": "different_event",
-              "reason": "旧项为世宗扩产建设，本项为既有业务经营结果，阶段不同。"
-            },
-            {
-              "evidence_id": "prior_decision:b8d6c34da0c0dcc1",
-              "comparison": "different_event",
-              "reason": "旧项为新厂建设里程碑，不覆盖前三季度分部经营数据。"
-            },
-            {
-              "evidence_id": "prior_decision:0b0688dc94b3c16d",
-              "comparison": "different_event",
-              "reason": "旧建设事件与本次经营披露分别保留，不将未来产能当作现有业绩来源。"
-            },
-            {
-              "evidence_id": "prior_decision:e897675ac4deaf2f",
-              "comparison": "different_event",
-              "reason": "旧项为扩产投资及开工，本项不重复发布其投资金额。"
-            },
-            {
-              "evidence_id": "prior_decision:a4643fa8f3da1faa",
-              "comparison": "different_event",
-              "reason": "旧项制造建设进展与本项已实现分部经营结果不同。"
-            },
-            {
-              "evidence_id": "prior_decision:2f8586903d0be5b8",
-              "comparison": "different_event",
-              "reason": "旧项为供应协议修订且当时身份绑定冲突；本包registry已确认单一稳定主体，不将旧冲突自动延续，也不据此恢复旧协议项。"
-            },
-            {
-              "evidence_id": "prior_decision:9d87e99274cb4f91",
-              "comparison": "different_event",
-              "reason": "旧协议修订项与本次经营披露不同；当前身份确认支持本项，旧项仍须按其自身材料裁决。"
-            },
-            {
-              "evidence_id": "prior_decision:b1d67254e3e10214",
-              "comparison": "different_event",
-              "reason": "旧项待核理由是实际ID冲突而非缺少工商全称；本包未出现该冲突，不能据旧状态排除经营事件。"
-            },
-            {
-              "evidence_id": "prior_decision:9d3b26d9a34daf81",
-              "comparison": "different_event",
-              "reason": "旧项涉及英伟达协议修订，本项未依赖该协议；当前旧源闭包无错误也不等于旧业务事件获批。"
-            },
-            {
-              "evidence_id": "prior_decision:afb1ad8f75b86ba5",
-              "comparison": "different_event",
-              "reason": "旧协议事件与本项不同，旧身份冲突不能在当前已确认绑定上无证延续。"
-            },
-            {
-              "evidence_id": "prior_decision:ab162fa32169ee0a",
-              "comparison": "different_event",
-              "reason": "旧项的协议及身份裁决不覆盖本次分部结果，当前不修改任何主体ID。"
-            },
-            {
-              "evidence_id": "prior_decision:c801748812b94859",
-              "comparison": "different_event",
-              "reason": "旧项为协议调整，本项为财报信息；旧reject字段与待核理由不一致，不把它当企业级排除。"
-            },
-            {
-              "evidence_id": "prior_decision:34ee723cb5775531",
-              "comparison": "different_event",
-              "reason": "旧协议项曾因身份冲突停止采信，本项具有当前确认身份及独立事实，非换URL重置旧裁决。"
-            },
-            {
-              "evidence_id": "prior_decision:9fd227752dc6b32b",
-              "comparison": "different_event",
-              "reason": "旧项为玻璃基板，历史字节缺失记录不涉及本次经营原文；当前闭包验证无错误，不将旧故障泛化，本篇也不证明玻璃项目新增里程碑。"
-            }
           ],
           "change_reason": "逐项对照已收录历史：4月9日为玻璃基板送样，4月18日为越南扩产，10月11日为韩越投资规划，10月25日为英伟达合作，11月17日为世宗开工，均非本次分部经营结果。本项新增已披露的营收、利润和产能利用率事实，不依赖扩产金额变化，也不重新批准旧排除事件。与本轮供应计划候选同源但事实不同，可在公开编辑时合并呈现，避免重复计数。",
           "new_evidence_ids": [
@@ -2680,123 +2242,6 @@
             "prior_decision:34ee723cb5775531",
             "prior_decision:9fd227752dc6b32b"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:da3172a6176ae104",
-              "comparison": "different_event",
-              "reason": "旧项为英伟达合作专线和计划供货，本项限定服务器CPU产品及第四季度供应目标，不能无证认作同一客户项目。"
-            },
-            {
-              "evidence_id": "prior_decision:759b24aff9556c31",
-              "comparison": "different_event",
-              "reason": "旧项为玻璃基板试产和RDL探索，与本项产品供应计划不同；当前旧源闭包无错误，不沿用旧读取故障阻断本项。"
-            },
-            {
-              "evidence_id": "prior_decision:e4de7a224586e083",
-              "comparison": "different_event",
-              "reason": "旧项因重复英伟达准入而排除，本项具有新的具体产品供应安排，不恢复旧准入报道。"
-            },
-            {
-              "evidence_id": "prior_decision:21f602fba9d141e8",
-              "comparison": "different_event",
-              "reason": "旧项仅复述既有客户关系，本项为服务器CPU用基板供应计划，不能按公司名沿用排除。"
-            },
-            {
-              "evidence_id": "prior_decision:c5f8f041cc2d0e04",
-              "comparison": "different_event",
-              "reason": "旧准入事件的重复判断仍成立，但不覆盖第四季度具体供应目标。"
-            },
-            {
-              "evidence_id": "prior_decision:5e19582160de1376",
-              "comparison": "different_event",
-              "reason": "本项不以进入英伟达供应链作为新增事实，旧项去重不适用于本项。"
-            },
-            {
-              "evidence_id": "prior_decision:a751a6f3ebd750bf",
-              "comparison": "different_event",
-              "reason": "旧项为重复客户准入，本项为另一供应安排，未证明二者属于同一合同。"
-            },
-            {
-              "evidence_id": "prior_decision:f13574f8e1738073",
-              "comparison": "different_event",
-              "reason": "本次不是以新URL重报旧合作，当前原文新增了服务器CPU产品的季度供应目标。"
-            },
-            {
-              "evidence_id": "prior_decision:d5ff6572802934c0",
-              "comparison": "different_event",
-              "reason": "旧项为预计2028年量产的新厂建设，本项为2026年第四季度供应计划，不能推断由该新厂实现。"
-            },
-            {
-              "evidence_id": "prior_decision:6f7d917640849857",
-              "comparison": "different_event",
-              "reason": "旧世宗建设事件与本项近期供货计划不同，不以建设规划替代供货完成证明。"
-            },
-            {
-              "evidence_id": "prior_decision:b8d6c34da0c0dcc1",
-              "comparison": "different_event",
-              "reason": "旧项为工厂开工，本项为产品供应目标，实施环节和期间不同。"
-            },
-            {
-              "evidence_id": "prior_decision:0b0688dc94b3c16d",
-              "comparison": "different_event",
-              "reason": "旧项未来产能建设未包含本次季度供应翻倍计划。"
-            },
-            {
-              "evidence_id": "prior_decision:e897675ac4deaf2f",
-              "comparison": "different_event",
-              "reason": "旧项为世宗扩产投资及开工，本项不重复其投资金额或量产节点。"
-            },
-            {
-              "evidence_id": "prior_decision:a4643fa8f3da1faa",
-              "comparison": "different_event",
-              "reason": "本项近期供应安排与旧项长期建设里程碑分别判断，不假定因果关系。"
-            },
-            {
-              "evidence_id": "prior_decision:2f8586903d0be5b8",
-              "comparison": "different_event",
-              "reason": "旧项为英伟达协议修订并曾有ID冲突；当前registry已确认本主体，本项也未绑定该协议，不延续旧冲突或自动恢复旧项。"
-            },
-            {
-              "evidence_id": "prior_decision:9d87e99274cb4f91",
-              "comparison": "different_event",
-              "reason": "旧协议修订与本项供应计划没有同事件证据；当前身份已确认，不用旧待核状态替代本项判断。"
-            },
-            {
-              "evidence_id": "prior_decision:b1d67254e3e10214",
-              "comparison": "different_event",
-              "reason": "旧项存在的稳定身份冲突未在本包重现，当前计划具有独立原文依据，但不据此批准旧协议事件。"
-            },
-            {
-              "evidence_id": "prior_decision:9d3b26d9a34daf81",
-              "comparison": "different_event",
-              "reason": "旧项为协议调整，本项未披露相同客户或合同，不能并为同一事件；闭包通过不代替业务审核。"
-            },
-            {
-              "evidence_id": "prior_decision:afb1ad8f75b86ba5",
-              "comparison": "different_event",
-              "reason": "旧身份冲突不能无证扩展至当前已确认主体，旧协议项与本次季度计划分别处理。"
-            },
-            {
-              "evidence_id": "prior_decision:ab162fa32169ee0a",
-              "comparison": "different_event",
-              "reason": "本项不修改主体ID，也不借新来源重置旧协议裁决；当前事实为具体产品供应目标。"
-            },
-            {
-              "evidence_id": "prior_decision:c801748812b94859",
-              "comparison": "different_event",
-              "reason": "旧reject字段对应的理由实际为身份待核，不是企业黑名单；本包确认身份后独立判断新供应计划。"
-            },
-            {
-              "evidence_id": "prior_decision:34ee723cb5775531",
-              "comparison": "different_event",
-              "reason": "旧协议修订项与本次计划不同，当前身份依据支持本项，不能将旧状态机械继承。"
-            },
-            {
-              "evidence_id": "prior_decision:9fd227752dc6b32b",
-              "comparison": "different_event",
-              "reason": "旧项涉及玻璃基板历史字节与增量核对，本篇服务器CPU基板计划不依赖该旧源；当前闭包无错误也不证明旧玻璃事件已完成业务终审。"
-            }
-          ],
           "change_reason": "已收录的玻璃基板送样、越南扩产、韩越投资、英伟达合作及世宗开工均未包含本次第四季度服务器CPU用FC-BGA供应目标。本项是另一具体供应计划，不以历史扩产金额变化或换URL构成新增，也不将其无证绑定为英伟达协议进展。与本轮经营结果候选可合并编辑，但不混淆计划与已实现业绩。",
           "new_evidence_ids": [
             "article:f2604e54dc2acb2e"
@@ -2899,7 +2344,6 @@
           "evidence_ids": [
             "history_lookup:b052fccd76c1aa46"
           ],
-          "prior_decisions": [],
           "change_reason": "本候选未提供同主体已收录或旧排除事件，所给检索记录未呈现本次基板经营结果的匹配项；按当前可见历史作为独立经营事件处理，不宣称企业或该事实此前从未被发现。它与同批2031年目标属于不同事实动作。",
           "new_evidence_ids": [
             "article:f2604e54dc2acb2e"
@@ -3016,7 +2460,6 @@
           "evidence_ids": [
             "history_lookup:b052fccd76c1aa46"
           ],
-          "prior_decisions": [],
           "change_reason": "所供accepted_history和prior_decisions均为空，历史检索未返回同事件记录，按本次可见历史作为新事件处理，不证明全库首次收录。本条是11月19日项目签约，与控股收购及9月30日备案复核分别对应不同事实节点。",
           "new_evidence_ids": [
             "article:f8c6891e95dee76e"
@@ -3125,7 +2568,6 @@
           "evidence_ids": [
             "history_lookup:b052fccd76c1aa46"
           ],
-          "prior_decisions": [],
           "change_reason": "所供accepted_history、prior_decisions均为空，历史检索未返回同事件，按本次可见历史作为新事件处理，不据此认定首次收录。本条是9月30日既有生产线扩建项目备案复核，不是11月19日120亩项目签约，也不是控股收购。",
           "new_evidence_ids": [
             "article:f8c6891e95dee76e"
@@ -3269,293 +2711,6 @@
             "prior_decision:7e394b4f7f40d077",
             "prior_decision:e0e7fea7a2037e79",
             "history_lookup:b052fccd76c1aa46"
-          ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:32fffa5346c94646",
-              "comparison": "different_event",
-              "reason": "旧项为同版本模型发布转载去重，与股东及增资变更不同。"
-            },
-            {
-              "evidence_id": "prior_decision:45a66ae95482f362",
-              "comparison": "new_progress",
-              "reason": "旧项只重复二轮融资规模和投资方；当前增加公司层股东及增资登记变化。"
-            },
-            {
-              "evidence_id": "prior_decision:880e90efb1737bd7",
-              "comparison": "new_progress",
-              "reason": "旧项缺新增交割或资本实施事实；当前新增工商变更，但仍不证明全额交割。"
-            },
-            {
-              "evidence_id": "prior_decision:80fb107219f591f3",
-              "comparison": "new_progress",
-              "reason": "旧项为同轮融资重复报道；当前有具体股东及注册资本变化。"
-            },
-            {
-              "evidence_id": "prior_decision:78814bbddfa96173",
-              "comparison": "new_progress",
-              "reason": "旧裁决排除基金募集及LP解释性补充；当前新增公司层登记节点，不以基金募集冒充融资到账。"
-            },
-            {
-              "evidence_id": "prior_decision:c0340006c041913d",
-              "comparison": "new_progress",
-              "reason": "旧项为同轮基金通道及认缴细节；当前增加融资接受方股东和注册资本变更。"
-            },
-            {
-              "evidence_id": "prior_decision:6ff1c90693ed78c0",
-              "comparison": "new_progress",
-              "reason": "旧裁决针对基金层解释性资料；当前保留的是公司层工商实施变化。"
-            },
-            {
-              "evidence_id": "prior_decision:6e9b7ee8ca131a17",
-              "comparison": "new_progress",
-              "reason": "旧项未建立新的公司融资实施节点；当前具体披露新增股东及增资。"
-            },
-            {
-              "evidence_id": "prior_decision:9bb1808162ce2b36",
-              "comparison": "new_progress",
-              "reason": "旧项为资金来源结构补充；本次公司登记变化超出仅补充LP名单。"
-            },
-            {
-              "evidence_id": "prior_decision:c4ac6d7c70d0bcc1",
-              "comparison": "new_progress",
-              "reason": "旧项基金完成募集不等于公司交割；当前另有公司股东及增资变化，仍不认定全额到账。"
-            },
-            {
-              "evidence_id": "prior_decision:886c84e099fea241",
-              "comparison": "new_progress",
-              "reason": "旧裁决认为融资通道解释不足以另刊；当前增加公司层登记事实。"
-            },
-            {
-              "evidence_id": "prior_decision:211afb0620e659e6",
-              "comparison": "new_progress",
-              "reason": "旧项缺独立资本节点；当前有新增股东及注册资本变化，不重复报道既有融资金额。"
-            },
-            {
-              "evidence_id": "prior_decision:859bc403751bedb1",
-              "comparison": "different_event",
-              "reason": "旧项为科创板上市传闻无程序增量，与本次股权登记变化不同。"
-            },
-            {
-              "evidence_id": "prior_decision:e1296aaa3f432930",
-              "comparison": "different_event",
-              "reason": "旧项为IPO筹备重复报道，不约束本次工商变更。"
-            },
-            {
-              "evidence_id": "prior_decision:31748980348ea4f5",
-              "comparison": "new_progress",
-              "reason": "旧项只有同轮融资收尾及员工期权背景；当前新增公司层登记变化，不改判期权价值。"
-            },
-            {
-              "evidence_id": "prior_decision:d6bc65c91ab24026",
-              "comparison": "different_event",
-              "reason": "旧项未见IPO程序进展，与本次增资及新增股东不同。"
-            },
-            {
-              "evidence_id": "prior_decision:c1707122594950dd",
-              "comparison": "new_progress",
-              "reason": "旧项未见新交割节点；当前保留具体登记变化，但不扩大为全部交割完成。"
-            },
-            {
-              "evidence_id": "prior_decision:f7014050cbc7ad30",
-              "comparison": "different_event",
-              "reason": "旧项为拟上市信息重复，与本次公司股权变更不同。"
-            },
-            {
-              "evidence_id": "prior_decision:9e7aa6f3ac9c4e50",
-              "comparison": "different_event",
-              "reason": "旧项为上市时间传闻，当前并未据此确认IPO进展。"
-            },
-            {
-              "evidence_id": "prior_decision:7434cce9c6c20cb0",
-              "comparison": "different_event",
-              "reason": "旧项为IPO筹备重复，不涉及本次新增持股平台登记。"
-            },
-            {
-              "evidence_id": "prior_decision:a4a68ced57c891f0",
-              "comparison": "different_event",
-              "reason": "旧项为TileLang采用事实重复，与资本事件不同。"
-            },
-            {
-              "evidence_id": "prior_decision:a03c7fd12e112705",
-              "comparison": "different_event",
-              "reason": "旧项为应用API及聊天前端开放重复，与工商变更不同。"
-            },
-            {
-              "evidence_id": "prior_decision:27f920aec777dd65",
-              "comparison": "new_progress",
-              "reason": "旧项月度统计仅概称融资完成；当前提供具体增资及新增股东信息，不仅依赖完成措辞。"
-            },
-            {
-              "evidence_id": "prior_decision:e8781dc95b23d99d",
-              "comparison": "new_progress",
-              "reason": "旧项转述同轮融资金额及估值；当前增加公司层登记节点。"
-            },
-            {
-              "evidence_id": "prior_decision:9a1f9c0095ad8faf",
-              "comparison": "different_event",
-              "reason": "旧项为TileLang使用历史重复，与本次融资实施变化不同。"
-            },
-            {
-              "evidence_id": "prior_decision:b644c06b1b95019a",
-              "comparison": "different_event",
-              "reason": "旧项为同一API开放事件重复，与本次资本事件不同。"
-            },
-            {
-              "evidence_id": "prior_decision:029dd5b3d0b52ae0",
-              "comparison": "new_progress",
-              "reason": "旧项仅有融资月度统计及完成表述；当前补充具体工商变更事实。"
-            },
-            {
-              "evidence_id": "prior_decision:79a1f655c743db75",
-              "comparison": "different_event",
-              "reason": "旧项为算子开发工具采用事实重复，不构成资本事项排除依据。"
-            },
-            {
-              "evidence_id": "prior_decision:d5a4b17af2968e61",
-              "comparison": "new_progress",
-              "reason": "旧项未新增交易实施事实；当前新增股东及注册资本变化。"
-            },
-            {
-              "evidence_id": "prior_decision:7bb4682e127836c7",
-              "comparison": "different_event",
-              "reason": "旧项为TileLang重复收录，与当前事件不同。"
-            },
-            {
-              "evidence_id": "prior_decision:5f056adec10e8a81",
-              "comparison": "different_event",
-              "reason": "旧项为API及前端产品开放重复，与工商变更不同。"
-            },
-            {
-              "evidence_id": "prior_decision:244c93b1acd036a4",
-              "comparison": "new_progress",
-              "reason": "旧项没有超出融资统计口径；当前提供公司层登记进展。"
-            },
-            {
-              "evidence_id": "prior_decision:9996b386bd338018",
-              "comparison": "new_progress",
-              "reason": "旧项重复二轮融资金额、估值和参与方；当前增加具体登记变化。"
-            },
-            {
-              "evidence_id": "prior_decision:eafc04d614f77014",
-              "comparison": "different_event",
-              "reason": "旧项为工具采用重复，与资本实施事件不同。"
-            },
-            {
-              "evidence_id": "prior_decision:46d608e23ddccf31",
-              "comparison": "different_event",
-              "reason": "旧项为应用API开放重复，与股权登记不同。"
-            },
-            {
-              "evidence_id": "prior_decision:374a2a9f21b6e86b",
-              "comparison": "new_progress",
-              "reason": "旧项仅凭统计归类不能解除交割待核；当前有具体登记事实，但仍不解除全部到账缺口。"
-            },
-            {
-              "evidence_id": "prior_decision:1bd0c1f0854f9211",
-              "comparison": "different_event",
-              "reason": "旧候选为历史510亿元融资且存储主体冲突；当前稳定主体一致，审的是二轮相关工商变化，不据此修复旧候选身份。"
-            },
-            {
-              "evidence_id": "prior_decision:5e1719d860cea119",
-              "comparison": "different_event",
-              "reason": "旧项为历史融资金额和轮次核对；本次不将510亿元认作新融资，也不改写其主体。"
-            },
-            {
-              "evidence_id": "prior_decision:e0e7fea7a2037e79",
-              "comparison": "different_event",
-              "reason": "旧候选为乌兰察布规划重复；旧理由提及同文另有工商变更，但未审为该项目候选的独立资本事件。"
-            },
-            {
-              "evidence_id": "prior_decision:adcd15fc8eea37df",
-              "comparison": "different_event",
-              "reason": "旧项针对历史510亿元融资及主体冲突，当前不是该笔历史融资。"
-            },
-            {
-              "evidence_id": "prior_decision:d1aa57284f541723",
-              "comparison": "different_event",
-              "reason": "旧项为算力中心规划；同文提及资本事项不等于资本事件已经单列收录。"
-            },
-            {
-              "evidence_id": "prior_decision:dc2fc12df6fbe089",
-              "comparison": "different_event",
-              "reason": "旧项为历史融资金额差异及身份核对，与当前二轮相关登记变化不同。"
-            },
-            {
-              "evidence_id": "prior_decision:b4fca80e70df9cc4",
-              "comparison": "different_event",
-              "reason": "旧项为乌兰察布项目无建设增量；本次不将资本变化推为开工或采购。"
-            },
-            {
-              "evidence_id": "prior_decision:58dd83f33ff5fa2e",
-              "comparison": "different_event",
-              "reason": "旧项为510亿元历史融资口径，本次不解除其轮次和金额缺口。"
-            },
-            {
-              "evidence_id": "prior_decision:12887f982956dda3",
-              "comparison": "different_event",
-              "reason": "旧项为历史融资及存储主体冲突，当前候选自身主体已一致。"
-            },
-            {
-              "evidence_id": "prior_decision:cfbbcee250ad6108",
-              "comparison": "different_event",
-              "reason": "旧项为数据中心规划重复，本次不据工商变更认定建设进展。"
-            },
-            {
-              "evidence_id": "prior_decision:aab5148fd9ccefcb",
-              "comparison": "different_event",
-              "reason": "旧项为历史510亿元融资辨识，与当前新增持股平台不同。"
-            },
-            {
-              "evidence_id": "prior_decision:971427be8994945d",
-              "comparison": "different_event",
-              "reason": "旧项为算力项目规划及主体修复，当前不修改其旧裁决。"
-            },
-            {
-              "evidence_id": "prior_decision:2d19ba365aa641fb",
-              "comparison": "different_event",
-              "reason": "旧项为历史融资轮次和金额核对，不因本次登记变化自动解决。"
-            },
-            {
-              "evidence_id": "prior_decision:f946b1ba8dd8a30e",
-              "comparison": "different_event",
-              "reason": "旧项为乌兰察布项目未有开工、采购或投运增量，与本资本事件不同。"
-            },
-            {
-              "evidence_id": "prior_decision:2e6be879dbc0493a",
-              "comparison": "different_event",
-              "reason": "旧项针对历史510亿元融资，不是本次二轮融资相关登记节点。"
-            },
-            {
-              "evidence_id": "prior_decision:8efc84a6604ed5f8",
-              "comparison": "different_event",
-              "reason": "旧项为算力建设规划，不以当前股权变化替代建设证据。"
-            },
-            {
-              "evidence_id": "prior_decision:80ae9a27f89f46e1",
-              "comparison": "different_event",
-              "reason": "旧项为模型更新转载去重，与资本变更不同。"
-            },
-            {
-              "evidence_id": "prior_decision:32e66738fb3c21d7",
-              "comparison": "different_event",
-              "reason": "旧项为API故障及补偿重复预警，与资本进展不同。"
-            },
-            {
-              "evidence_id": "prior_decision:34ff088823bc33a7",
-              "comparison": "new_progress",
-              "reason": "旧项仅重复同轮融资规模和主要投资方；当前增加工商登记实施事实。"
-            },
-            {
-              "evidence_id": "prior_decision:0ef7955f91d699c6",
-              "comparison": "new_progress",
-              "reason": "旧待核涉及交割尾声、横店份额和基金路径；当前补充公司登记变化，仍不足以确认横店实际认购额及全部交割。"
-            },
-            {
-              "evidence_id": "prior_decision:7e394b4f7f40d077",
-              "comparison": "new_progress",
-              "reason": "当前提供旧项所缺的一部分资本实施信息，但未提供特定投资份额实缴或全轮完成证明。"
-            }
           ],
           "change_reason": "11月3日已收录第二轮融资金额、估值及投资方，后续若干报道因重复或仅有基金层信息被排除。本次新增DeepSeek公司注册资本变更及持股平台成为股东的具体事实，允许按同轮融资的工商进展保留；不是因更换URL或标题宣称融资落地而改判。当前历史检索错误为空，不沿用旧运行的读取异常，也不宣称全球首次或全量历史首次。",
           "new_evidence_ids": [
@@ -3703,13 +2858,6 @@
             "accepted_history:0a324720e61076dd",
             "prior_decision:9d7e9953fe31155b",
             "history_lookup:b052fccd76c1aa46"
-          ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:9d7e9953fe31155b",
-              "comparison": "different_event",
-              "reason": "旧裁决保留的是地方规划、产业链与企业映射图谱；本次为联合WorkBuddy上线的AI投研工作台，不以旧keep代替审核。"
-            }
           ],
           "change_reason": "3月已收录MCP数据接口及WorkBuddy集成能力，本次新增具名烯牛Buddy工作台正式上线、机构用户定位与具体使用入口；不把已有集成关系重新包装为首次合作。所供历史未见该具名工作台上线事件，当前历史检索无错误。",
           "new_evidence_ids": [

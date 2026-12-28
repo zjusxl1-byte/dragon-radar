@@ -1,0 +1,2461 @@
+{
+  "date": "2026-12-28",
+  "targets": [
+    {
+      "company_raw_name": "北坡",
+      "identity_mentions": [
+        {
+          "name": "奇绩智峰",
+          "relation": "same_entity",
+          "evidence": "他们行事低调，早期以「奇绩智峰」的名字对外活动，专注大模型后训练与持续学习，曾参与上海创智学院Nex系列多款模型联合研发。"
+        }
+      ],
+      "title": "“2027年AI+芯片会像Vibe Coding一样爆发”｜对话北坡",
+      "company": "北坡",
+      "score": 50,
+      "sector": "人工智能与集成电路工程",
+      "financing": "",
+      "source": "量子位",
+      "location": "地点待核",
+      "article_location": "上海市",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "北坡",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-2d678181a40747f79399",
+      "company_canonical_name": "北坡",
+      "identity_status": "unresolved",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/-WKkOnxTkuTWn6UW3fpG5w",
+      "article_title": "“2027年AI+芯片会像Vibe Coding一样爆发”｜对话北坡",
+      "event_desc": "上海创智学院联合北坡及多家未具名的半导体产业合作伙伴，发布并开源Nex-IC和Nex-IC-Flash，参数量分别约为500B和100B，均可在企业本地服务器部署。按报道采用的11个工程环节口径（不含晶圆制造本身），智能体任务验证已覆盖其中9个，包括模拟芯片设计、数字芯片设计与验证、布局布线、光刻图形校正和芯片测试。报道指出，Nex-IC在六项半导体工程评测中超过其他开放权重模型，并在多项评测中达到或接近报道所列前沿闭源模型的水平。训练以公开芯片说明书、论文、教材、开源设计和工艺库为基础，由芯片专家补齐工程约束、校准验证规则，再用智能体的仿真结果构建训练数据。北坡曾在一家晶圆厂的本地隔离环境中，用数千条内部真实数据与外部合成数据开展光刻相关任务的对照实验，据报道，两类数据训练的模型在该任务上的表现接近。北坡还将推理、后训练和任务执行与验证框架打包为本地服务方案，供客户用自己的数据在厂内继续优化。",
+      "insight": "北坡这次发布的并非只做电路代码生成的工具：专家把说明书里省略的工程约束变成验证规则，同一系列模型因而能在设计、布局和测试等不同环节验证任务。厂内后训练让客户有条件用自己的数据继续改进模型，而不必把原始生产数据带出隔离环境。",
+      "event_headline": "北坡参与联合开源Nex-IC系列模型，任务验证覆盖9个芯片工程环节",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "reported_released_exact_date_unknown",
+        "event_date": null,
+        "event_period": "报道发布前几天",
+        "observed_date": "2026-12-26",
+        "description": "精确发布事件日及首次收录时点未提供；不以新闻发布时间替代。",
+        "review_required": false,
+        "evidence_ids": [
+          "article:08ff522e0a600c1b"
+        ]
+      },
+      "published_date": "2026-12-26",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已读量子位 https://mp.weixin.qq.com/s/-WKkOnxTkuTWn6UW3fpG5w 对应的完整正文。北坡是与上海创智学院及多家未具名产业伙伴共同发布并开源模型的企业，不是唯一发布方；「奇绩智峰」是正文所述早期对外活动名称，不据此修改工商身份。采集保留的原始发布时间为2026-12-26T06:00:00Z，符合七日窗口。正文明确称「北坡位于上海」，可按报道展示企业所在城市，不将合作平台、晶圆厂实验地点或该表述当作注册地、主要总部证明。本条保留已发生的模型发布和工程任务验证，不将2027年行业预测、基准得分或本地部署能力写成已量产、已交付或已有收入。",
+      "event_headline_source": "624b8771cfac9135d867260b10adfb867a62a87dcab18e30cb9d5b1fe6414cbb",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "location_candidates": [
+        {
+          "value": "上海市",
+          "status": "article_candidate_only",
+          "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
+        }
+      ],
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "报道足以支持产品发布与工程对标线索，尚不足以独立认定北坡的全国行业地位或可复核的规模化应用表现。",
+        "evidence_ids": [
+          "article:08ff522e0a600c1b"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "32d46425f5fc267568ff09e0018123a1d72729d13c2c2bd3c6eba9974f17a445",
+        "input_row_sha256": "69ea02983409a6849f6611a8a3eedfd416c5f859596b4351c3085a29b89c8617",
+        "reason": "已读量子位 https://mp.weixin.qq.com/s/-WKkOnxTkuTWn6UW3fpG5w 对应的完整正文。北坡是与上海创智学院及多家未具名产业伙伴共同发布并开源模型的企业，不是唯一发布方；「奇绩智峰」是正文所述早期对外活动名称，不据此修改工商身份。采集保留的原始发布时间为2026-12-26T06:00:00Z，符合七日窗口。正文明确称「北坡位于上海」，可按报道展示企业所在城市，不将合作平台、晶圆厂实验地点或该表述当作注册地、主要总部证明。本条保留已发生的模型发布和工程任务验证，不将2027年行业预测、基准得分或本地部署能力写成已量产、已交付或已有收入。",
+        "scope": {
+          "technology_evidence": "联合开源Nex-IC和Nex-IC-Flash。按报道划分的11个工程环节口径，智能体任务验证覆盖9个，不含晶圆制造本身；正文还披露了单项光刻任务的隔离环境对照实验，以及企业服务器本地部署和后训练方案。",
+          "value_reason": "可供杭州芯片工程软件团队对标的不是单项榜单成绩，而是把专家掌握的工程约束转成可执行验证规则，并在设计、布局布线、光刻校正和测试等不同任务中验证；厂内持续训练方案也提供了不外传原始生产数据的部署路径。"
+        },
+        "stage": {
+          "status": "已联合发布并开源，已开展工程任务验证",
+          "reason": "正文称发布发生在报道前「几天前」，精确事件日和首次收录时间未知。覆盖范围和光刻对照结果按报道口径保留，不外推至整条生产线，也不认定已有规模化部署。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:37a95f4927fecba0"
+          ],
+          "change_reason": "按输入稳定ID对照所供已收录、待核和排除记录，检索未返回Nex-IC系列联合发布及本次跨环节任务验证的匹配项。正文所述曾参与Nex系列其他模型研发仅为背景，不据空检索结果宣称首次发现。",
+          "new_evidence_ids": [
+            "article:08ff522e0a600c1b"
+          ]
+        },
+        "evidence_ids": [
+          "article:08ff522e0a600c1b",
+          "identity_registry:2dcd4f408df25406",
+          "history_lookup:37a95f4927fecba0"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "报道足以支持产品发布与工程对标线索，尚不足以独立认定北坡的全国行业地位或可复核的规模化应用表现。",
+          "evidence_ids": [
+            "article:08ff522e0a600c1b"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "字节跳动",
+      "title": "给汽车电池筛电解液，给哈勃老照片提清晰度，国产AI搞科研这么全能了？！",
+      "company": "字节跳动",
+      "score": 35,
+      "sector": "人工智能科研工具与联合研发",
+      "financing": "",
+      "source": "量子位",
+      "location": "北京市 / 海淀区",
+      "article_location": "北京市 / 海淀区（经营地）",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "domestic_non_hangzhou",
+        "display_location": "北京市 / 海淀区",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-eeb80ea6f0e8952ff8f4183b",
+          "geo-0bdd2570513f06e17fbf1244"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "字节跳动",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-eeb80ea6f0e8952ff8f4183b",
+            "source_url": "https://www.stcn.com/article/detail/3732485.html",
+            "checked_at": "2026-10-20T18:21:47.689511+00:00",
+            "subject": "字节跳动",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "北京市",
+              "city": "北京市",
+              "district": "海淀区"
+            }
+          },
+          {
+            "evidence_id": "geo-0bdd2570513f06e17fbf1244",
+            "source_url": "https://www.beijing.gov.cn/fuwu/lqfw/gggs/202104/t20210413_2353328.html",
+            "checked_at": "2026-10-20T02:29:16.687727+00:00",
+            "subject": "字节跳动",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "CN",
+              "province": "北京市",
+              "city": "北京市",
+              "district": "海淀区"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "domestic_non_hangzhou",
+          "country": "CN",
+          "province": "北京市",
+          "city": "北京市",
+          "district": "海淀区",
+          "evidence_ids": [
+            "geo-eeb80ea6f0e8952ff8f4183b",
+            "geo-0bdd2570513f06e17fbf1244"
+          ]
+        }
+      },
+      "company_entity_id": "dr-u-702c213feab1671de4c5",
+      "company_canonical_name": "字节跳动",
+      "identity_status": "confirmed",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/EMMcJwT-J40kh_ANN2nfqA",
+      "article_title": "给汽车电池筛电解液，给哈勃老照片提清晰度，国产AI搞科研这么全能了？！",
+      "event_desc": "报道以“今年7月”记述字节跳动发起Seed STEM科学家计划，面向数学、物理、化学、生物、材料和天文等领域，计划邀请100位学者。申请者需提出一到两个希望解决的科学问题，字节跳动可提供模型、算力和AI研究团队。报道列举的计划内天文项目，利用哈勃与韦伯望远镜对同一天区拍摄的配对图像训练算法，将哈勃历史观测图像的清晰度提升了数倍；正文未给出清晰度指标的定义。",
+      "insight": "这项计划把字节跳动的角色从提供通用工具延伸到参与科研问题的求解。以天文图像为例，配对观测为训练提供了参照，但让图像更清楚与确认增强细节有真实观测依据，是两项不同的工作。",
+      "event_headline": "字节跳动发起Seed STEM科学家计划，已有天文图像研究案例",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "reported_launch_period_known",
+        "event_date": null,
+        "event_period": "2026年7月（计划发起）",
+        "observed_date": "2026-12-27",
+        "description": "报道回顾当年7月计划发起；精确启动日、天文项目实施及结果日期和首次收录时点未提供。",
+        "review_required": false,
+        "evidence_ids": [
+          "article:5b1dace995018705"
+        ]
+      },
+      "published_date": "2026-12-27",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已读量子位 https://mp.weixin.qq.com/s/EMMcJwT-J40kh_ANN2nfqA 对应的完整正文。沿用字节跳动已确认稳定身份：字节是Seed STEM科学家计划发起方和模型、算力及研究团队的提供方；Seed是内部团队，天文项目是计划内研究案例，正文未披露团队分工，不将成果独归字节。保留的是已经发起的科研协作机制及具体开展的图像研究，不是央视节目展示、豆包产品总览或一组旧工具的重新发布。采集保留的原始发布时间为2026-12-27T10:37:00Z，符合七日窗口；报道回顾7月已发生的事项，不把它写成12月新启动。北京海淀仅复用已核经营地，不升级为注册地、主要总部或杭州预警资格。",
+      "event_headline_source": "4e70f131b6db2e70ca7da7ec1031e5837b3d0caecfe3762b76f82dba34ed3970",
+      "location_status": "discovery_confirmed",
+      "location_basis": [
+        {
+          "evidence_id": "geo-eeb80ea6f0e8952ff8f4183b",
+          "source_url": "https://www.stcn.com/article/detail/3732485.html",
+          "checked_at": "2026-10-20T18:21:47.689511+00:00",
+          "subject": "字节跳动",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "北京市",
+            "city": "北京市",
+            "district": "海淀区"
+          }
+        },
+        {
+          "evidence_id": "geo-0bdd2570513f06e17fbf1244",
+          "source_url": "https://www.beijing.gov.cn/fuwu/lqfw/gggs/202104/t20210413_2353328.html",
+          "checked_at": "2026-10-20T02:29:16.687727+00:00",
+          "subject": "字节跳动",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "CN",
+            "province": "北京市",
+            "city": "北京市",
+            "district": "海淀区"
+          }
+        }
+      ],
+      "location_next_action": null,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "科研协作方式和具体任务可供杭州对标，但本条未独立建立该主体在科研AI领域的全国地位，也没有足以外推的验证结果。",
+        "evidence_ids": [
+          "article:5b1dace995018705"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "7e2d52fbc6f0e7c8a8334fb59108f14fd9c73972ef5b3428b530a233560715f0",
+        "input_row_sha256": "1e68142a11a715c7a989e5a44cab56f7b826467f687d11b24b7c081bdad8e51e",
+        "reason": "已读量子位 https://mp.weixin.qq.com/s/EMMcJwT-J40kh_ANN2nfqA 对应的完整正文。沿用字节跳动已确认稳定身份：字节是Seed STEM科学家计划发起方和模型、算力及研究团队的提供方；Seed是内部团队，天文项目是计划内研究案例，正文未披露团队分工，不将成果独归字节。保留的是已经发起的科研协作机制及具体开展的图像研究，不是央视节目展示、豆包产品总览或一组旧工具的重新发布。采集保留的原始发布时间为2026-12-27T10:37:00Z，符合七日窗口；报道回顾7月已发生的事项，不把它写成12月新启动。北京海淀仅复用已核经营地，不升级为注册地、主要总部或杭州预警资格。",
+        "scope": {
+          "technology_evidence": "报道明确字节发起Seed STEM科学家计划，由学者提出具体问题，字节可提供模型、算力和AI研究团队。计划内天文项目已使用哈勃与韦伯望远镜对同一天区拍摄的配对图像训练算法；清晰度提升数倍为报道表述，未给指标定义。",
+          "value_reason": "这一案例把企业参与科研的方式具体落实到研究问题、配对观测数据和算法验证，可供杭州设计科研AI联合研发机制时参考。图像更清楚不等于增强细节已有真实观测依据，两项结果不能混写。"
+        },
+        "stage": {
+          "status": "计划已发起，已有计划内研究案例",
+          "reason": "结合原始新闻年份，「今年7月」指2026年7月，精确启动日、天文项目结果日期和首次收录时间均未知。100位学者是计划邀请目标，不是已招募人数；报道未证明该算法已部署、商业化或通过独立科学验证。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:37a95f4927fecba0",
+            "accepted_history:dc02e6bc3bd5263c",
+            "accepted_history:8644a9b1a36d6e39",
+            "accepted_history:1520f0b05a3a5bfa",
+            "accepted_history:c323200fdedb1353",
+            "accepted_history:9ba4a8c8674dd491",
+            "accepted_history:dfde22d89ba82ba8",
+            "accepted_history:fd2f040307a68db6",
+            "accepted_history:3a66bd90d5ee7197",
+            "accepted_history:86edfd57fa180c65",
+            "accepted_history:03773a94d55c303f",
+            "accepted_history:109c49bcc6a5529a",
+            "accepted_history:8a1a4ef0d77eb2d3",
+            "accepted_history:1151a85e874f5c0e",
+            "accepted_history:6bd05a6eb476a7e3",
+            "accepted_history:069d6509a23733e6",
+            "accepted_history:71b4639995061d1f",
+            "accepted_history:cb5b0a69e7947411",
+            "accepted_history:219eaa4796d216e0",
+            "accepted_history:7b2aad0b0db572cd",
+            "accepted_history:d64be38bcebff719",
+            "accepted_history:f4c5e7cc2ec6a3fb",
+            "accepted_history:a7ab68157a5e7b04",
+            "accepted_history:b879bc164f749668",
+            "accepted_history:4e2b0ddfe6c2e3ab",
+            "accepted_history:ea1203fecf718b9d",
+            "accepted_history:906905967dffe8c1",
+            "accepted_history:c455efbe4e1d2d8e",
+            "accepted_history:d65b235c20aafef5",
+            "accepted_history:f5e839eb7da83c4e",
+            "accepted_history:a426349b4ae91e64",
+            "accepted_history:a4ca381d127b8579",
+            "accepted_history:92bc57e9f85152e7",
+            "accepted_history:4c41c28d52445e5f",
+            "prior_decision:af1fa9232b0227c2",
+            "prior_decision:c8282c0c1b9d0bb9",
+            "prior_decision:9d73440bcd01cc09",
+            "prior_decision:654e65101ddb14d4",
+            "prior_decision:d355beac24f31dbe",
+            "prior_decision:5b53547137ec92a8",
+            "prior_decision:a658726b3a569e78",
+            "prior_decision:68c063c7f4819e79",
+            "prior_decision:22477d2ac0b93dd7",
+            "prior_decision:3b94c17ba9bf2aa2",
+            "prior_decision:45f94409ebc00353",
+            "prior_decision:8384e19e10a41e13",
+            "prior_decision:7c473269d9e87026",
+            "prior_decision:fb896943ca32b793",
+            "prior_decision:581322b90dce258f",
+            "prior_decision:e08782b39ed1a1b8",
+            "prior_decision:1102bfd5564529fd",
+            "prior_decision:a5d4f0e36d40bacc",
+            "prior_decision:20e26cc765389561",
+            "prior_decision:1b4e72edc62286b3",
+            "prior_decision:185ddb6c2f5290fe",
+            "prior_decision:5f0ec6a3dedef6de",
+            "prior_decision:1797eef3e10643c7",
+            "prior_decision:054aba893ff868a8",
+            "prior_decision:96d5e10f9c2cd1db",
+            "prior_decision:8c7e37951c89e247",
+            "prior_decision:443cb6885091c8db",
+            "prior_decision:497703940ccc10d9",
+            "prior_decision:88b9ec0bb15e306e",
+            "prior_decision:d63fab65e717eb8a",
+            "prior_decision:ec977b5a18d48b6f",
+            "prior_decision:06048dc3b6bd18c3",
+            "prior_decision:092aa6ffbfa493f6",
+            "prior_decision:2c2874fcf2cd8209",
+            "prior_decision:47ccc060f05ec02f",
+            "prior_decision:6aede89b5c7bade8",
+            "prior_decision:913e926f6e9a906f",
+            "prior_decision:a0477148527d8d9c",
+            "prior_decision:babec4dbe06177fe",
+            "prior_decision:5588c282b38782d9",
+            "prior_decision:963af4c5da9dabf1",
+            "prior_decision:4e1443bea9896c75",
+            "prior_decision:dc64e4bb6afa8788",
+            "prior_decision:2b64553009cfdd4a",
+            "prior_decision:d3272b27f3c45f0c",
+            "prior_decision:c5ec08aec62b2ff2",
+            "prior_decision:ce090d6ab0eeaa10",
+            "prior_decision:ef9e257dc04114cd",
+            "prior_decision:170566348909c70d",
+            "prior_decision:ef06c75cab0829b0",
+            "prior_decision:54fa3b250323be1b",
+            "prior_decision:57d7f370825a18cb",
+            "prior_decision:826405082bffd3ed",
+            "prior_decision:8d760c3b717e88b1",
+            "prior_decision:b452a6d324ce6c9d",
+            "prior_decision:154186f8551dce6a",
+            "prior_decision:4b49986fa526792b",
+            "prior_decision:4f0ce7501f4d6fd9",
+            "prior_decision:836151639c9e32c3",
+            "prior_decision:923fdf59de39ef89",
+            "prior_decision:b876d6d8ca281fa2",
+            "prior_decision:c5c3a7dcdfce15d6",
+            "prior_decision:0e20fe0f83a96ca2",
+            "prior_decision:5558f106af506b51",
+            "prior_decision:86223254d9775f31",
+            "prior_decision:00a2b1bf3a790b79",
+            "prior_decision:3d015516b92699a4",
+            "prior_decision:a5a1bce7049e4235",
+            "prior_decision:d7b9d9c6f0da2f8e",
+            "prior_decision:107e09ab71c53835",
+            "prior_decision:31b3ffb668189e16",
+            "prior_decision:75535709f6270259",
+            "prior_decision:ad46026bd6486136",
+            "prior_decision:b3e7ff643a44bfa0",
+            "prior_decision:59f42ebd03500b6e",
+            "prior_decision:2af6ef421ca87687",
+            "prior_decision:ccd5b4b5b65d39e2"
+          ],
+          "change_reason": "对照所供历史未发现Seed STEM计划发起及该配对观测图像项目的已收录、待核或排除匹配。Live Assistant和ALIVE分别是直播理解及流式视频主动交互研究，不因同为联合研究或同涉图像而判重；Seed Infra是内部基础设施组织整合，不是面向学者的科研计划。办公、创作工具及其采用、算力租赁与采购、组织和商业化披露也不覆盖此事。本候选检索无当前读取错误，个别旧候选的归一化异常与本事件无关，不作为其旧裁决已验证的依据。结论仅限所供历史，不宣称首次发现。",
+          "new_evidence_ids": [
+            "article:5b1dace995018705"
+          ]
+        },
+        "evidence_ids": [
+          "article:5b1dace995018705",
+          "identity_registry:2dcd4f408df25406",
+          "geo-eeb80ea6f0e8952ff8f4183b",
+          "geo-0bdd2570513f06e17fbf1244",
+          "history_lookup:37a95f4927fecba0"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "科研协作方式和具体任务可供杭州对标，但本条未独立建立该主体在科研AI领域的全国地位，也没有足以外推的验证结果。",
+          "evidence_ids": [
+            "article:5b1dace995018705"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "比亚迪",
+      "title": "给汽车电池筛电解液，给哈勃老照片提清晰度，国产AI搞科研这么全能了？！",
+      "company": "比亚迪",
+      "score": 25,
+      "sector": "新能源汽车动力电池研发",
+      "financing": "",
+      "source": "量子位",
+      "location": "地点待核",
+      "article_location": "",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "比亚迪股份有限公司",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-e11bfe150b32afd2b64f",
+      "company_canonical_name": "比亚迪股份有限公司",
+      "identity_status": "confirmed",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/EMMcJwT-J40kh_ANN2nfqA",
+      "article_title": "给汽车电池筛电解液，给哈勃老照片提清晰度，国产AI搞科研这么全能了？！",
+      "event_desc": "报道回顾比亚迪兆瓦闪充技术时称，比亚迪团队在研发初期使用字节跳动Seed研发的BAMBOO框架，在正式实验前筛选由不同溶剂、锂盐和添加剂组成的电解液配方。框架结合实验数据预测候选配方的密度、黏度和离子电导率。报道同时回顾了兆瓦闪充的“充电5分钟，续航400公里”表述，未披露预筛效果或模型对该指标的贡献。",
+      "insight": "比亚迪把部分配方比较前移到实验之前，先按密度、黏度和离子电导率筛选值得做实验的组合。产业价值在于把模型嵌入材料研发流程，而不是用整车充电指标衡量模型效果。",
+      "event_headline": "比亚迪兆瓦闪充研发回顾：用AI预筛电解液配方",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-27",
+        "event_date": null,
+        "observed_date": "2026-12-27",
+        "review_required": true
+      },
+      "published_date": "2026-12-27",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已读量子位 https://mp.weixin.qq.com/s/EMMcJwT-J40kh_ANN2nfqA 对应完整正文。沿用已确认的比亚迪股份有限公司及其别名“比亚迪”；报道中的比亚迪团队是模型实际使用方，字节跳动Seed是框架研发方，BAMBOO是工具。候选记录保留的是比亚迪把模型用于电解液研发的具体动作，不将模型研发归于比亚迪；若另有Seed侧记录，应共享同一应用事件身份。现有记录虽已覆盖闪充发布、产能爬坡及站点部署，但未见该预筛环节，足以作为历史研发应用单列。不重报闪充发布，不将整车补能宣介口径归因于模型。正文无研发地点，历史深圳说法未附可复核的同法人地点正文，主体注册地、主要总部及经营地不据此补认；属地档案可待公司官方披露补证，不阻断普通正面日报，不进入杭州预警或自动进入领导简报。",
+      "event_headline_source": "4a0f825374e318fe00b21afdd22361cc3d6426b5ba7d98e4abeca5a58728accb",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "具体研发流程具有对照价值，但本条和所供已审材料未建立独立的全国标杆资格；不能由闪充宣传指标或企业知名度推定。",
+        "evidence_ids": [
+          "article:5b1dace995018705"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "491f267b5c5e7b2cdd6d9158c3a0546b48ba9ddd71f3b55b78f7d4406a7a8c88",
+        "input_row_sha256": "b6114410a21c6c52ec7b5d5c0a9873ccf9a74e6c8644c0ac162b573187ec827a",
+        "reason": "已读量子位 https://mp.weixin.qq.com/s/EMMcJwT-J40kh_ANN2nfqA 对应完整正文。沿用已确认的比亚迪股份有限公司及其别名“比亚迪”；报道中的比亚迪团队是模型实际使用方，字节跳动Seed是框架研发方，BAMBOO是工具。候选记录保留的是比亚迪把模型用于电解液研发的具体动作，不将模型研发归于比亚迪；若另有Seed侧记录，应共享同一应用事件身份。现有记录虽已覆盖闪充发布、产能爬坡及站点部署，但未见该预筛环节，足以作为历史研发应用单列。不重报闪充发布，不将整车补能宣介口径归因于模型。正文无研发地点，历史深圳说法未附可复核的同法人地点正文，主体注册地、主要总部及经营地不据此补认；属地档案可待公司官方披露补证，不阻断普通正面日报，不进入杭州预警或自动进入领导简报。",
+        "scope": {
+          "technology_evidence": "报道明确，比亚迪团队在兆瓦闪充研发初期使用BAMBOO，结合实验数据预测不同电解液配方的密度、黏度和离子电导率，用于正式实验前的配方筛选。",
+          "value_reason": "这是动力电池企业把材料模型接入研发流程的实际例子。可供杭州电池和材料软件企业对照的是模型与实验如何分工：先以关键物性筛选候选配方，再做实验，而非用整车补能数字推算模型贡献。"
+        },
+        "stage": {
+          "status": "historical_applied_exact_date_unknown",
+          "reason": "报道回顾已发生的研发初期应用，未给应用年月日、预筛效果或模型对补能结果的贡献。采集留存的本篇原刊发布时间为2026-12-27T10:37:00Z，在七日窗口内；不是应用发生时间。项目实际首次收录时点未知。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:37a95f4927fecba0",
+            "accepted_history:5d39697852b7992b",
+            "accepted_history:f96462453e8225b7",
+            "accepted_history:0c4fa0ecc121d11f",
+            "accepted_history:96f3461c7064350a",
+            "accepted_history:a0ca70c6a7457e5d",
+            "accepted_history:a15d05506206ea37",
+            "accepted_history:3a97fdfaa1c830ba",
+            "accepted_history:69c54bf5a9db501b",
+            "accepted_history:70d43e2f30b3b744",
+            "accepted_history:ed963e606c3e0597",
+            "accepted_history:efdc32da570dcece",
+            "accepted_history:04670b4d2d14ebd8",
+            "accepted_history:33cce37751f74ffd",
+            "accepted_history:f61f2c782471d13e"
+          ],
+          "change_reason": "同主体的已收录、待核和排除记录均未发现BAMBOO预筛事项。最接近的印尼发布、二代刀片电池爬坡、德国演示、济南投放和高速站落成均未说明此研发步骤；同属闪充链条不等于同一事件。当前读取无错误，仅认定所供记录无匹配，不宣称项目或行业首次发现。",
+          "new_evidence_ids": [
+            "article:5b1dace995018705"
+          ]
+        },
+        "evidence_ids": [
+          "article:5b1dace995018705",
+          "identity_registry:2dcd4f408df25406",
+          "geography_registry:b93d03cf35486d17",
+          "history_lookup:37a95f4927fecba0"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "具体研发流程具有对照价值，但本条和所供已审材料未建立独立的全国标杆资格；不能由闪充宣传指标或企业知名度推定。",
+          "evidence_ids": [
+            "article:5b1dace995018705"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "OpenAI",
+      "title": "OpenAI要办学校了，年薪270万招六边形校长",
+      "company": "OpenAI",
+      "score": 35,
+      "sector": "生成式人工智能／企业AI部署",
+      "financing": "",
+      "source": "量子位",
+      "location": "US",
+      "article_location": "美国",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "foreign",
+        "display_location": "US",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-94ce9cff8088e9a375b2bc71"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "OpenAI",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-94ce9cff8088e9a375b2bc71",
+            "source_url": "https://www.news.cn/world/20260401/5ec1e5b7aeca431aa45f15b14d749381/c.html",
+            "checked_at": "2026-10-20T02:18:43.852910+00:00",
+            "subject": "OpenAI",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "US"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "foreign",
+          "country": "US",
+          "evidence_ids": [
+            "geo-94ce9cff8088e9a375b2bc71"
+          ]
+        }
+      },
+      "company_entity_id": "dr-u-7d3194f79e645c42e439",
+      "company_canonical_name": "OpenAI",
+      "identity_status": "confirmed",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/9JBJSUy7rUtGwrw3e8vVIg",
+      "article_title": "OpenAI要办学校了，年薪270万招六边形校长",
+      "event_desc": "据报道，OpenAI已在官网发布AI转型学院全球负责人招聘启事。岗位要求每周在旧金山办公3天，基本年薪34.7万至40.5万美元，另有股权，不设销售指标。拟设学院将研究AI如何改变组织的商业模式、文化和工作流程：先在OpenAI内部提出并验证做法，再拟与欧美及亚太地区的学术机构和实践伙伴开展跨行业验证，并将研究成果编成可由各组织内部讲师教授的课程。学院拟培养能组织同事将AI用于实际流程、评估效果并教授同事的“AI整合者”。岗位首年目标包括：一项经验证的做法改变OpenAI内部工作方式、一项研究发现影响另一行业的决策，以及受训人员开始向同事授课。",
+      "insight": "OpenAI拟把企业AI部署从外部工程师驻场、协助首个项目上线，延伸到培养能在客户内部牵头改造后续流程的人。与既有的AI领导力课程相比，新方案的关键是把内部试验、跨行业验证和学员回岗后的实践连起来，让实际工作经验反过来改进课程。",
+      "event_headline": "OpenAI拟设AI转型学院，已启动全球负责人招聘",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "upcoming",
+        "description": "据量子位转述，OpenAI官网已在报道所称“本周”发布岗位，确切日期未知；学院及其研究、跨行业验证和培训尚为计划。量子位原刊发布时间为2026-12-26T03:30:00Z，非招聘或设院日期。实际首次收录时点未知。",
+        "event_date": null,
+        "observed_date": "2026-12-26",
+        "review_required": false
+      },
+      "published_date": "2026-12-26",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已读量子位 https://mp.weixin.qq.com/s/9JBJSUy7rUtGwrw3e8vVIg 对应完整正文。量子位转述Business Insider及招聘启事，OpenAI是岗位发布方、拟筹建方和拟开展内部验证的一方；AI转型学院是拟设项目，不是已运营的独立企业，也不等同已上线课程的OpenAI Academy。可采的是已发布具体岗位，以及对应的企业AI部署方法研究和组织内培训方案，不是薪酬新闻，也不是客户已采用、学院已开课或Token销售增长。所供历史未见同一学院筹建；企业用量、马自达应用和EIM-1实验均不是本事项。复用已审美国经营归属，旧金山是岗位办公地，不据此认定注册地或主要总部。本条仅入普通全球正面日报，不进入杭州预警或自动进入领导简报。",
+      "event_headline_source": "acd2326b3483fa2a579f6e1cc9d3799d192daa6ed3490dce3d18f2155f94da6b",
+      "location_status": "discovery_confirmed",
+      "location_basis": [
+        {
+          "evidence_id": "geo-94ce9cff8088e9a375b2bc71",
+          "source_url": "https://www.news.cn/world/20260401/5ec1e5b7aeca431aa45f15b14d749381/c.html",
+          "checked_at": "2026-10-20T02:18:43.852910+00:00",
+          "subject": "OpenAI",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "US"
+          }
+        }
+      ],
+      "location_next_action": null,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "是海外企业部署机制的对照线索；现有证据支持招聘和计划，不建立全国标杆资格，也未证明该机制已经交付或取得成效。",
+        "evidence_ids": [
+          "article:f7f7f4135d62d0b1",
+          "geo-94ce9cff8088e9a375b2bc71"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "5f795570e06ed77275b60892a49cadac76877dc7cd9474467f5afa6a6b482484",
+        "input_row_sha256": "b3928923f41794f3c8b859bd74b72cc585d404a97335e249b87e367b62eaf1de",
+        "reason": "已读量子位 https://mp.weixin.qq.com/s/9JBJSUy7rUtGwrw3e8vVIg 对应完整正文。量子位转述Business Insider及招聘启事，OpenAI是岗位发布方、拟筹建方和拟开展内部验证的一方；AI转型学院是拟设项目，不是已运营的独立企业，也不等同已上线课程的OpenAI Academy。可采的是已发布具体岗位，以及对应的企业AI部署方法研究和组织内培训方案，不是薪酬新闻，也不是客户已采用、学院已开课或Token销售增长。所供历史未见同一学院筹建；企业用量、马自达应用和EIM-1实验均不是本事项。复用已审美国经营归属，旧金山是岗位办公地，不据此认定注册地或主要总部。本条仅入普通全球正面日报，不进入杭州预警或自动进入领导简报。",
+        "scope": {
+          "technology_evidence": "岗位启事明确拟在OpenAI内部提出和验证AI工作方式，再拟联同学术机构及实践伙伴跨行业验证，并将成果转成可由各组织内部讲师教授的课程；拟培养能牵头改造流程、评估成效并教同事的AI整合者。",
+          "value_reason": "可对照的不是招聘规格，而是企业AI供应方计划如何补足驻场工程师的部署模式：让客户组织内部具备推进后续流程改造和评估成效的能力，并把回岗实践纳入课程迭代。此处是具体实施设计，不是已验证的商业效果。"
+        },
+        "stage": {
+          "status": "upcoming",
+          "reason": "已发生的是据报道官网发布招聘启事；岗位公布时间仅称“本周”，精确日期未知。设院、跨行业验证、授课及首年目标均未证实完成。本篇量子位原刊发布时间为2026-12-26T03:30:00Z，满足七日窗口；未另核被引报道或招聘页的精确发布时间，实际首次收录时点未知。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:37a95f4927fecba0",
+            "accepted_history:aee9228a1a8138fb",
+            "accepted_history:3e6c3fd029b356c5",
+            "accepted_history:ac08833768d94c58",
+            "accepted_history:bcba5f28ec4c9bed",
+            "accepted_history:a86c99a49c10830a",
+            "accepted_history:683a3edfa739b43f",
+            "accepted_history:56a481642ba2f494",
+            "accepted_history:6c2e37d9fdcbf683",
+            "accepted_history:d983402eb88900b1",
+            "accepted_history:0e55bc3f0b79ac47",
+            "accepted_history:1da2d35a5bd856ff",
+            "accepted_history:48f7495c06b8b192",
+            "accepted_history:097480bf91eb3646",
+            "accepted_history:3ddf1bb48abc9049",
+            "accepted_history:e7fc492a35cff514",
+            "accepted_history:bf789cddb075ac04",
+            "accepted_history:239b1839c4ff3e44",
+            "accepted_history:7a261b9be6dc53bb",
+            "accepted_history:dcba0807859e6d2b",
+            "accepted_history:53ce48cdfb13bc1a",
+            "accepted_history:ae2697267fb2758e",
+            "accepted_history:787b1a6e34b64fb8",
+            "accepted_history:ba55c32bbbb4abfa",
+            "accepted_history:0ce8f9f0ef7ed06a",
+            "accepted_history:e340a0f584277942",
+            "accepted_history:7722839bd1c643bf",
+            "accepted_history:35f18e19fc01f23d",
+            "accepted_history:ed794ab2903cfba8",
+            "accepted_history:836c8ef779208174",
+            "accepted_history:70c32dcc4c29d8b1",
+            "accepted_history:37cd745d94463921",
+            "accepted_history:74b83540c704b5cd",
+            "accepted_history:a14da9a1eba400dc",
+            "accepted_history:662159efb759a747",
+            "accepted_history:41d97468e03576a8",
+            "accepted_history:134c63c29f0a0b2e",
+            "accepted_history:497e2754fd4eb7af",
+            "accepted_history:b6ab46ffd3238d29",
+            "accepted_history:811d0c0e37ab5d8c",
+            "accepted_history:145636d07e291c5e"
+          ],
+          "change_reason": "本次单列的是具名AI转型学院的负责人招聘及研究—验证—培训方案。正文中的9月既有领导力课程、前沿联盟及驻场部署公司是先前做法，不重报；企业输出结构披露、马自达项目、机器人招聘及内部EIM-1报告均未覆盖学院。当前历史读取及所供重验无错误，旧记录里的历史性读取故障不作为本次待核理由，其他旧事项的事实缺口不被本条解除。",
+          "new_evidence_ids": [
+            "article:f7f7f4135d62d0b1"
+          ]
+        },
+        "evidence_ids": [
+          "article:f7f7f4135d62d0b1",
+          "identity_registry:2dcd4f408df25406",
+          "geo-94ce9cff8088e9a375b2bc71",
+          "history_lookup:37a95f4927fecba0"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "是海外企业部署机制的对照线索；现有证据支持招聘和计划，不建立全国标杆资格，也未证明该机制已经交付或取得成效。",
+          "evidence_ids": [
+            "article:f7f7f4135d62d0b1",
+            "geo-94ce9cff8088e9a375b2bc71"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "Dataify",
+      "identity_mentions": [
+        {
+          "name": "AI Web API",
+          "relation": "product",
+          "evidence": "全链路AI数据服务品牌Dataify，正在探索这一全新领域。\n\n其推出的AI Web API，已经将搜索、网页提取、站点发现等能力封装成了AI可以直接调用的工具。"
+        }
+      ],
+      "title": "下一代Agent想要打开世界的大门？得需要这把钥匙！",
+      "company": "Dataify",
+      "score": 35,
+      "sector": "AI智能体数据基础设施",
+      "financing": "",
+      "source": "量子位",
+      "location": "地点待核",
+      "article_location": "",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "Dataify",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-bfb53581d34151daea42",
+      "company_canonical_name": "Dataify",
+      "identity_status": "unresolved",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/9I_5c0ueziF_OuVfR7CYyA",
+      "article_title": "下一代Agent想要打开世界的大门？得需要这把钥匙！",
+      "event_desc": "据报道，Dataify已推出AI Web API并开放免费测试入口。报道展示了三项接口的调用示例：Search可按结果数量、地区和语言筛选，返回去重排序后的标题、网址和摘要，部分结果带日期；开启extract_content后可在同一次调用中返回网页正文。Extract支持提取Markdown、原始或清洗后的HTML及页面外链，报道以Dataify官网演示了仅提取正文并返回Markdown。Map以起始网址为入口，可设置域名范围、结果上限及是否使用站点地图，报道以Dataify官网演示了站内页面链接发现。",
+      "insight": "对需要定期更新竞品资料的智能体，搜索时直接返回正文，可省去开发者另行串接网页抓取和正文解析的步骤；站内页面发现则能把检索从搜索结果扩展到产品文档等相关页面。",
+      "event_headline": "Dataify开放智能体网页数据接口免费测试",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-26",
+        "event_date": null,
+        "observed_date": "2026-12-26",
+        "review_required": true
+      },
+      "published_date": "2026-12-26",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已读量子位 https://mp.weixin.qq.com/s/9I_5c0ueziF_OuVfR7CYyA 对应完整正文。原文明确Dataify是推出AI Web API的数据服务品牌，AI Web API是产品，华为云是文中既有基础设施合作方，不是该接口的共同发布方。三项具名接口的调用与返回示例，加上免费测试入口，支持品牌层面的产品进展，不只是宣传定位。文章未证明生产服务水平、客户采用、商业交付或收入；不把云合作展望写成接口发布成果。Dataify运营法人及其注册地、总部、经营地仍未知，可待官网服务条款、备案或公司正式披露补证；原文的品牌、产品与推出方关系清楚，不因缺工商全称阻断本条，不变更登记主体，不授予杭州预警或领导简报资格。",
+      "event_headline_source": "4be17e7b705265cbc8822454d7140ce79c9356fe1c0df8ee4b900df250b4fee1",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "证据可支持接口与开放测试线索，尚不足以建立全国行业地位或经验证的规模化交付标杆资格。",
+        "evidence_ids": [
+          "article:6dfb32897cb8964a"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "c38bbde64f4c24a6544d53e3b2f0cc0322948c5fd9e1937eb9b5ed4444a67280",
+        "input_row_sha256": "bf2b37638bea2a96dd78ad9e3a4d7fc1d84d74b0f15f457f8f9b7c9a9da398d9",
+        "reason": "已读量子位 https://mp.weixin.qq.com/s/9I_5c0ueziF_OuVfR7CYyA 对应完整正文。原文明确Dataify是推出AI Web API的数据服务品牌，AI Web API是产品，华为云是文中既有基础设施合作方，不是该接口的共同发布方。三项具名接口的调用与返回示例，加上免费测试入口，支持品牌层面的产品进展，不只是宣传定位。文章未证明生产服务水平、客户采用、商业交付或收入；不把云合作展望写成接口发布成果。Dataify运营法人及其注册地、总部、经营地仍未知，可待官网服务条款、备案或公司正式披露补证；原文的品牌、产品与推出方关系清楚，不因缺工商全称阻断本条，不变更登记主体，不授予杭州预警或领导简报资格。",
+        "scope": {
+          "technology_evidence": "文章展示Search的结果筛选及随搜索返回正文、Extract的网页正文和Markdown输出、Map从起始网址发现站内链接，并明确免费测试入口已开放。",
+          "value_reason": "对需要持续刷新公开资料的智能体，搜索同返正文可省去另行串接网页获取和解析的环节，站内链接发现则可用于补查产品文档等相关页面。这是数据服务接口的具体工程能力，不是对数据质量、许可范围或规模化交付能力的背书。"
+        },
+        "stage": {
+          "status": "public_test_entry_open_exact_date_unknown",
+          "reason": "报道时已推出接口、已开放免费测试，并展示调用，不确定推出和开放的确切日期。采集留存的本篇量子位原刊发布时间为2026-12-26T03:30:00Z，符合七日窗口。实际首次收录时点未知，不能把报道时间记为上线或收录时间。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:37a95f4927fecba0"
+          ],
+          "change_reason": "以当前Dataify品牌及候选主体检索，所供已收录和旧裁决均为空，且无读取错误；未发现同一接口上线或免费测试事项。运营法人及别名未确认，不能声称已穷尽法人名下历史或认定为首次发现。文中既有华为云基础业务合作不同于本次接口开放。",
+          "new_evidence_ids": [
+            "article:6dfb32897cb8964a"
+          ]
+        },
+        "evidence_ids": [
+          "article:6dfb32897cb8964a",
+          "identity_registry:2dcd4f408df25406",
+          "geography_registry:b93d03cf35486d17",
+          "history_lookup:37a95f4927fecba0"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "证据可支持接口与开放测试线索，尚不足以建立全国行业地位或经验证的规模化交付标杆资格。",
+          "evidence_ids": [
+            "article:6dfb32897cb8964a"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "礼邦医药",
+      "identity_mentions": [
+        {
+          "name": "AP308",
+          "relation": "product",
+          "evidence": "礼邦的AP308"
+        }
+      ],
+      "title": "中国药企正在探索的肾病方向，被Claude科研猜想曝光了",
+      "company": "礼邦医药",
+      "score": 50,
+      "sector": "创新生物药／IgA肾病",
+      "financing": "",
+      "source": "量子位",
+      "location": "地点待核",
+      "article_location": "",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "礼邦医药",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-6d489d8264253253c492",
+      "company_canonical_name": "礼邦医药",
+      "identity_status": "unresolved",
+      "event_type": "资质获批",
+      "link": "https://mp.weixin.qq.com/s/kwQd7Wz_zSPe0W8Dm9-f9g",
+      "article_title": "中国药企正在探索的肾病方向，被Claude科研猜想曝光了",
+      "event_desc": "据量子位回顾，礼邦医药开发的IgA肾病候选药AP308于2026年5月发表临床前研究，并于同年9月获得美国FDA新药临床试验许可。报道未证明人体试验已经开始或候选药在人体中有效。",
+      "insight": "AP308体现的是把已有催化活性的天然酶做成可进入人体试验的候选药的能力。患者血清和小鼠数据分别说明了候选酶的切割选择性及其对肾小球沉积的作用；进入人体研究后，关键是看这种作用能否在可耐受剂量下持续。",
+      "event_headline": "据报道礼邦医药AP308获美国FDA新药临床试验许可",
+      "event_signal": "major",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "reported_event_month",
+        "description": "报道所称许可发生于2026年9月，具体日未知；新闻发表于2026年12月27日，实际首次收录时间未知。",
+        "event_date": null,
+        "observed_date": "2026-12-27"
+      },
+      "published_date": "2026-12-27",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已读量子位该链接所供完整正文（https://mp.weixin.qq.com/s/kwQd7Wz_zSPe0W8Dm9-f9g）。按报道，礼邦医药是AP308的授权受让及候选药开发方，北京大学第一医院是原授权方，AP308是候选药。报道回顾了该药的临床前研究及美国FDA新药临床试验许可，足以单列为药物转化进展。正文将其与Claude猜想作事后对照，不支持双方有合作，也不支持猜想促成许可。采集保留的新闻原始发布时间为2026-12-27T10:37:00Z，符合七日窗口；先前IPO收录不是同一事项。旧报道标题中的扬州不是同主体注册地或主要总部的已核证据，地点继续待核，不影响本条正面收录。",
+      "event_headline_source": "4dbf35aef7a0db014b4845d66bdf1a7bbba425d52c1d2e49b16c2a6b7af774f2",
+      "event_identity": {
+        "canonical_id": "文章回顾称，礼邦医药的AP308于9月获得美国食品药品监督管理局（FDA）的新药临床试验许可（IND）。礼邦医药于2022年从北京大学第一医院获得母体IgA蛋白酶的全球独家授权，通过截短优化和定点连接聚乙二醇（PEG）开发出可切割IgA1铰链区的长效候选药。文章称，5月发表于《Kidney International》的临床前研究显示：单个酶分子在60分钟内可切割500–1,000个人源IgA1分子；患者血清样本中约98%的总IgA1被切割，未见对IgG、IgM、IgE的切割。小鼠连续给药8周后，组织学检查显示肾小球IgA沉积完全清除；在6月龄慢性小鼠模型中，单次给药7天后，已形成的肾小球IgA和补体C3沉积均完全清除。连续给药后未见抗药抗体滴度明显升高；从74例患者血清中筛选的4例，其基线抗体未中和AP308。"
+      },
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "单一管线的临床准入进展支持日报收录，尚不足以确认企业的全国行业地位。",
+        "evidence_ids": [
+          "article:6743ca6bd2424be4",
+          "accepted_history:0fcf134743be252d"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "60d84069a05bd614415251fa04aeb688a95989d71bcdc0338db59e8061079d60",
+        "input_row_sha256": "2f02d552655d1920614a96d06045f96e14f422c26ee98e7e2a70724fb5555ca1",
+        "reason": "已读量子位该链接所供完整正文（https://mp.weixin.qq.com/s/kwQd7Wz_zSPe0W8Dm9-f9g）。按报道，礼邦医药是AP308的授权受让及候选药开发方，北京大学第一医院是原授权方，AP308是候选药。报道回顾了该药的临床前研究及美国FDA新药临床试验许可，足以单列为药物转化进展。正文将其与Claude猜想作事后对照，不支持双方有合作，也不支持猜想促成许可。采集保留的新闻原始发布时间为2026-12-27T10:37:00Z，符合七日窗口；先前IPO收录不是同一事项。旧报道标题中的扬州不是同主体注册地或主要总部的已核证据，地点继续待核，不影响本条正面收录。",
+        "scope": {
+          "technology_evidence": "据量子位报道，礼邦医药在引进相关技术后开发了面向IgA肾病的候选药AP308，已有临床前研究发表，随后获得美国FDA新药临床试验许可。",
+          "value_reason": "这是创新生物药从临床前研究进入获准开展人体试验阶段的具体节点，可用于对照同类候选药的转化进度；价值不来自此前上市或题材与AI猜想重合。"
+        },
+        "stage": {
+          "status": "reported_ind_clearance",
+          "reason": "按当年报道语境，临床前研究发表于2026年5月，报道所称IND许可发生于2026年9月，具体日期及实际首次收录时间未知。许可不等于已启动试验、已证明人体有效或已获上市批准。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "accepted_history:0fcf134743be252d",
+            "history_lookup:37a95f4927fecba0"
+          ],
+          "change_reason": "所给唯一收录是港股IPO及AP301等管线背景，未载AP308美国IND许可；检索包无同事项旧裁决。不宣称全库首次发现。",
+          "new_evidence_ids": [
+            "article:6743ca6bd2424be4"
+          ]
+        },
+        "evidence_ids": [
+          "article:6743ca6bd2424be4",
+          "accepted_history:0fcf134743be252d",
+          "history_lookup:37a95f4927fecba0"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "单一管线的临床准入进展支持日报收录，尚不足以确认企业的全国行业地位。",
+          "evidence_ids": [
+            "article:6743ca6bd2424be4",
+            "accepted_history:0fcf134743be252d"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "Anthropic",
+      "identity_mentions": [
+        {
+          "name": "Claude Conjectures",
+          "relation": "product",
+          "evidence": "Anthropic上线Claude Conjectures"
+        }
+      ],
+      "title": "中国药企正在探索的肾病方向，被Claude科研猜想曝光了",
+      "company": "Anthropic",
+      "score": 50,
+      "sector": "AI for Science／生命科学研究工具",
+      "financing": "",
+      "source": "量子位",
+      "location": "US / California / San Francisco",
+      "article_location": "US / California / San Francisco",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "foreign",
+        "display_location": "US / California / San Francisco",
+        "located_status": "subject_confirmed",
+        "display_basis": [
+          "geo-98b8e2309e1c91685311fb4f"
+        ],
+        "subject_evidence_ids": [
+          "geo-98b8e2309e1c91685311fb4f"
+        ],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "Anthropic",
+        "subject_locality": {
+          "status": "confirmed",
+          "classification": "foreign",
+          "country": "US",
+          "province": "California",
+          "city": "San Francisco",
+          "basis_roles": [
+            "registered"
+          ],
+          "evidence_ids": [
+            "geo-98b8e2309e1c91685311fb4f"
+          ]
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-98b8e2309e1c91685311fb4f",
+            "source_url": "https://www.anthropic.com/privacy",
+            "checked_at": "2026-10-12T03:44:07.679932+00:00",
+            "subject": "Anthropic",
+            "role": "registered",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "US",
+              "province": "California",
+              "city": "San Francisco"
+            }
+          }
+        ]
+      },
+      "company_entity_id": "dr-u-c70eca6b0f88f44d81a4",
+      "company_canonical_name": "Anthropic",
+      "identity_status": "confirmed",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/kwQd7Wz_zSPe0W8Dm9-f9g",
+      "article_title": "中国药企正在探索的肾病方向，被Claude科研猜想曝光了",
+      "event_desc": "据量子位报道，Anthropic于2026年12月17日上线Claude Conjectures，公开270条AI辅助提出的研究猜想，并宣布面向外部实验室提供最高1亿美元的验证资助。报道仅称其中4条得到公司自有实验室的初步支持，未证明外部验证完成或资金已经拨付。",
+      "insight": "Anthropic把数据筛查的结果做成了外部实验室可以挑选并验证的公开研究题目。对科研工具企业而言，这种模式下一步的看点是外部实验室能否复现和推进猜想，而不只是模型能生成多少题目。",
+      "event_headline": "Anthropic上线科研猜想库并开放实验验证资助",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "reported_launch_date",
+        "description": "按当年语境，正文所称上线日期为2026年12月17日；新闻发表于2026年12月27日。实际首次收录时间未知，资助拨付与外部验证时间未披露。",
+        "event_date": "2026-12-17",
+        "observed_date": "2026-12-27"
+      },
+      "published_date": "2026-12-27",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已读量子位该链接所供完整正文（https://mp.weixin.qq.com/s/kwQd7Wz_zSPe0W8Dm9-f9g）。Anthropic是Claude Conjectures的发布及资助安排提出方，Claude是其产品，外部实验室是拟参与验证方。正文支持公开270条研究猜想、宣布最高1亿美元的验证资助，以及报道所称其中4条得到公司自有实验室初步支持。将模型产出的研究问题作为公开项目交由外部实验室自选验证，具备独立的科研工具观察价值；不采信具体猜想为已成立结论，不将资助上限当成拨付额。原始新闻发表于2026-12-27T10:37:00Z，符合七日窗口。旧实验室规划、内部药研待核及具名收购不是本次发布，且本篇不解除相关旧缺口。复用Anthropic PBC美国加州旧金山的已审登记地址；不列杭州负面预警。",
+      "event_headline_source": "ae5d6b3a162689debca851ca6d02a282a2fa136ceaa94abd074805ed90c67657",
+      "event_date": "2026-12-17",
+      "event_identity": {
+        "canonical_id": "文章称，Anthropic于12月17日上线Claude Conjectures。此前两个月，数千个Claude智能体从公开基因组和蛋白结构数据中筛查约230万条线索，整理并公开270条生物学猜想，其中4条获得Anthropic自有实验室的初步实验支持。公司同步开源用于比对蛋白三维结构的VIA-align；据文中引用的官方口径，已扫描约227万个预测蛋白结构。公司同时面向全球实验室提供最高1亿美元的科研验证资助。"
+      },
+      "location_status": "subject_confirmed",
+      "location_basis": [
+        {
+          "evidence_id": "geo-98b8e2309e1c91685311fb4f",
+          "source_url": "https://www.anthropic.com/privacy",
+          "checked_at": "2026-10-12T03:44:07.679932+00:00",
+          "subject": "Anthropic",
+          "role": "registered",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "US",
+            "province": "California",
+            "city": "San Francisco"
+          }
+        }
+      ],
+      "location_next_action": null,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本条支持普通全球产业对标，不构成全国标杆资格的独立证据。",
+        "evidence_ids": [
+          "article:6743ca6bd2424be4",
+          "geo-98b8e2309e1c91685311fb4f"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "95fa3e70c943f5f96518d61d907f970f719c82d1645f96e9bd4c4db0c11cf2ca",
+        "input_row_sha256": "e5a00d4626cb08236f29a0501b141bf7f60808b8807267cf1166b8f90142d8c3",
+        "reason": "已读量子位该链接所供完整正文（https://mp.weixin.qq.com/s/kwQd7Wz_zSPe0W8Dm9-f9g）。Anthropic是Claude Conjectures的发布及资助安排提出方，Claude是其产品，外部实验室是拟参与验证方。正文支持公开270条研究猜想、宣布最高1亿美元的验证资助，以及报道所称其中4条得到公司自有实验室初步支持。将模型产出的研究问题作为公开项目交由外部实验室自选验证，具备独立的科研工具观察价值；不采信具体猜想为已成立结论，不将资助上限当成拨付额。原始新闻发表于2026-12-27T10:37:00Z，符合七日窗口。旧实验室规划、内部药研待核及具名收购不是本次发布，且本篇不解除相关旧缺口。复用Anthropic PBC美国加州旧金山的已审登记地址；不列杭州负面预警。",
+        "scope": {
+          "technology_evidence": "据报道，Anthropic上线Claude Conjectures，公开270条AI辅助提出的生物学猜想，并公布面向外部实验室的验证资助安排。报道仅称其中4条获得内部初步实验支持。",
+          "value_reason": "可观察科研工具如何把模型提出的问题整理成外部实验室可选择的验证项目，以及后续有多少问题得到独立复核；不以生成数量替代科研可靠性。"
+        },
+        "stage": {
+          "status": "reported_launch_with_initial_support_and_funding_offer",
+          "reason": "报道明确称12月17日上线，按当年语境记为2026-12-17；12月27日是新闻发布日期，实际首次收录时间未知。上线已发生；实验支持属初步，资助是已公布的安排，未证明对外拨款或外部验证已经完成。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "accepted_history:3759faee6d2f4d53",
+            "accepted_history:5f63d1637094e575",
+            "accepted_history:c234511a046a6a3a",
+            "accepted_history:42dd026d10f0f7fe",
+            "accepted_history:43f467afac17279b",
+            "accepted_history:411b5d17b87a0b2b",
+            "accepted_history:eea21c465ab6b207",
+            "accepted_history:077b893d29b21f0e",
+            "accepted_history:358be8286b849ffa",
+            "accepted_history:90433f9d0be5a66a",
+            "accepted_history:90a734573abe91f3",
+            "accepted_history:10d2887dbf02eea2",
+            "accepted_history:46b7cad19bb8fd0b",
+            "accepted_history:1ccf1e65e5835ecb",
+            "accepted_history:2beb90f53dad48bf",
+            "accepted_history:a104236a70b95e23",
+            "accepted_history:4372623f11fd14bd",
+            "accepted_history:9184a1581037ebd1",
+            "accepted_history:816fb2a0a72e8732",
+            "accepted_history:2292a2d8403ab10d",
+            "accepted_history:e831a01d6e2f4d74",
+            "accepted_history:83d60a9cf5e7f5a8",
+            "accepted_history:94e8da404ba18728",
+            "accepted_history:86f99ecfb2db1df8",
+            "accepted_history:e321403af577672d",
+            "accepted_history:542795082e298bf8",
+            "accepted_history:662642387ba4792c",
+            "accepted_history:1e4a5b090dfe0b1f",
+            "accepted_history:f5a01f9afc5b4eb9",
+            "accepted_history:2d318e19f3112690",
+            "accepted_history:61d9ce52a3766950",
+            "accepted_history:8185f4da701aab93",
+            "accepted_history:3d5dc60f2f7fd1f7",
+            "accepted_history:c050b64cc2a051c7",
+            "accepted_history:eb6c8ecc431275ea",
+            "accepted_history:001f8fd56e8f3f95",
+            "accepted_history:0c3082a4fe244a15",
+            "accepted_history:a2f91eae73bde306",
+            "accepted_history:eb7375b34b1ef6b9",
+            "accepted_history:ffcb741791b43055",
+            "accepted_history:695676d3219a2c0b",
+            "history_lookup:37a95f4927fecba0"
+          ],
+          "change_reason": "历史中最接近的是科研设施倡议、自有实验室规划线索、Mithril Medicine收购及另一批研究草稿的发布。当前正文新增具名猜想库的上线、公开内容和对外验证资助安排，足以识别为独立发布事件，不把设施规划或内部药研改判为已完成，也不宣称全库首次发现。",
+          "new_evidence_ids": [
+            "article:6743ca6bd2424be4"
+          ]
+        },
+        "evidence_ids": [
+          "article:6743ca6bd2424be4",
+          "identity_registry:2dcd4f408df25406",
+          "geo-98b8e2309e1c91685311fb4f",
+          "history_lookup:37a95f4927fecba0"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "本条支持普通全球产业对标，不构成全国标杆资格的独立证据。",
+          "evidence_ids": [
+            "article:6743ca6bd2424be4",
+            "geo-98b8e2309e1c91685311fb4f"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "Power Diamond Systems（PDS）",
+      "identity_mentions": [
+        {
+          "name": "PDS",
+          "relation": "same_entity",
+          "evidence": "日本半导体初创企业Power Diamond Systems（PDS）宣布"
+        }
+      ],
+      "title": "钻石芯片，更近了！",
+      "company": "Power Diamond Systems",
+      "score": 50,
+      "sector": "超宽禁带半导体／功率器件",
+      "financing": "",
+      "source": "半导体行业观察",
+      "location": "地点待核",
+      "article_location": "日本（原文明确的企业归属，未披露总部或注册城市）",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "Power Diamond Systems",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-1cdb0f7b677a35677ca0",
+      "company_canonical_name": "Power Diamond Systems",
+      "identity_status": "unresolved",
+      "event_type": "技术突破",
+      "link": "https://mp.weixin.qq.com/s/f0PovbnX3PVjqqxGQSrOog",
+      "article_title": "钻石芯片，更近了！",
+      "event_desc": "据半导体行业观察报道，2026年12月，Power Diamond Systems宣布其金刚石MOSFET漏极电流达到15A，已开发搭载该器件的半桥评估板，并开始在DC-DC转换器中验证性能。报道未给出本轮转换器验证结果。",
+      "insight": "这次变化不只是器件可承载更大电流。半桥评估板把器件放进实际的电力转换电路，接下来可以检验开关损耗、驱动和封装如何共同影响转换效率。",
+      "event_headline": "据报道PDS金刚石MOSFET达到15安培，启动电路级验证",
+      "event_signal": "major",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "reported_event_month",
+        "description": "正文将公司宣布及半桥验证进展定位于2026年12月，具体日未知；新闻发表于2026年12月27日，实际首次收录时间未知。",
+        "event_date": null,
+        "observed_date": "2026-12-27"
+      },
+      "published_date": "2026-12-27",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已读半导体行业观察该链接所供完整正文（https://mp.weixin.qq.com/s/f0PovbnX3PVjqqxGQSrOog）。正文明确Power Diamond Systems与PDS为同一企业，PDS是金刚石MOSFET及半桥评估板的开发方，其他企业的晶圆或量产线不归入本条。报道转述公司宣布器件漏极电流达15A，并已开始DC-DC转换器性能验证。这是从单器件指标推进到电路级验证的具体进展，不采纳未经独立核对的纪录比较。原始新闻发表于2026-12-27T02:39:00Z，符合七日窗口；所供检索没有返回同事件记录。正文明确称其为日本企业，仅作报道的国家层级归属；注册地、总部和城市尚无已核依据，不影响普通全球正面收录。",
+      "event_headline_source": "74b0d3eed9d408372795ebab9b5d923f6a5c45afe22029103bc3f70b160e9f93",
+      "event_identity": {
+        "canonical_id": "2026年12月，Power Diamond Systems宣布其金刚石MOSFET的漏极电流达到15A。据报道，该电流超过此前公开报道最高纪录的两倍。公司已开发搭载这款器件的半桥评估板，并开始在直流转直流转换器中验证性能。"
+      },
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "location_candidates": [
+        {
+          "value": "日本（原文明确的企业归属，未披露总部或注册城市）",
+          "status": "article_candidate_only",
+          "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
+        }
+      ],
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本条支持全球功率器件技术对照，未建立全国标杆资格；公司自述器件指标不替代独立行业地位证据。",
+        "evidence_ids": [
+          "article:45b1a94e163c4d9c"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "ba6f6d0c60307d9ca58848e34fba31c6c1083cf23e2f44056f58473eb73239f1",
+        "input_row_sha256": "e2fa9bad20c183e5e4cd9f518bf175739b263817bb6b2defa25dfca5883b1521",
+        "reason": "已读半导体行业观察该链接所供完整正文（https://mp.weixin.qq.com/s/f0PovbnX3PVjqqxGQSrOog）。正文明确Power Diamond Systems与PDS为同一企业，PDS是金刚石MOSFET及半桥评估板的开发方，其他企业的晶圆或量产线不归入本条。报道转述公司宣布器件漏极电流达15A，并已开始DC-DC转换器性能验证。这是从单器件指标推进到电路级验证的具体进展，不采纳未经独立核对的纪录比较。原始新闻发表于2026-12-27T02:39:00Z，符合七日窗口；所供检索没有返回同事件记录。正文明确称其为日本企业，仅作报道的国家层级归属；注册地、总部和城市尚无已核依据，不影响普通全球正面收录。",
+        "scope": {
+          "technology_evidence": "据报道，PDS在2026年12月宣布金刚石MOSFET漏极电流达到15A，已开发搭载该器件的半桥评估板，并开始在DC-DC转换器中验证性能。",
+          "value_reason": "半桥评估板使该类器件能在电力转换电路中接受测试，为后续比较开关损耗、驱动和封装对转换效率的影响提供平台，不只是增加一个器件峰值指标。"
+        },
+        "stage": {
+          "status": "reported_device_result_and_circuit_validation_started",
+          "reason": "公司宣布及启动验证据报道定位至2026年12月，具体日和实际首次收录时间未知。15A为媒体转述的公司指标，不与此前不同节点的耐压数据合并；未证明验证完成、转换效率优势、量产或客户交付。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:37a95f4927fecba0"
+          ],
+          "change_reason": "所给检索无已收录或旧裁决。当前全文另述3月的单器件和开关验证、10月的功率放大电路；这些是研发背景，不是12月的15A器件及半桥转换验证。未见同一节点，不宣称全库首次发现。",
+          "new_evidence_ids": [
+            "article:45b1a94e163c4d9c"
+          ]
+        },
+        "evidence_ids": [
+          "article:45b1a94e163c4d9c",
+          "history_lookup:37a95f4927fecba0"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "本条支持全球功率器件技术对照，未建立全国标杆资格；公司自述器件指标不替代独立行业地位证据。",
+          "evidence_ids": [
+            "article:45b1a94e163c4d9c"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "Diamond Foundry",
+      "title": "钻石芯片，更近了！",
+      "company": "Diamond Foundry",
+      "score": 50,
+      "sector": "半导体材料／单晶金刚石",
+      "financing": "",
+      "source": "半导体行业观察",
+      "location": "地点待核",
+      "article_location": "美国（原文明确的企业归属；宁波为成果发布地）",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "Diamond Foundry",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-635ba9d4c627cb7cbe21",
+      "company_canonical_name": "Diamond Foundry",
+      "identity_status": "unresolved",
+      "event_type": "技术突破",
+      "link": "https://mp.weixin.qq.com/s/f0PovbnX3PVjqqxGQSrOog",
+      "article_title": "钻石芯片，更近了！",
+      "event_desc": "2026年11月6日，Diamond Foundry CEO Martin Roscheisen在宁波CarbonSemi 2026会议上宣布，公司已制得直径200毫米的连续单晶金刚石。据TrendForce报道，该成果利用硅衬底和含铱、稳定化氧化锆的模板，引导金刚石在异质材料上生长，不是小晶片拼接或多晶薄膜。",
+      "insight": "连续单晶达到200毫米，把大面积单晶衬底带到了主流晶圆的尺寸等级。下一步要看整片的缺陷和均匀性，因为器件制造需要的不只是直径达标，还需要晶圆各处性能一致。",
+      "event_headline": "Diamond Foundry制得200毫米连续单晶金刚石",
+      "event_signal": "major",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "historical",
+        "description": "事件日期早于最近7个自然日: 2026-11-06",
+        "event_date": "2026-11-06",
+        "observed_date": "2026-12-27",
+        "review_required": true
+      },
+      "published_date": "2026-12-27",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "Diamond Foundry是成果制备与披露主体，宁波仅是发布地；文中另述的欧洲工厂项目不是本事件。该成果提供了大尺寸连续单晶制备的具体对标案例。来源记录的文章发布时间为2026-12-27，在近7天窗口内；2026-11-06是公司披露成果的日期。未提供首次入库时间，现有历史检索未见同事件。",
+      "event_headline_source": "14453756defa1525efca620ffa31b6a6133514ba0d7abf9d0565fffa3d057b68",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "location_candidates": [
+        {
+          "value": "美国（原文明确的企业归属；宁波为成果发布地）",
+          "status": "article_candidate_only",
+          "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
+        }
+      ],
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本条支持全球材料工艺对标，但单项制备披露不足以独立建立全国标杆资格。正文称其为美国企业，注册地和主要总部未核。",
+        "evidence_ids": [
+          "article:45b1a94e163c4d9c"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "50a127f2d1e318043b8c28c2ed925aab9f833c08777da899e693fa6d088ea410",
+        "input_row_sha256": "f52ff944ba18ebe33ed4c60985a071d3b07c3dda21c5f903e956171b5c20eb38",
+        "reason": "Diamond Foundry是成果制备与披露主体，宁波仅是发布地；文中另述的欧洲工厂项目不是本事件。该成果提供了大尺寸连续单晶制备的具体对标案例。来源记录的文章发布时间为2026-12-27，在近7天窗口内；2026-11-06是公司披露成果的日期。未提供首次入库时间，现有历史检索未见同事件。",
+        "scope": {
+          "technology_evidence": "公司CEO宣布已制得直径200毫米的连续单晶金刚石。据文中转引的TrendForce报道，制备采用硅衬底及含铱、稳定化氧化锆的模板进行异质外延，并非小晶片拼接或多晶薄膜。",
+          "value_reason": "该成果把连续单晶金刚石推进到主流半导体晶圆的尺寸等级。杭州相关材料和工艺团队可据此对照大面积生长路线，下一步重点比较整片缺陷和均匀性，而不能把直径达标等同于电子级衬底达标。"
+        },
+        "stage": {
+          "status": "公司宣布已制得材料",
+          "reason": "2026-11-06，公司CEO在CarbonSemi 2026会议上公布成果。文章未证明材料已通过电子级衬底验证或形成量产，也未给出具体制备完成日。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:37a95f4927fecba0"
+          ],
+          "change_reason": "按候选主体核对，未检出该200毫米连续单晶成果的已收录、待核或排除记录。文中欧洲工厂援助是另一事件；本结论不宣称首次发现。",
+          "new_evidence_ids": []
+        },
+        "evidence_ids": [
+          "article:45b1a94e163c4d9c"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "本条支持全球材料工艺对标，但单项制备披露不足以独立建立全国标杆资格。正文称其为美国企业，注册地和主要总部未核。",
+          "evidence_ids": [
+            "article:45b1a94e163c4d9c"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "Orbray",
+      "title": "钻石芯片，更近了！",
+      "company": "Orbray",
+      "score": 50,
+      "sector": "半导体材料／单晶金刚石晶圆",
+      "financing": "",
+      "source": "半导体行业观察",
+      "location": "地点待核",
+      "article_location": "日本（原文明确的企业归属）",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "Orbray",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-80c5c2ed25d2e3e2e7f1",
+      "company_canonical_name": "Orbray",
+      "identity_status": "unresolved",
+      "event_type": "技术突破",
+      "link": "https://mp.weixin.qq.com/s/f0PovbnX3PVjqqxGQSrOog",
+      "article_title": "钻石芯片，更近了！",
+      "event_desc": "2026年6月16日，Orbray与Element Six共同宣布已建立可重复制造3英寸晶圆级单晶金刚石的工艺，正在开发4英寸衬底。面向外延应用的2英寸晶圆接近开发完成，面向散热键合应用的2英寸晶圆正在为规模化生产做准备。",
+      "insight": "这项联合进展的价值在于从做出样片走到能够重复制备。两条2英寸晶圆路线分别服务于外延生长和散热键合，所处开发阶段也不同，不能只按尺寸评价进展。",
+      "event_headline": "Orbray与元素六建立三英寸单晶金刚石重复制备工艺",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "historical",
+        "description": "事件日期早于最近7个自然日: 2026-06-16",
+        "event_date": "2026-06-16",
+        "observed_date": "2026-12-27",
+        "review_required": true
+      },
+      "published_date": "2026-12-27",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "Orbray是3英寸单晶金刚石工艺成果的共同开发及披露方，不是文中仅被提及的企业。正文未拆分双方工序，成果应归于Orbray与Element Six的同一联合事件。可重复制备提供了独立的工艺对标价值。来源记录的文章发布时间为2026-12-27，在近7天窗口内；联合披露日为2026-06-16。未提供首次入库时间，现有历史检索未见同事件。",
+      "event_headline_source": "c735395cb8dd7f7106ae29b4e96152f21883a97aa7b0a26093db0cf71219a67d",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "location_candidates": [
+        {
+          "value": "日本（原文明确的企业归属）",
+          "status": "article_candidate_only",
+          "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
+        }
+      ],
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "证据支持Orbray参与联合工艺进展，但未拆分其独立工艺贡献，也不足以建立全国标杆资格。正文称其为日本企业，注册地和主要总部未核。",
+        "evidence_ids": [
+          "article:45b1a94e163c4d9c"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "a5289064c9b46665821ab55795e4e037ff484861f986a7877d99eabc0f013695",
+        "input_row_sha256": "e4ca429404c5f6d172ea21e9649501f83010e4ece274bda26aa686dacca6278c",
+        "reason": "Orbray是3英寸单晶金刚石工艺成果的共同开发及披露方，不是文中仅被提及的企业。正文未拆分双方工序，成果应归于Orbray与Element Six的同一联合事件。可重复制备提供了独立的工艺对标价值。来源记录的文章发布时间为2026-12-27，在近7天窗口内；联合披露日为2026-06-16。未提供首次入库时间，现有历史检索未见同事件。",
+        "scope": {
+          "technology_evidence": "Orbray与Element Six宣布已建立可重复制造3英寸晶圆级单晶金刚石的工艺。4英寸衬底仍在开发；两种2英寸晶圆中，外延用途的接近完成开发，散热键合用途的正为规模化生产做准备。",
+          "value_reason": "可重复制备比单次样片更能说明工艺成熟度；同为2英寸的外延和散热键合产品却处在不同阶段，可帮助杭州相关团队按用途和工艺阶段对标，而非只比较晶圆直径。"
+        },
+        "stage": {
+          "status": "联合宣布已建立可重复制备工艺",
+          "reason": "已建立的工艺对应3英寸规格。4英寸仍在开发，两条2英寸产品路线也不能写成已实现规模量产；正文未披露各方工艺分工。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:37a95f4927fecba0"
+          ],
+          "change_reason": "按候选主体核对，未检出Orbray参与该3英寸制备工艺的已收录、待核或排除记录。Element Six与Entegris的11月封装合作不含Orbray，也不是本联合制备事件的后续进展；不宣称首次发现。",
+          "new_evidence_ids": []
+        },
+        "evidence_ids": [
+          "article:45b1a94e163c4d9c"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "证据支持Orbray参与联合工艺进展，但未拆分其独立工艺贡献，也不足以建立全国标杆资格。正文称其为日本企业，注册地和主要总部未核。",
+          "evidence_ids": [
+            "article:45b1a94e163c4d9c"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "EDP",
+      "title": "钻石芯片，更近了！",
+      "company": "EDP",
+      "score": 50,
+      "sector": "半导体材料／金刚石晶体加工",
+      "financing": "",
+      "source": "半导体行业观察",
+      "location": "地点待核",
+      "article_location": "日本（原文明确的企业归属）",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "EDP",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-10efe505d4967f4a018c",
+      "company_canonical_name": "EDP",
+      "identity_status": "unresolved",
+      "event_type": "技术突破",
+      "link": "https://mp.weixin.qq.com/s/f0PovbnX3PVjqqxGQSrOog",
+      "article_title": "钻石芯片，更近了！",
+      "event_desc": "2026年5月，EDP宣布开发出用于制造2英寸晶圆的镶嵌式金刚石晶体，并计划建立相应量产体系。公司在公告中称，从1英寸扩大到2英寸后，晶圆研磨所需时间约为原来的10倍。",
+      "insight": "EDP的案例表明，把金刚石晶体做大后，研磨本身就可能成为影响生产节拍的环节。评估这条镶嵌路线的量产潜力，应把加工时间与可用面积一起看。",
+      "event_headline": "EDP开发两英寸晶圆用镶嵌金刚石晶体并拟建量产体系",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "historical",
+        "description": "正文明确事件发生于2026年5月，具体日未知；2026-12-27是新闻发布日期，不是事件发生日。",
+        "event_date": null,
+        "observed_date": "2026-12-27",
+        "review_required": false
+      },
+      "published_date": "2026-12-27",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "原文明示日本金刚石材料企业EDP是该晶体的开发与披露主体，不是把与AIST或本田的合作成果归给EDP。公众号文章采集留存的发布时间为2026-12-27，在7日窗口内；事件发生于2026年5月，具体日及首次收录时间未证实。本次历史检索未见同事件裁决。晶体开发和研磨耗时数据足以单列为全球正面技术线索；日本归属来自报道，注册地和总部未核实。",
+      "event_headline_source": "094d2e505830104439aa762fa4eaa8f2dcd068301df458361fdae6b40ef702ac",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "location_candidates": [
+        {
+          "value": "日本（原文明确的企业归属）",
+          "status": "article_candidate_only",
+          "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
+        }
+      ],
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "报道支持具体晶体开发和加工数据，但未建立EDP的全国标杆行业地位或规模化制造能力。",
+        "evidence_ids": [
+          "article:45b1a94e163c4d9c"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "ed4625a6a4aaa9ad86f79763bf662ec69cdf0ead4ead894005b22b274739f97c",
+        "input_row_sha256": "7bd91702c5db020815b9711dc7fc41cfc94a242879b8d7495cce23e7c0608e92",
+        "reason": "原文明示日本金刚石材料企业EDP是该晶体的开发与披露主体，不是把与AIST或本田的合作成果归给EDP。公众号文章采集留存的发布时间为2026-12-27，在7日窗口内；事件发生于2026年5月，具体日及首次收录时间未证实。本次历史检索未见同事件裁决。晶体开发和研磨耗时数据足以单列为全球正面技术线索；日本归属来自报道，注册地和总部未核实。",
+        "scope": {
+          "technology_evidence": "EDP在2026年5月宣布已开发用于制造2英寸晶圆的镶嵌式金刚石晶体，并披露尺寸由1英寸增至2英寸时，晶圆研磨耗时约为原来的10倍。",
+          "value_reason": "这项披露为杭州评估大尺寸金刚石材料路线提供了具体制造参照：晶体尺寸达标后，仍须单独核算研磨节拍，不能用晶体尺寸直接推断产线吞吐量。"
+        },
+        "stage": {
+          "status": "晶体开发完成",
+          "reason": "开发完成和研磨耗时均为据报道转述的公司披露；建立量产体系为 upcoming，未证明已建成、量产或供货。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:37a95f4927fecba0"
+          ],
+          "change_reason": "按本候选主体检索，未见同一5月晶体开发事项的收录、待核或排除记录。正文中的2月EDP与AIST复合晶圆验证及3月与本田技术研究所签署意向书是不同事件；此处不宣称全库首次发现。",
+          "new_evidence_ids": []
+        },
+        "evidence_ids": [
+          "article:45b1a94e163c4d9c"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "报道支持具体晶体开发和加工数据，但未建立EDP的全国标杆行业地位或规模化制造能力。",
+          "evidence_ids": [
+            "article:45b1a94e163c4d9c"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "大熊金刚石器件公司（Ookuma Diamond Device）",
+      "identity_mentions": [
+        {
+          "name": "Ookuma Diamond Device",
+          "relation": "same_entity",
+          "evidence": "日本大熊金刚石器件公司（Ookuma Diamond Device）"
+        }
+      ],
+      "title": "钻石芯片，更近了！",
+      "company": "大熊金刚石器件公司",
+      "score": 50,
+      "sector": "金刚石半导体／极端环境电子器件",
+      "financing": "",
+      "source": "半导体行业观察",
+      "location": "地点待核",
+      "article_location": "日本；福岛县大熊町为工厂所在地，原文未说明总部或注册地",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "大熊金刚石器件公司",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-59681b334bf26e9dc3b6",
+      "company_canonical_name": "大熊金刚石器件公司",
+      "identity_status": "unresolved",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/f0PovbnX3PVjqqxGQSrOog",
+      "article_title": "钻石芯片，更近了！",
+      "event_desc": "2026年5月29日，大熊金刚石器件公司在日本福岛县大熊町的工厂竣工。按公司说法，工厂设有面向量产的金刚石半导体研发及制造专用生产线。公司最初瞄准福岛第一核电站退役工程；据日本特许厅旗下IP BASE此前的采访，公司CEO预计在建设和设备调试后，于2027至2028年前后开始生产和销售。",
+      "insight": "公司先瞄准核电站退役监测，是因为高温和高辐射限制了常规硅器件的使用。专用工厂竣工后，应用能否落地更取决于器件在这些工况下的可靠性，而不是先与通用功率器件竞争成本。",
+      "event_headline": "大熊金刚石器件公司在福岛建成专用研发制造工厂",
+      "event_signal": "major",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "historical",
+        "description": "正文明确工厂于2026-05-29竣工；2026-12-27为新闻发布日期，7日窗口适用于后者。",
+        "event_date": "2026-05-29",
+        "observed_date": "2026-12-27",
+        "review_required": false
+      },
+      "published_date": "2026-12-27",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "原文将大熊金刚石器件公司与Ookuma Diamond Device指为同一主体，并明确其为2026-05-29竣工工厂的所属企业。日本福岛县大熊町是工厂所在地，不作公司注册地或总部认定。公众号文章采集留存的发布时间为2026-12-27，在7日窗口内；本次历史检索未见同一竣工事件的裁决，首次收录时间未证实。专用制造设施竣工具有独立产业价值，保留为全球正面制造线索。",
+      "event_headline_source": "e315755973bf91dd2d108fa8d31858de05970b4667ccba6c169b08ee96d178b2",
+      "event_date": "2026-05-29",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "location_candidates": [
+        {
+          "value": "日本；福岛县大熊町为工厂所在地，原文未说明总部或注册地",
+          "status": "article_candidate_only",
+          "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
+        }
+      ],
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "专用工厂竣工可供产业对照，但全球首个的表述来自公司，现有证据未独立建立其全国标杆资格。",
+        "evidence_ids": [
+          "article:45b1a94e163c4d9c"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "4a87f2903320c5084baf3d5595e0700cfa20840e963808639b386ef773af0de9",
+        "input_row_sha256": "07bd9f04623f556a29dd451e87df5d1b61abe454c90474835b93f4702b426791",
+        "reason": "原文将大熊金刚石器件公司与Ookuma Diamond Device指为同一主体，并明确其为2026-05-29竣工工厂的所属企业。日本福岛县大熊町是工厂所在地，不作公司注册地或总部认定。公众号文章采集留存的发布时间为2026-12-27，在7日窗口内；本次历史检索未见同一竣工事件的裁决，首次收录时间未证实。专用制造设施竣工具有独立产业价值，保留为全球正面制造线索。",
+        "scope": {
+          "technology_evidence": "公司位于福岛县大熊町的工厂已竣工；据公司说法，工厂设有面向量产的金刚石半导体研发和制造专用线，最初瞄准福岛第一核电站退役工程。",
+          "value_reason": "这一案例为杭州判断极端环境器件的产业化路径提供了参照：已有专用设施，但仍需验证器件在高温和高辐射下的可靠性，不能把建厂等同于应用落地。"
+        },
+        "stage": {
+          "status": "专用工厂竣工",
+          "reason": "已发生的是工厂竣工。2027至2028年前后开始生产及销售是CEO此前给出的预期，属 upcoming；未证明设备已调试完成、已量产或已向退役工程交付。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:37a95f4927fecba0"
+          ],
+          "change_reason": "本候选历史检索未返回同一大熊町工厂竣工的收录、待核或排除记录。正文中的生产销售预期不是已完成的另一节点；不宣称全库首次发现。",
+          "new_evidence_ids": []
+        },
+        "evidence_ids": [
+          "article:45b1a94e163c4d9c"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "专用工厂竣工可供产业对照，但全球首个的表述来自公司，现有证据未独立建立其全国标杆资格。",
+          "evidence_ids": [
+            "article:45b1a94e163c4d9c"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "Diamfab",
+      "title": "钻石芯片，更近了！",
+      "company": "Diamfab",
+      "score": 35,
+      "sector": "金刚石半导体／材料与功率器件中试",
+      "financing": "",
+      "source": "半导体行业观察",
+      "location": "地点待核",
+      "article_location": "法国；格勒诺布尔附近为中试线所在地，原文未说明总部或注册地",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "Diamfab",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-817cd7281e6b3cd73c56",
+      "company_canonical_name": "Diamfab",
+      "identity_status": "unresolved",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/f0PovbnX3PVjqqxGQSrOog",
+      "article_title": "钻石芯片，更近了！",
+      "event_desc": "2026年1月，Diamfab在法国格勒诺布尔附近启用首条工业中试生产线，总投资约400万欧元。公司源自法国国家科学研究中心，主要开展金刚石外延、掺杂及功率器件开发。",
+      "insight": "工业中试线让公司能在同一制造流程中检验晶层生长、导电特性调节和器件制备能否稳定衔接。这比单独做出一颗性能突出的器件更能说明工艺能否重复。",
+      "event_headline": "Diamfab在格勒诺布尔附近启用金刚石工业中试线",
+      "event_signal": "major",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "historical",
+        "description": "正文明确中试线于2026年1月启用，具体日未知；2026-12-27是新闻发布日期，不是产线启用日。",
+        "event_date": null,
+        "observed_date": "2026-12-27",
+        "review_required": false
+      },
+      "published_date": "2026-12-27",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "原文明示法国金刚石半导体企业Diamfab为首条工业中试线的启用主体；法国国家科学研究中心是其技术渊源，不是本次产线启用主体。格勒诺布尔附近是中试线所在地，不作注册地或总部认定。公众号文章采集留存的发布时间为2026-12-27，在7日窗口内；事件发生于2026年1月，具体日及首次收录时间未证实。本次历史检索未见同事件裁决，保留为全球正面制造线索。",
+      "event_headline_source": "508fa11380dd1a68dcd49897d46beeb64b7098cfc3f59d6eb68bb7c99433b739",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "location_candidates": [
+        {
+          "value": "法国；格勒诺布尔附近为中试线所在地，原文未说明总部或注册地",
+          "status": "article_candidate_only",
+          "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
+        }
+      ],
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "首条中试线是企业自身的制造里程碑，现有证据未建立其比较行业地位，亦未证明量产表现。",
+        "evidence_ids": [
+          "article:45b1a94e163c4d9c"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "782783a3965cb0eb0d2a4e73a621dcf6d8f3b371b01c29e770d162798b368487",
+        "input_row_sha256": "cddc6af41316b3dd609c73b6667ba66c1d94aaecbb150fb28cb8062832986a6e",
+        "reason": "原文明示法国金刚石半导体企业Diamfab为首条工业中试线的启用主体；法国国家科学研究中心是其技术渊源，不是本次产线启用主体。格勒诺布尔附近是中试线所在地，不作注册地或总部认定。公众号文章采集留存的发布时间为2026-12-27，在7日窗口内；事件发生于2026年1月，具体日及首次收录时间未证实。本次历史检索未见同事件裁决，保留为全球正面制造线索。",
+        "scope": {
+          "technology_evidence": "Diamfab于2026年1月在格勒诺布尔附近启用首条工业中试线，产线总投资约400万欧元；原文明确其核心业务为金刚石外延、掺杂及功率器件开发。",
+          "value_reason": "中试线启用是从实验室工艺走向工业流程的独立节点，为杭州评估同类企业何时具备验证工序衔接与批次重复性的条件提供参照；它不等于这些指标已达标。"
+        },
+        "stage": {
+          "status": "工业中试线已启用",
+          "reason": "原文所述已完成事项为产线启用，未证明量产、良率或交付。约400万欧元是产线总投资，不是融资额；另述的2000万欧元为新一轮融资目标，不是已到账金额。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:37a95f4927fecba0"
+          ],
+          "change_reason": "本候选历史检索未返回同一1月中试线启用的收录、待核或排除记录。正文另述的联合技术验证和新一轮融资是不同事项，不是该产线的历史裁决；不宣称全库首次发现。",
+          "new_evidence_ids": []
+        },
+        "evidence_ids": [
+          "article:45b1a94e163c4d9c"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "首条中试线是企业自身的制造里程碑，现有证据未建立其比较行业地位，亦未证明量产表现。",
+          "evidence_ids": [
+            "article:45b1a94e163c4d9c"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "意法半导体（STMicroelectronics）",
+      "identity_mentions": [
+        {
+          "name": "STMicroelectronics",
+          "relation": "same_entity",
+          "evidence": "意法半导体（STMicroelectronics）"
+        }
+      ],
+      "title": "钻石芯片，更近了！",
+      "company": "意法半导体",
+      "score": 15,
+      "sector": "超低功耗电子／长寿命微型电源",
+      "financing": "",
+      "source": "半导体行业观察",
+      "location": "地点待核",
+      "article_location": "",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "意法半导体",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-79bb82b3618f17d2e222",
+      "company_canonical_name": "意法半导体",
+      "identity_status": "unresolved",
+      "event_type": "技术验证",
+      "link": "https://mp.weixin.qq.com/s/f0PovbnX3PVjqqxGQSrOog",
+      "article_title": "钻石芯片，更近了！",
+      "event_desc": "2026年2月，意法半导体、Diamfab和法国原子能和替代能源委员会组成的联合体公布金刚石—氚微型核电池的技术验证成果。意法半导体负责超低功耗控制、信号处理及能量采集电路，Diamfab负责金刚石能量转换单元的开发与制造。项目目标是无需充电持续供电超过20年。",
+      "insight": "意法半导体的贡献在电路端：既要采集微型电源的输出，又要压低控制和信号处理本身的能耗。这说明长寿命传感器能否采用这类电源，取决于电源和用电电路是否匹配。",
+      "event_headline": "意法半导体为金刚石微型电池验证配套低功耗电路",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "month_known",
+        "description": "联合体于2026年2月公布技术验证成果，具体日未知；新闻发布于2026-12-27，首次收录时间未知。",
+        "event_date": null,
+        "observed_date": "2026-12-27",
+        "review_required": false
+      },
+      "published_date": "2026-12-27",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已读候选链接 https://mp.weixin.qq.com/s/f0PovbnX3PVjqqxGQSrOog 对应的所供完整正文。正文明确将意法半导体与STMicroelectronics对应，其在联合验证中负责电路，Diamfab负责开发和制造金刚石能量转换单元，CEA是联合体成员，正文未细述其分工。意法半导体的电路贡献有独立产业观察价值，且不是历史中的调价、平台发布或光互连项目。采集证据确认文章发布于2026-12-27，符合七日窗口；验证成果于2026年2月公布，具体日及首次收录时间未知。沿用稳定主体ID，不合并名录条目；主体注册地和主要总部未获同主体证据，不影响正面采信，也不授予杭州预警或领导简报资格。",
+      "event_headline_source": "6fbc85a1038a50c961ec4ec88bb2b1e5d834696f6fea944bc3843f739c73be67",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "电路分工可作技术路线对标，但这次联合验证不足以建立企业级全国标杆资格。",
+        "evidence_ids": [
+          "article:45b1a94e163c4d9c"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "b6c2c65ce58ba57df60c546bffa87dd8dd133f3e1d778c105d982c7898eb6347",
+        "input_row_sha256": "1ae1c48ea94ca798e9d4bdb582fe03bdebbe6ecee05a04859d2fd5dec21b698a",
+        "reason": "已读候选链接 https://mp.weixin.qq.com/s/f0PovbnX3PVjqqxGQSrOog 对应的所供完整正文。正文明确将意法半导体与STMicroelectronics对应，其在联合验证中负责电路，Diamfab负责开发和制造金刚石能量转换单元，CEA是联合体成员，正文未细述其分工。意法半导体的电路贡献有独立产业观察价值，且不是历史中的调价、平台发布或光互连项目。采集证据确认文章发布于2026-12-27，符合七日窗口；验证成果于2026年2月公布，具体日及首次收录时间未知。沿用稳定主体ID，不合并名录条目；主体注册地和主要总部未获同主体证据，不影响正面采信，也不授予杭州预警或领导简报资格。",
+        "scope": {
+          "technology_evidence": "联合体公布金刚石—氚微型核电池技术验证成果，意法半导体承担超低功耗控制、信号处理和能量采集电路，区别于Diamfab的金刚石能量转换单元。",
+          "value_reason": "这项分工揭示了长寿命微型电源的系统落地约束：除了转换单元能输出能量，还要看采能、控制和信号处理电路能否在有限功耗预算内工作。可供低功耗传感器和电源管理研发对标。"
+        },
+        "stage": {
+          "status": "技术验证成果已公布",
+          "reason": "联合体于2026年2月公布验证成果；无需充电持续供电超过20年是项目目标，不是已验证寿命，正文也未证明已量产或交付。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "accepted_history:20d5586e2a65fdb5",
+            "accepted_history:252df77bd5bebe71",
+            "accepted_history:4489e4680ae9133a",
+            "accepted_history:f129116c124a486a",
+            "prior_decision:2d03b5e1f7b4c6b6",
+            "prior_decision:db0395f711a633a4",
+            "prior_decision:d9ebaa581ad4c290",
+            "prior_decision:9a473341783eed21",
+            "prior_decision:20b49643544909d0",
+            "prior_decision:61b115bfdbedd8bb",
+            "prior_decision:babcae40a91ff120",
+            "prior_decision:3c528bfecca9d095",
+            "prior_decision:b6d6420653a5f7ff",
+            "prior_decision:fbb9299486fc9a52",
+            "prior_decision:6676f75cdf4a9938",
+            "prior_decision:f17613768103e539",
+            "history_lookup:37a95f4927fecba0"
+          ],
+          "change_reason": "逐项复核四条已收录历史：11月15日为工业业务增长及调价，11月18日为STM32平台发布及送样，12月4日为PICadvanced收购协议，12月17日为AWS激光器合作、Almae相关交易及ST Lumiere平台。四条均非本次微型电池验证，三项旧排除也不适用；历史查询无读取错误，所供范围内未见同事件，不宣称首次收录。",
+          "new_evidence_ids": [
+            "article:45b1a94e163c4d9c"
+          ]
+        },
+        "evidence_ids": [
+          "article:45b1a94e163c4d9c",
+          "history_lookup:37a95f4927fecba0"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "电路分工可作技术路线对标，但这次联合验证不足以建立企业级全国标杆资格。",
+          "evidence_ids": [
+            "article:45b1a94e163c4d9c"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "Akash Systems",
+      "title": "钻石芯片，更近了！",
+      "company": "Akash Systems",
+      "score": 35,
+      "sector": "AI服务器／金刚石热管理",
+      "financing": "",
+      "source": "半导体行业观察",
+      "location": "地点待核",
+      "article_location": "美国（原文明确的企业归属；印度为客户所在地）",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "Akash Systems",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-a2c333878f9a44e12b50",
+      "company_canonical_name": "Akash Systems",
+      "identity_status": "unresolved",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/f0PovbnX3PVjqqxGQSrOog",
+      "article_title": "钻石芯片，更近了！",
+      "event_desc": "2026年2月23日，Akash Systems宣布已向印度云计算服务商NxtGen AI交付采用金刚石散热技术、搭载英伟达H200 GPU的服务器。正文未披露交付数量及实际运行散热数据。",
+      "insight": "向云计算客户交付整机，把金刚石散热从原型带到了客户场景。下一项有辨别力的指标，是在可比负载下能否降低GPU热点温度或减少冷却能耗。",
+      "event_headline": "Akash Systems向印度云服务商交付金刚石散热服务器",
+      "event_signal": "major",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "historical_delivery_announcement",
+        "description": "2026-02-23是公司宣布已交付的日期，非已核实际交付日；新闻发布于2026-12-27，首次收录时间未知。",
+        "event_date": "2026-02-23",
+        "observed_date": "2026-12-27",
+        "review_required": false
+      },
+      "published_date": "2026-12-27",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已读候选链接 https://mp.weixin.qq.com/s/f0PovbnX3PVjqqxGQSrOog 对应的所供完整正文。Akash Systems是整机交付方，NxtGen AI是印度云计算客户，英伟达H200是服务器搭载的GPU。具名客户的整机交付披露使金刚石散热成为可跟踪的客户应用线索，不只是产品发布。文章发布于2026-12-27，符合七日窗口；2026-02-23是企业宣布已交付的日期，实际交付日和首次收录时间未知。所供历史未见同事件；正文称Akash Systems为美国企业，印度是客户所在地，未核主体注册地或主要总部，不授予杭州预警或领导简报资格。",
+      "event_headline_source": "bf2d6254b8d431f2a9d8c56ddd45909ba929481d3b569c66396b5d7015f5e8e4",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "location_candidates": [
+        {
+          "value": "美国（原文明确的企业归属；印度为客户所在地）",
+          "status": "article_candidate_only",
+          "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
+        }
+      ],
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本次披露足以提供客户交付案例，但不能单凭一次交付建立企业级行业地位或全国标杆资格。",
+        "evidence_ids": [
+          "article:45b1a94e163c4d9c"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "5201b3c40e6a303b35d9be6754963c0d8c3f178805a65fabbde64ebdfc01b38e",
+        "input_row_sha256": "7252dff01c830e3b06316e8c6137665972f823a87750a57280a16099f8730b24",
+        "reason": "已读候选链接 https://mp.weixin.qq.com/s/f0PovbnX3PVjqqxGQSrOog 对应的所供完整正文。Akash Systems是整机交付方，NxtGen AI是印度云计算客户，英伟达H200是服务器搭载的GPU。具名客户的整机交付披露使金刚石散热成为可跟踪的客户应用线索，不只是产品发布。文章发布于2026-12-27，符合七日窗口；2026-02-23是企业宣布已交付的日期，实际交付日和首次收录时间未知。所供历史未见同事件；正文称Akash Systems为美国企业，印度是客户所在地，未核主体注册地或主要总部，不授予杭州预警或领导简报资格。",
+        "scope": {
+          "technology_evidence": "据Akash Systems披露，已向NxtGen AI交付采用金刚石散热技术、搭载英伟达H200 GPU的服务器。",
+          "value_reason": "这是金刚石热管理进入云计算客户场景的交付节点，可供杭州AI服务器散热产业观察从样机到整机交付的进程。正文未披露数量或运行数据，不能据此判断规模化供货、热点温度改善或冷却节能效果。"
+        },
+        "stage": {
+          "status": "企业披露已交付",
+          "reason": "2026-02-23为Akash Systems披露日；实际交付日、数量和客户运行效果未披露。3月与MiTAC推出搭载AMD MI350X的服务器，是另一产品发布节点，不作为本次交付的佐证。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:37a95f4927fecba0"
+          ],
+          "change_reason": "所供稳定主体历史无已收录项或旧裁决，检索无读取错误，未见与NxtGen AI、H200及交付动作相匹配的记录。正文中3月的MiTAC合作采用不同GPU，且为联合推出，不与本次交付合并；不宣称首次收录。",
+          "new_evidence_ids": [
+            "article:45b1a94e163c4d9c"
+          ]
+        },
+        "evidence_ids": [
+          "article:45b1a94e163c4d9c",
+          "history_lookup:37a95f4927fecba0"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "本次披露足以提供客户交付案例，但不能单凭一次交付建立企业级行业地位或全国标杆资格。",
+          "evidence_ids": [
+            "article:45b1a94e163c4d9c"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "神达计算（MiTAC Computing）",
+      "identity_mentions": [
+        {
+          "name": "MiTAC Computing",
+          "relation": "same_entity",
+          "evidence": "神达计算（MiTAC Computing）"
+        },
+        {
+          "name": "AMD Instinct MI350X GPU",
+          "relation": "product",
+          "evidence": "搭载AMD Instinct MI350X GPU的金刚石散热AI服务器"
+        }
+      ],
+      "title": "钻石芯片，更近了！",
+      "company": "神达计算",
+      "score": 50,
+      "sector": "AI服务器／整机热管理",
+      "financing": "",
+      "source": "半导体行业观察",
+      "location": "地点待核",
+      "article_location": "",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "神达计算",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-8ee3f8cf7921d752d472",
+      "company_canonical_name": "神达计算",
+      "identity_status": "unresolved",
+      "event_type": "重磅发布",
+      "link": "https://mp.weixin.qq.com/s/f0PovbnX3PVjqqxGQSrOog",
+      "article_title": "钻石芯片，更近了！",
+      "event_desc": "2026年3月，神达计算与Akash Systems共同推出一款采用金刚石散热技术、搭载AMD Instinct MI350X GPU的AI服务器。",
+      "insight": "这次联合发布把金刚石散热带到一款采用AMD GPU的整机上，提供了另一种平台集成实例。其价值在于走进了具体机型，运行表现仍需看该机型自己的热测试。",
+      "event_headline": "神达计算联合推出搭载AMD芯片的金刚石散热服务器",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "联合发布发生于2026年3月，具体日未知；文章发布于2026-12-27。",
+        "event_date": null,
+        "observed_date": "2026-12-27",
+        "review_required": false
+      },
+      "published_date": "2026-12-27",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "采集留存的文章发布时间为2026-12-27，符合7天窗口。完整正文明确神达计算（MiTAC Computing）是3月整机的联合发布方，Akash Systems是合作方，AMD Instinct MI350X是所搭载的GPU。具体机型集成具有独立日报价值，不借用Akash Systems在2月的H200交付证明本机型已交付。首次收录时间未提供；主体城市未核，不影响正面采信，地点可另查神达计算官网的主要总部或注册资料。",
+      "event_headline_source": "a116e8314283a48acd180aee8f3a4f8138ae4dca016b5b79b24fba0a1e057450",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "单款联合发布机型提供了应用对照，未建立神达计算的全国标杆地位。",
+        "evidence_ids": [
+          "article:45b1a94e163c4d9c"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "985e9bdbd6b2306508e07750c4728e43ab63efd47fa91ee25f09969aabcfbf61",
+        "input_row_sha256": "98c35d548fe96dd06894de84ed7b06a6128556a0cf099b406be3f44a279e8be4",
+        "reason": "采集留存的文章发布时间为2026-12-27，符合7天窗口。完整正文明确神达计算（MiTAC Computing）是3月整机的联合发布方，Akash Systems是合作方，AMD Instinct MI350X是所搭载的GPU。具体机型集成具有独立日报价值，不借用Akash Systems在2月的H200交付证明本机型已交付。首次收录时间未提供；主体城市未核，不影响正面采信，地点可另查神达计算官网的主要总部或注册资料。",
+        "scope": {
+          "technology_evidence": "神达计算与Akash Systems共同推出搭载AMD Instinct MI350X GPU、采用金刚石散热技术的AI服务器；原文未将散热技术研发归于神达计算。",
+          "value_reason": "这是金刚石散热集成到具体AMD GPU服务器的案例，可供杭州服务器和热管理企业对照整机集成路线；本机型的散热收益仍须以其自身测试验证。"
+        },
+        "stage": {
+          "status": "已联合发布",
+          "reason": "正文将联合推出明确为2026年3月，具体日未知；未证明该机型已交付、量产或披露热测试结果。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:37a95f4927fecba0"
+          ],
+          "change_reason": "已供检索未返回3月MI350X整机发布的收录或旧裁决。正文中的2月H200服务器是不同平台、不同阶段的事件；本结论不宣称全库首次发现。",
+          "new_evidence_ids": []
+        },
+        "evidence_ids": [
+          "article:45b1a94e163c4d9c"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "单款联合发布机型提供了应用对照，未建立神达计算的全国标杆地位。",
+          "evidence_ids": [
+            "article:45b1a94e163c4d9c"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "晶盛机电",
+      "title": "钻石芯片，更近了！",
+      "company": "晶盛机电",
+      "score": 15,
+      "sector": "先进材料／多晶金刚石晶圆制造",
+      "financing": "",
+      "source": "半导体行业观察",
+      "location": "地点待核",
+      "article_location": "中国（原文将其列入国内企业，未给出具体城市）",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "晶盛机电",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-3fda8b4a0ee25ad3c360",
+      "company_canonical_name": "晶盛机电",
+      "identity_status": "unresolved",
+      "event_type": "技术突破",
+      "link": "https://mp.weixin.qq.com/s/f0PovbnX3PVjqqxGQSrOog",
+      "article_title": "钻石芯片，更近了！",
+      "event_desc": "晶盛机电在2026年半年度报告中披露，已研制出8英寸多晶金刚石晶圆，掌握1至8英寸全规格晶圆生长工艺，并建成大尺寸金刚石量产线。",
+      "insight": "大尺寸样片、跨规格生长工艺和量产线是三个不同的制造能力信号，这次披露同时覆盖了三者。要判断产线能否稳定供给下游，应看大尺寸多晶片能否在不同批次保持性能一致。",
+      "event_headline": "晶盛机电研制八英寸多晶金刚石晶圆并建成大尺寸产线",
+      "event_signal": "major",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-27",
+        "event_date": null,
+        "observed_date": "2026-12-27",
+        "review_required": true
+      },
+      "published_date": "2026-12-27",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "采集留存的文章发布时间为2026-12-27，符合7天窗口。完整正文将样片、跨规格生长工艺和产线建设直接归于晶盛机电的半年报披露，足以作为制造进展单列。半年报是披露出处，不是研制完成或产线建成的确切日期。首次收录时间未提供；正文仅将其列为国内企业，注册地及主要总部可另查发行人官方披露。",
+      "event_headline_source": "6628aff2a5cba7944186334e7e443cc455f1c7ba22c57c07d1e3911182917282",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "location_candidates": [
+        {
+          "value": "中国（原文将其列入国内企业，未给出具体城市）",
+          "status": "article_candidate_only",
+          "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
+        }
+      ],
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本条证明具体制造进展，未提供足以确认全国标杆资格的行业地位或同业比较证据。",
+        "evidence_ids": [
+          "article:45b1a94e163c4d9c"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "f9ef0717f428ca0fba3605295b9daee7d68eeb36fa3a7e124c9ac83895a02ad5",
+        "input_row_sha256": "8aa57a05cdf45ab215867227134082800a4700f6083a258a67f3d1b8b474a54c",
+        "reason": "采集留存的文章发布时间为2026-12-27，符合7天窗口。完整正文将样片、跨规格生长工艺和产线建设直接归于晶盛机电的半年报披露，足以作为制造进展单列。半年报是披露出处，不是研制完成或产线建成的确切日期。首次收录时间未提供；正文仅将其列为国内企业，注册地及主要总部可另查发行人官方披露。",
+        "scope": {
+          "technology_evidence": "据正文援引晶盛机电2026年半年度报告，公司已研制8英寸多晶金刚石晶圆、掌握1至8英寸晶圆生长工艺，并建成大尺寸金刚石量产线。",
+          "value_reason": "同一披露分别给出了大尺寸样片、跨规格工艺和已建产线三项制造证据，便于杭州材料与装备企业对照工艺放大进度；能否稳定供货仍需看大尺寸产品的批次一致性。"
+        },
+        "stage": {
+          "status": "已研制样片并建成产线",
+          "reason": "正文转述公司半年报的已完成事项；未证明产线已稳定批量供货，亦不得将多晶晶圆等同于电子级单晶衬底或金刚石芯片量产。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:37a95f4927fecba0"
+          ],
+          "change_reason": "已供检索未返回该主体8英寸多晶晶圆及大尺寸产线事项的既有收录或旧裁决，不能认定为重复或旧事件增量，也不宣称全库首次发现。",
+          "new_evidence_ids": []
+        },
+        "evidence_ids": [
+          "article:45b1a94e163c4d9c"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "本条证明具体制造进展，未提供足以确认全国标杆资格的行业地位或同业比较证据。",
+          "evidence_ids": [
+            "article:45b1a94e163c4d9c"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "沃尔德",
+      "title": "钻石芯片，更近了！",
+      "company": "沃尔德",
+      "score": 0,
+      "sector": "先进封装／金刚石散热衬底",
+      "financing": "",
+      "source": "半导体行业观察",
+      "location": "地点待核",
+      "article_location": "中国（原文将其列入国内企业，未给出具体城市）",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "沃尔德",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-7417beca866c841eb65a",
+      "company_canonical_name": "沃尔德",
+      "identity_status": "unresolved",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/f0PovbnX3PVjqqxGQSrOog",
+      "article_title": "钻石芯片，更近了！",
+      "event_desc": "沃尔德在2026年12月披露的募集说明书中称，面向晶圆级键合的4至12英寸金刚石散热晶圆已进入小批量验证阶段；公司规划建设年产65万片金刚石散热衬底的产业化项目。",
+      "insight": "小批量验证把问题从能否制得散热晶圆，推进到能否稳定接入下游键合流程。能否转入供货，应看键合后的界面热阻和批次一致性，而不是只看规划产能。",
+      "event_headline": "沃尔德四至十二英寸金刚石散热晶圆进入小批量验证",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-27",
+        "event_date": null,
+        "observed_date": "2026-12-27",
+        "review_required": true
+      },
+      "published_date": "2026-12-27",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "采集留存的文章发布时间为2026-12-27，符合7天窗口。完整正文援引沃尔德12月募集说明书，明确产品、键合用途及已进入的小批量验证阶段，足以单列正面日报；保留依据是验证进展，不是65万片规划或融资完成。首次收录时间未提供；正文仅将其列为国内企业，注册地及主要总部可另查发行人官方披露。",
+      "event_headline_source": "d3da3dbbefa7eb580eed94f329d177ef12ddb3860f20da2b078e048416e88d0b",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "location_candidates": [
+        {
+          "value": "中国（原文将其列入国内企业，未给出具体城市）",
+          "status": "article_candidate_only",
+          "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
+        }
+      ],
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "小批量验证支持工艺导入线索，规划产能不证明规模供货或行业领先地位。",
+        "evidence_ids": [
+          "article:45b1a94e163c4d9c"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "400e1ab31274576d43ba3a392c1c37effb6bbe9dae19f3f48f78d3509bf516a4",
+        "input_row_sha256": "3d90dfc6d36ca3725638072d7f9b5ecb2399c0d8a191d584b0dea744dc3a870c",
+        "reason": "采集留存的文章发布时间为2026-12-27，符合7天窗口。完整正文援引沃尔德12月募集说明书，明确产品、键合用途及已进入的小批量验证阶段，足以单列正面日报；保留依据是验证进展，不是65万片规划或融资完成。首次收录时间未提供；正文仅将其列为国内企业，注册地及主要总部可另查发行人官方披露。",
+        "scope": {
+          "technology_evidence": "沃尔德披露面向晶圆级键合的4至12英寸金刚石散热晶圆已进入小批量验证，并另行规划散热衬底产业化项目。",
+          "value_reason": "验证对象与先进封装的晶圆级键合环节直接对应，可供杭州封装和材料企业跟踪工艺导入；能否转向供货，应看键合后的界面热阻和批次一致性，而非规划片数。"
+        },
+        "stage": {
+          "status": "已进入小批量验证",
+          "reason": "原文只明确2026年12月披露，未明确验证起始日或已供货；年产65万片是未来项目的规划产能（upcoming），不是已建或已投产产能。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:37a95f4927fecba0"
+          ],
+          "change_reason": "已供检索未返回沃尔德该规格散热晶圆小批量验证及配套规划的收录或旧裁决；无同事件旧基线可比较，不宣称全库首次发现。",
+          "new_evidence_ids": []
+        },
+        "evidence_ids": [
+          "article:45b1a94e163c4d9c"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "小批量验证支持工艺导入线索，规划产能不证明规模供货或行业领先地位。",
+          "evidence_ids": [
+            "article:45b1a94e163c4d9c"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "四方达",
+      "title": "钻石芯片，更近了！",
+      "company": "四方达",
+      "score": 0,
+      "sector": "先进热管理材料／金刚石散热片",
+      "financing": "",
+      "source": "半导体行业观察",
+      "location": "地点待核",
+      "article_location": "中国（原文将其列入国内企业，海外为客户所在范围）",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "四方达",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "company_entity_id": "dr-u-c3d1243487c611c6267a",
+      "company_canonical_name": "四方达",
+      "identity_status": "unresolved",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/f0PovbnX3PVjqqxGQSrOog",
+      "article_title": "钻石芯片，更近了！",
+      "event_desc": "四方达在2026年5月披露的投资者关系活动记录中称，其金刚石散热片已通过部分海外客户测试，并进入小批量供货阶段。",
+      "insight": "测试通过后进入小批量供货，说明产品已从客户验证推进到供货环节。终端应用及供货规格尚未披露，不能据此判断部署情况。",
+      "event_headline": "四方达金刚石散热片通过部分海外客户测试并小批供货",
+      "event_signal": "material",
+      "is_national_star": false,
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-27",
+        "event_date": null,
+        "observed_date": "2026-12-27",
+        "review_required": true
+      },
+      "published_date": "2026-12-27",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "原文援引四方达的投资者关系活动记录，明确四方达是金刚石散热片供货方，部分海外客户是测试方。通过客户测试并进入小批量供货，是可独立采信的商业化进展。采集源记录报道发表于2026年12月27日，符合7天窗口；2026年5月是公司披露月份，测试通过日、供货起始日和首次收录时间未知。所给历史未见同事件记录。原文将四方达列为国内企业，但未证实其所在城市，不据此认定杭州属地。",
+      "event_headline_source": "ecb704e82545dac51b2d81822fdd0359c4dc903208b227c0254885481a5a8228",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "location_candidates": [
+        {
+          "value": "中国（原文将其列入国内企业，海外为客户所在范围）",
+          "status": "article_candidate_only",
+          "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
+        }
+      ],
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "部分海外客户测试及小批量供货支持本次商业化线索，但不足以独立确立四方达的全国行业地位。",
+        "evidence_ids": [
+          "article:45b1a94e163c4d9c"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "719dae0adb1978002f25a1ce881c30dada00debbc86490bc83623dd8d97665ca",
+        "input_row_sha256": "bd8451c0cf20febab9cb12b83de441028fd111cd9362aa2505cef258a1a0821d",
+        "reason": "原文援引四方达的投资者关系活动记录，明确四方达是金刚石散热片供货方，部分海外客户是测试方。通过客户测试并进入小批量供货，是可独立采信的商业化进展。采集源记录报道发表于2026年12月27日，符合7天窗口；2026年5月是公司披露月份，测试通过日、供货起始日和首次收录时间未知。所给历史未见同事件记录。原文将四方达列为国内企业，但未证实其所在城市，不据此认定杭州属地。",
+        "scope": {
+          "technology_evidence": "四方达的金刚石散热片已通过部分海外客户测试，并进入小批量供货阶段。",
+          "value_reason": "小批量供货为杭州跟踪金刚石热管理材料从客户验证走向供货提供了具体参照，比单纯披露产品研发或送样更能说明商业化阶段。"
+        },
+        "stage": {
+          "status": "已进入小批量供货",
+          "reason": "这是公司2026年5月已披露的阶段；原文未证实终端已部署、供货已放量或金刚石芯片已量产。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:37a95f4927fecba0"
+          ],
+          "change_reason": "所给检索记录未返回四方达该散热片测试及小批量供货事项的已收录、待核或排除记录；按本轮可见历史作为未匹配事件处理，不宣称首次发现。",
+          "new_evidence_ids": []
+        },
+        "evidence_ids": [
+          "article:45b1a94e163c4d9c"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "部分海外客户测试及小批量供货支持本次商业化线索，但不足以独立确立四方达的全国行业地位。",
+          "evidence_ids": [
+            "article:45b1a94e163c4d9c"
+          ]
+        }
+      }
+    }
+  ],
+  "negatives": [],
+  "excluded_count": {
+    "wechat": 9,
+    "web_search": 1,
+    "total": 10
+  },
+  "_analysis_status": "complete",
+  "quality_review": {
+    "schema_version": "dragon-overnight-review.v2",
+    "status": "agent_review_completed",
+    "reviewer": "quality_inspector Agent",
+    "reviewed_candidates": 29,
+    "semantic_reviewed_candidates": 29,
+    "watch_candidates": 0,
+    "pending_candidates": 0,
+    "source_pending_count": 0,
+    "source_pending_counts": {
+      "_analysis_pending": 0,
+      "_pending_fact_identity": 0
+    },
+    "evidence_excluded_candidates": 4,
+    "evidence_excluded_sources": 3
+  }
+}

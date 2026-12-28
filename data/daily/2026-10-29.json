@@ -127,7 +127,6 @@
           "evidence_ids": [
             "history_lookup:dda779afcb47ca0e"
           ],
-          "prior_decisions": [],
           "change_reason": "本包历史检索无读取错误，accepted_history与prior_decisions均为空，未见可匹配的既有事件；按当前检索结果作为未匹配事件处理，不证明研发活动新近发生或首次被发现。",
           "new_evidence_ids": []
         },
@@ -234,7 +233,6 @@
           "evidence_ids": [
             "history_lookup:dda779afcb47ca0e"
           ],
-          "prior_decisions": [],
           "change_reason": "提供的历史检索记录无读取错误，未返回同主体已收录事件或此前裁决；本轮未发现重复，不宣称项目首次收录或首次发现。",
           "new_evidence_ids": []
         },
@@ -335,7 +333,6 @@
           "evidence_ids": [
             "history_lookup:dda779afcb47ca0e"
           ],
-          "prior_decisions": [],
           "change_reason": "当前同主体无已录事件或旧裁决匹配，检索无错误；仅按可见范围未发现该融资重复，不宣称全库首次。",
           "new_evidence_ids": [
             "web_acquired_text:f49d3a6c11042e12"
@@ -475,13 +472,6 @@
             "accepted_history:35bed4f798f1f1b4",
             "prior_decision:eee78f2be78e9857",
             "history_lookup:dda779afcb47ca0e"
-          ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:eee78f2be78e9857",
-              "comparison": "new_progress",
-              "reason": "旧keep采信2025年11月已完成6亿美元融资，并将2026年3月约10亿美元商谈限定为历史背景；本次报道新增当前洽谈、约200亿美元拟议估值及Avenir和Lux Capital考虑领投，不是单纯换源回顾。"
-            }
           ],
           "change_reason": "沿同主体融资跟踪保留新谈判条件，不把旧商谈与本次报道累计成两笔已完成融资，也不据此断言两次商谈必属不同轮次。历史已存在，不能宣称首次发现。",
           "new_evidence_ids": [
@@ -630,13 +620,6 @@
             "accepted_history:8f23903e175bec50",
             "prior_decision:5ae355289ae67d03",
             "history_lookup:dda779afcb47ca0e"
-          ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:5ae355289ae67d03",
-              "comparison": "new_progress",
-              "reason": "旧keep为吴山广场咖啡飞送接入系统及站点商业复用；本次为城北万象云驿启用、两家商业综合体接入及现场商场间飞行，是既有网络新增节点和场景，不重报吴山项目。"
-            }
           ],
           "change_reason": "已展示历史分别涉及玉湖至申花航线、全市起降设施、余杭四个公共起降场和吴山咖啡配送，未覆盖本次城北万象节点启用。可识别本次实质增量，但历史检索报告agent_captured_json:62ecc1b4084690cb缺失或变化，整体历史完整性保留uncertain，不宣称首次收录。",
           "new_evidence_ids": [
@@ -809,23 +792,6 @@
             "prior_decision:7b7bf2ab4ec429e8",
             "history_lookup:dda779afcb47ca0e"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:bd186f93f9e7bbbb",
-              "comparison": "different_event",
-              "reason": "旧裁决保留的是CJ ENM合作及PAI拟接入剧集管线，本条核心是融资与授权指标；旧文10亿美元估值及2026年5月战略投资不能等同本次6000万美元融资。"
-            },
-            {
-              "evidence_id": "prior_decision:a6d9f94d82990cdf",
-              "comparison": "different_event",
-              "reason": "该记录对应同一旧候选的合作事件，不是本条融资事件，也没有对本条作出排除裁决。"
-            },
-            {
-              "evidence_id": "prior_decision:7b7bf2ab4ec429e8",
-              "comparison": "different_event",
-              "reason": "该记录同样审核CJ ENM合作；不得把重复存储的旧合作裁决视为三项独立进展或本次融资已收录的证据。"
-            }
-          ],
           "change_reason": "相对10月8日和10月16日已收录内容，本次新增6000万美元融资报道以及PAI授权业务1100万美元ARR的公司披露。既有估值、模型排名、平台功能和部分2027年片单只作背景，不再次计为新发现；现有证据不能确认融资是否与旧文战略投资存在轮次关联，不合并或推算。",
           "new_evidence_ids": [
             "article:143a4e89feed9ed3"
@@ -937,7 +903,6 @@
           "evidence_ids": [
             "history_lookup:dda779afcb47ca0e"
           ],
-          "prior_decisions": [],
           "change_reason": "本包无同主体已收录或旧裁决、检索无错误。保留具体方法和成果发布，不以主体登记与地点未完成强行改为无科技价值。",
           "new_evidence_ids": [
             "article:2f9b2f0731a8f550"
@@ -1024,7 +989,6 @@
           "evidence_ids": [
             "history_lookup:dda779afcb47ca0e"
           ],
-          "prior_decisions": [],
           "change_reason": "所给同主体历史无匹配且无检索错误；当前只能说可见范围未找到同一追加投资记录，不证明全库首次，也不把活动重新命名为新融资。",
           "new_evidence_ids": [
             "article:5cf0d2ff228933ef"
@@ -1174,53 +1138,6 @@
             "prior_decision:407fc75c3d4378bc",
             "prior_decision:2dfbe9b48994e672"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:2acfe5162455bb97",
-              "comparison": "different_event",
-              "reason": "旧裁决涉及Apple Watch睡眠呼吸暂停迹象提示，与运动传感器访问控制的功能和使用场景不同。"
-            },
-            {
-              "evidence_id": "prior_decision:d9a89a9eceb56ca7",
-              "comparison": "different_event",
-              "reason": "旧待核涉及Apple Intelligence在中国大陆的上线时间、许可和合作分工；本条不补证该计划，不改变其待核决定。"
-            },
-            {
-              "evidence_id": "prior_decision:c30898c2949163c5",
-              "comparison": "different_event",
-              "reason": "旧裁决涉及折叠屏手机预购，不涉及本次系统传感器权限功能。"
-            },
-            {
-              "evidence_id": "prior_decision:4943d87a9ce8c3b4",
-              "comparison": "different_event",
-              "reason": "该记录仍是手表睡眠健康功能事件，不是本次系统更新。"
-            },
-            {
-              "evidence_id": "prior_decision:d73a4d1fcb8d3cb5",
-              "comparison": "different_event",
-              "reason": "该待核记录仍指向终端AI本地化计划，本次功能实测不能证明AI功能或合作落地。"
-            },
-            {
-              "evidence_id": "prior_decision:5d6db334983c6b49",
-              "comparison": "different_event",
-              "reason": "该记录为手表睡眠健康功能的重复裁决，与本次事件无重复关系。"
-            },
-            {
-              "evidence_id": "prior_decision:1b38aa19409e7d22",
-              "comparison": "different_event",
-              "reason": "该记录为终端AI上线传闻的既有待核裁决，本条不提供其所缺许可或合作原件。"
-            },
-            {
-              "evidence_id": "prior_decision:407fc75c3d4378bc",
-              "comparison": "different_event",
-              "reason": "该记录为折叠屏手机预购裁决，本次新增的是操作系统权限控制功能。"
-            },
-            {
-              "evidence_id": "prior_decision:2dfbe9b48994e672",
-              "comparison": "different_event",
-              "reason": "旧待核围绕终端AI双伙伴计划及Baidu Visual Search模块线索，本条广告跳转实测与该计划无实质补证关系。"
-            }
-          ],
           "change_reason": "四项已收录历史分别为清洁能源投资、手表健康功能、折叠屏预购和制造质检；九份旧裁决归属于手表、折叠屏和终端AI事件。所给记录未匹配限制动作数据功能，按本轮历史范围内的新事件处理，不宣称全库首次发现，也不推翻其他事件的旧决定。",
           "new_evidence_ids": [
             "article:1bb7dfe900bbcc44"
@@ -1344,7 +1261,6 @@
           "evidence_ids": [
             "history_lookup:dda779afcb47ca0e"
           ],
-          "prior_decisions": [],
           "change_reason": "本主体的accepted_history和prior_decisions均为空，检索未报告读取错误，所给历史范围内没有同一V2报告更新的既有决定。正文中的4月开源、9月首版报告等是项目背景，不能据此推定本次更新已收录。",
           "new_evidence_ids": [
             "article:b11a0d88fb6e24bb"
@@ -1449,7 +1365,6 @@
           "evidence_ids": [
             "history_lookup:dda779afcb47ca0e"
           ],
-          "prior_decisions": [],
           "change_reason": "本主体已收录历史和旧裁决均为空，所给检索记录无读取错误，未匹配同一资质认定事件。按本轮可见历史的新事件处理；累计应用是本次报道提供的业务背景，不能据空历史宣称首次披露或本期新增12GW。",
           "new_evidence_ids": [
             "article:134df096806c43a7"
@@ -1593,7 +1508,6 @@
             "accepted_history:8c14466be7eea2b1",
             "history_lookup:dda779afcb47ca0e"
           ],
-          "prior_decisions": [],
           "change_reason": "2026-10-12收录的是刀具断裂实时监测研究发表于期刊；本次是企业资质认定，两者不是同一事件。所给历史未见本次认定的同事件记录或旧排除裁决，不据此宣称企业首次发现。",
           "new_evidence_ids": [
             "article:134df096806c43a7"
@@ -1710,7 +1624,6 @@
             "accepted_history:9934af42b3390925",
             "history_lookup:dda779afcb47ca0e"
           ],
-          "prior_decisions": [],
           "change_reason": "已读5月融资、9月B+融资和10月办公安全客户播报；本次获评及Agent治理能力属于新进展，不重复计算融资或旧客户。",
           "new_evidence_ids": [
             "article:134df096806c43a7"
@@ -1799,7 +1712,6 @@
           "evidence_ids": [
             "history_lookup:dda779afcb47ca0e"
           ],
-          "prior_decisions": [],
           "change_reason": "本主体当前历史及旧裁决无匹配、检索无错误；按具体产品业务保留，不宣称所有底层能力今天首次发布。",
           "new_evidence_ids": [
             "article:134df096806c43a7"
@@ -1957,13 +1869,6 @@
             "accepted_history:645d44d60c9d7457",
             "accepted_history:6fc01c6d8c102ab6",
             "prior_decision:4d4683b56ee9d052"
-          ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:4d4683b56ee9d052",
-              "comparison": "different_event",
-              "reason": "旧裁决保留分块注意力残差纳入K3的工程复盘，本次为融资完成报道，事实对象和阶段不同，不撤销或重报旧技术事件。"
-            }
           ],
           "change_reason": "3月及6月至7月记录涉及此前融资或融资启动，3月和5月已有IPO考虑及架构调整消息；4月人才计划、6月产品活动和10月架构复盘属于其他事件。8月记录已写F轮完成及Pre-IPO轮投前估值锚定500亿美元，本次新增的是报道所称上市前最后一轮融资完成。当前估值未明确投前或投后口径，不与旧数值计算涨幅；上市筹备仅作背景。",
           "new_evidence_ids": [
@@ -2126,33 +2031,6 @@
             "prior_decision:7c0192a22cd59d83",
             "prior_decision:50c59c4e432f417f"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:f391f76d28ca5bea",
-              "comparison": "different_event",
-              "reason": "旧排除针对23亿元C轮融资的重复周报，本次为GPU算子榜单成绩及Agent工程方案，不是融资换源重报。"
-            },
-            {
-              "evidence_id": "prior_decision:0eccf4990e7acb00",
-              "comparison": "different_event",
-              "reason": "旧保留为C轮融资及平台业务披露，本次披露具体算子评测与优化架构，事件不同。"
-            },
-            {
-              "evidence_id": "prior_decision:fab9f8e30d674312",
-              "comparison": "different_event",
-              "reason": "旧裁决对应已完成23亿元C轮融资，本次不以融资金额或IPO消息作为新增依据。"
-            },
-            {
-              "evidence_id": "prior_decision:7c0192a22cd59d83",
-              "comparison": "different_event",
-              "reason": "旧排除为同轮融资重复，本次有独立技术成果与明确评测截点，继续维持旧融资去重裁决。"
-            },
-            {
-              "evidence_id": "prior_decision:50c59c4e432f417f",
-              "comparison": "different_event",
-              "reason": "旧排除为融资周回顾且无交易增量，本次为算子优化技术事件，旧裁决不限制公司其他实质进展。"
-            }
-          ],
           "change_reason": "已收录的联合Agent-Native模型发布虽也涉及RSI叙述，但未记载本次SOL-ExecBench成绩、隔离评测架构及算子优化流程；另一已收录事件及全部融资排除裁决均围绕C轮融资。本次保留独立技术事实，不改判旧融资排除，也不将旧RSI自述升级为已验证闭环。当前包无历史读取错误，旧裁决所记历史错误不自动沿用为本轮错误。",
           "new_evidence_ids": [
             "article:35c9c2b1bc15461e"
@@ -2271,7 +2149,6 @@
           "evidence_ids": [
             "history_lookup:dda779afcb47ca0e"
           ],
-          "prior_decisions": [],
           "change_reason": "本主体的accepted_history及prior_decisions均为空，检索未报告读取错误，所给范围未见同一港股上市事件。该结论仅限本次历史包，不代表全局首次发现。",
           "new_evidence_ids": [
             "article:8b3acc0e0056ff6d"
@@ -2442,43 +2319,6 @@
             "prior_decision:0c687cfb5c075f1e",
             "prior_decision:dff929c99ba76328"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:0a198770457e9eb6",
-              "comparison": "different_event",
-              "reason": "旧待核裁决对应小云雀并入即梦及短剧能力接入，不是火山引擎公布AI剧奖励政策。"
-            },
-            {
-              "evidence_id": "prior_decision:ca1af0694ffdd6e5",
-              "comparison": "different_event",
-              "reason": "旧待核裁决对应创作产品整合，其历史读取问题不构成本次政策事件的排除依据；当前检索未报告错误。"
-            },
-            {
-              "evidence_id": "prior_decision:27e1a1a27fc580f7",
-              "comparison": "different_event",
-              "reason": "旧保留裁决涉及未发布世界模型的三维交互演示，事实对象和动作不同。"
-            },
-            {
-              "evidence_id": "prior_decision:240b24e5df122a86",
-              "comparison": "different_event",
-              "reason": "旧待核裁决涉及豆包AI眼镜叫停、延期及供应链调整，不是视频模型应用激励，不改变其原有待核状态。"
-            },
-            {
-              "evidence_id": "prior_decision:4398a6de8a502f68",
-              "comparison": "different_event",
-              "reason": "旧裁决对应世界模型演示，不能自动批准或否定本次奖励政策。"
-            },
-            {
-              "evidence_id": "prior_decision:0c687cfb5c075f1e",
-              "comparison": "different_event",
-              "reason": "旧裁决对应眼镜产品延期，不能将该事件的来源、主体及杭州资格缺口扩大为公司黑名单。"
-            },
-            {
-              "evidence_id": "prior_decision:dff929c99ba76328",
-              "comparison": "different_event",
-              "reason": "旧最终保留裁决对应小云雀与即梦整合；虽同属AI视频业务，但产品整合与奖励政策是不同动作。"
-            }
-          ],
           "change_reason": "两条已收录历史分别为世界模型演示和创作产品整合，另有眼镜延期待核记录。本条新增的是具有金额、模型使用比例及奖励构成的政策事实，并非旧事件换标题或更换来源；不改判任何旧事件，也不宣称全局首次收录。",
           "new_evidence_ids": [
             "article:2273d9049609d5ed"
@@ -2648,23 +2488,6 @@
             "prior_decision:6d0a5a7614c5b721",
             "prior_decision:916a915edc5a2405"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:2c0f21ce7f278fc5",
-              "comparison": "different_event",
-              "reason": "旧裁决对应Ling-3.1-flash开源、量化部署测试及接入内部“小虎”，并非灵光2.0发布。"
-            },
-            {
-              "evidence_id": "prior_decision:6d0a5a7614c5b721",
-              "comparison": "different_event",
-              "reason": "旧记录仍是同一百灵模型开源及内部客户端事件，不能因同属蚂蚁智能体布局而将本条视为重复。"
-            },
-            {
-              "evidence_id": "prior_decision:916a915edc5a2405",
-              "comparison": "different_event",
-              "reason": "旧保留结论涉及模型工程能力及内部使用；当前涉及个人助理的长期事务管理产品，事实对象与发布动作不同。"
-            }
-          ],
           "change_reason": "已收录历史和三条旧裁决均围绕百灵模型及内部桌面客户端。本条提供灵光2.0的独立发布与持续事务管理功能事实，未声称其由旧模型驱动，也不改判旧事件。当前历史检索无读取错误，所给范围未见同一发布事件，不宣称全局首次发现。",
           "new_evidence_ids": [
             "article:bab6baf1e0f59499"
@@ -2816,7 +2639,6 @@
           "evidence_ids": [
             "history_lookup:dda779afcb47ca0e"
           ],
-          "prior_decisions": [],
           "change_reason": "本次检索返回的已收录历史和旧裁决均为空，未发现可判定为同一巡检扩展或采购事件的记录；按当前检索范围作为独立事件保留，不宣称绝对首次发现。",
           "new_evidence_ids": [
             "article:5693ae6091bda047"
@@ -2911,7 +2733,6 @@
           "evidence_ids": [
             "history_lookup:dda779afcb47ca0e"
           ],
-          "prior_decisions": [],
           "change_reason": "本包无同主体已收录和旧裁决、无检索错误；当前产业价值来自AI编剧及发行机制，不是行业价格下跌本身。",
           "new_evidence_ids": [
             "article:574f7e6d4c157f2b"
@@ -2997,7 +2818,6 @@
           "evidence_ids": [
             "history_lookup:dda779afcb47ca0e"
           ],
-          "prior_decisions": [],
           "change_reason": "本主体当前包无历史和旧裁决匹配、无检索错误。按当前新闻中的具体测试及工程机制采信，不宣称这些技术今天首次出现。",
           "new_evidence_ids": [
             "article:43d9ff2d295d6177"
@@ -3084,7 +2904,6 @@
             "accepted_history:b66c1d1ff02309de",
             "history_lookup:dda779afcb47ca0e"
           ],
-          "prior_decisions": [],
           "change_reason": "已收录2026年5月MT Lambda具身仿真平台，本次MUSA映射机制及软件费用解释为不同信息，不按同公司粗去重。",
           "new_evidence_ids": [
             "article:43d9ff2d295d6177"
@@ -3171,7 +2990,6 @@
           "evidence_ids": [
             "history_lookup:dda779afcb47ca0e"
           ],
-          "prior_decisions": [],
           "change_reason": "当前同主体包无已录事件或旧裁决匹配，检索无错误；保留具体供货及系统交付机制，地域未知不影响正面发现。",
           "new_evidence_ids": [
             "article:43d9ff2d295d6177"
@@ -3258,7 +3076,6 @@
             "accepted_history:57dddd5186e3a889",
             "history_lookup:dda779afcb47ca0e"
           ],
-          "prior_decisions": [],
           "change_reason": "已展示2026-10-25三季报记录为经营数据及继续投入方向，当前是2025原方案项目结构细节。旧回执有captured JSON缺失/变化，历史完整性记uncertain；当前分析仅依据可见记录与本次全文，非宣称全库首次。",
           "new_evidence_ids": [
             "article:43d9ff2d295d6177"
@@ -3388,7 +3205,6 @@
           "evidence_ids": [
             "history_lookup:dda779afcb47ca0e"
           ],
-          "prior_decisions": [],
           "change_reason": "本主体包未返回已收录或旧裁决匹配，检索无错误。保留具体软件收费和平台开发信息，不宣称技术今天首次推出。",
           "new_evidence_ids": [
             "article:43d9ff2d295d6177"
@@ -3474,7 +3290,6 @@
           "evidence_ids": [
             "history_lookup:dda779afcb47ca0e"
           ],
-          "prior_decisions": [],
           "change_reason": "本主体无历史或旧裁决匹配、无检索错误。本次按AI安全服务提供方的技术事实采信，不将被测外地企业负面塞入杭州栏目。",
           "new_evidence_ids": [
             "article:3613bdd9ba1fe467"
@@ -3568,13 +3383,6 @@
             "accepted_history:894a7da106ed4fc6",
             "prior_decision:ed8b344922d81cc3",
             "history_lookup:dda779afcb47ca0e"
-          ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:ed8b344922d81cc3",
-              "comparison": "different_event",
-              "reason": "泰国后端封测综合体与奥地利300毫米GaN前端制造不是同一项目，不能按英飞凌公司名合并。"
-            }
           ],
           "change_reason": "2026-10-05旧收录与keep均为泰国北榄府14亿美元后端组装测试综合体。本次是奥地利GaN前端大尺寸晶圆制造，地点、工艺环节和资本计划均不同，保留不同事件。",
           "new_evidence_ids": [
@@ -3675,7 +3483,6 @@
           "evidence_ids": [
             "history_lookup:dda779afcb47ca0e"
           ],
-          "prior_decisions": [],
           "change_reason": "本主体当前历史和旧裁决未返回匹配、无检索错误；采信框架与任务测试，不宣称全行业首次已独立认证。",
           "new_evidence_ids": [
             "article:77d0876467c95199"
@@ -3808,7 +3615,6 @@
           "evidence_ids": [
             "history_lookup:dda779afcb47ca0e"
           ],
-          "prior_decisions": [],
           "change_reason": "本包未返回同主体融资历史或旧裁决、检索无错误。当前独立药品事实足以保留，不用同文其他超导、AI芯片公司的进展补足本企业。",
           "new_evidence_ids": [
             "article:c25c398888840a49"
@@ -3949,13 +3755,6 @@
             "accepted_history:531415274103447e",
             "prior_decision:eb8771ac76a89eb2",
             "history_lookup:ba3ef373040faf00"
-          ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:eb8771ac76a89eb2",
-              "comparison": "different_event",
-              "reason": "旧reject针对累计融资缺实质增量；本次RP1、hhtools及开发资源披露是另一产品事件，原排除继续有效。"
-            }
           ],
           "change_reason": "已收录10月12日为八个月六轮融资，10月14日reject为一年五轮融资累计重复，均非RP1产品事件。本项以真实身份批准和当前产品正文补回，不以换URL或改写名称重新计旧融资。",
           "new_evidence_ids": [

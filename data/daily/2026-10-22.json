@@ -155,7 +155,6 @@
           "evidence_ids": [
             "history_lookup:205e337dd71337dd"
           ],
-          "prior_decisions": [],
           "change_reason": "所提供历史检索无读取错误，accepted_history及prior_decisions均为空；在本次检索范围内未发现相同峰会展示事件，无旧裁决需要改判。",
           "new_evidence_ids": [
             "article:0dcdf0d3abe0aba7"
@@ -305,7 +304,6 @@
           "evidence_ids": [
             "history_lookup:205e337dd71337dd"
           ],
-          "prior_decisions": [],
           "change_reason": "所提供历史检索无读取错误，同主体候选历史及既往裁决均为空；本次未发现相同社区部署事件的已收录记录，不将其表述为已证实的首次发现。",
           "new_evidence_ids": [
             "article:e675b78314add55f"
@@ -461,7 +459,6 @@
             "accepted_history:25ede93fbb772ad5",
             "history_lookup:205e337dd71337dd"
           ],
-          "prior_decisions": [],
           "change_reason": "3月记录为融资事件，5月记录为车展产品展示并已含百万台搭载量，10月12日记录为广州物流车运行，均不能代替本次城市NOA合作车型推进事实。本条实质增量为7月至10月单征程6M方案在9款车型中的分阶段推进；不重复收录百万台旧指标，也不以广州物流车的再次提及作为新增理由。历史is_national_star字段未附独立标杆裁决依据，本次不据其自动授标签，也不修改历史记录。",
           "new_evidence_ids": [
             "article:db5755f6737cbfa4"
@@ -613,7 +610,6 @@
           "evidence_ids": [
             "history_lookup:205e337dd71337dd"
           ],
-          "prior_decisions": [],
           "change_reason": "本包历史检索无错误，未返回该主体的已收录事件或既往裁决；本次作为未匹配到既有事件的发现线索保留，不据此认定企业首次披露，也不将旧年度布局包装为当日新增突破。",
           "new_evidence_ids": []
         },
@@ -714,7 +710,6 @@
           "evidence_ids": [
             "history_lookup:205e337dd71337dd"
           ],
-          "prior_decisions": [],
           "change_reason": "本包历史检索无错误，未返回该主体同事件的收录或裁决；暂按未匹配既有事件的候选处理，不宣称首次发现，不把综述发布时间当作产品进展发生时间。",
           "new_evidence_ids": [
             "article:a86e2baa269ab557"
@@ -863,23 +858,6 @@
             "prior_decision:ae0881883bcf9ae3",
             "prior_decision:76b20c66f054c02e",
             "prior_decision:3a1403306214bc13"
-          ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:ae0881883bcf9ae3",
-              "comparison": "different_event",
-              "reason": "旧裁决涉及50亿美元融资及自动驾驶车队扩张，本条涉及基于Genie3的世界模型和场景生成，事实对象不同。"
-            },
-            {
-              "evidence_id": "prior_decision:76b20c66f054c02e",
-              "comparison": "different_event",
-              "reason": "旧keep的依据是资本支持车辆部署，不包含本条世界模型应用事实，不能替代本条审核。"
-            },
-            {
-              "evidence_id": "prior_decision:3a1403306214bc13",
-              "comparison": "different_event",
-              "reason": "同笔融资的重复裁决记录不构成本条技术应用的重复，也不证明本条曾获采信。"
-            }
           ],
           "change_reason": "所给同主体历史均为融资与运营扩张，未见同一世界模型应用记录；相对所给历史按另一事件保留，不改动旧融资裁决，不宣称全量历史首次发现。",
           "new_evidence_ids": [
@@ -1037,28 +1015,6 @@
             "prior_decision:a79762e76c51a09d",
             "prior_decision:fa820e2209475736"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:01719bec02e1074b",
-              "comparison": "different_event",
-              "reason": "旧裁决为Gemini 4 Argon开放及ADK工程应用，本条为Ironwood TPU产品能力。"
-            },
-            {
-              "evidence_id": "prior_decision:4249738d7f0e4a62",
-              "comparison": "different_event",
-              "reason": "旧裁决的模型开放、代码优化和机器人演示均不包含Ironwood事实。"
-            },
-            {
-              "evidence_id": "prior_decision:a79762e76c51a09d",
-              "comparison": "different_event",
-              "reason": "该Argon重复审核记录不是Ironwood的同事件历史，不据其keep自动批准本条。"
-            },
-            {
-              "evidence_id": "prior_decision:fa820e2209475736",
-              "comparison": "different_event",
-              "reason": "Harness²是无需修改模型权重的智能体运行框架研究，与TPU训推负载支持不是同一事件。"
-            }
-          ],
           "change_reason": "已收录的能源资产收购、Playground、DiffusionGemma、Argon及Harness²均为其他产品或业务事件；芬兰施工监管和英国Play商店诉讼亦与本条无关，其历史负面栏目资格不在本条继承。所给范围未见Ironwood同事件记录，保留为技术背景发现，不宣称此次首次发布或全量历史首次收录。",
           "new_evidence_ids": [
             "article:a86e2baa269ab557"
@@ -1212,43 +1168,6 @@
             "prior_decision:f42057ffa875ad0a",
             "prior_decision:f1e3e40cf3e5af9c"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:9114b00c9e19806a",
-              "comparison": "different_event",
-              "reason": "旧keep针对Vera CPU计算裸片、内存和互连设计，本条针对Rubin GPU及Rubin CPX负载与编解码配置。"
-            },
-            {
-              "evidence_id": "prior_decision:53e631e0348220fa",
-              "comparison": "different_event",
-              "reason": "Vera团队专访不包含本条Rubin CPX配置，不能仅因同属AI基础设施而判重复。"
-            },
-            {
-              "evidence_id": "prior_decision:43f732435bf3ebe9",
-              "comparison": "different_event",
-              "reason": "旧watch针对RTX 5090停产及GB202分配传闻，本条没有该供给事件的新事实。"
-            },
-            {
-              "evidence_id": "prior_decision:456d1942caca30cb",
-              "comparison": "different_event",
-              "reason": "旧reject针对外部企业停产传闻的杭州预警资格；本条是独立正面设计信息，不撤销旧排除，也不继承其排除结果。"
-            },
-            {
-              "evidence_id": "prior_decision:64a0d594f5a63ebb",
-              "comparison": "different_event",
-              "reason": "旧keep为奔驰驾驶系统、工程仿真和数字化生产合作，不是本条芯片配置说明。"
-            },
-            {
-              "evidence_id": "prior_decision:f42057ffa875ad0a",
-              "comparison": "different_event",
-              "reason": "旧reject涉及否认RTX 5090停产及承认供应链产能受限；本条没有产能恢复或供给调整证据，不借Rubin技术信息重置该裁决。"
-            },
-            {
-              "evidence_id": "prior_decision:f1e3e40cf3e5af9c",
-              "comparison": "different_event",
-              "reason": "该Vera CPU重复审核记录与Rubin CPX仍属不同产品事实，既有keep不能替代本次审核。"
-            }
-          ],
           "change_reason": "d-Matrix的NVLink Fusion与MGX集成、辅助驾驶芯片装机份额、奔驰合作及Vera CPU专访分别具有不同产品或业务事实，所给范围未见Rubin CPX编解码配置同事件记录。本条作为另一技术背景事件保留，旧RTX 5090排除裁决保持不变，不宣称本配置首次公开或全量历史首次发现。",
           "new_evidence_ids": [
             "article:a86e2baa269ab557"
@@ -1400,18 +1319,6 @@
             "prior_decision:03f5d206eb8347a1",
             "prior_decision:3d1d0bb5f0f8d3c8"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:03f5d206eb8347a1",
-              "comparison": "different_event",
-              "reason": "旧裁决审查Wonder系列模型发布及API、订阅开放，本次审查V-JEPA2的视频表征学习与机器人操控，不是同一产品事件。"
-            },
-            {
-              "evidence_id": "prior_decision:3d1d0bb5f0f8d3c8",
-              "comparison": "different_event",
-              "reason": "旧裁决涉及Facebook自然语言信息流定制，本次涉及具身模型研究，技术对象和应用环节不同。"
-            }
-          ],
           "change_reason": "已提供历史中未见V-JEPA2同事件收录或排除裁决；核电采购及两项AI产品事件不构成重复。本次按独立研究事实保留，不宣称全库首次发现，也不改动旧裁决。",
           "new_evidence_ids": [
             "article:a86e2baa269ab557"
@@ -1558,7 +1465,6 @@
           "evidence_ids": [
             "history_lookup:205e337dd71337dd"
           ],
-          "prior_decisions": [],
           "change_reason": "输入提供的该主体历史检索结果没有已收录事件或此前裁决，且未报告检索错误；在本次已提供检索范围内未发现重复，不将空结果扩写为全库首次发现，也不推断未确认别名下没有记录。",
           "new_evidence_ids": [
             "article:e6a6e04dec56432f"
@@ -1707,7 +1613,6 @@
             "accepted_history:b417be0df9457f65",
             "accepted_history:e5df48f7848b9373"
           ],
-          "prior_decisions": [],
           "change_reason": "2026年4月历史涉及收购GigaIO数据中心业务，10月历史涉及英伟达拟投资及通过NVLink Fusion接入MGX的合作路线。本次新增Raptor裸片制造分工、CoW堆叠方式及垂直数据连接解释；与旧记录共享产品背景，但不是旧资本或合作事件的简单重述，也未证明量产阶段推进。",
           "new_evidence_ids": [
             "article:9b78127bf6a78190"

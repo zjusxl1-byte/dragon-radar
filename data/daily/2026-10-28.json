@@ -92,7 +92,6 @@
           "evidence_ids": [
             "history_lookup:86a8361d6e16d919"
           ],
-          "prior_decisions": [],
           "change_reason": "本包该稳定主体的accepted_history及prior_decisions均为空，且未报本轮检索错误；当前检索范围内没有可对照的同事件记录。new_event仅表示本轮未匹配历史，不证明此前从未收录。",
           "new_evidence_ids": [
             "web_acquired_text:281a9e38c51848a4"
@@ -196,7 +195,6 @@
           "evidence_ids": [
             "history_lookup:86a8361d6e16d919"
           ],
-          "prior_decisions": [],
           "change_reason": "本包该稳定主体的accepted_history与prior_decisions均为空，当前检索未报错误，没有可比较的同事件旧记录。new_event仅表示本轮历史范围内无匹配，不证明系统首次发现；本轮待核原因是地点证据缺口，不是历史排除。",
           "new_evidence_ids": [
             "web_acquired_text:34b0b7ed3b734a62"
@@ -301,7 +299,6 @@
           "evidence_ids": [
             "history_lookup:86a8361d6e16d919"
           ],
-          "prior_decisions": [],
           "change_reason": "本包accepted_history及prior_decisions均为空，且未报告本轮历史读取错误；按本次检索返回范围作为未匹配到历史的融资事件处理，不把未匹配解释为已证明系统首次收录，也不把正文提及的既往A轮、A+轮当作本轮新增融资。",
           "new_evidence_ids": [
             "web_acquired_text:c6b9f86dcf0f8fb8"
@@ -458,7 +455,6 @@
           "evidence_ids": [
             "history_lookup:86a8361d6e16d919"
           ],
-          "prior_decisions": [],
           "change_reason": "本候选的accepted_history与prior_decisions均为空，且未报告历史检索错误；在本次提供的历史范围内没有听觉脑干植入体获批事件的匹配记录。该结论不证明项目此前从未收录。",
           "new_evidence_ids": [
             "article:afc6db1db8b6fd66",
@@ -574,7 +570,6 @@
           "evidence_ids": [
             "history_lookup:86a8361d6e16d919"
           ],
-          "prior_decisions": [],
           "change_reason": "提供的xTool历史收录及旧裁决均为空，历史检索未报告错误；在当前稳定实体候选所提供的历史中未见同事件记录。因品牌与法律主体映射未确认，不据此排除其他主体名称下可能存在的收录，也不宣称实际首次发现。",
           "new_evidence_ids": [
             "article:44b08eece6009a5c"
@@ -741,53 +736,6 @@
             "prior_decision:e92be670145d913c",
             "prior_decision:b7c53372f07d7337"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:98796d7b80204373",
-              "comparison": "new_progress",
-              "reason": "旧待核涉及第三季度财务披露，并明确要求澄清尚未公开的招股书出处。本篇新增声称10月26日已公开招股书，与旧缺口直接相关；但未提供文件本身，也未核对旧调整后指标，不能据此解除待核。"
-            },
-            {
-              "evidence_id": "prior_decision:f4c677f50813f832",
-              "comparison": "different_event",
-              "reason": "该裁决针对北极星TPU债务融资及五年租赁安排；本条没有该融资交割、交付或新结构证据，长期基础设施总计划不等同该笔融资。"
-            },
-            {
-              "evidence_id": "prior_decision:af34ae94ced590be",
-              "comparison": "different_event",
-              "reason": "旧裁决保留北极星优先级债规模及博通剩余价值担保增量，与本次所称IPO公开文件及客户统计不是同一事实。"
-            },
-            {
-              "evidence_id": "prior_decision:10aad19c4c1f1ec4",
-              "comparison": "different_event",
-              "reason": "该回执仍属北极星融资结构事项，不提供本次公开招股书或客户数字的一手依据。"
-            },
-            {
-              "evidence_id": "prior_decision:edfebee72ccb1b08",
-              "comparison": "different_event",
-              "reason": "旧watch针对Jack Clark演讲、内部代码产出及模型评测主张。本次IPO报道不是演讲补证；该演讲后续已有独立补证保留记录，不回退或重复处理。"
-            },
-            {
-              "evidence_id": "prior_decision:047d2adbaf681fa9",
-              "comparison": "new_progress",
-              "reason": "与另一份第三季度财务watch对应同一旧事项。本篇声称公开文件出现，但未实际附原文、文件身份或旧指标定义，保留原待核边界，不以换来源自动改判。"
-            },
-            {
-              "evidence_id": "prior_decision:87e274f907756173",
-              "comparison": "different_event",
-              "reason": "这是北极星融资方案既有采信回执，与本条IPO文件公开阶段不同，不转移批准结论。"
-            },
-            {
-              "evidence_id": "prior_decision:e92be670145d913c",
-              "comparison": "different_event",
-              "reason": "该裁决针对北极星融资担保结构增量；本条未披露该交易新增事实，不另计融资事件。"
-            },
-            {
-              "evidence_id": "prior_decision:b7c53372f07d7337",
-              "comparison": "different_event",
-              "reason": "该keep基于作者演讲原稿和IMF日程，解决的是演讲出处，不能用于确认本次IPO及财务披露；其既有结论保持不变。"
-            }
-          ],
           "change_reason": "8月17日已收录秘密提交上市申请，9月15日已涉及纳斯达克及目标估值，10月8日已有IPO筹备、创始人控制权和基础设施投入信息，本篇不得将这些背景另作首次发现。所称10月26日首次公开招股书、截至9月底高贡献客户统计及未来十年采购计划是相对于所给IPO历史的待核实质增量，沿同一IPO事项续审，不新建首次收录时间。10月11日Haiku发布、10月12日使用政策和网络安全权限、10月20日至21日北极星融资及10月27日演讲均为其他事件。本次没有取得能够解除第三季度财务旧watch的一手文件；历史keep也不构成本条数据批准依据。 本轮新增2026-10-26公司官方S-1公告，解决公开提交阶段缺证，故将该资本节点从watch改为keep；原客户、财务、采购与估值数字不采入公开摘要，旧财务待核不解除。",
           "new_evidence_ids": [
             "article:274464d2433ca2c8",
@@ -910,28 +858,6 @@
             "prior_decision:d1876df6f35761f1",
             "history_lookup:86a8361d6e16d919"
           ],
-          "prior_decisions": [
-            {
-              "evidence_id": "prior_decision:a142e2d75c293169",
-              "comparison": "different_event",
-              "reason": "旧watch针对用户数据授权事件及产品运营主体绑定不足，本次为累计融资披露；新增正文直接将Today AI描述为创业公司及融资主体，但没有补齐工商映射、地点和授权范围，不能据此修改旧事件裁决。"
-            },
-            {
-              "evidence_id": "prior_decision:a6d9f2cac679ff93",
-              "comparison": "different_event",
-              "reason": "旧keep保留飞书、健康、日历数据授权使用情况，本次融资公告及投资方名单属于另一事实，不重复收录授权事件。"
-            },
-            {
-              "evidence_id": "prior_decision:85f1184d98819b06",
-              "comparison": "new_progress",
-              "reason": "旧记录已覆盖双版本上线、记忆、多任务、模型实验和笼统的累计数亿美元融资；本次仅增加累计融资公告口径、公告月日及投资方名单，不重复作为产品发布或模型突破。"
-            },
-            {
-              "evidence_id": "prior_decision:d1876df6f35761f1",
-              "comparison": "different_event",
-              "reason": "该裁决同样针对数据授权使用事件，与本次资本信息增量不同；其keep不作为本次融资事实的批准依据。"
-            }
-          ],
           "change_reason": "融资规模的大致量级此前已知，本次不是首次获悉融资，也没有证据证明新增一轮融资；保留新披露的累计融资公告及具名投资方，产品上线、订阅安排和模型训练仅作业务背景。输入存在旧watch，已按不同事件比较，不以更换报道来源重置旧裁决。",
           "new_evidence_ids": [
             "article:4a901d5f29430de3"
@@ -1044,7 +970,6 @@
           "evidence_ids": [
             "history_lookup:86a8361d6e16d919"
           ],
-          "prior_decisions": [],
           "change_reason": "本包该稳定主体的accepted_history和prior_decisions均为空，历史检索未返回可比较项且无读取错误，按无已知重复的架构推出线索保留，不断言此前全库从未收录。",
           "new_evidence_ids": [
             "article:5d6862753a12a0f8"
@@ -1156,7 +1081,6 @@
           "evidence_ids": [
             "history_lookup:86a8361d6e16d919"
           ],
-          "prior_decisions": [],
           "change_reason": "本包该稳定主体的accepted_history和prior_decisions均为空，检索无已知同事件记录且无读取错误，按无已知重复的成立事件保留；不以本次报道日期冒充公司成立日或全库首次收录日。",
           "new_evidence_ids": [
             "article:46d447f813a57d49"
@@ -1298,7 +1222,6 @@
           "evidence_ids": [
             "history_lookup:86a8361d6e16d919"
           ],
-          "prior_decisions": [],
           "change_reason": "本包accepted_history与prior_decisions均为空，未见该互动开发及合作事件的既有记录；按本轮非重复事件保留，不作全库首次发现判断。",
           "new_evidence_ids": [
             "article:851c94c889be3999"
@@ -1438,7 +1361,6 @@
             "accepted_history:f694196e2b36702d",
             "history_lookup:86a8361d6e16d919"
           ],
-          "prior_decisions": [],
           "change_reason": "2026-05-27同名历史记载A轮及A+轮融资和海外网络布局，本条披露国内设备调度网络、前置仓与场景运营，内容上是另一事件而非融资重报；但历史匹配依据仅为exact_name_candidate，运营主体未确认，暂不能确定两条属于同一法律主体的连续进展。",
           "new_evidence_ids": [
             "article:851c94c889be3999"
@@ -1557,7 +1479,6 @@
           "evidence_ids": [
             "history_lookup:86a8361d6e16d919"
           ],
-          "prior_decisions": [],
           "change_reason": "本包accepted_history与prior_decisions均为空，未见该客户试租、功能定制及长期租赁转化的匹配记录；作为本轮非重复案例保留，不据此确认全库首次收录。",
           "new_evidence_ids": [
             "article:851c94c889be3999"
@@ -1666,7 +1587,6 @@
           "evidence_ids": [
             "history_lookup:86a8361d6e16d919"
           ],
-          "prior_decisions": [],
           "change_reason": "本包历史检索未返回该主体已收录事件或既往裁决，无可比旧事件；仅在所提供检索范围内按新事件处理，不宣称首次发现。",
           "new_evidence_ids": []
         },
@@ -1773,7 +1693,6 @@
           "evidence_ids": [
             "history_lookup:86a8361d6e16d919"
           ],
-          "prior_decisions": [],
           "change_reason": "所提供历史检索未返回该主体已收录事件或既往裁决；与同篇文章中的中国移动平台发布属于不同主体的独立业务事件，不因共用来源去重，不宣称首次发现。",
           "new_evidence_ids": []
         },
@@ -1880,7 +1799,6 @@
           "evidence_ids": [
             "history_lookup:86a8361d6e16d919"
           ],
-          "prior_decisions": [],
           "change_reason": "输入历史检索未返回该主体已收录事件或既往裁决，无同事件重复或改判依据；按当前品牌记录下的新事件候选处理，企业身份补核后仍需对照所属主体历史，不宣称首次发现。",
           "new_evidence_ids": []
         },
@@ -1980,7 +1898,6 @@
           "evidence_ids": [
             "history_lookup:86a8361d6e16d919"
           ],
-          "prior_decisions": [],
           "change_reason": "输入的历史检索未返回Amazon同事件已收录项或此前裁决，且无历史读取错误，按本次检索范围作为未见重复的研究事件保留，不宣称全局首次发现。上游关于缺少发布时间与历史输入的待核理由已被当前证据包补足。",
           "new_evidence_ids": [
             "article:1c60d3d83d1c70e4"
@@ -2090,7 +2007,6 @@
           "evidence_ids": [
             "history_lookup:86a8361d6e16d919"
           ],
-          "prior_decisions": [],
           "change_reason": "绑定的同主体历史与旧裁决均无匹配，本次只记为所检索范围内的新事件，不宣称首次发现。",
           "new_evidence_ids": [
             "article:689c9d87aeb8e506"
@@ -2211,7 +2127,6 @@
           "evidence_ids": [
             "history_lookup:86a8361d6e16d919"
           ],
-          "prior_decisions": [],
           "change_reason": "绑定的同主体历史与旧裁决无匹配，未据公司名或单篇案例宣称行业领先。",
           "new_evidence_ids": [
             "article:689c9d87aeb8e506"
@@ -2368,7 +2283,6 @@
           "evidence_ids": [
             "history_lookup:86a8361d6e16d919"
           ],
-          "prior_decisions": [],
           "change_reason": "本轮历史检索未展示相同系统升级及工艺转译事件，不宣称系统首次收录。",
           "new_evidence_ids": [
             "article:689c9d87aeb8e506"
@@ -2483,7 +2397,6 @@
           "evidence_ids": [
             "history_lookup:86a8361d6e16d919"
           ],
-          "prior_decisions": [],
           "change_reason": "已绑定历史无该主体同事件记录，技术合作方按原观察名称保留，不合并母公司或医院。",
           "new_evidence_ids": [
             "article:aca1bd91a4d595e8"
@@ -2593,7 +2506,6 @@
             "history_lookup:86a8361d6e16d919",
             "accepted_history:bdc273fbed949e2a"
           ],
-          "prior_decisions": [],
           "change_reason": "2026年3月历史是MCP数据接口，此次是地方规划—产业链—企业映射图谱，两者产品任务不同；不是重复发布同一接口。",
           "new_evidence_ids": [
             "article:565179f7a29ff859"
