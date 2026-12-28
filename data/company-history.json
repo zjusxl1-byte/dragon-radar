@@ -180824,6 +180824,79 @@
       "event_headline": "三星据IDC分析正将先进节点业务重心转向泰勒晶圆厂",
       "event_signal": "context",
       "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-29",
+      "title": "据报道，三星于2026年5月开始向客户提供HBM4E样品，计划于2027年上半年启动量产，并在下半年进一步扩大生产规模。报道称，三星正推进与博通、AMD等公司的合作。",
+      "article_title": "DRAM市场，冲上1万亿美元！",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/V_2k370iZ-XJ6WOs1gzrSQ",
+      "sector": "半导体存储",
+      "location": "KR",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "foreign",
+        "display_location": "KR",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-cced575396372e527eb06532"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "三星",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-cced575396372e527eb06532",
+            "source_url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_1Q_Interim_Report.pdf",
+            "checked_at": "2026-10-20T01:39:45.455510+00:00",
+            "subject": "三星",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "KR"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "foreign",
+          "country": "KR",
+          "evidence_ids": [
+            "geo-cced575396372e527eb06532"
+          ]
+        }
+      },
+      "article_location": "",
+      "source": "半导体行业观察",
+      "kind": "event",
+      "canonical_name": "三星",
+      "company_entity_id": "dr-u-5fdd673ed1fcff1de84b",
+      "company_raw_name": "三星",
+      "identity_status": "unresolved",
+      "score": 70,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "供样及量产计划支持产品进展观察，现有证据未建立独立的全国标杆资格。",
+        "evidence_ids": [
+          "article:45ad235c31d7044c"
+        ]
+      },
+      "published_date": "2026-12-28",
+      "insight": "向客户提供HBM4E样品，使三星具备在量产前开展客户适配和认证的条件。2027年的供货能力还取决于认证、良率和扩产进度。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "三星2026年5月向客户提供HBM4E样品",
+      "event_signal": "material",
+      "discovery_status": "update"
     }
   ],
   "IBM研究院": [
@@ -227908,6 +227981,58 @@
       "event_headline": "无界方舟于今年9月初推出并开源35B手机端模型",
       "event_signal": "material",
       "discovery_status": "first_seen"
+    },
+    {
+      "date": "2026-12-29",
+      "title": "无界方舟创始人兼CEO曾晓东在12月24日活动上介绍，团队通过按需从硬盘载入权重，并协同重设计模型结构和推理框架，使145B端侧模型在AMD锐龙AI Max+395平台上跑通。实际跑通日期未知。",
+      "article_title": "Cloud长个子，Local长本事｜36氪离线聚会第四期·本地生长",
+      "event_type": "技术突破",
+      "link": "https://mp.weixin.qq.com/s/X1Eeu2DvLObHhlzg0lxeGA",
+      "sector": "端侧大模型与本地推理",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "无界方舟",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "36 氪",
+      "kind": "event",
+      "canonical_name": "无界方舟",
+      "company_entity_id": "dr-u-6b44106729a390c754ca",
+      "company_raw_name": "无界方舟",
+      "identity_status": "unresolved",
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "本轮证据支持一项具体平台验证，尚无足以确认企业行业地位的独立依据。",
+        "evidence_ids": [
+          "article:dca18bf1bc7a605d"
+        ]
+      },
+      "published_date": "2026-12-28",
+      "event_identity": {
+        "canonical_id": "无界方舟创始人兼CEO曾晓东介绍，团队将模型权重存放在硬盘中，推理时按需将所用参数载入内存，并协同重设计模型结构与推理框架。采用该方案的1450亿参数模型已在笔记本上跑通，也在AMD锐龙AI Max+395平台上跑通。"
+      },
+      "insight": "Max+395是本次披露明确点名的验证平台。对端侧部署的进一步评估取决于该平台在具体任务中的响应速度、功耗和适用负载。",
+      "financing": "",
+      "event_date": "",
+      "discovery_status": "update"
     }
   ],
   "一道新能": [
@@ -260075,6 +260200,57 @@
       "event_headline": "舞肌科技灵巧手用于OpenAI模型操作演示",
       "event_signal": "material",
       "discovery_status": "update"
+    },
+    {
+      "date": "2026-12-29",
+      "title": "据硬氪报道，舞肌科技获得OpenAI一笔小批量灵巧手订单，数量为上百只。",
+      "article_title": "2027前夕，具身公司集体向GPT投降丨深氪lite",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/WE7XXSzFkukCAQo2fldJKQ",
+      "sector": "机器人关键零部件",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "舞肌科技",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "36 氪",
+      "kind": "event",
+      "canonical_name": "舞肌科技",
+      "company_entity_id": "dr-u-f5c26b122fe2410694bb",
+      "company_raw_name": "舞肌科技",
+      "identity_status": "unresolved",
+      "score": 25,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "具名小批量订单支持商业化观察，现有材料尚未建立舞肌科技的全国行业地位及独立标杆依据。",
+        "evidence_ids": [
+          "article:78ccb7d6a5620b29"
+        ]
+      },
+      "published_date": "2026-12-28",
+      "insight": "这笔小批量订单把舞肌科技的灵巧手业务与通用模型厂商的硬件采购直接联系起来，提供了具身零部件供应商获得新类型客户的具体例子。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "据报道，舞肌科技获OpenAI上百只灵巧手订单",
+      "event_signal": "material",
+      "discovery_status": "update"
     }
   ],
   "中策橡胶集团股份有限公司": [
@@ -270432,6 +270608,324 @@
       "financing": "",
       "event_date": "",
       "event_headline": "抖音集团拟按严重同质化剧数削减相关账号每月AI短剧上传额度",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
+  ],
+  "浙江伊芙丽实业有限公司": [
+    {
+      "date": "2026-12-29",
+      "title": "伊芙丽已在消费者洞察、市场趋势分析等环节开展人工智能应用。据公司供应链总经理田盛林介绍，这些应用推动了研发效率提升，加快了市场信息向产品设计和生产安排的转化。",
+      "article_title": "记者观察丨看，临平产业向“新”记！",
+      "event_type": "其他",
+      "link": "https://mp.weixin.qq.com/s/zHjNc9q4nPk616abQI2s8g",
+      "sector": "服装制造与人工智能应用",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "浙江伊芙丽实业有限公司",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "临平发布",
+      "kind": "event",
+      "canonical_name": "浙江伊芙丽实业有限公司",
+      "company_entity_id": "dr-u-6ef19b03ca1b6c55b6a0",
+      "company_raw_name": "浙江伊芙丽实业有限公司",
+      "identity_status": "unresolved",
+      "score": 35,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "正文支持一个具体应用案例，尚无该企业在此类应用上的行业地位或经比较验证的领先依据。",
+        "evidence_ids": [
+          "article:d7201b7d2d9c17d9"
+        ]
+      },
+      "published_date": "2026-12-28",
+      "insight": "伊芙丽把AI用在服装研发的前端。更快形成的消费者洞察和趋势判断，可以更早进入款式设计和生产排期。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "伊芙丽将AI用于消费者洞察和市场趋势分析",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
+  ],
+  "Intalight赛炜": [
+    {
+      "date": "2026-12-29",
+      "title": "周报将高端眼科光学相干断层成像设备研发商Intalight赛炜列为深创投上周的投资对象，未披露金额和轮次。",
+      "article_title": "红杉中国拟22.8亿收购一家半导体材料公司；京东、IFC抄底救追觅 | 烯牛周报",
+      "event_type": "融资",
+      "link": "https://mp.weixin.qq.com/s/UocwNW2rmzUsScZDzGxqOg",
+      "sector": "眼科诊断设备",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "Intalight赛炜",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "烯牛数据",
+      "kind": "event",
+      "canonical_name": "Intalight赛炜",
+      "company_entity_id": "dr-u-b248f8d91eb721a981f5",
+      "company_raw_name": "Intalight赛炜",
+      "identity_status": "unresolved",
+      "score": 15,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "报道支持获投事实和眼科OCT设备研发方向，未提供市场地位、产品性能或临床应用对标依据。",
+        "evidence_ids": [
+          "article:be3d689b7e7a634a"
+        ]
+      },
+      "published_date": "2026-12-28",
+      "insight": "Intalight赛炜的业务落在眼科诊断影像设备环节，周内获投为跟踪其成像设备产品进展提供了资本节点。",
+      "financing": "投资方为深创投，金额和轮次未披露。",
+      "event_date": "",
+      "event_headline": "Intalight赛炜获深创投投资，研发高端眼科断层成像设备",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
+  ],
+  "中星微技术股份有限公司": [
+    {
+      "date": "2026-12-29",
+      "title": "周报称，12月25日上交所披露中星微技术股份有限公司科创板IPO首发申请获受理，保荐机构为中国银河证券，拟募资38.5亿元。报道回顾了中星微于2020年从纳斯达克私有化退市的经历。",
+      "article_title": "红杉中国拟22.8亿收购一家半导体材料公司；京东、IFC抄底救追觅 | 烯牛周报",
+      "event_type": "IPO",
+      "link": "https://mp.weixin.qq.com/s/UocwNW2rmzUsScZDzGxqOg",
+      "sector": "芯片",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "中星微技术股份有限公司",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "烯牛数据",
+      "kind": "event",
+      "canonical_name": "中星微技术股份有限公司",
+      "company_entity_id": "dr-u-fbf7ca5cf6ddcaf90bfa",
+      "company_raw_name": "中星微",
+      "identity_status": "unresolved",
+      "score": 60,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "现有证据支持芯片企业的资本进展，尚未建立当前细分行业地位或可供杭州对标的具体技术和产业能力。",
+        "evidence_ids": [
+          "article:be3d689b7e7a634a"
+        ]
+      },
+      "published_date": "2026-12-28",
+      "insight": "首发申请获受理使这家芯片公司在私有化退市后重新进入公开市场的发行审核程序，后续申报披露将是了解其现有芯片业务和募投计划的依据。",
+      "financing": "拟通过科创板IPO募资38.5亿元，保荐机构为中国银河证券。",
+      "event_date": "2026-12-25",
+      "event_headline": "中星微科创板首发申请获受理，计划募资38.5亿元",
+      "event_signal": "major",
+      "discovery_status": "first_seen"
+    }
+  ],
+  "赛诺威盛科技（北京）股份有限公司": [
+    {
+      "date": "2026-12-29",
+      "title": "国金证券近日向北京证监局提交赛诺威盛北交所上市辅导完成报告。报道列明，2026年7月28日签署辅导协议，8月3日完成备案，12月15日出具完成报告。赛诺威盛从事国产CT设备业务。",
+      "article_title": "红杉中国拟22.8亿收购一家半导体材料公司；京东、IFC抄底救追觅 | 烯牛周报",
+      "event_type": "IPO",
+      "link": "https://mp.weixin.qq.com/s/UocwNW2rmzUsScZDzGxqOg",
+      "sector": "医疗影像设备",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "赛诺威盛科技(北京)股份有限公司",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "烯牛数据",
+      "kind": "event",
+      "canonical_name": "赛诺威盛科技(北京)股份有限公司",
+      "company_entity_id": "dr-u-9292fdf078d1534b3e4e",
+      "company_raw_name": "赛诺威盛",
+      "identity_status": "unresolved",
+      "score": 15,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "来源称其为国产CT设备领域头部企业，现有材料缺少可供杭州对标的独立行业地位、技术能力或市场表现依据。辅导进展本身仅支持日报线索。",
+        "evidence_ids": [
+          "article:be3d689b7e7a634a"
+        ]
+      },
+      "published_date": "2026-12-28",
+      "insight": "赛诺威盛完成上市辅导，为国产CT设备企业走北交所发行路径提供了具体样本，辅导协议到出具完成报告用时不到五个月。",
+      "financing": "",
+      "event_date": "2026-12-15",
+      "event_headline": "赛诺威盛完成北交所上市辅导，国金证券提交完成报告",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
+  ],
+  "镇江李长荣高性能材料有限公司": [
+    {
+      "date": "2026-12-29",
+      "title": "周报转述市场监管部门公示，苏州旭杉企业管理有限公司拟收购镇江李长荣高性能材料有限公司，公示所涉事项已审结。周报称，标的当前由李长荣投资（香港）有限公司100%持股。",
+      "article_title": "红杉中国拟22.8亿收购一家半导体材料公司；京东、IFC抄底救追觅 | 烯牛周报",
+      "event_type": "并购",
+      "link": "https://mp.weixin.qq.com/s/UocwNW2rmzUsScZDzGxqOg",
+      "sector": "半导体材料",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "镇江李长荣高性能材料有限公司",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "烯牛数据",
+      "kind": "event",
+      "canonical_name": "镇江李长荣高性能材料有限公司",
+      "company_entity_id": "dr-u-e0be1a582fb4e2d33b51",
+      "company_raw_name": "镇江李长荣高性能材料有限公司",
+      "identity_status": "unresolved",
+      "score": 60,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "正文提供了标的产业类别、现有股权及拟收购阶段，尚缺该主体行业地位和可供杭州对标的具体技术、制造或商业化依据。",
+        "evidence_ids": [
+          "article:be3d689b7e7a634a"
+        ]
+      },
+      "published_date": "2026-12-28",
+      "insight": "这项拟议收购关系到一家半导体材料企业的股权控制。交易范围和交割安排将决定哪些材料业务进入新的股东体系。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "镇江李长荣高性能材料拟被红杉中国相关主体收购",
+      "event_signal": "major",
+      "discovery_status": "first_seen"
+    }
+  ],
+  "VILO": [
+    {
+      "date": "2026-12-29",
+      "title": "VILO完成数千万元种子轮融资，机构股东包括愉悦资本、险峰长青和红杉中国，另有头部消费电子公司联合创始人及Vesta参与投资。VILO近日发布个人健康助手Signal OS和首款硬件智能戒指VILO R1，计划通过健康助手连接不同形态的硬件和其他健康监测设备。",
+      "article_title": "红杉中国拟22.8亿收购一家半导体材料公司；京东、IFC抄底救追觅 | 烯牛周报",
+      "event_type": "融资",
+      "link": "https://mp.weixin.qq.com/s/UocwNW2rmzUsScZDzGxqOg",
+      "sector": "AI健康管理硬件",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "VILO",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "烯牛数据",
+      "kind": "event",
+      "canonical_name": "VILO",
+      "company_entity_id": "dr-u-f8d0b4bf726137a2d189",
+      "company_raw_name": "VILO",
+      "identity_status": "unresolved",
+      "score": 50,
+      "is_national_star": false,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "现有证据支持早期融资与首款软硬件发布，尚未建立VILO的全国性行业地位或可据以授予标杆资格的独立验证。",
+        "evidence_ids": [
+          "article:be3d689b7e7a634a"
+        ]
+      },
+      "published_date": "2026-12-28",
+      "insight": "智能戒指是VILO首个健康数据入口，Signal OS承担汇集并使用不同设备健康信息的角色。融资与两项产品发布共同勾勒出这一软硬件组合。",
+      "financing": "完成数千万元种子轮融资。报道列举愉悦资本、险峰长青、红杉中国等机构股东，并称头部消费电子公司联合创始人及Vesta参与投资。",
+      "event_date": "",
+      "event_headline": "VILO完成数千万元种子轮融资，已发布健康助手和智能戒指",
       "event_signal": "material",
       "discovery_status": "first_seen"
     }

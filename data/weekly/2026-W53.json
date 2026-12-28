@@ -5,12 +5,12 @@
   "start_date": "2026-12-28",
   "end_date": "2027-01-03",
   "summary": {
-    "total_companies": 59,
-    "financing_events": 10,
-    "ipo_events": 1,
-    "milestone_events": 23,
+    "total_companies": 68,
+    "financing_events": 12,
+    "ipo_events": 3,
+    "milestone_events": 25,
     "negative_events": 0,
-    "active_days": 1
+    "active_days": 2
   },
   "top10": [
     {
@@ -362,6 +362,346 @@
           "reason": "本次证据可用于比较HBM4E规格与制造进度。公司对速率的行业领先表述缺少独立同口径对照，所供材料亦无已审企业标杆结论。",
           "evidence_ids": [
             "article:e0a8ec2609960350"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "三星",
+      "company": "三星",
+      "source": "半导体行业观察",
+      "link": "https://mp.weixin.qq.com/s/V_2k370iZ-XJ6WOs1gzrSQ",
+      "title": "DRAM市场，冲上1万亿美元！",
+      "article_title": "DRAM市场，冲上1万亿美元！",
+      "company_entity_id": "dr-u-5fdd673ed1fcff1de84b",
+      "company_canonical_name": "三星",
+      "identity_status": "unresolved",
+      "sector": "半导体存储",
+      "location": "KR",
+      "article_location": "",
+      "geography": {
+        "geography_status": "confirmed",
+        "classification": "foreign",
+        "display_location": "KR",
+        "located_status": "discovery_confirmed",
+        "display_basis": [
+          "geo-cced575396372e527eb06532"
+        ],
+        "subject_evidence_ids": [],
+        "needs_review": false,
+        "next_action": null,
+        "subject": "三星",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": [
+          {
+            "evidence_id": "geo-cced575396372e527eb06532",
+            "source_url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_1Q_Interim_Report.pdf",
+            "checked_at": "2026-10-20T01:39:45.455510+00:00",
+            "subject": "三星",
+            "role": "business",
+            "subject_relation": "same_subject",
+            "place": {
+              "country": "KR"
+            }
+          }
+        ],
+        "discovery_locality": {
+          "status": "confirmed",
+          "classification": "foreign",
+          "country": "KR",
+          "evidence_ids": [
+            "geo-cced575396372e527eb06532"
+          ]
+        }
+      },
+      "event_type": "其他",
+      "event_desc": "据报道，三星于2026年5月开始向客户提供HBM4E样品，计划于2027年上半年启动量产，并在下半年进一步扩大生产规模。报道称，三星正推进与博通、AMD等公司的合作。",
+      "insight": "向客户提供HBM4E样品，使三星具备在量产前开展客户适配和认证的条件。2027年的供货能力还取决于认证、良率和扩产进度。",
+      "event_headline": "三星2026年5月向客户提供HBM4E样品",
+      "event_signal": "material",
+      "event_time_evidence": {
+        "status": "reported_month_known",
+        "event_date": null,
+        "observed_date": "2026-12-28",
+        "description": "据报道，三星于2026年5月开始提供HBM4E样品，具体日期未知。2027年上半年量产及下半年扩产均为计划。本候选首次收录时间未知。",
+        "review_required": false
+      },
+      "published_date": "2026-12-28",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "半导体行业观察12月28日发布的综合报道明确将HBM4E样品提供方写为三星，并将开始供样的时间定位在2026年5月。该动作提供了下一代高带宽内存进入客户接触阶段的具体观察节点，区别于已收录的HBM4锁产、定制显存逻辑基底委外及其他存储研发。按媒体报道保留该历史供样线索，沿用观察名三星及已审韩国经营地。报道未披露样品接收方、认证结果或实际量产交付。",
+      "score": 70,
+      "financing": "",
+      "is_national_star": false,
+      "event_headline_source": "98dc96c077917ca6e45e488a22bc8577e39a9f94e27eb415a835ffdb3733fb8f",
+      "location_status": "discovery_confirmed",
+      "location_basis": [
+        {
+          "evidence_id": "geo-cced575396372e527eb06532",
+          "source_url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_1Q_Interim_Report.pdf",
+          "checked_at": "2026-10-20T01:39:45.455510+00:00",
+          "subject": "三星",
+          "role": "business",
+          "subject_relation": "same_subject",
+          "place": {
+            "country": "KR"
+          }
+        }
+      ],
+      "location_next_action": null,
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "供样及量产计划支持产品进展观察，现有证据未建立独立的全国标杆资格。",
+        "evidence_ids": [
+          "article:45ad235c31d7044c"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "0d104a2005d0ea3bd236ec81e58b18bf2b161a9aaac9aacc46fb40bda73a3d18",
+        "input_row_sha256": "6303ba6ebfe57e19b4883d3a13a9ac6cd1f6f79c20e49d3e331690564f4a43a4",
+        "reason": "半导体行业观察12月28日发布的综合报道明确将HBM4E样品提供方写为三星，并将开始供样的时间定位在2026年5月。该动作提供了下一代高带宽内存进入客户接触阶段的具体观察节点，区别于已收录的HBM4锁产、定制显存逻辑基底委外及其他存储研发。按媒体报道保留该历史供样线索，沿用观察名三星及已审韩国经营地。报道未披露样品接收方、认证结果或实际量产交付。",
+        "scope": {
+          "technology_evidence": "正文记载三星于2026年5月开始向客户提供HBM4E样品，计划于2027年上半年启动量产、下半年扩大生产规模。",
+          "value_reason": "特定代际产品的供样节点可用于比较高带宽内存供应商从样品进入客户评估到计划量产的节奏。"
+        },
+        "stage": {
+          "status": "reported_sampling_completed_and_upcoming_production_plan",
+          "reason": "正文记载的是已开始供样，发生月份为2026年5月，具体日期未知。量产和扩产属2027年计划。新闻发表于2026年12月28日，符合七日窗口，本候选首次收录时间未知。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:bcebe019fa0c5e51",
+            "accepted_history:bec214e542bbb7c3",
+            "accepted_history:96a0a4edebc7f83d",
+            "accepted_history:11764a9cf332359a",
+            "accepted_history:b227d5aa2dd81b57",
+            "prior_decision:8ba4de9c18d6f8ff"
+          ],
+          "change_reason": "已收录历史分别证明HBM4产能被锁定、未具名下一代定制显存的逻辑芯片委外安排、zHBM概念及垂直堆叠DRAM验证。当前正文另有可辨识的HBM4E产品、供样方、客户供样动作及发生月份。所供历史与旧裁决未见同一供样节点，不据此宣称全库首次发现。",
+          "new_evidence_ids": [
+            "article:45ad235c31d7044c"
+          ]
+        },
+        "evidence_ids": [
+          "article:45ad235c31d7044c",
+          "geo-cced575396372e527eb06532"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "供样及量产计划支持产品进展观察，现有证据未建立独立的全国标杆资格。",
+          "evidence_ids": [
+            "article:45ad235c31d7044c"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "中星微",
+      "company": "中星微技术股份有限公司",
+      "source": "烯牛数据",
+      "link": "https://mp.weixin.qq.com/s/UocwNW2rmzUsScZDzGxqOg",
+      "title": "红杉中国拟22.8亿收购一家半导体材料公司；京东、IFC抄底救追觅 | 烯牛周报",
+      "article_title": "红杉中国拟22.8亿收购一家半导体材料公司；京东、IFC抄底救追觅 | 烯牛周报",
+      "company_entity_id": "dr-u-fbf7ca5cf6ddcaf90bfa",
+      "company_canonical_name": "中星微技术股份有限公司",
+      "identity_status": "unresolved",
+      "sector": "芯片",
+      "location": "地点待核",
+      "article_location": "",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "中星微技术股份有限公司",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "event_type": "IPO",
+      "event_desc": "周报称，12月25日上交所披露中星微技术股份有限公司科创板IPO首发申请获受理，保荐机构为中国银河证券，拟募资38.5亿元。报道回顾了中星微于2020年从纳斯达克私有化退市的经历。",
+      "insight": "首发申请获受理使这家芯片公司在私有化退市后重新进入公开市场的发行审核程序，后续申报披露将是了解其现有芯片业务和募投计划的依据。",
+      "event_headline": "中星微科创板首发申请获受理，计划募资38.5亿元",
+      "event_signal": "major",
+      "event_time_evidence": {
+        "status": "recent_event",
+        "description": "事件日期在最近7个自然日内: 2026-12-25",
+        "event_date": "2026-12-25",
+        "observed_date": "2026-12-28",
+        "review_required": true
+      },
+      "published_date": "2026-12-28",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "已核读烯牛数据所供完整正文（https://mp.weixin.qq.com/s/UocwNW2rmzUsScZDzGxqOg）。周报援引上交所2026年12月25日披露，明确中星微技术股份有限公司是申请发行人，上交所是受理方，中国银河证券是保荐机构，38.5亿元为拟募资额。采集记录的报道发布时间为2026-12-28T10:00:00Z，符合七日窗口。芯片企业私有化退市后进入境内公开发行审核，是可独立跟踪的资本成长节点，按受理阶段保留。地点及系统首次收录时间未知。",
+      "score": 60,
+      "financing": "拟通过科创板IPO募资38.5亿元，保荐机构为中国银河证券。",
+      "is_national_star": false,
+      "event_headline_source": "b4804121593a7bb0e5280029638c8e6877d68a47f94f8b7c3248dfb2d0a29488",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "现有证据支持芯片企业的资本进展，尚未建立当前细分行业地位或可供杭州对标的具体技术和产业能力。",
+        "evidence_ids": [
+          "article:be3d689b7e7a634a"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "e182f9bddae5e3230e0ca7fa83fe50b70326dac53c7e3482a1ef4e039aca3f38",
+        "input_row_sha256": "fc81954815a574df3648ae69932fa452189fc0244bbce8150ff80882cd94f529",
+        "reason": "已核读烯牛数据所供完整正文（https://mp.weixin.qq.com/s/UocwNW2rmzUsScZDzGxqOg）。周报援引上交所2026年12月25日披露，明确中星微技术股份有限公司是申请发行人，上交所是受理方，中国银河证券是保荐机构，38.5亿元为拟募资额。采集记录的报道发布时间为2026-12-28T10:00:00Z，符合七日窗口。芯片企业私有化退市后进入境内公开发行审核，是可独立跟踪的资本成长节点，按受理阶段保留。地点及系统首次收录时间未知。",
+        "scope": {
+          "technology_evidence": "正文明确将中星微描述为承担过“星光中国芯工程”的芯片公司，支持芯片业务归属；本篇未具体说明现有芯片产品、客户或募投项目。",
+          "value_reason": "企业在2020年私有化退市后，科创板首发申请已获受理，并披露拟募资规模。这一节点可用于跟踪芯片企业重新进入公开市场审核的资本路径。"
+        },
+        "stage": {
+          "status": "科创板IPO首发申请已获受理",
+          "reason": "周报明确转引上交所于2026年12月25日披露的受理事实。募资仍处于计划阶段，正文未报告注册生效、发行或上市。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:bcebe019fa0c5e51"
+          ],
+          "change_reason": "所供检索记录无读取错误，未见该主体此次科创板首发受理的已收、待核或排除记录。正文提到的2020年私有化退市属于另一资本事件，系统首次收录时间未知。",
+          "new_evidence_ids": [
+            "article:be3d689b7e7a634a"
+          ]
+        },
+        "evidence_ids": [
+          "article:be3d689b7e7a634a"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "现有证据支持芯片企业的资本进展，尚未建立当前细分行业地位或可供杭州对标的具体技术和产业能力。",
+          "evidence_ids": [
+            "article:be3d689b7e7a634a"
+          ]
+        }
+      }
+    },
+    {
+      "company_raw_name": "镇江李长荣高性能材料有限公司",
+      "company": "镇江李长荣高性能材料有限公司",
+      "source": "烯牛数据",
+      "link": "https://mp.weixin.qq.com/s/UocwNW2rmzUsScZDzGxqOg",
+      "title": "红杉中国拟22.8亿收购一家半导体材料公司；京东、IFC抄底救追觅 | 烯牛周报",
+      "article_title": "红杉中国拟22.8亿收购一家半导体材料公司；京东、IFC抄底救追觅 | 烯牛周报",
+      "company_entity_id": "dr-u-e0be1a582fb4e2d33b51",
+      "company_canonical_name": "镇江李长荣高性能材料有限公司",
+      "identity_status": "unresolved",
+      "sector": "半导体材料",
+      "location": "地点待核",
+      "article_location": "",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "镇江李长荣高性能材料有限公司",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "event_type": "并购",
+      "event_desc": "周报转述市场监管部门公示，苏州旭杉企业管理有限公司拟收购镇江李长荣高性能材料有限公司，公示所涉事项已审结。周报称，标的当前由李长荣投资（香港）有限公司100%持股。",
+      "insight": "这项拟议收购关系到一家半导体材料企业的股权控制。交易范围和交割安排将决定哪些材料业务进入新的股东体系。",
+      "event_headline": "镇江李长荣高性能材料拟被红杉中国相关主体收购",
+      "event_signal": "major",
+      "event_time_evidence": {
+        "status": "date_unknown_recent_report",
+        "description": "事件日期未明确；报道日为 2026-12-28",
+        "event_date": null,
+        "observed_date": "2026-12-28",
+        "review_required": true
+      },
+      "published_date": "2026-12-28",
+      "publication_basis": "采集源保留的发布时间",
+      "selection_recommendation": "keep",
+      "selection_reason": "烯牛数据完整正文转述市场监管公示，明确镇江李长荣高性能材料为标的，红杉中国相关主体苏州旭杉为拟收购方，李长荣投资（香港）为当前全资股东。具名交易与所涉监管事项已审结，为跟踪半导体材料供应链的股权变化提供了具体线索。12月28日发布的新闻符合采集窗口，历史检索未见匹配，按拟收购阶段保留。标题所列22.8亿元、前期媒体估值、具体业务范围及交割情况均缺少正文对本笔交易的确证，属地仍待核。",
+      "score": 60,
+      "financing": "",
+      "is_national_star": false,
+      "event_headline_source": "0094351c3c4ffa91bbb7498f226eca88975aac3d1c5d084e3f53d03e577115b9",
+      "location_status": "unknown",
+      "location_basis": [],
+      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+      "benchmark_review": {
+        "status": "not_qualified",
+        "eligible": false,
+        "reason": "正文提供了标的产业类别、现有股权及拟收购阶段，尚缺该主体行业地位和可供杭州对标的具体技术、制造或商业化依据。",
+        "evidence_ids": [
+          "article:be3d689b7e7a634a"
+        ]
+      },
+      "quality_review": {
+        "schema_version": "dragon-overnight-review.v2",
+        "decision": "keep",
+        "reviewer": "quality_inspector Agent",
+        "candidate_id": "93ad7ab49ef61f09899a89bd63e0f3d5d79670da74082e2d37ee777bbf5d1584",
+        "input_row_sha256": "b68c0ecdacfdacc55e9dc9c4acf182c54125f78985058a1e40f27646d846fee8",
+        "reason": "烯牛数据完整正文转述市场监管公示，明确镇江李长荣高性能材料为标的，红杉中国相关主体苏州旭杉为拟收购方，李长荣投资（香港）为当前全资股东。具名交易与所涉监管事项已审结，为跟踪半导体材料供应链的股权变化提供了具体线索。12月28日发布的新闻符合采集窗口，历史检索未见匹配，按拟收购阶段保留。标题所列22.8亿元、前期媒体估值、具体业务范围及交割情况均缺少正文对本笔交易的确证，属地仍待核。",
+        "scope": {
+          "technology_evidence": "正文将镇江李长荣高性能材料明确为半导体材料企业及交易标的。报道另述针对李长荣集团电子级异丙醇中国大陆业务的早期谈判，该段尚不足以确认本次公示交易所含的产品或资产。",
+          "value_reason": "拟收购方、现有全资股东和已审结的监管事项均有明确出处，可据此跟踪半导体材料企业的股权结构是否发生实际变化。"
+        },
+        "stage": {
+          "status": "upcoming",
+          "reason": "正文支持拟收购及相关监管事项已审结，交割和股权变更仍未证实。新闻发布于2026-12-28，公示及审结的具体日期未知。"
+        },
+        "history": {
+          "result": "new_event",
+          "evidence_ids": [
+            "history_lookup:bcebe019fa0c5e51"
+          ],
+          "change_reason": "本次提供的检索未返回该稳定主体的同事件收录、待核或排除裁决。正文提及的前期媒体谈判报道涉及集团层面的业务范围，现有材料不足以确认与本次具名公示为同一事项，也无已收录记录可供匹配。",
+          "new_evidence_ids": []
+        },
+        "evidence_ids": [
+          "article:be3d689b7e7a634a",
+          "geography_registry:b93d03cf35486d17",
+          "history_lookup:bcebe019fa0c5e51"
+        ],
+        "benchmark_review": {
+          "status": "not_qualified",
+          "eligible": false,
+          "reason": "正文提供了标的产业类别、现有股权及拟收购阶段，尚缺该主体行业地位和可供杭州对标的具体技术、制造或商业化依据。",
+          "evidence_ids": [
+            "article:be3d689b7e7a634a"
           ]
         }
       }
@@ -1016,329 +1356,6 @@
           ]
         }
       }
-    },
-    {
-      "company_raw_name": "Orbray",
-      "title": "钻石芯片，更近了！",
-      "company": "Orbray",
-      "score": 50,
-      "sector": "半导体材料／单晶金刚石晶圆",
-      "financing": "",
-      "source": "半导体行业观察",
-      "location": "地点待核",
-      "article_location": "日本（原文明确的企业归属）",
-      "geography": {
-        "geography_status": "unknown",
-        "classification": "unknown",
-        "display_location": "地点待核",
-        "located_status": "unknown",
-        "display_basis": [],
-        "subject_evidence_ids": [],
-        "needs_review": true,
-        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
-        "subject": "Orbray",
-        "subject_locality": {
-          "status": "unknown",
-          "classification": "unknown",
-          "basis_roles": [],
-          "evidence_ids": []
-        },
-        "basis": []
-      },
-      "company_entity_id": "dr-u-80c5c2ed25d2e3e2e7f1",
-      "company_canonical_name": "Orbray",
-      "identity_status": "unresolved",
-      "event_type": "技术突破",
-      "link": "https://mp.weixin.qq.com/s/f0PovbnX3PVjqqxGQSrOog",
-      "article_title": "钻石芯片，更近了！",
-      "event_desc": "2026年6月16日，Orbray与Element Six共同宣布已建立可重复制造3英寸晶圆级单晶金刚石的工艺，正在开发4英寸衬底。面向外延应用的2英寸晶圆接近开发完成，面向散热键合应用的2英寸晶圆正在为规模化生产做准备。",
-      "insight": "这项联合进展的价值在于从做出样片走到能够重复制备。两条2英寸晶圆路线分别服务于外延生长和散热键合，所处开发阶段也不同，不能只按尺寸评价进展。",
-      "event_headline": "Orbray与元素六建立三英寸单晶金刚石重复制备工艺",
-      "event_signal": "material",
-      "is_national_star": false,
-      "event_time_evidence": {
-        "status": "historical",
-        "description": "事件日期早于最近7个自然日: 2026-06-16",
-        "event_date": "2026-06-16",
-        "observed_date": "2026-12-27",
-        "review_required": true
-      },
-      "published_date": "2026-12-27",
-      "publication_basis": "采集源保留的发布时间",
-      "selection_recommendation": "keep",
-      "selection_reason": "Orbray是3英寸单晶金刚石工艺成果的共同开发及披露方，不是文中仅被提及的企业。正文未拆分双方工序，成果应归于Orbray与Element Six的同一联合事件。可重复制备提供了独立的工艺对标价值。来源记录的文章发布时间为2026-12-27，在近7天窗口内；联合披露日为2026-06-16。未提供首次入库时间，现有历史检索未见同事件。",
-      "event_headline_source": "c735395cb8dd7f7106ae29b4e96152f21883a97aa7b0a26093db0cf71219a67d",
-      "location_status": "unknown",
-      "location_basis": [],
-      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
-      "location_candidates": [
-        {
-          "value": "日本（原文明确的企业归属）",
-          "status": "article_candidate_only",
-          "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
-        }
-      ],
-      "benchmark_review": {
-        "status": "not_qualified",
-        "eligible": false,
-        "reason": "证据支持Orbray参与联合工艺进展，但未拆分其独立工艺贡献，也不足以建立全国标杆资格。正文称其为日本企业，注册地和主要总部未核。",
-        "evidence_ids": [
-          "article:45b1a94e163c4d9c"
-        ]
-      },
-      "quality_review": {
-        "schema_version": "dragon-overnight-review.v2",
-        "decision": "keep",
-        "reviewer": "quality_inspector Agent",
-        "candidate_id": "a5289064c9b46665821ab55795e4e037ff484861f986a7877d99eabc0f013695",
-        "input_row_sha256": "e4ca429404c5f6d172ea21e9649501f83010e4ece274bda26aa686dacca6278c",
-        "reason": "Orbray是3英寸单晶金刚石工艺成果的共同开发及披露方，不是文中仅被提及的企业。正文未拆分双方工序，成果应归于Orbray与Element Six的同一联合事件。可重复制备提供了独立的工艺对标价值。来源记录的文章发布时间为2026-12-27，在近7天窗口内；联合披露日为2026-06-16。未提供首次入库时间，现有历史检索未见同事件。",
-        "scope": {
-          "technology_evidence": "Orbray与Element Six宣布已建立可重复制造3英寸晶圆级单晶金刚石的工艺。4英寸衬底仍在开发；两种2英寸晶圆中，外延用途的接近完成开发，散热键合用途的正为规模化生产做准备。",
-          "value_reason": "可重复制备比单次样片更能说明工艺成熟度；同为2英寸的外延和散热键合产品却处在不同阶段，可帮助杭州相关团队按用途和工艺阶段对标，而非只比较晶圆直径。"
-        },
-        "stage": {
-          "status": "联合宣布已建立可重复制备工艺",
-          "reason": "已建立的工艺对应3英寸规格。4英寸仍在开发，两条2英寸产品路线也不能写成已实现规模量产；正文未披露各方工艺分工。"
-        },
-        "history": {
-          "result": "new_event",
-          "evidence_ids": [
-            "history_lookup:37a95f4927fecba0"
-          ],
-          "change_reason": "按候选主体核对，未检出Orbray参与该3英寸制备工艺的已收录、待核或排除记录。Element Six与Entegris的11月封装合作不含Orbray，也不是本联合制备事件的后续进展；不宣称首次发现。",
-          "new_evidence_ids": []
-        },
-        "evidence_ids": [
-          "article:45b1a94e163c4d9c"
-        ],
-        "benchmark_review": {
-          "status": "not_qualified",
-          "eligible": false,
-          "reason": "证据支持Orbray参与联合工艺进展，但未拆分其独立工艺贡献，也不足以建立全国标杆资格。正文称其为日本企业，注册地和主要总部未核。",
-          "evidence_ids": [
-            "article:45b1a94e163c4d9c"
-          ]
-        }
-      }
-    },
-    {
-      "company_raw_name": "EDP",
-      "title": "钻石芯片，更近了！",
-      "company": "EDP",
-      "score": 50,
-      "sector": "半导体材料／金刚石晶体加工",
-      "financing": "",
-      "source": "半导体行业观察",
-      "location": "地点待核",
-      "article_location": "日本（原文明确的企业归属）",
-      "geography": {
-        "geography_status": "unknown",
-        "classification": "unknown",
-        "display_location": "地点待核",
-        "located_status": "unknown",
-        "display_basis": [],
-        "subject_evidence_ids": [],
-        "needs_review": true,
-        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
-        "subject": "EDP",
-        "subject_locality": {
-          "status": "unknown",
-          "classification": "unknown",
-          "basis_roles": [],
-          "evidence_ids": []
-        },
-        "basis": []
-      },
-      "company_entity_id": "dr-u-10efe505d4967f4a018c",
-      "company_canonical_name": "EDP",
-      "identity_status": "unresolved",
-      "event_type": "技术突破",
-      "link": "https://mp.weixin.qq.com/s/f0PovbnX3PVjqqxGQSrOog",
-      "article_title": "钻石芯片，更近了！",
-      "event_desc": "2026年5月，EDP宣布开发出用于制造2英寸晶圆的镶嵌式金刚石晶体，并计划建立相应量产体系。公司在公告中称，从1英寸扩大到2英寸后，晶圆研磨所需时间约为原来的10倍。",
-      "insight": "EDP的案例表明，把金刚石晶体做大后，研磨本身就可能成为影响生产节拍的环节。评估这条镶嵌路线的量产潜力，应把加工时间与可用面积一起看。",
-      "event_headline": "EDP开发两英寸晶圆用镶嵌金刚石晶体并拟建量产体系",
-      "event_signal": "material",
-      "is_national_star": false,
-      "event_time_evidence": {
-        "status": "historical",
-        "description": "正文明确事件发生于2026年5月，具体日未知；2026-12-27是新闻发布日期，不是事件发生日。",
-        "event_date": null,
-        "observed_date": "2026-12-27",
-        "review_required": false
-      },
-      "published_date": "2026-12-27",
-      "publication_basis": "采集源保留的发布时间",
-      "selection_recommendation": "keep",
-      "selection_reason": "原文明示日本金刚石材料企业EDP是该晶体的开发与披露主体，不是把与AIST或本田的合作成果归给EDP。公众号文章采集留存的发布时间为2026-12-27，在7日窗口内；事件发生于2026年5月，具体日及首次收录时间未证实。本次历史检索未见同事件裁决。晶体开发和研磨耗时数据足以单列为全球正面技术线索；日本归属来自报道，注册地和总部未核实。",
-      "event_headline_source": "094d2e505830104439aa762fa4eaa8f2dcd068301df458361fdae6b40ef702ac",
-      "location_status": "unknown",
-      "location_basis": [],
-      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
-      "location_candidates": [
-        {
-          "value": "日本（原文明确的企业归属）",
-          "status": "article_candidate_only",
-          "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
-        }
-      ],
-      "benchmark_review": {
-        "status": "not_qualified",
-        "eligible": false,
-        "reason": "报道支持具体晶体开发和加工数据，但未建立EDP的全国标杆行业地位或规模化制造能力。",
-        "evidence_ids": [
-          "article:45b1a94e163c4d9c"
-        ]
-      },
-      "quality_review": {
-        "schema_version": "dragon-overnight-review.v2",
-        "decision": "keep",
-        "reviewer": "quality_inspector Agent",
-        "candidate_id": "ed4625a6a4aaa9ad86f79763bf662ec69cdf0ead4ead894005b22b274739f97c",
-        "input_row_sha256": "7bd91702c5db020815b9711dc7fc41cfc94a242879b8d7495cce23e7c0608e92",
-        "reason": "原文明示日本金刚石材料企业EDP是该晶体的开发与披露主体，不是把与AIST或本田的合作成果归给EDP。公众号文章采集留存的发布时间为2026-12-27，在7日窗口内；事件发生于2026年5月，具体日及首次收录时间未证实。本次历史检索未见同事件裁决。晶体开发和研磨耗时数据足以单列为全球正面技术线索；日本归属来自报道，注册地和总部未核实。",
-        "scope": {
-          "technology_evidence": "EDP在2026年5月宣布已开发用于制造2英寸晶圆的镶嵌式金刚石晶体，并披露尺寸由1英寸增至2英寸时，晶圆研磨耗时约为原来的10倍。",
-          "value_reason": "这项披露为杭州评估大尺寸金刚石材料路线提供了具体制造参照：晶体尺寸达标后，仍须单独核算研磨节拍，不能用晶体尺寸直接推断产线吞吐量。"
-        },
-        "stage": {
-          "status": "晶体开发完成",
-          "reason": "开发完成和研磨耗时均为据报道转述的公司披露；建立量产体系为 upcoming，未证明已建成、量产或供货。"
-        },
-        "history": {
-          "result": "new_event",
-          "evidence_ids": [
-            "history_lookup:37a95f4927fecba0"
-          ],
-          "change_reason": "按本候选主体检索，未见同一5月晶体开发事项的收录、待核或排除记录。正文中的2月EDP与AIST复合晶圆验证及3月与本田技术研究所签署意向书是不同事件；此处不宣称全库首次发现。",
-          "new_evidence_ids": []
-        },
-        "evidence_ids": [
-          "article:45b1a94e163c4d9c"
-        ],
-        "benchmark_review": {
-          "status": "not_qualified",
-          "eligible": false,
-          "reason": "报道支持具体晶体开发和加工数据，但未建立EDP的全国标杆行业地位或规模化制造能力。",
-          "evidence_ids": [
-            "article:45b1a94e163c4d9c"
-          ]
-        }
-      }
-    },
-    {
-      "company_raw_name": "大熊金刚石器件公司（Ookuma Diamond Device）",
-      "identity_mentions": [
-        {
-          "name": "Ookuma Diamond Device",
-          "relation": "same_entity",
-          "evidence": "日本大熊金刚石器件公司（Ookuma Diamond Device）"
-        }
-      ],
-      "title": "钻石芯片，更近了！",
-      "company": "大熊金刚石器件公司",
-      "score": 50,
-      "sector": "金刚石半导体／极端环境电子器件",
-      "financing": "",
-      "source": "半导体行业观察",
-      "location": "地点待核",
-      "article_location": "日本；福岛县大熊町为工厂所在地，原文未说明总部或注册地",
-      "geography": {
-        "geography_status": "unknown",
-        "classification": "unknown",
-        "display_location": "地点待核",
-        "located_status": "unknown",
-        "display_basis": [],
-        "subject_evidence_ids": [],
-        "needs_review": true,
-        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
-        "subject": "大熊金刚石器件公司",
-        "subject_locality": {
-          "status": "unknown",
-          "classification": "unknown",
-          "basis_roles": [],
-          "evidence_ids": []
-        },
-        "basis": []
-      },
-      "company_entity_id": "dr-u-59681b334bf26e9dc3b6",
-      "company_canonical_name": "大熊金刚石器件公司",
-      "identity_status": "unresolved",
-      "event_type": "其他",
-      "link": "https://mp.weixin.qq.com/s/f0PovbnX3PVjqqxGQSrOog",
-      "article_title": "钻石芯片，更近了！",
-      "event_desc": "2026年5月29日，大熊金刚石器件公司在日本福岛县大熊町的工厂竣工。按公司说法，工厂设有面向量产的金刚石半导体研发及制造专用生产线。公司最初瞄准福岛第一核电站退役工程；据日本特许厅旗下IP BASE此前的采访，公司CEO预计在建设和设备调试后，于2027至2028年前后开始生产和销售。",
-      "insight": "公司先瞄准核电站退役监测，是因为高温和高辐射限制了常规硅器件的使用。专用工厂竣工后，应用能否落地更取决于器件在这些工况下的可靠性，而不是先与通用功率器件竞争成本。",
-      "event_headline": "大熊金刚石器件公司在福岛建成专用研发制造工厂",
-      "event_signal": "major",
-      "is_national_star": false,
-      "event_time_evidence": {
-        "status": "historical",
-        "description": "正文明确工厂于2026-05-29竣工；2026-12-27为新闻发布日期，7日窗口适用于后者。",
-        "event_date": "2026-05-29",
-        "observed_date": "2026-12-27",
-        "review_required": false
-      },
-      "published_date": "2026-12-27",
-      "publication_basis": "采集源保留的发布时间",
-      "selection_recommendation": "keep",
-      "selection_reason": "原文将大熊金刚石器件公司与Ookuma Diamond Device指为同一主体，并明确其为2026-05-29竣工工厂的所属企业。日本福岛县大熊町是工厂所在地，不作公司注册地或总部认定。公众号文章采集留存的发布时间为2026-12-27，在7日窗口内；本次历史检索未见同一竣工事件的裁决，首次收录时间未证实。专用制造设施竣工具有独立产业价值，保留为全球正面制造线索。",
-      "event_headline_source": "e315755973bf91dd2d108fa8d31858de05970b4667ccba6c169b08ee96d178b2",
-      "event_date": "2026-05-29",
-      "location_status": "unknown",
-      "location_basis": [],
-      "location_next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
-      "location_candidates": [
-        {
-          "value": "日本；福岛县大熊町为工厂所在地，原文未说明总部或注册地",
-          "status": "article_candidate_only",
-          "reason": "article_place_not_yet_bound_to_subject_registered_hq_or_business"
-        }
-      ],
-      "benchmark_review": {
-        "status": "not_qualified",
-        "eligible": false,
-        "reason": "专用工厂竣工可供产业对照，但全球首个的表述来自公司，现有证据未独立建立其全国标杆资格。",
-        "evidence_ids": [
-          "article:45b1a94e163c4d9c"
-        ]
-      },
-      "quality_review": {
-        "schema_version": "dragon-overnight-review.v2",
-        "decision": "keep",
-        "reviewer": "quality_inspector Agent",
-        "candidate_id": "4a87f2903320c5084baf3d5595e0700cfa20840e963808639b386ef773af0de9",
-        "input_row_sha256": "07bd9f04623f556a29dd451e87df5d1b61abe454c90474835b93f4702b426791",
-        "reason": "原文将大熊金刚石器件公司与Ookuma Diamond Device指为同一主体，并明确其为2026-05-29竣工工厂的所属企业。日本福岛县大熊町是工厂所在地，不作公司注册地或总部认定。公众号文章采集留存的发布时间为2026-12-27，在7日窗口内；本次历史检索未见同一竣工事件的裁决，首次收录时间未证实。专用制造设施竣工具有独立产业价值，保留为全球正面制造线索。",
-        "scope": {
-          "technology_evidence": "公司位于福岛县大熊町的工厂已竣工；据公司说法，工厂设有面向量产的金刚石半导体研发和制造专用线，最初瞄准福岛第一核电站退役工程。",
-          "value_reason": "这一案例为杭州判断极端环境器件的产业化路径提供了参照：已有专用设施，但仍需验证器件在高温和高辐射下的可靠性，不能把建厂等同于应用落地。"
-        },
-        "stage": {
-          "status": "专用工厂竣工",
-          "reason": "已发生的是工厂竣工。2027至2028年前后开始生产及销售是CEO此前给出的预期，属 upcoming；未证明设备已调试完成、已量产或已向退役工程交付。"
-        },
-        "history": {
-          "result": "new_event",
-          "evidence_ids": [
-            "history_lookup:37a95f4927fecba0"
-          ],
-          "change_reason": "本候选历史检索未返回同一大熊町工厂竣工的收录、待核或排除记录。正文中的生产销售预期不是已完成的另一节点；不宣称全库首次发现。",
-          "new_evidence_ids": []
-        },
-        "evidence_ids": [
-          "article:45b1a94e163c4d9c"
-        ],
-        "benchmark_review": {
-          "status": "not_qualified",
-          "eligible": false,
-          "reason": "专用工厂竣工可供产业对照，但全球首个的表述来自公司，现有证据未独立建立其全国标杆资格。",
-          "evidence_ids": [
-            "article:45b1a94e163c4d9c"
-          ]
-        }
-      }
     }
   ],
   "negatives": [],
@@ -1401,13 +1418,26 @@
     "先进特种材料": 1,
     "新能源汽车补能基础设施": 1,
     "大模型训练基础设施": 1,
-    "AI内容生产与分发平台": 1
+    "AI内容生产与分发平台": 1,
+    "服装制造与人工智能应用": 1,
+    "机器人关键零部件": 1,
+    "端侧大模型与本地推理": 1,
+    "半导体存储": 1,
+    "眼科诊断设备": 1,
+    "芯片": 1,
+    "医疗影像设备": 1,
+    "半导体材料": 1,
+    "AI健康管理硬件": 1
   },
   "daily_details": {
     "2026-12-28": {
       "count": 59,
       "negatives": 0
+    },
+    "2026-12-29": {
+      "count": 9,
+      "negatives": 0
     }
   },
-  "created": "2026-12-28 23:13:35"
+  "created": "2026-12-29 05:55:56"
 }
