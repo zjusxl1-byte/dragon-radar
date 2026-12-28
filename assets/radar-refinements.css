@@ -213,6 +213,16 @@
 .radar-calendar-current,.radar-calendar-return{display:flex;align-items:center;min-height:44px;font-size:12px;line-height:1.6;color:#6675ad}
 .radar-calendar-current{justify-content:center;margin:-6px 0 6px}.radar-calendar-return{margin:-8px 4px 4px}
 .radar-calendar-view :focus-visible,nav[aria-label="主要页面"] :focus-visible{outline:2px solid #667eea;outline-offset:2px}
+.radar-edition-note{margin:0 0 16px;padding:10px 13px;border-left:3px solid #a8845e;background:#fbf4e8;color:#70512f;font-size:13px;line-height:1.7;border-radius:0 10px 10px 0;overflow-wrap:anywhere}
+.radar-edition-dates{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;color:#665e71;font-size:12px;line-height:1.7;margin:0 0 10px}
+.radar-edition-dates span{white-space:nowrap}
+.radar-edition-dates span:first-child{font-weight:600;color:#64547e}
+.radar-edition-dates .is-history:first-child{color:#895c29}
+.radar-edition-dates .is-recent:first-child{color:#2f6d56}
+.radar-front-page .radar-calendar-day.no-edition{border:1px dashed #d8bf9f;background:#fcf7ed;color:#785a39}
+.radar-front-page .radar-calendar-day.empty-edition{border:1px solid #ddd8e2;background:transparent;color:#756b7c}
+.radar-calendar-caption{margin:0 4px;color:#72697b;font-size:12px;line-height:1.6}
+.radar-calendar-summary{flex-wrap:wrap;row-gap:0}
 .radar-section-title{font-size:14px;font-weight:800;letter-spacing:-.025em;color:#1f2937;margin:20px 4px 12px}
 .radar-company-context{background:#fff;border:1px solid #f3f4f6;border-radius:16px;box-shadow:0 1px 2px #0000000d;padding:0 16px;margin:0 0 12px;font-size:12px;color:#6b7280}
 .radar-company-context summary,.radar-observations summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;color:#374151;font-size:12px;font-weight:700}.radar-company-context summary:after{content:'▼';color:#9ca3af;font-size:10px}.radar-company-context[open] summary:after{transform:rotate(180deg)}
