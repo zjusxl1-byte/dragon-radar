@@ -60,7 +60,7 @@
         }
     </style>
     <link rel="stylesheet" href="./assets/radar-share.css?v=20261015-editorial-release-r3">
-    <link rel="stylesheet" href="./assets/radar-refinements.css?v=20261015-editorial-release-r3">
+    <link rel="stylesheet" href="./assets/radar-refinements.css?v=edition-status-v1">
 <link rel="stylesheet" href="./assets/radar-interactions.css">
 <link rel="stylesheet" href="./assets/radar-components.css">
 <link rel="stylesheet" href="./assets/radar-editorial.css">
@@ -364,7 +364,8 @@
         // ============================================
         function renderCompanyCard(company, index, isCompact) {
             var companyName = company.company_name || company.company || '未知企业';
-            var scoreColor = getScoreBadge(company.score || 50);
+            var score = Number.isFinite(company.score) ? company.score : null;
+            var scoreColor = getScoreBadge(score);
             var eventType = company.event_type || '其他';
             var eventStyle = getEventTagStyle(eventType);
             var sector = company.sector || '未知赛道';
@@ -403,7 +404,7 @@
                             '</div>' +
                         '</div>' +
                         '<div class="flex items-center gap-2 shrink-0 pl-2 border-l border-gray-100">' +
-                            '<span class="text-lg font-black leading-none ' + getScoreColor(company.score) + '">' + (company.score || 50) + '</span>' +
+                            '<span class="text-lg font-black leading-none ' + getScoreColor(score) + '">' + (score === null ? '—' : score) + '</span>' +
                             '<span class="text-gray-300 text-xs font-bold">查阅 →</span>' +
                         '</div>' +
                     '</div>' +
@@ -425,7 +426,7 @@
                         '<span class="px-2 py-0.5 text-[10px] font-bold rounded bg-gray-50 border border-gray-100 text-gray-500 shadow-sm inline-flex items-center gap-1">📰 ' + source + '</span>' +
                     '</div>' +
                     '<div class="flex flex-col items-end shrink-0">' +
-                        '<div class="flex items-baseline gap-0.5"><span class="text-2xl font-black leading-none tracking-tighter ' + getScoreColor(company.score) + '">' + (company.score || 50) + '</span></div>' +
+                        '<div class="flex items-baseline gap-0.5"><span class="text-2xl font-black leading-none tracking-tighter ' + getScoreColor(score) + '">' + (score === null ? '—' : score) + '</span></div>' +
                     '</div>' +
                 '</div>' +
                 '<div class="flex flex-wrap gap-1.5 mb-3.5">' +
@@ -566,7 +567,8 @@
         var Views = {
             home: function(data) {
                 var todaySummary = data.summary.today;
-                var top3 = window.RadarHistory.orderDaily(todaySummary.top3 || []);
+                var top3 = window.RadarHistory.featured(todaySummary.top3 || [], data.today);
+                var isReview = top3.length && window.RadarHistory.eventTiming(top3[0], data.today).kind === 'history';
                 var updates = data.recent_updates || [];
                 var negCount = todaySummary.negative_count || 0;
                 var todayNegatives = todaySummary.today_negatives || []; 
@@ -599,9 +601,9 @@
                     
                     negHtml + 
                     
-                    '<div class="mb-6"><div class="flex items-center justify-between mb-4 px-1"><h2 class="text-[15px] font-extrabold text-gray-800 tracking-tight flex items-center gap-1.5">🏆 重点情报精读</h2><span class="text-xs text-gray-400">滑动直阅</span></div>' +
+                    '<div class="mb-6"><div class="flex items-center justify-between mb-4 px-1"><h2 class="text-[15px] font-extrabold text-gray-800 tracking-tight flex items-center gap-1.5">' + (isReview ? '本期回顾' : '本期精选') + '</h2><span class="text-xs text-gray-400">滑动直阅</span></div>' +
                     (top3.length > 0 ? top3.map(function(company, index) { return renderCompanyCard(company, index + 1, false); }).join('') :
-                        '<div class="text-center py-12 bg-white rounded-2xl shadow-sm border border-gray-50"><span class="text-5xl mb-3 block opacity-30">📭</span><p class="text-gray-400 text-sm font-medium">今日雷达暂无捕获</p></div>') +
+                        '<p class="radar-empty">' + (data.dailyLoadError ? '本期内容暂时无法读取。' : '本期没有精选动态。') + '</p>') +
                     '</div>' +
                 '</div>';
             },
@@ -754,7 +756,7 @@
             weekly: function(data, availableWeeks) {
                 var isIndependent = (data.year !== undefined && data.week !== undefined);
                 
-                var weekId = isIndependent ? (data.year + '-W' + data.week) : (data.summary && data.summary.week ? data.summary.week.week_id : '未知归档');
+                var weekId = isIndependent ? (data.year + '-W' + String(data.week).padStart(2,'0')) : (data.summary && data.summary.week ? data.summary.week.week_id : '未知归档');
                 var totalCompanies = isIndependent ? (data.summary.total_companies || 0) : (data.summary && data.summary.week ? data.summary.week.total_companies : 0);
                 var finCount = isIndependent ? (data.summary.financing_events || 0) : (data.summary && data.summary.week ? data.summary.week.financing_count || 0 : 0);
                 var ipoCount = isIndependent ? (data.summary.ipo_events || 0) : (data.summary && data.summary.week ? data.summary.week.ipo_count || 0 : 0);
@@ -874,7 +876,7 @@
                 for (var i = 0; i < availableBriefings.length; i++) {
                     var bId = availableBriefings[i];
                     var isSelected = bId === reportId ? ' selected' : '';
-                    timeOptions += '<option value="' + bId + '"' + isSelected + '>' + bId + (i===0?' (最新)':'') + '</option>';
+                    timeOptions += '<option value="' + bId + '"' + isSelected + '>' + bId + (i===0?' (最近发布)':'') + '</option>';
                 }
 
                 return '<div class="animate-fade-in pb-10">' +
@@ -1137,6 +1139,19 @@
             }
         }
 
+        function loadBriefingsIndex() {
+            return fetch('./data/briefings_manifest.json?t=' + Date.now(), {cache: 'no-store'}).then(function(response) {
+                if (!response.ok) throw new Error('简报目录暂时无法读取');
+                return response.json();
+            }).then(function(data) {
+                if (!Array.isArray(data?.weekly) || !Array.isArray(data?.monthly)) throw new Error('简报目录格式无效');
+                return {
+                    weekly: data.weekly.filter(id => /^\d{4}-W(?:0[1-9]|[1-4]\d|5[0-3])$/.test(id)),
+                    monthly: data.monthly.filter(id => /^\d{4}-M?(?:0[1-9]|1[0-2])$/.test(id))
+                };
+            });
+        }
+
         function initApp() {
             var appContent = document.getElementById('app-content');
             
@@ -1145,16 +1160,13 @@
                     if (!response.ok) throw new Error('雷达配置加载失败，请检查网络');
                     return response.json();
                 }),
-                fetch('./data/briefings_manifest.json?t=' + Date.now()).then(function(response) {
-                    return response.ok ? response.json() : { weekly: [], monthly: [] };
-                }).catch(function() {
-                    return { weekly: [], monthly: [] };
-                })
+                loadBriefingsIndex().catch(function() { return null; })
             ])
             .then(function(results) {
                 var manifestData = results[0];
                 var briefingsData = results[1];
                 manifestData.briefings = briefingsData;
+                manifestData.briefingsReadAt = briefingsData ? Date.now() : 0;
                 window.RadarData.manifest = manifestData;
                     
                     return loadDailyData(manifestData.today, {snapshot: false, day: manifestData.today, sourceVersion: manifestData.daily_versions && manifestData.daily_versions[manifestData.today]}).then(function(dailyData) {
@@ -1167,10 +1179,10 @@
                             var milestoneTypes = ['技术突破', '重磅发布', '战略合作', '并购', '资质获批'];
                             
                             for(var i=0; i<targets.length; i++) {
-                                if(targets[i].event_type === '融资' || targets[i].event_type === 'IPO') finCount++;
+                                if(/融资|IPO|上市/i.test(targets[i].event_type || '')) finCount++;
                                 if(milestoneTypes.indexOf(targets[i].event_type) !== -1) milestoneCountLocal++;
                             }
-                            var sorted = window.RadarHistory.orderDaily(targets);
+                            var sorted = window.RadarHistory.featured(targets, manifestData.today);
                             var maxScore = Math.max.apply(null, [0].concat(targets.map(function(t) { return Number.isFinite(t.score) ? t.score : 0; })));
                             
                             window.RadarData.manifest.summary.today = Object.assign({}, manifestData.summary.today, {
@@ -1180,7 +1192,7 @@
                                 negative_count: negatives.length,
                                 financing_count: finCount,
                                 milestone_count: (manifestData.summary && manifestData.summary.today && manifestData.summary.today.milestone_count !== undefined) ? manifestData.summary.today.milestone_count : milestoneCountLocal,
-                                top3: sorted.slice(0, 5),
+                                top3: sorted,
                                 today_negatives: negatives 
                             });
                             
@@ -1219,7 +1231,7 @@
                             }
                         }
                     }).catch(function(err) {
-                        console.log("后台静默核对失败，走默认缓存配置");
+                        manifestData.dailyLoadError = true;
                     });
                 })
                 .then(function() {
@@ -1236,12 +1248,12 @@
         document.addEventListener('DOMContentLoaded', initApp);
     </script>
     <script src="./assets/radar-share.js?v=20261015-editorial-release-r3"></script>
-    <script src="./assets/radar-history.js?v=20261020-geography-order-r2"></script>
+    <script src="./assets/radar-history.js?v=edition-status-v1"></script>
     <script src="./assets/radar-interpretation.js?v=20261025-corpus-r3"></script>
     <script src="./assets/radar-observations.js?v=20261109-article-updates-r1"></script>
-    <script src="./assets/radar-refinements.js?v=20261109-route-titles-r1"></script>
+    <script src="./assets/radar-refinements.js?v=edition-status-v1"></script>
 <script src="./assets/radar-interactions.js"></script>
-<script src="./assets/radar-components.js?v=20261025-corpus-r3"></script>
+<script src="./assets/radar-components.js?v=edition-status-v1"></script>
 <script src="./assets/radar-editorial.js"></script>
 <script src="./assets/radar-journal.js?v=20261109-native-research-date-r1"></script>
 </body>
