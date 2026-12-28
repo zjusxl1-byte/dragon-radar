@@ -5,11 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>寻龙雷达 - 杭州未来"六小龙"发现系统</title>
     
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="./assets/radar-insight-quality.js?v=20261015-editorial-release-r3"></script>
-    
     <script>
-        tailwind.config = {
+        // Start the large index in parallel with styles and scripts. Cover the
+        // response body too: a connection can stall after returning HTTP 200.
+        function readRadarJSON(url, message, timeout, options) {
+            var controller = typeof AbortController === 'function' ? new AbortController() : null;
+            var read = fetch(url, Object.assign({}, options, controller ? {signal:controller.signal} : {}))
+                .then(function(response) {
+                    if (!response.ok) throw new Error(message);
+                    return response.json();
+                });
+            if (typeof setTimeout !== 'function') return read;
+            var timer;
+            var expired = new Promise(function(_, reject) {
+                timer = setTimeout(function() {
+                    var failure = new Error('读取超时，请检查网络后重试。');
+                    failure.name = 'TimeoutError';
+                    reject(failure);
+                    if (controller) controller.abort();
+                }, timeout);
+            });
+            return Promise.race([read, expired]).finally(function() { clearTimeout(timer); });
+        }
+        function readRadarManifest() {
+            return readRadarJSON('./data/manifest.json?t=' + Date.now(), '暂时无法读取雷达目录', 30000, {cache:'no-store'});
+        }
+        var firstRadarManifest = typeof window.fetch === 'function' ? readRadarManifest() : null;
+        // initApp will report the actual error once the page shell is available.
+        if (firstRadarManifest) firstRadarManifest.catch(function() {});
+        var radarTheme = {
             theme: {
                 extend: {
                     colors: {
@@ -29,8 +53,10 @@
                     }
                 }
             }
-        }
+        };
     </script>
+    <script async src="https://cdn.tailwindcss.com" onload="tailwind.config=radarTheme"></script>
+    <script defer src="./assets/radar-insight-quality.js?v=20261015-editorial-release-r3"></script>
     
     <style>
         body {
@@ -58,6 +84,16 @@
             scroll-margin-top: 80px;
             scroll-margin-bottom: 80px;
         }
+        .radar-boot { min-height:55vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;color:#58457b }
+        .radar-boot strong { font-size:16px;font-weight:650;line-height:1.6 }
+        .radar-boot p { margin:0;color:#6d6873;font-size:13px;line-height:1.7 }
+        .radar-boot-indicator { width:30px;height:30px;border-radius:50%;border:3px solid #e5dfef;border-top-color:#66518e;animation:radar-spin 1.1s linear infinite }
+        .radar-boot button,.radar-retry { padding:10px 18px;min-height:44px;border-radius:12px;border:0;background:#58457b;color:#fff;font-size:14px;font-weight:600;cursor:pointer }
+        .radar-boot button:focus-visible,.radar-retry:focus-visible { outline:2px solid #58457b;outline-offset:3px }
+        .radar-boot .radar-wait { animation:radar-wait 8s step-end forwards }
+        @keyframes radar-spin { to { transform:rotate(360deg) } }
+        @keyframes radar-wait { from { visibility:hidden } to { visibility:visible } }
+        @media (prefers-reduced-motion:reduce) { .radar-boot-indicator { animation:none } }
     </style>
     <link rel="stylesheet" href="./assets/radar-share.css?v=20261015-editorial-release-r3">
     <link rel="stylesheet" href="./assets/radar-refinements.css?v=edition-status-v1">
@@ -80,11 +116,12 @@
 
     <main class="max-w-lg mx-auto px-4 py-4 min-h-[70vh]">
         <div id="app-content">
-            <div class="animate-pulse-fast space-y-4 py-4">
-                <div class="h-24 bg-gray-200 rounded-2xl"></div>
-                <div class="h-48 bg-white rounded-2xl shadow-sm"></div>
-                <div class="h-48 bg-white rounded-2xl shadow-sm"></div>
-            </div>
+            <section class="radar-boot" role="status" aria-live="polite">
+                <span class="radar-boot-indicator" aria-hidden="true"></span>
+                <strong>正在读取雷达目录</strong>
+                <p>首次打开可能需要几秒钟。</p>
+                <button class="radar-wait" type="button" onclick="location.reload()">重新加载</button>
+            </section>
         </div>
         
         <footer class="text-center py-8 text-gray-400 text-[10px]">
@@ -930,12 +967,14 @@
                 '</div>';
             },
             
-            loading: function() {
-                return '<div class="animate-fade-in flex flex-col items-center justify-center py-32"><div class="w-10 h-10 border-4 border-indigo-100 border-t-indigo-500 rounded-full animate-spin mb-4"></div><p class="text-gray-400 text-[10px] font-bold tracking-widest uppercase">Syncing Data...</p></div>';
+            loading: function(label) {
+                return '<section class="radar-boot" role="status" aria-live="polite"><span class="radar-boot-indicator" aria-hidden="true"></span><strong>' +
+                    briefingText(label || '正在读取内容') + '</strong><button class="radar-wait" type="button" onclick="location.reload()">重新加载</button></section>';
             },
             
             error: function(msg) {
-                return '<div class="animate-fade-in text-center py-16 bg-red-50 rounded-2xl border border-red-100"><span class="text-5xl mb-4 block">⚠️</span><h2 class="text-base font-bold text-red-600 mb-2">雷达链路异常</h2><p class="text-red-400 text-xs mb-6 px-4">' + msg + '</p><button onclick="location.reload()" class="px-6 py-2.5 bg-red-500 text-white text-xs font-bold rounded-xl active:scale-95 transition-transform shadow-sm">重新连接</button></div>';
+                return '<section class="radar-boot" role="alert"><strong>暂时无法打开页面</strong><p>' + briefingText(msg) +
+                    '</p><button type="button" onclick="location.reload()">重新加载</button></section>';
             }
         };
 
@@ -977,27 +1016,11 @@
         };
 
         function loadDailyData(date) {
-            return new Promise(function(resolve, reject) {
-                fetch('./data/daily/' + date + '.json')
-                    .then(function(response) {
-                        if (!response.ok) throw new Error('未能获取 ' + date + ' 的雷达扫描数据');
-                        return response.json();
-                    })
-                    .then(function(data) { resolve(data); })
-                    .catch(function(error) { reject(error); });
-            });
+            return readRadarJSON('./data/daily/' + date + '.json', '未能获取 ' + date + ' 的雷达扫描数据', 20000);
         }
         
         function loadWeeklyData(weekId) {
-            return new Promise(function(resolve, reject) {
-                fetch('./data/weekly/' + weekId + '.json')
-                    .then(function(response) {
-                        if (!response.ok) throw new Error('未能获取 ' + weekId + ' 的周报归档数据');
-                        return response.json();
-                    })
-                    .then(function(data) { resolve(data); })
-                    .catch(function(error) { reject(error); });
-            });
+            return readRadarJSON('./data/weekly/' + weekId + '.json', '未能获取 ' + weekId + ' 的周报归档数据', 20000);
         }
         
         function validBriefingRevisionPointer(entry, briefType, briefId) {
@@ -1141,35 +1164,35 @@
             }
         }
 
+        var pendingBriefingsIndex;
         function loadBriefingsIndex() {
-            return fetch('./data/briefings_manifest.json?t=' + Date.now(), {cache: 'no-store'}).then(function(response) {
-                if (!response.ok) throw new Error('简报目录暂时无法读取');
-                return response.json();
-            }).then(function(data) {
+            if (pendingBriefingsIndex) return pendingBriefingsIndex;
+            pendingBriefingsIndex = readRadarJSON('./data/briefings_manifest.json?t=' + Date.now(), '简报目录暂时无法读取', 15000, {cache: 'no-store'}).then(function(data) {
                 if (!Array.isArray(data?.weekly) || !Array.isArray(data?.monthly)) throw new Error('简报目录格式无效');
                 return {
                     weekly: data.weekly.filter(id => /^\d{4}-W(?:0[1-9]|[1-4]\d|5[0-3])$/.test(id)),
                     monthly: data.monthly.filter(id => /^\d{4}-M?(?:0[1-9]|1[0-2])$/.test(id))
                 };
-            });
+            }).finally(function() { pendingBriefingsIndex = null; });
+            return pendingBriefingsIndex;
         }
 
         function initApp() {
             var appContent = document.getElementById('app-content');
             
-            Promise.all([
-                fetch('./data/manifest.json?t=' + Date.now()).then(function(response) {
-                    if (!response.ok) throw new Error('雷达配置加载失败，请检查网络');
-                    return response.json();
-                }),
-                loadBriefingsIndex().catch(function() { return null; })
-            ])
-            .then(function(results) {
-                var manifestData = results[0];
-                var briefingsData = results[1];
-                manifestData.briefings = briefingsData;
-                manifestData.briefingsReadAt = briefingsData ? Date.now() : 0;
+            var manifest = firstRadarManifest || readRadarManifest();
+            firstRadarManifest = null;
+            var briefings = loadBriefingsIndex().catch(function() { return null; });
+            return manifest.then(function(manifestData) {
+                if (!/^\d{4}-\d{2}-\d{2}$/.test(manifestData?.today) || !manifestData.summary?.today)
+                    throw new Error('雷达目录格式无效');
+                // The optional briefing index must never delay a working daily page.
+                briefings.then(function(data) {
+                    manifestData.briefings = data;
+                    manifestData.briefingsReadAt = data ? Date.now() : 0;
+                });
                 window.RadarData.manifest = manifestData;
+                if (appContent) appContent.innerHTML = Views.loading('正在读取 ' + manifestData.today + ' 的企业动态');
                     
                     return loadDailyData(manifestData.today, {snapshot: false, day: manifestData.today, sourceVersion: manifestData.daily_versions && manifestData.daily_versions[manifestData.today]}).then(function(dailyData) {
                         var targets = dailyData.targets || [];
@@ -1233,7 +1256,7 @@
                             }
                         }
                     }).catch(function(err) {
-                        manifestData.dailyLoadError = true;
+                        manifestData.dailyLoadError = err?.name === 'TimeoutError' ? 'timeout' : true;
                     });
                 })
                 .then(function() {
@@ -1242,8 +1265,9 @@
                     renderPage();
                 })
                 .catch(function(error) {
-                    window.RadarData.error = error;
-                    appContent.innerHTML = Views.error(error.message);
+                    var message = error.name === 'TimeoutError' ? error.message : '暂时无法读取雷达数据，请检查网络后重试。';
+                    window.RadarData.error = new Error(message);
+                    if (appContent) appContent.innerHTML = Views.error(message);
                 });
         }
 
@@ -1253,7 +1277,7 @@
     <script src="./assets/radar-history.js?v=edition-status-v1"></script>
     <script src="./assets/radar-interpretation.js?v=20261025-corpus-r3"></script>
     <script src="./assets/radar-observations.js?v=20261109-article-updates-r1"></script>
-    <script src="./assets/radar-refinements.js?v=edition-status-v1"></script>
+    <script src="./assets/radar-refinements.js?v=edition-startup-v2"></script>
 <script src="./assets/radar-interactions.js"></script>
 <script src="./assets/radar-components.js?v=edition-status-v1"></script>
 <script src="./assets/radar-editorial.js"></script>
