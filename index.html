@@ -832,6 +832,7 @@
             
             briefing: function(data, availableBriefings, briefType) {
                 var reportId = data.summary.report_id || '未知期数';
+                var coverage = typeof data.summary.coverage_disclosure === 'string' ? data.summary.coverage_disclosure.trim() : '';
                 var revisionNote = '';
                 if (validBriefingRevisionPointer(data._briefingRevision, briefType, reportId)) {
                     revisionNote = '<div class="text-[11px] text-red-700 leading-relaxed mt-2">修订版 · ' + data._briefingRevision.revision_date +
@@ -901,6 +902,7 @@
                         '</div>' +
                         '<div class="flex justify-between items-baseline gap-2 px-1 mb-2 text-[11px] text-gray-500 leading-tight"><span>期间：' + dateStr + '</span><span class="shrink-0 text-[10px]">覆盖 ' + totalComp + ' 家企业</span></div>' +
                         revisionNote +
+                        (coverage ? '<p class="radar-edition-note" role="note" aria-label="覆盖说明" style="white-space:pre-line">' + briefingText(coverage) + '</p>' : '') +
                         '<div class="h-[2px] w-full bg-red-600 mb-0.5"></div><div class="h-[1px] w-full bg-red-600 mb-2"></div>' +
                         
                         '<div class="mb-4">' +
