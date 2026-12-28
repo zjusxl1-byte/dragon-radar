@@ -17,7 +17,25 @@
     }
     if(route==='/topic')return (p.company?'企业观察':'产业专题')+suffix;
     if(route==='/observations')return (p.view==='topics'?'产业专题':p.view==='leads'?'进展线索':'企业观察')+suffix;
-    return ({'/':'寻龙雷达 - 杭州未来"六小龙"发现系统','/today':'企业动态'+suffix,'/calendar':'采集日历'+suffix,'/weekly':'收录分布'+suffix})[route]||'寻龙雷达';
+    return ({'/':'寻龙雷达 - 杭州未来"六小龙"发现系统','/today':'企业动态'+suffix,'/calendar':'收录日历'+suffix,'/weekly':'收录分布'+suffix})[route]||'寻龙雷达';
+  }
+  const shanghaiDay=()=>A.shanghaiClock().toISOString().slice(0,10);
+  function editionNotice(data){
+    const notes=[];
+    if(data.today<shanghaiDay())notes.push('最新一期为 '+data.today+'，今日数据尚未发布。');
+    if(data.dailyLoadError)notes.push('暂时无法读取完整日报，首页仅显示目录摘要。');
+    return notes.length?'<p class="radar-edition-note" role="status">'+esc(notes.join(' '))+'</p>':'';
+  }
+  function briefingNotice(type,available,id,now=Date.now()){
+    const label=type==='monthly'?'月报':'周报',due=A.expectedBriefing(type,now);
+    if(available.some(value=>value.replace(/^(\d{4})-(\d{2})$/,'$1-M$2')===due))return '';
+    return '<p class="radar-edition-note" role="status">'+esc(due)+' '+label+'尚未刊出。'+(id?'当前显示 '+esc(id)+'。':'')+'</p>';
+  }
+  function timingLine(row){
+    const timing=A.eventTiming(row,row.date||window.RadarData.manifest?.today);
+    const parts=[timing.event?(timing.kind==='plan'?'计划 ':'事件 ')+timing.event:'',timing.published?'报道 '+timing.published:''].filter(Boolean);
+    return '<div class="radar-edition-dates"><span class="is-'+timing.kind+'">'+esc(timing.label)+'</span>'+
+      parts.map(text=>'<span>'+esc(text)+'</span>').join('')+'</div>';
   }
   const routeLink=(route,q={})=>'#'+route+(Object.keys(q).length?'?'+new URLSearchParams(q):'');
   let historyPromise,historyRows,renderSequence=0,filterSequence=0,currentRows=[],visibleCount=20,activeKey='',filterTimer,pendingReadingRestore=null;
@@ -65,7 +83,10 @@
     const p=params(),explicit=options.snapshot===false?'':(Router.getRoute()==='/today'&&p.date===day&&p.v),
       version=explicit||window.RadarData.manifest?.daily_versions?.[day];
     const project=data=>A.currentDaily(data,{snapshot:!!explicit,day,sourceVersion:options.sourceVersion??version});
-    if(!version)return reuseRequest(dataRequests,'day:'+day,()=>originalLoad(day)).then(project);
+    if(!version){
+      if(window.RadarData.manifest?.daily_versions)return Promise.reject(Error(day+' 暂无已发布版本'));
+      return reuseRequest(dataRequests,'day:'+day,()=>originalLoad(day)).then(project);
+    }
     if(typeof version!=='string'||!/^[a-f0-9]{64}$/.test(version))return Promise.reject(Error('版本链接不正确'));
     // Old shares retain their source version; public snapshots may omit metadata.
     const snapshot=window.RadarData.manifest?.snapshot_versions?.[day]?.[version]??version;
@@ -97,8 +118,8 @@
     html=html.replace('rounded bg-[#F4F6FB] text-[#4A6495]','rounded radar-tag-sector bg-[#F4F6FB] text-[#4A6495]');
     html=html.replace(/(<span class="[^"]*">📰 [\s\S]*?<\/span>)/,'<div class="radar-source-row">$1'+trackButton(name)+readingBadge(name)+'</div>');
     html=html.replace('<div class="mb-3 ml-2 flex justify-between items-start"><div>','<div class="mb-3 ml-2 flex justify-between items-start"><div class="min-w-0 flex-1 pr-2">');
-    const dates=[item.event_date||item.event_time_evidence?.event_date,item.published_date].map((x,i)=>x?['事件 ','报道 '][i]+esc(A.formatDate(x)):'').filter(Boolean);
-    if(dates.length)html=html.replace('<div class="flex items-center gap-2 mt-4','<div class="radar-dates">'+dates.join(' · ')+'</div><div class="flex items-center gap-2 mt-4');
+    if(!item._radarDetails)html=html.replace('<div class="radar-event-tags ',timingLine(item)+'<div class="radar-event-tags ');
+    else if(Router.getRoute()==='/company')html=html.replace('<div class="flex items-center gap-2 mt-4',timingLine(item)+'<div class="flex items-center gap-2 mt-4');
     return html.replace(/(<div id="[^"]+"[^>]*>)/,'$1<span class="radar-event-anchor" id="'+A.anchor(item)+'" aria-hidden="true"></span>');
   }
   const card=renderCompanyCard,negative=renderNegativeCard;
@@ -107,11 +128,12 @@
   const home=Views.home;
   Views.home=function(data){
     const today={...data.summary.today},copy={...data,summary:{...data.summary,today}};
-    today.total_companies=today.record_count??today.total_companies;
+    today.total_companies=(today.record_count??today.total_events??today.total_companies??0)+(today.negative_count||0);
     copy.recent_updates=[];
     const stats=[['收录动态',today.total_companies],['重点领域进展',today.milestone_count||0],['融资/IPO',today.financing_count||0],['风险预警',today.negative_count||0]];
     const discovery=Number.isInteger(today.first_seen_count)&&Number.isInteger(today.updated_company_count)?'<p class="radar-home-discovery">首次收录 '+today.first_seen_count+' 家 <span>·</span> 持续更新 '+today.updated_company_count+' 家</p>':'';
-    const summary='<section class="radar-home-summary" aria-label="今日收录汇总"><div class="radar-home-summary-heading"><h2>⚡ 今日收录</h2><time datetime="'+esc(data.today)+'">'+esc(data.today)+'</time></div><dl class="radar-home-statistics">'+stats.map(([label,count])=>'<div><dt>'+label+'</dt><dd>'+esc(count)+'</dd></div>').join('')+'</dl>'+discovery+'</section>';
+    const period=data.today===shanghaiDay()?'今日收录':'本期收录';
+    const summary=editionNotice(data)+'<section class="radar-home-summary" aria-label="'+period+'汇总"><div class="radar-home-summary-heading"><h2>'+period+'</h2><time datetime="'+esc(data.today)+'">'+esc(data.today)+'</time></div><dl class="radar-home-statistics">'+stats.map(([label,count])=>'<div><dt>'+label+'</dt><dd>'+esc(count)+'</dd></div>').join('')+'</dl>'+discovery+'</section>';
     let html=home(copy);
     // Replace only the original summary; keep priority risks and complete company cards.
     html=html.replace(/<div class="bg-gradient-to-br from-\[#FF6B35\] to-\[#FF8C61\] rounded-2xl[\s\S]*?风险预警<\/div><\/div><\/div><\/div>/,summary);
@@ -119,23 +141,30 @@
   };
   Views.calendar=function(data,month){
     const selected=/^\d{4}-(?:0[1-9]|1[0-2])$/.test(month||'')?month:data.today.slice(0,7);
-    const [year,m]=selected.split('-').map(Number),dates=new Map((data.available_dates||[]).map(d=>[d.date,{...d,count:(d.count||0)+(d.negative_count||0)}]));
+    const [year,m]=selected.split('-').map(Number);
+    const {editions:dates,total,days,risks}=A.calendarStats(data.available_dates,selected);
+    const dayKeys=(data.available_dates||[]).map(d=>d.date).sort(),firstDate=dayKeys[0],today=shanghaiDay();
     const monthKey=offset=>{const d=new Date(Date.UTC(year,m-1+offset,1));return d.toISOString().slice(0,7);};
-    const prev=monthKey(-1),next=monthKey(1),months=[...dates.keys()].map(d=>d.slice(0,7));
+    const prev=monthKey(-1),next=monthKey(1),months=dayKeys.map(d=>d.slice(0,7));
     // Empty months between archives remain reachable; disable only outside the archived range.
     const monthButton=(key,enabled,arrow)=>'<button type="button" class="radar-calendar-month" aria-label="查看 '+key+' 月" '+(enabled?'onclick="Router.navigate(\'/calendar?month='+key+'\')"':'disabled')+'>'+arrow+'</button>';
     const first=(new Date(Date.UTC(year,m-1,1)).getUTCDay()+6)%7,last=new Date(Date.UTC(year,m,0)).getUTCDate();
-    let cells='<span class="radar-calendar-empty" aria-hidden="true"></span>'.repeat(first),total=0,days=0;
+    let cells='<span class="radar-calendar-empty" aria-hidden="true"></span>'.repeat(first);
     for(let day=1;day<=last;day++){
-      const date=selected+'-'+String(day).padStart(2,'0'),info=dates.get(date),today=date===data.today,risk=(info?.negative_count||0)>0;
-      const classes='radar-calendar-day'+(info?' has-records':'')+(info?.has_high_score?' has-selected':'')+(today?' is-today':'');
-      const content=(risk?'<span class="radar-calendar-risk" aria-hidden="true"></span>':'')+'<span>'+day+'</span>'+(info?'<small>'+info.count+'条</small>':'');
-      const label=year+'年'+m+'月'+day+'日，'+(info?info.count+'条已收录动态'+(risk?'，含风险预警':'')+(info.has_high_score?'，含高分精选':''):'暂无收录');
-      cells+=info?'<a class="'+classes+'" href="'+esc(routeLink('/today',{date,calendar:selected}))+'" aria-label="'+label+'"'+(today?' aria-current="date"':'')+'>'+content+'</a>':'<div class="'+classes+'" aria-label="'+label+'"'+(today?' aria-current="date"':'')+'>'+content+'</div>';
-      if(info){total+=info.count;days++;}
+      const date=selected+'-'+String(day).padStart(2,'0'),info=dates.get(date),risk=info?.negative_count>0;
+      const missing=!info&&date>=firstDate&&date<=today,blank=info&&info.count===0;
+      const classes='radar-calendar-day'+(missing?' no-edition':blank?' empty-edition':info?' has-records':'')+
+        (info?.has_high_score?' has-selected':'')+(date===today?' is-today':'');
+      const badge=missing?'未刊':info?info.count+'条':'';
+      const content=(risk?'<span class="radar-calendar-risk" aria-hidden="true"></span>':'')+'<span>'+day+'</span>'+(badge?'<small>'+badge+'</small>':'');
+      const label=year+'年'+m+'月'+day+'日，'+(info?'已发布，'+info.count+'条动态'+(risk?'，含风险预警':'')+
+        (info.has_high_score?'，含高分精选':''):missing?'暂无已发布版本':'暂无收录');
+      const attrs=' class="'+classes+'" aria-label="'+label+'"'+(date===today?' aria-current="date"':'');
+      cells+=info?'<a'+attrs+' href="'+esc(routeLink('/today',{date,calendar:selected}))+'">'+content+'</a>':'<div'+attrs+'>'+content+'</div>';
     }
     const back=selected!==data.today.slice(0,7)?'<a class="radar-calendar-current" href="#/calendar">回到本月</a>':'';
-    return '<section class="radar-calendar-view animate-fade-in"><div class="radar-calendar-heading">'+monthButton(prev,months.some(key=>key<selected),'‹')+'<div><h2>🗓️ 收录日历</h2><p>'+year+'年'+m+'月</p></div>'+monthButton(next,months.some(key=>key>selected),'›')+'</div>'+back+'<div class="radar-calendar-card"><div class="radar-calendar-weekdays" aria-hidden="true">'+['一','二','三','四','五','六','日'].map(d=>'<span>'+d+'</span>').join('')+'</div><div class="radar-calendar-grid" aria-label="'+year+'年'+m+'月已收录日期">'+cells+'</div><div class="radar-calendar-legend"><span><i class="radar-calendar-selected-key"></i>含高分精选</span><span><i class="radar-calendar-risk-key"></i>含风险预警</span></div></div><p class="radar-calendar-summary"><span>本月收录 <strong>'+days+'</strong> 天</span><span>本月收录动态 <strong>'+total+'</strong> 条</span></p></section>';
+    return '<section class="radar-calendar-view animate-fade-in"><div class="radar-calendar-heading">'+monthButton(prev,months.some(key=>key<selected),'‹')+'<div><h2>🗓️ 收录日历</h2><p>'+year+'年'+m+'月</p></div>'+monthButton(next,months.some(key=>key>selected),'›')+'</div>'+back+'<div class="radar-calendar-card"><div class="radar-calendar-weekdays" aria-hidden="true">'+['一','二','三','四','五','六','日'].map(d=>'<span>'+d+'</span>').join('')+'</div><div class="radar-calendar-grid" aria-label="'+year+'年'+m+'月已收录日期">'+cells+'</div><div class="radar-calendar-legend"><span><i class="radar-calendar-selected-key"></i>含高分精选</span><span><i class="radar-calendar-risk-key"></i>含风险预警</span></div></div><p class="radar-calendar-summary"><span>有收录 <strong>'+days+'</strong> 天</span><span>本月收录动态 <strong>'+total+'</strong> 条</span></p>'+
+      '<p class="radar-calendar-caption">已刊 '+dates.size+' 天'+(dates.size>days?'，其中 '+(dates.size-days)+' 天为零条':'')+'。'+(risks?'动态含 '+risks+' 条风险预警。':'')+'</p></section>';
   };
   const weekly=Views.weekly;
   Views.weekly=function(data,weeks){
@@ -153,7 +182,7 @@
     return html;
   };
   function dailyRows(data,day){
-    return A.orderDaily([['targets','event'],['negatives','risk']].flatMap(([key,kind])=>(Array.isArray(data[key])?data[key]:[]).map(t=>({...t,company:t.company_name||t.company,date:day,kind,title:t.event_desc||t.reason||t.title||'',article_title:t.event_description||t.article_title||t.title||'',insight:t.insight||t.summary||'',event_date:t.event_date||t.event_time_evidence?.event_date||'',canonical_name:A.canonical(t.company_name||t.company),discovery_status:window.RadarData.manifest.company_first_seen?.[A.canonical(t.company_name||t.company)]?(window.RadarData.manifest.company_first_seen[A.canonical(t.company_name||t.company)]===day?'first_seen':'update'):'',region:A.region(t)}))));
+    return A.editionOrder([['targets','event'],['negatives','risk']].flatMap(([key,kind])=>(Array.isArray(data[key])?data[key]:[]).map(t=>({...t,company:t.company_name||t.company,date:day,kind,title:t.event_desc||t.reason||t.title||'',article_title:t.event_description||t.article_title||t.title||'',insight:t.insight||t.summary||'',event_date:t.event_date||t.event_time_evidence?.event_date||'',canonical_name:A.canonical(t.company_name||t.company),discovery_status:window.RadarData.manifest.company_first_seen?.[A.canonical(t.company_name||t.company)]?(window.RadarData.manifest.company_first_seen[A.canonical(t.company_name||t.company)]===day?'first_seen':'update'):'',region:A.region(t)}))),day);
   }
   function eventLink(r){const q={date:r.date,target:A.anchor(r)};const p=params();if(p.date===r.date&&p.v)q.v=p.v;return routeLink('/today',q);}
   function fullCard(r){
@@ -216,7 +245,7 @@
     const recordedAt=inCompany?'':'<span class="radar-stream-meta">收录 <time datetime="'+esc(r.date)+'">'+esc(r.date)+'</time>'+ (r.discovery_status?'<span class="radar-discovery-label">'+(r.discovery_status==='first_seen'?'首次收录':'持续更新')+'</span>':'')+'</span>';
     const originals=observations(r);
     return '<article class="radar-stream-item radar-dynamic-item '+(risk?'radar-risk-item':'')+'" data-row="'+esc(key)+'">'+
-      '<div class="radar-reading-card-heading"><div class="radar-reading-identity">'+heading+'<div class="radar-source-row"><span class="radar-source-label">📰 '+esc(r.source||'来源见原文')+'</span>'+(inCompany?'':trackButton(r.company)+readingBadge(r.company))+'</div></div>'+score+'</div>'+tags+title+
+      '<div class="radar-reading-card-heading"><div class="radar-reading-identity">'+heading+'<div class="radar-source-row"><span class="radar-source-label">📰 '+esc(r.source||'来源见原文')+'</span>'+(inCompany?'':trackButton(r.company)+readingBadge(r.company))+'</div></div>'+score+'</div>'+timingLine(r)+tags+title+
       '<details class="radar-event-details" data-event-details="'+esc(key)+'" '+(open?'open':'')+'><summary aria-label="展开'+esc(r.company)+'在'+esc(r.date)+'的全文与研判">'+(excerpt?'<p class="radar-event-excerpt">'+esc(excerpt)+'</p>':'')+'<span class="radar-reading-card-footer">'+recordedAt+'<span class="radar-expand-label">全文与研判 ↓</span></span></summary><div class="radar-event-body" tabindex="-1">'+(r.previewOnly?'<p class="radar-detail-loading" role="status">正在读取全文与研判…</p>':body)+'</div><div class="radar-reading-card-footer radar-collapse-footer">'+recordedAt+'<button type="button" class="radar-expand-label" data-collapse-record aria-label="收起'+esc(r.company)+'在'+esc(r.date)+'的全文与研判">收起全文 ↑</button></div></details>'+originals+'</article>';
   }
   async function hydrateRecord(article){
@@ -235,7 +264,7 @@
     const custom=p.from||p.to,advanced=false;
     const calendar=/^\d{4}-(?:0[1-9]|1[0-2])$/.test(p.calendar||'')?'<a class="radar-calendar-return" href="'+esc(routeLink('/calendar',{month:p.calendar}))+'">← 返回'+p.calendar.slice(0,4)+'年'+Number(p.calendar.slice(5))+'月日历</a>':'';
     return calendar+'<form id="radar-history-filter" class="radar-filter" role="search" aria-label="搜索全部企业和日期">'+
-      '<div class="radar-page-heading"><h2>📰 企业动态</h2><div class="radar-period-picker"><label class="radar-sr-only" for="radar-scope">收录日期范围</label><select id="radar-scope"><option value="today"'+(p.search!=='all'?' selected':'')+'>'+esc(day===window.RadarData.manifest.today?'今日':day)+'</option><option value="week">近7天</option><option value="all"'+(p.search==='all'&&!custom?' selected':'')+'>全部日期</option><option value="custom"'+(custom?' selected':'')+'>自定义日期</option></select><span aria-hidden="true">▼</span></div></div>'+
+      '<div class="radar-page-heading"><h2>📰 企业动态</h2><div class="radar-period-picker"><label class="radar-sr-only" for="radar-scope">收录日期范围</label><select id="radar-scope"><option value="today"'+(p.search!=='all'?' selected':'')+'>'+esc(day===shanghaiDay()?'今日':day)+'</option><option value="week">近7天</option><option value="all"'+(p.search==='all'&&!custom?' selected':'')+'>全部日期</option><option value="custom"'+(custom?' selected':'')+'>自定义日期</option></select><span aria-hidden="true">▼</span></div></div>'+
       '<div class="radar-search-bar"><label class="radar-sr-only" for="radar-filter-input">搜索全部企业、赛道或事件</label><input id="radar-filter-input" type="search" placeholder="搜索企业、赛道或事件" value="'+esc(p.q||'')+'" autocomplete="off"><button type="button" data-toggle-filter aria-controls="radar-filter-more" aria-expanded="'+advanced+'">筛选</button></div>'+
       '<div id="radar-filter-more" '+(advanced?'':'hidden')+'><div class="radar-filter-caption"><strong>筛选动态</strong><button type="button" data-clear-filter>重置</button></div><label for="radar-company">企业（按主体筛选）</label><input id="radar-company" list="radar-companies" placeholder="全部企业，输入名称选择" value="'+esc(p.company||'')+'" autocomplete="off"><datalist id="radar-companies"></datalist>'+
       '<div class="radar-filter-grid"><label for="radar-region">地域<select id="radar-region">'+options(['','杭州','国内其他','海外','待核实'],p.region,'全部地域')+'</select></label><label for="radar-type">事件类型<select id="radar-type">'+options(['',...(p.type?[p.type]:[])],p.type,'全部类型')+'</select></label></div>'+
@@ -315,7 +344,7 @@
     const stream=field('radar-stream');if(!stream)return;
     const saved=screenStates.get(activeKey),opened=new Set(saved?.open||[]),target=params().target;
     const rows=currentRows.slice(0,visibleCount);
-    stream.innerHTML=currentRows.length?(inCompany?timelineMarkup(rows,opened,target):rows.map(r=>streamRow(r,opened.has(rowKey(r))||A.anchor(r)===target||generateSafeId(r.company)===target)).join('')):'<p class="radar-empty">'+(inCompany?'暂未收录企业动态。':'没有符合条件的记录。可调整关键词、企业或日期范围。')+'</p>';
+    stream.innerHTML=currentRows.length?(inCompany?timelineMarkup(rows,opened,target):rows.map(r=>streamRow(r,opened.has(rowKey(r))||A.anchor(r)===target||generateSafeId(r.company)===target)).join('')):'<p class="radar-empty">'+(inCompany?'暂未收录企业动态。':params().search!=='all'?'本期已发布，共收录 0 条动态。':'没有符合条件的记录。可调整关键词、企业或日期范围。')+'</p>';
     const more=document.querySelector('[data-history-more]');if(more)more.hidden=visibleCount>=currentRows.length;
     const status=field('radar-result-status');if(status)status.textContent='共 '+currentRows.length+' 条'+(visibleCount<currentRows.length?' · 已显示 '+Math.min(visibleCount,currentRows.length)+' 条':'');
     stream.querySelectorAll('[data-event-details][open]').forEach(details=>hydrateRecord(details.closest('[data-row]')));
@@ -378,7 +407,7 @@
       if(r==='/')mount(Views.home(m));
       else if(r==='/calendar')mount(Views.calendar(m,p.month));
       else if(r==='/today'){
-        const day=p.date||m.today;mount(toolbar(p,day));
+        const day=p.date||m.today;mount((!p.date&&!p.search?editionNotice({...m,dailyLoadError:false}):'')+toolbar(p,day));
         if(saved){field('radar-filter-more').hidden=!saved.advanced;document.querySelector('[data-toggle-filter]').setAttribute('aria-expanded',String(saved.advanced));}
         if(p.search==='all'){await filter(false);return;}
         field('radar-filter-context').textContent=day+' · 全部企业';field('radar-result-status').textContent='正在读取动态…';
@@ -396,10 +425,29 @@
         const data=week===m.current_week&&m.summary?.week?m:await loadWeeklyData(week);
         if(seq!==renderSequence)return;mount('<a class="radar-text-link radar-back" href="#/observations">← 返回观察</a>'+Views.weekly(data,m.available_weeks||[]));
       }else if(r==='/briefing'){
-        const type=p.type||'weekly',aliases=m.briefing_aliases||{},available=(m.briefings?.[type]||[]).filter(id=>!aliases[id]),id=p.id||available[0];
-        if(!id)throw Error('暂无简报数据');mount(Views.loading());
+        const type=p.type==='monthly'?'monthly':'weekly',aliases=m.briefing_aliases||{};
+        if(!m.briefings||Date.now()-m.briefingsReadAt>60000){
+          mount(Views.loading());
+          try{
+            m.briefings=await loadBriefingsIndex();
+            m.briefingsReadAt=Date.now();
+          }catch{
+            if(!p.id)throw Error('暂时无法读取简报目录，请重试。');
+            m.briefings=null;
+          }
+          if(seq!==renderSequence)return;
+          document.title=routeTitle(r,p,m);
+        }
+        const available=(m.briefings?.[type]||[]).filter(id=>!aliases[id]),id=p.id||available[0];
+        const notice=m.briefings?briefingNotice(type,available,id):'<p class="radar-edition-note">简报目录暂不可用，仅显示指定期次。</p>';
+        if(!id){
+          const other=type==='weekly'?'monthly':'weekly';
+          mount(notice+'<a class="radar-text-link" href="#/briefing?type='+other+'">查看'+(other==='weekly'?'周报':'月报')+' →</a>');
+          return;
+        }
+        mount(Views.loading());
         const data=await loadBriefingData(type,aliases[id]||id);if(seq!==renderSequence)return;
-        mount((p.back?'<a class="radar-text-link radar-back" href="#'+esc(safeBack(p.back))+'">← 返回企业记录</a>':'')+Views.briefing(data,available,type));
+        mount((p.back?'<a class="radar-text-link radar-back" href="#'+esc(safeBack(p.back))+'">← 返回企业记录</a>':'')+notice+Views.briefing(data,available,type));
       }else throw Error('页面未找到');
       if(seq===renderSequence)requestAnimationFrame(()=>{
         if(seq!==renderSequence)return;restoreScreen(key,p.target);
@@ -468,5 +516,5 @@
     if(saved?.aiDetails){const details=document.querySelector('[data-ai-details]');if(details)details.open=true;}
     requestAnimationFrame(()=>{if(activeKey===key)restoreScreen(key,params().target);});
   }
-  window.RadarReading={onReadingPaint,eventLink,companyLink,streamRow,dailyRows,readCompany,companyPage,timelineMonths,jumpTimelineMonth,replaceRoute};
+  window.RadarReading={onReadingPaint,briefingNotice,editionNotice,eventLink,companyLink,streamRow,dailyRows,readCompany,companyPage,timelineMonths,jumpTimelineMonth,replaceRoute};
 })();
