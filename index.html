@@ -1198,7 +1198,7 @@
                         var targets = dailyData.targets || [];
                         var negatives = dailyData.negatives || [];
                         
-                        if (manifestData.company_first_seen) manifestData.summary.today.fullEdition = {targets: targets, negatives: negatives};
+                        if (manifestData.company_first_seen) manifestData.summary.today.fullEdition = {targets: targets, negatives: negatives, radar_watch: dailyData.radar_watch || []};
                         if (targets.length > 0 || negatives.length > 0) {
                             var finCount = 0;
                             var milestoneCountLocal = 0;
@@ -1278,7 +1278,7 @@
     <script src="./assets/radar-history.js?v=digest-v1"></script>
     <script src="./assets/radar-interpretation.js?v=20261025-corpus-r3"></script>
     <script src="./assets/radar-observations.js?v=20261109-article-updates-r1"></script>
-    <script src="./assets/radar-refinements.js?v=digest-v1"></script>
+    <script src="./assets/radar-refinements.js?v=reader-v2"></script>
 <script src="./assets/radar-interactions.js"></script>
 <script src="./assets/radar-components.js?v=edition-status-v1"></script>
 <script src="./assets/radar-editorial.js"></script>
