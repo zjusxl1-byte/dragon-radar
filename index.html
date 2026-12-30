@@ -79,8 +79,16 @@
         const useRadarHome = typeof window.fetch === 'function' && window.crypto?.subtle?.digest &&
             typeof TextEncoder === 'function' && typeof TextDecoder === 'function' && ordinaryRadarHome();
         var firstRadarHome = useRadarHome ? readRadarJSON('./data/home-v1.json?t=' + Date.now(),
-            '暂时无法读取首页', 5000, {cache:'no-store'}, readRadarHome).catch(() => null) : null;
+            '暂时无法读取首页', 5000, {cache:'no-store', priority:'high'}, readRadarHome).catch(() => null) : null;
         var firstRadarManifest = !firstRadarHome && typeof window.fetch === 'function' ? readRadarManifest() : null;
+        // Recover in parallel with loading the reader itself, even when a
+        // script is stalled. A navigation away hands ownership to initApp.
+        if (firstRadarHome) firstRadarHome.then(function(pack) {
+            if (!pack && firstRadarHome && !firstRadarManifest) {
+                firstRadarManifest = readRadarManifest();
+                firstRadarManifest.catch(function() {});
+            }
+        });
         // initApp will report the actual error once the page shell is available.
         if (firstRadarManifest) firstRadarManifest.catch(function() {});
         var radarTheme = {
@@ -105,8 +113,19 @@
             }
         };
     </script>
-    <script async src="https://cdn.tailwindcss.com" onload="tailwind.config=radarTheme"></script>
+    <!-- Install the reader in dependency order without blocking HTML parsing.
+         The front page does not require the sheets, gestures or long reads. -->
+    <script defer fetchpriority="high" src="./assets/radar-share.js?v=c1e7c74c5c505a"></script>
+    <script defer fetchpriority="high" src="./assets/radar-history.js?v=48980242e728ed"></script>
+    <script defer fetchpriority="high" src="./assets/radar-interpretation.js?v=20261025-corpus-r3"></script>
+    <script defer fetchpriority="high" src="./assets/radar-observations.js?v=368749dce0e8a9"></script>
+    <script defer fetchpriority="high" onload="startHomeReader()" src="./assets/radar-refinements.js?v=fbbf0e8fb41c53"></script>
+    <script defer src="./assets/radar-interactions.js?v=ab4351c114ee81"></script>
+    <script defer src="./assets/radar-components.js?v=c55e270f9c880f"></script>
+    <script defer src="./assets/radar-editorial.js"></script>
+    <script defer src="./assets/radar-journal.js?v=21919b996e8b8f"></script>
     <script defer src="./assets/radar-insight-quality.js?v=20261015-editorial-release-r3"></script>
+    <script async fetchpriority="low" src="https://cdn.tailwindcss.com" onload="tailwind.config=radarTheme"></script>
     
     <style>
         body {
@@ -145,12 +164,12 @@
         @keyframes radar-wait { from { visibility:hidden } to { visibility:visible } }
         @media (prefers-reduced-motion:reduce) { .radar-boot-indicator { animation:none } }
     </style>
-    <link rel="stylesheet" href="./assets/radar-share.css?v=20261015-editorial-release-r3">
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="./assets/radar-share.css?v=20261015-editorial-release-r3">
     <link rel="stylesheet" href="./assets/radar-refinements.css?v=0419a97097e5b9">
-<link rel="stylesheet" href="./assets/radar-interactions.css">
-<link rel="stylesheet" href="./assets/radar-components.css?v=54a072531998e3">
-<link rel="stylesheet" href="./assets/radar-editorial.css?v=c03dabe9e80758">
-<link rel="stylesheet" href="./assets/radar-journal.css?v=a40f9d0c762c57">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="./assets/radar-interactions.css">
+<link rel="stylesheet" href="./assets/radar-components.css?v=a3b86cedf5bdd1">
+<link rel="stylesheet" href="./assets/radar-editorial.css?v=78ae1916095010">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="./assets/radar-journal.css?v=6c76c3604a6460">
 </head>
 <body class="bg-[#F4F5F7] text-gray-800 antialiased relative min-h-screen pb-[calc(3.5rem+env(safe-area-inset-bottom))]">
 
@@ -1303,7 +1322,15 @@
             }
         }
 
+        var readerStarted = false;
+        function startHomeReader() {
+            if (!firstRadarHome || !ordinaryRadarHome() || !window.RadarReading) return;
+            document.body.classList.add('radar-front-page', 'radar-home-page');
+            initApp();
+        }
         async function initApp() {
+            if (readerStarted) return;
+            readerStarted = true;
             const appContent = document.getElementById('app-content');
             const state = window.RadarData;
             const home = firstRadarHome;
@@ -1362,14 +1389,5 @@
 
         document.addEventListener('DOMContentLoaded', initApp);
     </script>
-    <script src="./assets/radar-share.js?v=c1e7c74c5c505a"></script>
-    <script src="./assets/radar-history.js?v=7609551c82188d"></script>
-    <script src="./assets/radar-interpretation.js?v=20261025-corpus-r3"></script>
-    <script src="./assets/radar-observations.js?v=368749dce0e8a9"></script>
-    <script src="./assets/radar-refinements.js?v=5683d91c75ea69"></script>
-<script src="./assets/radar-interactions.js?v=ab4351c114ee81"></script>
-<script src="./assets/radar-components.js?v=ed8e17717173af"></script>
-<script src="./assets/radar-editorial.js"></script>
-<script src="./assets/radar-journal.js?v=d4e6117eefe316"></script>
 </body>
 </html>
