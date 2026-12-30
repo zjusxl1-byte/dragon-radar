@@ -21,18 +21,13 @@
   }
   const locationIcon='<svg class="radar-local-location-icon" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>';
   function loading(){
-    const p=params(),m=window.RadarData.manifest||{},article=Router.getRoute()==='/topic';
+    const p=params(),article=Router.getRoute()==='/topic';
     const title=article?(p.company||'产业专题'):p.view==='topics'?'产业专题':p.view==='leads'?'进展线索':'企业观察';
-    // The index is already available. Give a cold start something useful to
-    // read without a second fetch, or mixing the headlines into an article.
-    const seen=new Set(),headlines=article||p.q||p.role||p.view||m.dailyLoadError?[]:(m.summary?.today?.top3||[]).filter(row=>{
-      if(!row.event_headline||!row.company||row.identity_conflict||row.identity_status==='ambiguous'||(row.day&&row.day!==m.today))return false;
-      const name=H.canonical(row.company);
-      if(seen.has(name))return false;
-      seen.add(name);return true;
-    });
-    return '<section class="journal-loading"><h1>'+esc(title)+'</h1><p role="status">正在读取观察与研判记录…</p>'+
-      (headlines.length?'<h2>'+esc(shortDate(m.today))+' 收录的企业动态</h2><ul>'+headlines.map(x=>'<li>'+esc(x.event_headline)+'</li>').join('')+'</ul>':'')+'</section>';
+    // The daily highlights are a different group from the paired research list.
+    // Never briefly show a different set of companies while the article file loads.
+    const status=article?'正在打开研究文章…':'正在读取观察与研判记录…';
+    return '<section class="journal-loading" aria-busy="true"><h1>'+esc(title)+'</h1><p role="status">'+status+'</p>'+
+      '<ul aria-hidden="true"><li></li><li></li><li></li></ul></section>';
   }
   function unseen(topic){
     try{return topic.revision>1&&Number(sessionStorage.getItem('radar-topic-seen-'+topic.topic_id)||0)<topic.revision;}catch{return false;}
@@ -123,6 +118,18 @@
   }
   document.addEventListener('pointerdown',prepareReading);
   document.addEventListener('focusin',prepareReading);
+  // Home can link directly to published research without fetching the full
+  // observation file. A cached short interpretation alone is not an article.
+  function articleHref(row,back='/'){
+    const name=typeof row==='string'?row:row?.company||row?.company_name;
+    if(!name||row?.identity_conflict||row?.identity_status==='ambiguous')return '';
+    const company=H.canonical(name),manifest=window.RadarData?.manifest;
+    const index=manifest?.observations,entry=manifest?.company_interpretations?.[company];
+    if(index?.path!=='data/observations.json'||!/^[a-f0-9]{64}$/.test(index.version||'')||
+       entry?.has_article!==true||!window.RadarInterpretation?.hasReading(company))return '';
+    if(data&&version===index.version&&!data.companies.some(c=>c.article&&H.canonical(c.company)===company))return '';
+    return link('/topic',{company,back:/^\/(?:observations|today|company|calendar|weekly|briefing|topic)?(?:\?|$)/.test(back)?back:'/'});
+  }
   function companyHref(name,back=location.hash.slice(1),reading=window.RadarInterpretation.hasReading(name)){
     return link('/company',{name:H.canonical(name),...(reading?{reading:'1'}:{}),back});
   }
@@ -263,5 +270,5 @@
   document.addEventListener('visibilitychange',()=>watchUpdates(true));
   document.addEventListener('toggle',event=>{const key=event.target.getAttribute?.('data-observation-expand');if(key){try{sessionStorage.setItem('radar-observation-open-'+key,event.target.open?'1':'0');}catch{}}},true);
   window.addEventListener('hashchange',()=>{visible=20;watchUpdates(true);showUpdate();});
-  window.RadarObservations={leadCandidates,displayName:name=>data?.companies.find(c=>H.canonical(c.company)===H.canonical(name))?.display_name||name,read,hub,topic,related,companyHref,sharePayload,companyCard,leadCard,topicCard,matches,loading,agentStatus,checkForUpdate};
+  window.RadarObservations={articleHref,leadCandidates,displayName:name=>data?.companies.find(c=>H.canonical(c.company)===H.canonical(name))?.display_name||name,read,hub,topic,related,companyHref,sharePayload,companyCard,leadCard,topicCard,matches,loading,agentStatus,checkForUpdate};
 })();

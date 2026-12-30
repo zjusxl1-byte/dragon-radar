@@ -60,10 +60,24 @@ ion-modal.radar-sheet::part(content){overflow:hidden;border-radius:20px 20px 0 0
 .rd-event-return .radar-calendar-return,.rd-event-return .rd-return{display:inline-flex;align-items:center;min-height:44px;margin:0;color:var(--radar-iris);font-size:13px}
 .rd-event-return .rd-return[hidden],#radar-history-filter [hidden]{display:none!important}
 #radar-history-filter{margin:0 0 2px}
+#radar-lanes{display:flex;justify-content:space-between;align-items:stretch;gap:4px;border-bottom:1px solid #ddd8e1;margin:0 0 12px}
+#radar-lanes button{position:relative;min-width:40px;min-height:44px;padding:4px 1px 11px;font-size:15px;line-height:1.45;font-weight:540;color:#696272;white-space:nowrap}
+#radar-lanes button[aria-pressed=true]{color:#493462;font-weight:720}
+#radar-lanes button[aria-pressed=true]:after{content:'';position:absolute;height:3px;border-radius:3px;background:var(--radar-iris);inset:auto 1px -1px}
+#radar-lanes button:focus-visible,.rd-event-related>summary:focus-visible{outline:2px solid var(--radar-iris);outline-offset:2px}
+@media(min-width:620px){
+  #radar-lanes{justify-content:flex-start;gap:34px}
+  #radar-lanes button{font-size:16px;padding-inline:2px}
+}
+@media(max-width:359px){#radar-lanes button{font-size:13px}}
 .rd-event-search{display:flex;align-items:center;gap:8px}
 .rd-event-search .radar-period-picker{max-width:45%}
 #radar-history-filter .radar-period-picker select{font-size:14px;padding-right:27px}
-#radar-history-filter .radar-search-bar{flex:1;min-width:0}
+#radar-history-filter .radar-search-bar{flex:1;min-width:0;position:relative}
+#radar-history-filter .radar-search-bar input{padding-left:36px}
+#radar-history-filter .radar-search-bar:before,#radar-history-filter .radar-search-bar:after{content:'';position:absolute;pointer-events:none;color:#82758e}
+#radar-history-filter .radar-search-bar:before{left:13px;top:14px;width:13px;height:13px;border:1.5px solid;border-radius:50%}
+#radar-history-filter .radar-search-bar:after{left:23px;top:26px;width:6px;border-top:1.5px solid;transform:rotate(45deg)}
 #radar-history-filter .radar-search-bar input::placeholder{font-size:14px;color:#756d7e}
 #radar-history-filter label:not(.radar-sr-only),#radar-history-filter legend{color:#635d6b;font-size:13px}
 #radar-filter-more{border-color:var(--radar-line);box-shadow:none;margin:4px 0 10px;padding-top:4px}
@@ -79,15 +93,22 @@ ion-modal.radar-sheet::part(content){overflow:hidden;border-radius:20px 20px 0 0
 #radar-history-filter[aria-busy=true]~#radar-stream,#radar-history-filter[aria-busy=true]~.radar-more{visibility:hidden}
 #radar-stream .radar-empty{font-size:14px;color:#61576d;border:1px solid var(--radar-line);box-shadow:none}
 #radar-stream .radar-empty a{display:inline-flex;align-items:center;min-height:44px}
-#radar-stream.rd-event-list{border-top:1px solid var(--radar-line);margin-top:6px}
+#radar-stream.rd-event-list{border-top:1px solid #d9d4dd;margin-top:4px}
 #radar-stream .radar-dynamic-item{padding:0;margin:0;border:0;border-bottom:1px solid var(--radar-line);background:transparent;box-shadow:none;border-radius:0;overflow-wrap:anywhere;scroll-margin-top:76px}
-#radar-stream .radar-dynamic-item .radar-event-details>summary{display:block;position:relative;padding:14px 0 13px}
+#radar-stream .radar-dynamic-item .radar-event-details>summary{display:block;position:relative;padding:15px 0}
 #radar-stream .radar-dynamic-item summary::marker{content:''}
-#radar-stream .radar-dynamic-item .radar-event-details>summary:after{content:'';position:absolute;bottom:21px;right:7px;width:8px;height:8px;border-right:1.5px solid #756988;border-bottom:1.5px solid #756988;transform:rotate(45deg)}
-#radar-stream .radar-dynamic-item .radar-event-details[open]>summary:after{transform:rotate(225deg);bottom:17px}
-#radar-stream h3.rd-event-headline{font-size:18px;color:var(--radar-ink);font-weight:680;line-height:1.5;margin-bottom:6px;letter-spacing:0;text-wrap:balance}
-#radar-stream .radar-dynamic-item.target-highlight{outline:2px solid var(--radar-iris);outline-offset:6px;border-radius:5px;box-shadow:none}
-.rd-event-source{display:flex;align-items:center;flex-wrap:wrap;gap:2px 12px;margin-right:25px;color:#67616e;font-size:13px;line-height:1.5}
+#radar-stream .radar-dynamic-item .radar-event-details>summary:after{content:'';position:absolute;top:21px;right:6px;width:8px;height:8px;border-right:1.5px solid #756988;border-bottom:1.5px solid #756988;transform:rotate(45deg)}
+#radar-stream .radar-dynamic-item .radar-event-details[open]>summary:after{transform:rotate(225deg);top:25px}
+.rd-event-identity{display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;line-height:1.4;margin:0 24px 5px 0}
+.rd-event-name{color:var(--radar-iris);font-weight:700;font-size:16px}
+.rd-event-leadin{color:#755731;font-size:13px;margin-right:-10px}
+.rd-event-sector{color:#716677;font-size:13px;line-height:1.25;padding-left:10px;border-left:1px solid #d7cfdb}
+#radar-stream h3.rd-event-headline{font-size:18px;color:#262330;font-weight:660;line-height:1.5;margin-bottom:0;letter-spacing:0;text-wrap:pretty;line-break:strict}
+.rd-event-why{display:block;color:#55505f;font-size:14px;line-height:1.65;margin-top:4px;text-wrap:pretty;line-break:strict}
+.rd-event-list .radar-event-details[open] .rd-event-why{display:none}
+@media(hover:hover){.rd-event-list .radar-event-details>summary:hover .rd-event-name{text-decoration:underline;text-underline-offset:4px}}
+#radar-stream .radar-dynamic-item.target-highlight{outline:1px solid #b6a6cb;outline-offset:6px;border-radius:5px;box-shadow:none!important;border-color:transparent!important;background-color:transparent!important;transition:none!important}
+.rd-event-source{display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;margin-top:6px;color:#706a77;font-size:13px;line-height:1.5}
 .rd-event-category{color:var(--radar-iris);font-weight:550}
 .radar-risk-item .rd-event-category{color:#9c3030}
 .rd-event-dates{margin:0 0 10px;color:#665f70;font-size:13px}
@@ -112,6 +133,12 @@ ion-modal.radar-sheet::part(content){overflow:hidden;border-radius:20px 20px 0 0
 #radar-stream+.radar-more{font-size:14px;min-height:46px;background:var(--radar-lilac);color:var(--radar-iris);border-color:var(--radar-line)}
 @media(max-width:440px){
   #radar-stream.rd-event-list h3.rd-event-headline{font-size:17px}
+  .rd-event-name{font-size:15px}
+  .rd-event-sector,.rd-event-source{font-size:12.5px}
+  #radar-stream .radar-dynamic-item .radar-event-details>summary{padding-block:12px 11px}
+  .rd-event-identity{margin-bottom:3px}
+  .rd-event-source{margin-top:4px}
+  .rd-event-why{line-height:1.6}
   #radar-quick-filters button{padding-inline:8px}
 }
 @media(max-width:359px){
@@ -148,4 +175,14 @@ ion-modal.radar-sheet::part(content){overflow:hidden;border-radius:20px 20px 0 0
   .radar-calendar-view .radar-calendar-day small{letter-spacing:-.025em}
   .radar-calendar-view .radar-calendar-legend{gap:4px 8px}
   #radar-history-filter .radar-filter-grid{grid-template-columns:minmax(0,1fr)}
+}
+/* Keep the company and the reason in the same visual row on wide screens. */
+@media(min-width:840px){
+  #radar-stream.rd-event-list .radar-dynamic-item .radar-event-details>summary{display:grid;grid-template-columns:28% minmax(0,1fr);gap:5px 18px;align-items:start;padding:21px 30px 20px 0}
+  #radar-stream.rd-event-list .rd-event-identity{grid-column:1;grid-row:1;margin:0;gap:4px 10px;align-items:baseline}
+  #radar-stream.rd-event-list .rd-event-name{font-size:18px;line-height:1.45;color:#443162}
+  #radar-stream.rd-event-list .rd-event-source{grid-column:1;grid-row:2;font-size:12px;margin-top:0;gap:3px 8px}
+  #radar-stream.rd-event-list h3.rd-event-headline{grid-column:2;grid-row:1}
+  #radar-stream.rd-event-list .rd-event-why{grid-column:2;grid-row:2;margin-top:0;font-size:15px}
+  #radar-stream.rd-event-list .rd-event-related>summary{margin-left:calc(28% + 10px)}
 }

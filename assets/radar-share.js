@@ -81,7 +81,13 @@
       if(/^event-[a-zA-Z0-9_-]+$/.test(params.target))issue.set('target',params.target);
       return {title:'寻龙雷达｜'+day,text:params.view||params.target?'企业日报':'本期关注',url:url('/?'+issue.toString())};
     }
-    return {title:'寻龙雷达｜' + day, text:'企业动态与研判', url:url('/today?date=' + encodeURIComponent(day))};
+    var stream=new URLSearchParams({date:day});
+    if(route==='/today'){
+      if(/^(first|follow|reference)$/.test(params.lane))stream.set('lane',params.lane);
+      if(/^event-\d+$/.test(params.target))stream.set('target',params.target);
+      if(/^[0-9a-f]{64}$/.test(params.v))stream.set('v',params.v);
+    }
+    return {title:'寻龙雷达｜' + day, text:'企业动态与研判', url:url('/today?'+stream.toString())};
   }
   function showCopy(payload) {
     var dialog = document.getElementById('radar-share-dialog');
