@@ -42,7 +42,78 @@
     if(parts){const left=index.get(nameKey(parts[1])),right=index.get(nameKey(parts[2]));if(left&&right&&left.id===right.id&&left.identity_status!=='unresolved'&&right.identity_status!=='unresolved')return left;}
     return exact;
   }
-  function canonical(name){return identityFor(name)?.name||name;}
+  // The archive is sharded by the publisher's original canonical names. The
+  // reader can join evidence without changing IDs, links, or shard keys.
+  const archiveName=name=>identityFor(name)?.name||name;
+  let joinedManifest,joinedEdition,readingGroups=new Map();
+  // Legacy pairs reviewed against the public archive. The first three pairs
+  // have a shared reading_group and article in the 30 December edition. The
+  // last pair describes the same visual BCI programme in two separate files.
+  // These are reading references only, never proof of legal identity or place.
+  const legacyPairs=[
+    ['dr-u-df205597e236011b5be3','dr-u-e31fa5058398557b4d09'],
+    ['dr-u-0ea3e5f5a718d34e6a62','dr-u-e30f0efff9dcf01cb413'],
+    ['dr-u-96b633282978f7f3aaad','dr-u-a306d23045ae78e95c91'],
+    ['dr-u-72bad812e257de2b629c','dr-u-9ca120a340344bca1435']
+  ];
+  function archiveNames(name){
+    const m=window.RadarData?.manifest||{},edition=m.summary?.today?.fullEdition;
+    const namesIndex=identities();
+    if(joinedManifest!==m.reading_entities||joinedEdition!==edition){
+      joinedManifest=m.reading_entities;joinedEdition=edition;readingGroups=new Map();
+      const ids=new Map((joinedManifest||[]).map(e=>[e.id,e])),owners=new Map();
+      const link=(owner,member)=>{
+        const a=ids.get(owner),b=ids.get(member);
+        if(!a||!b||owner===member||a.identity_conflict||b.identity_conflict||
+           a.identity_status==='ambiguous'||b.identity_status!=='unresolved'||
+           namesIndex.get(nameKey(a.name))!==a||namesIndex.get(nameKey(b.name))!==b)return;
+        if(!owners.has(member))owners.set(member,new Set());
+        owners.get(member).add(owner);
+      };
+      for(const [a,b] of legacyPairs)link(a,b);
+      // Require a named owner, its own record and the same source article.
+      const rows=[...(edition?.targets||[]),...(edition?.radar_watch||[])].filter(r=>
+        !r.identity_conflict&&r.identity_status!=='ambiguous'&&safeURL(r.link));
+      const refs=new Set(rows.map(r=>JSON.stringify([r.company_entity_id,r.link])));
+      for(const r of rows)if(r.reading_group&&r.reading_name&&
+        nameKey(r.reading_name)===nameKey(ids.get(r.reading_group)?.name)&&
+        refs.has(JSON.stringify([r.reading_group,r.link])))link(r.reading_group,r.company_entity_id);
+      for(const [member,keys] of owners){
+        const [owner]=keys;if(keys.size!==1||owners.has(owner))continue;
+        const key=ids.get(owner).name,alias=ids.get(member).name;
+        const group=readingGroups.get(key)||[key];
+        group.push(alias);readingGroups.set(key,group);readingGroups.set(alias,group);
+      }
+    }
+    const key=archiveName(name);
+    return readingGroups.get(key)||[key];
+  }
+  function canonical(name){
+    // The government briefing retains its own original directory and links.
+    if(typeof Router!=='undefined'&&Router.getRoute?.()==='/briefing')return archiveName(name);
+    return archiveNames(name)[0];
+  }
+  function firstDay(name){
+    const first=window.RadarData?.manifest?.company_first_seen||{};
+    return archiveNames(name).map(n=>first[n]).filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)).sort()[0]||'';
+  }
+  // Missing sectors are not evidence of a company's industry. These facets
+  // index topics explicitly mentioned in the event, separate from source tags.
+  const topics=[
+    ['机器人与自动驾驶',/机器人|灵巧手|具身智能|自动驾驶|无人驾驶|机械臂|智能驾驶|人形机甲|辅助驾驶|汽车交付/],
+    ['人工智能与算力',/人工智能|大模型|基础模型|智能体|推理芯片|算力|智算|深度学习|图像生成|神经网络|昇腾|(?:^|[^a-z])(?:AI|GPU|LLM|AIGC)(?![a-z])/i],
+    ['医疗与生命科学',/脑机接口|医疗|基因检测|新药|药物递送|临床试验|诊断试剂|手术器械/],
+    ['先进制造与新材料',/分子泵|半导体|芯片|晶圆|光刻|先进制造|新材料|工业装备|精密加工|DRAM|存储器/],
+    ['新能源与双碳',/新能源|储能|固态电池|锂电|光伏|光储|电芯|动力电池|风电|碳排放/],
+    ['新消费与泛互娱',/影视|微短剧|文创|音乐创作|游戏|电商|非遗|潮玩|短视频|视频生成/]
+  ];
+  const missingSector=s=>!s||/^(?:未知赛道|未知|暂无|未分类|待分类|赛道待核|未披露|待核实|不详|其他|[-—])$/.test(String(s).trim());
+  function withTopics(row){
+    if(!missingSector(row.sector)||row.reader_topics)return row;
+    const text=[row.event_headline,row.event_desc||row.reason||row.title].filter(Boolean).join(' ');
+    const tags=topics.filter(([,pattern])=>pattern.test(text)).map(([topic])=>topic);
+    return {...row,reader_topics:tags,reader_sector_basis:tags.length?'正文提及':''};
+  }
   function locationHint(value){
     const hint=String(value??'').trim().replace(/^(?:地点线索[：:]\s*)+/,'').replace(/\s+/g,' ');
     const placeholders=new Set(['地点待核','地点未知','地区待核实','待核','待核实','未核实','未披露','未知','不详','未提及','无','n/a','-','海外','全国','全球']);
@@ -53,7 +124,11 @@
     if(snapshot||row._radarSnapshot)return {...row,_radarSnapshot:true};
     const articleLocation=Object.prototype.hasOwnProperty.call(row,'article_location')?row.article_location:
       String(row.location??'').trim().replace(/^(?:地点线索[：:]\s*)+/,'');
-    const original={...row,article_location:articleLocation};
+    const original=withTopics({...row,article_location:articleLocation});
+    if(original.discovery_status&&!row.identity_conflict&&row.identity_status!=='ambiguous'&&row.date){
+      const seen=firstDay(row.company||row.company_name);
+      if(seen&&seen<row.date)original.discovery_status='update';
+    }
     if(row.identity_status==='ambiguous'||row.identity_conflict){
       const geography={geography_status:'conflict',classification:'unknown',display_location:'主体待确认',
         located_status:'identity_conflict',display_basis:[],subject_evidence_ids:[],basis:[],needs_review:true};
@@ -176,7 +251,7 @@
   // historical decision, a dated release or a source. Lists retain every row.
   function discovery(row,day){
     const name=row.company_name||row.company, first=window.RadarData?.manifest?.company_first_seen||{};
-    const key=canonical(name), date=first[key]||first[row.company_canonical_name]||first[name];
+    const date=firstDay(name)||first[row.company_canonical_name]||first[name];
     return !calendarDay(date)||date>day?'unknown':date===day?'first':'follow';
   }
   function localEvidence(row){
@@ -328,9 +403,12 @@
     const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);
     const get=type=>parts.find(p=>p.type===type).value;return get('year')+'-'+get('month')+'-'+get('day');
   }
-  function names(name){const entity=identityFor(name);return entity?[entity.name,...(entity.aliases||[])]:[name];}
-  function sectors(row){return normalizeSectors({[row.sector||'']:1}).map(s=>s.sector);}
-  function bucket(name){let hash=0;const text=canonical(name);for(let i=0;i<text.length;i++)hash=(31*hash+text.charCodeAt(i))>>>0;return (hash%64).toString(16).padStart(2,'0');}
+  function names(name){return archiveNames(name).flatMap(n=>[n,...(identityFor(n)?.aliases||[])]);}
+  function sectors(row){
+    if(missingSector(row.sector))return row._radarSnapshot?[]:withTopics(row).reader_topics;
+    return normalizeSectors({[row.sector]:1}).map(s=>s.sector);
+  }
+  function bucket(name){let hash=0;const text=archiveName(name);for(let i=0;i<text.length;i++)hash=(31*hash+text.charCodeAt(i))>>>0;return (hash%64).toString(16).padStart(2,'0');}
   function rows(history) {
     return orderHistory(Object.entries(history).flatMap(([company,records])=>records.map(r=>({...r,company,canonical_name:canonical(r.canonical_name||company)}))));
   }
@@ -339,9 +417,9 @@
     if(f.from&&f.to&&f.from>f.to)return [];
     return orderHistory(records).filter(r=>(!f.from||r.date>=f.from)&&(!f.to||r.date<=f.to)
       &&(!f.company||canonical(r.canonical_name||r.company)===canonical(f.company))
-      &&(!f.region||r.region===f.region)&&(!f.sector||sectors(r).includes(f.sector)||r.sector===f.sector)
+      &&(!f.region||r.region===f.region)&&(!f.sector||(f.sector==='待分类'?!sectors(r).length:sectors(r).includes(f.sector)||r.sector===f.sector))
       &&(!f.type||(f.type==='风险预警'?(r.kind==='risk'||/风险|负面/.test(r.event_type)):f.type==='融资/IPO'?/融资|IPO|上市/.test(r.event_type):r.event_type===f.type))
-      &&terms.every(term=>nameKey([...names(r.canonical_name||r.company),r.company,r.title,r.article_title,r.sector,r.location,r.article_location,r.source,r.event_type,r.kind==='risk'?'风险预警':''].join(' ')).includes(term)));
+      &&terms.every(term=>nameKey([...names(r.canonical_name||r.company),r.company,r.event_headline,r.title,r.article_title,r.sector,...sectors(r),r.location,r.article_location,r.source,r.event_type,r.kind==='risk'?'风险预警':''].join(' ')).includes(term)));
   }
   function anchor(item) {
     const name=item.company_name||item.company||'';
@@ -365,6 +443,6 @@
     const from=d.toISOString().slice(0,10);d.setUTCDate(d.getUTCDate()+6);return {from,to:d.toISOString().slice(0,10)};
   }
   function safeURL(link){try{const u=new URL(link);return /^https?:$/.test(u.protocol)?u.href:'';}catch{return '';}}
-  window.RadarHistory={region,canonical,sectors,rows,search,anchor,grouped,weekRange,safeURL,bucket,formatDate,currentRow,currentDaily,orderDaily,orderHistory,eventKey,
+  window.RadarHistory={region,canonical,archiveNames,firstDay,sectors,rows,search,anchor,grouped,weekRange,safeURL,bucket,formatDate,currentRow,currentDaily,orderDaily,orderHistory,eventKey,
     eventTiming,editionOrder,featured,digest,discovery,localEvidence,calendarStats,expectedBriefing,shanghaiClock};
 })();

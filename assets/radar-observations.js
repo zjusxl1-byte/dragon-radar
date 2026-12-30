@@ -40,7 +40,7 @@
   function visibleMaterial(value){
     const p=params();
     if(Router.getRoute()==='/topic')return stableJSON(articleMaterial(p.company?
-      value.companies.find(c=>H.canonical(c.company)===H.canonical(p.company)):
+      (value.companies.find(c=>c.article&&c.company===p.company)||value.companies.find(c=>c.article&&H.canonical(c.company)===H.canonical(p.company))):
       value.topics.find(t=>t.topic_id===p.id)));
     const topic=p.view==='topics',items=topic?value.topics:value.companies;
     return stableJSON(items.filter(x=>x.article&&(!topic||x.status!=='archived')).map(x=>
@@ -152,8 +152,8 @@
   }
   function matches(item,query,isTopic=false){
     const terms=nameKey(query).split(/\s+/).filter(Boolean);
-    const names=isTopic?item.companies.flatMap(name=>[name,...((window.RadarData.manifest?.reading_entities||[]).find(e=>e.name===H.canonical(name))?.aliases||[])]):item.aliases||[];
-    const value=nameKey([isTopic?item.question:item.company,item.display_name,item.sector,isTopic?item.thesis.text:(item.thesis||item.progress),...names].join(' '));
+    const names=isTopic?item.companies.flatMap(name=>[name,...((window.RadarData.manifest?.reading_entities||[]).find(e=>e.name===H.canonical(name))?.aliases||[])]):[...(item.aliases||[]),...(H.archiveNames?.(item.company)||[H.canonical(item.company)])];
+    const value=nameKey([isTopic?item.question:item.company,item.display_name,item.sector,item.sector_label,isTopic?item.thesis.text:(item.thesis||item.progress),...names].join(' '));
     return terms.every(term=>value.includes(term));
   }
   function listing(value,p){

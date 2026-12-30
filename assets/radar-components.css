@@ -54,3 +54,78 @@ ion-modal.radar-sheet::part(content){overflow:hidden;border-radius:20px 20px 0 0
 .radar-month-wheel ion-picker-column-option{font-family:inherit;font-size:18px;color:#374151}
 @media(min-width:768px){ion-modal.radar-sheet{--height:min(85%,820px)}ion-modal.radar-sheet-small{--height:440px}}
 @media(max-width:359px){.radar-sheet-header{padding-left:16px;padding-right:16px}.radar-sheet-body{padding-left:16px;padding-right:16px}.radar-open-facets{width:94px}.radar-sheet-header h2{font-size:19px}}
+
+/* Event browsing. Keep source, date and classification together beneath the fact. */
+.rd-event-return{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 12px;margin:-8px 0 8px}
+.rd-event-return .radar-calendar-return,.rd-event-return .rd-return{display:inline-flex;align-items:center;min-height:44px;margin:0;color:var(--radar-iris);font-size:13px}
+.rd-event-return .rd-return[hidden],#radar-history-filter [hidden]{display:none!important}
+#radar-history-filter .radar-search-bar button,#radar-history-filter .radar-filter-caption button,#radar-history-filter .radar-period-picker select{font-size:14px}
+#radar-history-filter .radar-search-bar button[aria-expanded=true]{color:#fff;background:var(--radar-iris)}
+#radar-history-filter .radar-search-bar input::placeholder{font-size:14px;color:#756d7e}
+#radar-history-filter label:not(.radar-sr-only),#radar-history-filter legend,#radar-region-hint{color:#635d6b;font-size:13px}
+#radar-history-filter .radar-filter-caption button{color:var(--radar-iris)}
+#radar-filter-more{border-color:var(--radar-line);box-shadow:none}
+#radar-region-hint{margin-top:10px;line-height:1.65}
+#radar-history-filter .radar-reading-caption{flex-wrap:wrap;row-gap:2px}
+#radar-history-filter .radar-filter-context,#radar-history-filter .radar-filter-result{font-size:13px;color:#61576d}
+#radar-history-filter .radar-filter-result{margin-left:auto;max-width:100%;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#radar-quick-filters{display:flex;gap:6px;flex-wrap:wrap}
+#radar-quick-filters button{margin-top:10px;border:1px solid #ddd6e6;border-radius:10px;color:var(--radar-iris);background:#fff;font-size:13px;font-weight:600;min-height:44px}
+#radar-quick-filters button[aria-pressed=true]{background:var(--radar-iris);border-color:var(--radar-iris);color:#fff}
+#radar-history-filter[aria-busy=true]~#radar-stream,#radar-history-filter[aria-busy=true]~.radar-more{visibility:hidden}
+#radar-stream .radar-empty{font-size:14px;color:#61576d;border:1px solid var(--radar-line);box-shadow:none}
+#radar-stream .radar-empty button{min-height:44px;padding:8px 10px;font-size:14px}
+#radar-stream .radar-dynamic-item{padding:12px 18px 14px;overflow-wrap:anywhere}
+.rd-event-line{display:flex;align-items:center;flex-wrap:wrap;gap:0 12px;margin-bottom:4px}
+.rd-event-company{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:15px;font-weight:650;color:var(--radar-iris);min-width:0}
+.rd-event-company:hover{text-decoration:underline;text-underline-offset:4px}
+.rd-event-line .radar-reading-badge{font-size:13px;border-radius:7px}
+.rd-event-score{margin-left:auto;font-size:12px;color:#6a6172;white-space:nowrap}
+#radar-stream h3.rd-event-headline{font-size:18px;color:var(--radar-ink);font-weight:700;line-height:1.55;margin-bottom:6px;letter-spacing:0}
+.rd-event-source,.rd-event-source .radar-edition-dates{display:flex;align-items:center;flex-wrap:wrap;gap:2px 12px;margin:0;color:#665f70;font-size:13px;line-height:1.7}
+.rd-event-source .radar-edition-dates span{white-space:normal}
+.rd-event-source .is-unknown:not(:only-child){display:none}
+.rd-event-labels{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:8px 0 12px}
+.rd-event-labels>span{background:#f6f5f8;padding:3px 7px;border-radius:5px;font-size:12px;color:#5b5465;line-height:1.55}
+.rd-event-labels>span:first-child{background:#f0ecf6;color:#58457b;font-weight:600}
+.radar-risk-item .rd-event-labels>span:first-child{color:#9c3030;background:#fae8e8}
+#radar-stream .radar-dynamic-item .radar-stream-meta,#radar-stream .radar-discovery-label{font-size:12px;color:#675f70}
+#radar-stream .radar-dynamic-item .radar-event-excerpt{text-align:left;line-height:1.8;color:#47424f}
+#radar-stream .radar-dynamic-item .radar-expand-label{font-size:13px;background:var(--radar-lilac);color:var(--radar-iris)}
+.radar-dynamic-item .radar-event-body>div>div[class*="text-justify"]{font-size:14px;line-height:1.8;text-align:left;color:#47424f}
+#radar-stream+.radar-more{font-size:14px;min-height:46px;background:var(--radar-lilac);color:var(--radar-iris);border-color:var(--radar-line)}
+
+/* Day counts, today ring and high-score marks stay legible on narrow calendars. */
+.radar-calendar-view .radar-open-month{font-size:15px;color:#554d61}
+.radar-calendar-view .radar-open-month small{color:var(--radar-iris);font-size:12px;background:var(--radar-lilac)}
+.radar-calendar-view .radar-calendar-weekdays{font-size:13px;color:#645c6d}
+.radar-calendar-view .radar-calendar-grid .radar-calendar-day{min-height:58px;font-size:16px;font-variant-numeric:tabular-nums}
+.radar-calendar-view .radar-calendar-day small{font-size:12px;line-height:1.5}
+.radar-calendar-view .radar-calendar-grid .radar-calendar-day.has-selected{border-color:#d9d1e5}
+.radar-calendar-view .radar-calendar-grid .radar-calendar-day.is-today{box-shadow:inset 0 0 0 2px var(--radar-iris);font-weight:750;color:#422d69}
+.radar-calendar-view .radar-calendar-grid .radar-calendar-day.is-today.has-records{background:#ebe5f5}
+.radar-calendar-view .radar-calendar-grid .radar-calendar-day:not(a):not(.no-edition){color:#7a7481;background:#f8f8f8}
+.radar-calendar-view .radar-calendar-month:disabled{color:#aca6b2}
+.radar-calendar-view .radar-calendar-day:hover:is(a){border-color:#8268a9;background:#ebe5f5}
+.rd-calendar-star{position:absolute;top:2px;left:4px;font-size:10px;font-style:normal;color:var(--radar-iris)}
+.radar-calendar-view .radar-calendar-risk{width:7px;height:7px;top:4px;right:4px;background:#c53542}
+.radar-calendar-view .radar-calendar-legend{font-size:12px;color:#60596a;flex-wrap:wrap;gap:6px 14px}
+.radar-calendar-legend b{color:var(--radar-iris)}
+.radar-calendar-view .radar-calendar-summary,.radar-calendar-view .radar-calendar-caption{font-size:13px;line-height:1.8}
+.radar-calendar-view .radar-calendar-summary strong{font-size:15px;color:var(--radar-iris)}
+@media(max-width:440px){
+  .radar-front-page .radar-calendar-view .radar-calendar-card{padding:10px 6px 14px}
+  .radar-calendar-view .radar-calendar-grid,.radar-calendar-view .radar-calendar-weekdays{gap:3px}
+  .radar-calendar-view .radar-calendar-grid .radar-calendar-day{font-size:15px;min-height:56px;padding-top:5px}
+  .rd-calendar-star{top:1px;left:3px;font-size:9px}
+  .radar-calendar-view .radar-calendar-day small{font-size:11px}
+  #radar-stream .radar-dynamic-item{padding:10px 14px 12px}
+  #radar-stream h3.rd-event-headline{font-size:17px}
+  .rd-event-source,.rd-event-source .radar-edition-dates{column-gap:8px}
+}
+@media(max-width:359px){
+  .radar-calendar-view .radar-calendar-grid,.radar-calendar-view .radar-calendar-weekdays{gap:2px}
+  .radar-calendar-view .radar-calendar-day small{letter-spacing:-.025em}
+  .radar-calendar-view .radar-calendar-legend{gap:4px 8px}
+  #radar-history-filter .radar-filter-grid{grid-template-columns:minmax(0,1fr)}
+}

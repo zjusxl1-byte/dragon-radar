@@ -367,3 +367,75 @@ body.radar-front-page>main>footer{color:var(--radar-muted)}
 @media(hover:hover){.rd-digest a:hover,.rd-brief a:hover,.rd-return:hover{text-decoration:underline;text-underline-offset:3px}}
 @media(max-width:480px){.rd-tabs{justify-content:space-between;gap:0 7px}.rd-tabs a{font-size:13px;gap:4px}.rd-card,.rd-list,.rd-more ul{padding-inline:15px}.rd-card footer{gap:10px}.rd-local span{font-size:11px}.rd-digest .rd-local{padding-inline:12px}.rd-card h3{font-size:16px}}
 @media(max-width:359px){.rd-tabs a{flex-direction:column;gap:0;font-size:12px;min-height:54px}.rd-stats a{font-size:11px}.rd-mast{font-size:12px;gap:9px}.rd-mast a:first-child{font-size:16px}}
+
+/* Edition overview, reading guides and archive provenance. */
+body:is(.radar-front-page,.radar-editorial) #top-header>div,body.radar-front-page>main,body.radar-editorial>main:has(.radar-company-view){max-width:840px}
+body:is(.radar-front-page,.radar-editorial) #top-header .radar-share-header{min-height:38px}
+body:is(.radar-front-page,.radar-editorial)>nav[aria-label="主要页面"] .nav-item span{font-size:12px}
+body:is(.radar-front-page,.radar-editorial)>nav[aria-label="主要页面"] .nav-item.active span{font-weight:650}
+body:is(.radar-front-page,.radar-editorial)>nav[aria-label="主要页面"] .nav-item:focus-visible{outline:2px solid var(--radar-iris)}
+.rd-mast{margin-bottom:7px}
+.rd-mast a{min-height:42px;font-size:14px}
+.rd-focus{margin:0 0 16px}
+.rd-focus h2{font-size:21px;font-weight:730;letter-spacing:.03em;color:var(--radar-ink);margin:0 0 8px}
+.rd-focus>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.rd-focus a{background:white;border:1px solid var(--radar-line);border-radius:14px;display:flex;flex-direction:column;padding:14px 16px;gap:4px}
+.rd-focus strong{display:block;font-weight:660;font-size:17px;line-height:1.5;color:var(--radar-ink);margin-bottom:auto}
+.rd-focus span{font-size:12px;color:var(--radar-iris);font-weight:550}
+.rd-focus small{font-size:13px;line-height:1.6;color:#5d5969}
+.rd-focus small b{font-weight:600;color:#19654f;margin-right:.2em}
+.rd-digest .rd-stats{padding:10px 0;border-radius:14px 14px 0 0}
+.rd-stats b{font-size:23px}
+.rd-stats b small{font-size:12px;font-weight:500;margin-left:3px}
+.rd-stats [aria-current]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.rd-digest .rd-local{border-radius:0;justify-content:flex-start;min-height:40px}
+.rd-count-line{background:#f6f3fa;border-radius:0 0 14px 14px;padding:0 15px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:13px;line-height:1.5;color:#5d4e71;border-top:1px solid #eae5ef;gap:0 8px}
+.rd-count-line a{display:inline-flex;align-items:center;min-height:42px;font-weight:580}
+.rd-count-line span{padding-block:9px}
+.rd-count-line a[aria-current]{text-decoration:underline;text-underline-offset:4px}
+.rd-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:5px;gap:6px}
+.rd-tabs a{min-width:0;font-size:15px;gap:6px}
+.rd-tabs b{font-size:13px}
+.rd-section,.rd-card header{flex-wrap:wrap}
+.rd-section{margin:12px 0 8px}
+.rd-section a{min-height:40px;display:inline-flex;align-items:center}
+.rd-digest .rd-section h2{color:var(--radar-ink)}
+.rd-note,.rd-attribution,.rd-detail small,.rd-source-kind,.rd-facts,.radar-company-heading p.rd-related-note{font-size:13px;line-height:1.7;color:#625c6c}
+.rd-facts{margin-top:3px}
+.rd-card .rd-name{min-width:0;flex:1;overflow-wrap:anywhere}
+.rd-card .rd-stage{font-size:12px}
+.rd-card .rd-detail p{font-size:15px;line-height:1.85;max-width:46em}
+.rd-card .rd-detail p+p{margin-top:7px}
+.rd-card,.rd-card [data-digest-event]{scroll-margin-top:72px}
+.rd-card.rd-highlight{border-color:#80649d;box-shadow:0 0 0 3px var(--radar-lilac)}
+.rd-card .rd-source-kind{color:var(--radar-iris);font-weight:600;margin-right:.25em}
+.rd-card [data-lens="watch"] .radar-track{margin-right:auto}
+.radar-company-heading p.rd-related-note{background:#f6f3fa;border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
+@media(hover:hover){.rd-digest .rd-focus a:hover{border-color:#b09acb;text-decoration:none}.rd-focus a:hover strong{text-decoration:underline;text-underline-offset:3px}}
+@media(max-width:600px){
+  body.radar-home-page>main{padding:9px 14px 0}
+  .rd-mast{margin-bottom:2px}
+  .rd-focus{margin-bottom:10px}
+  .rd-focus h2{font-size:18px;margin-bottom:5px}
+  .rd-focus>div{display:block;border:1px solid var(--radar-line);background:#fff;border-radius:14px;padding-inline:13px}
+  .rd-focus a{border:0;border-radius:0;padding:10px 0;gap:3px}
+  .rd-focus a+a{border-top:1px solid var(--radar-line)}
+  .rd-focus strong{font-size:16px}
+  .rd-focus small{font-size:13px}
+  .rd-tabs a{font-size:13px;gap:4px}
+  .rd-count-line{padding:0 12px;font-size:12px}
+  .rd-digest .rd-local{font-size:12px;min-height:40px}
+  .rd-local span{font-size:12px}
+  .rd-tabs b{font-size:12px}
+  .rd-section{margin-top:6px}
+  .rd-card .rd-stage{padding:3px 6px}
+}
+@media(max-width:380px){
+  .rd-tabs a{flex-direction:column;gap:0;min-height:56px}
+  .rd-section{gap:7px}
+  .rd-card header{gap:6px}
+  .rd-card .rd-name{font-size:16px}
+}
+.rd-card h3,.rd-card .rd-name{text-wrap:balance}
+.radar-company-reading-row time{white-space:nowrap}
+@media(max-width:420px){.rd-focus strong{font-size:15px}#radar-stream h3.rd-event-headline{font-size:16px}}
