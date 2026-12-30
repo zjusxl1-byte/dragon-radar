@@ -27,8 +27,22 @@
             });
             return Promise.race([read, expired]).finally(function() { clearTimeout(timer); });
         }
+        // A late compact response may win while the backup directory is
+        // still downloading. Reuse only an in-flight read. Each consumer
+        // gets independent bytes for its own version checks and parsing.
+        var directoryTransfer;
         function readRadarManifest(decode) {
-            return readRadarJSON('./data/manifest.json?t=' + Date.now(), '暂时无法读取雷达目录', 30000, {cache:'no-store'}, decode);
+            const request = parse => readRadarJSON('./data/manifest.json?t=' + Date.now(),
+                '暂时无法读取雷达目录', 30000, {cache:'no-store'}, parse);
+            if (!useRadarHome || typeof Response !== 'function') return request(decode);
+            if (!directoryTransfer) {
+                directoryTransfer = request(response => response.arrayBuffer())
+                    .finally(() => { directoryTransfer = null; });
+            }
+            return directoryTransfer.then(bytes => {
+                const response = new Response(bytes);
+                return decode ? decode(response) : response.json();
+            });
         }
         // Only an unqualified home can use the small directory. Never prime the
         // shared manifest or snapshot caches from an unverified response.
