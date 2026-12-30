@@ -82,24 +82,48 @@
     if(immediate&&Date.now()-lastCheck>=60000)checkForUpdate();
     updateTimer=setTimeout(()=>{checkForUpdate().finally(()=>watchUpdates());},60000);
   }
+  const validIndex=e=>e?.path==='data/observations.json'&&/^[a-f0-9]{64}$/.test(e.version||'');
+  async function download(entry,reload=false){
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
+    try{
+      const response=await fetch('./'+entry.path+'?v='+entry.version,{signal:controller.signal,...(reload?{cache:'reload'}:{})});
+      if(!response.ok)throw Error('暂时无法读取观察文章，请重试。');
+      let value;
+      if(window.crypto?.subtle&&typeof radarDigest==='function'){
+        const bytes=await response.arrayBuffer();
+        if(await radarDigest(bytes)!==entry.version)throw Error('观察文章已更新，请重试。');
+        value=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+      }else value=await response.json();
+      if(value.schema!=='radar-observations-v1'||!Array.isArray(value.companies)||!Array.isArray(value.topics))throw Error('暂时无法读取观察文章，请重试。');
+      return value;
+    }finally{clearTimeout(timer);}
+  }
+  // Fetch only on a real reading route. While the full directory is being
+  // verified, hold the response apart from the shared reader state.
+  let ahead=null;
+  function beginArticleRoute(){
+    const state=window.RadarData,entry=state?.manifest?.observations;
+    if(!state?.home||!['/observations','/topic'].includes(Router.getRoute())||
+        !validIndex(entry)||!window.crypto?.subtle||typeof radarDigest!=='function'||ahead?.version===entry.version)return;
+    ahead={version:entry.version,request:download(entry).catch(()=>null)};
+  }
+  window.addEventListener('hashchange',beginArticleRoute);
   function read(){
-    const entry=window.RadarData.manifest?.observations;
+    const state=window.RadarData,entry=state.manifest?.observations;
     if(!entry)return Promise.resolve({companies:[],topics:[]});
-    if(entry.path!=='data/observations.json'||!/^[a-f0-9]{64}$/.test(entry.version||''))return Promise.reject(Error('暂时无法读取观察文章，请刷新后重试。'));
+    if(!validIndex(entry))return Promise.reject(Error('暂时无法读取观察文章，请刷新后重试。'));
     if(version!==entry.version){version=entry.version;pending=null;data=null;}
     if(!pending){
-      const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
-      const request=fetch('./'+entry.path+'?v='+version,{signal:controller.signal}).then(response=>{
-        if(!response.ok)throw Error('暂时无法读取观察文章，请重试。');
-        return response.json();
-      }).then(value=>{
-        if(value.schema!=='radar-observations-v1'||!Array.isArray(value.companies)||!Array.isArray(value.topics))throw Error('暂时无法读取观察文章，请重试。');
+      const prepared=!state.home&&ahead?.version===entry.version?ahead.request:null;
+      ahead=null;
+      const source=prepared?prepared.then(value=>value||download(entry,true)):download(entry);
+      const request=source.then(value=>{
         if(pending===request){data=value;watchUpdates();}
         return value;
       }).catch(error=>{
         if(pending===request)pending=null;
         throw Error(error.name==='AbortError'?'读取时间过长，请重试。':'暂时无法读取观察文章，请重试。');
-      }).finally(()=>clearTimeout(timer));
+      });
       pending=request;
     }
     return pending;
