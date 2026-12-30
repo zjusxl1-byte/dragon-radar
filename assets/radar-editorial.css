@@ -814,3 +814,45 @@ body:is(.radar-front-page,.radar-editorial,:has(.journal-week)) #top-header .rad
 .rd-dispatch .rd-hero .rd-angle{text-wrap:pretty}
 .rd-dispatch .rd-find-source a,.rd-event-text .rd-find-source a{color:#4c337e;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:350px){.rd-dispatch .rd-hero .rd-action{font-size:16px;letter-spacing:-.01em}}
+/* Mobile reader: one lead, high contrast reported facts, quiet date and sources. */
+.rd-dispatch>.rd-section-head h2{font-size:21px;letter-spacing:.02em}
+.rd-dispatch>.rd-section-head h2 svg{display:block;color:#037569;width:21px;height:21px}
+.rd-dispatch>.rd-section-head h2 .rd-size{border-left:1px solid #c8c5d1;font-size:14px;padding-left:9px}
+.rd-dispatch .rd-hero{
+ background:radial-gradient(ellipse at 94% 6%,#195f7080,transparent 54%),linear-gradient(115deg,#231943,#43316e 72%,#3c356d);
+ border-radius:14px;box-shadow:0 3px 10px #311f5210
+}
+.rd-dispatch .rd-hero:before{background:repeating-radial-gradient(circle at 83% 32%,transparent 0 22px,#e0fff51c 23px,transparent 24px 31px);mask-image:linear-gradient(220deg,#000,transparent 78%);width:190px;height:160px}
+.rd-dispatch .rd-hero:after{top:41px;right:31px;background:#92f4df;opacity:.75;box-shadow:0 0 0 4px #b7fee629, -72px -38px 0 -1px #9bead9}
+.rd-dispatch .rd-hero .rd-related-fact{display:block;color:#d4f6ef;font-weight:550}
+.rd-dispatch .rd-hero .rd-action em{color:#a0f6e4}
+.rd-dispatch :is(.rd-side,.rd-rest) .rd-story .rd-action em{color:#006c62;font-weight:740}
+.rd-dispatch .rd-side .rd-story strong{color:#291e47}
+.rd-dispatch .rd-side .rd-identity .rd-sign,.rd-dispatch .rd-rest .rd-identity .rd-sign{color:#624693}
+.rd-dispatch .rd-sign{height:15px;width:15px}
+.rd-dispatch .rd-further .rd-section-head{border-top-width:2px}
+.rd-dispatch .rd-story .rd-pub{font-variant-numeric:tabular-nums;font-size:12.5px}
+.rd-dispatch .rd-find-source a,.rd-event-text .rd-find-source a{display:block;padding:6px 0 2px;font-weight:550}
+.rd-dispatch .rd-read-links a,.rd-dispatch .rd-read-links button{min-height:44px}
+@media(max-width:799px){
+ .rd-dispatch .rd-hero summary{padding-block:12px}
+ .rd-dispatch .rd-hero .rd-action{margin-top:4px}
+ .rd-dispatch .rd-hero .rd-angle{margin-top:3px}
+ .rd-dispatch .rd-hero .rd-related-fact{margin-top:7px;padding-top:6px}
+ .rd-dispatch .rd-hero .rd-identity{padding-right:15px}
+ .rd-dispatch :is(.rd-side,.rd-rest) summary{padding:10px 0}
+ .rd-dispatch :is(.rd-side,.rd-rest) .rd-angle{margin-top:2px;line-height:1.48}
+ .rd-dispatch .rd-angle{text-wrap:pretty}
+}
+@media(max-width:360px){
+ .rd-dispatch .rd-hero{padding-inline:12px}
+ .rd-dispatch .rd-hero .rd-evidence{margin-inline:-12px}
+ .rd-dispatch .rd-hero .rd-pub{font-size:12px}
+ .rd-dispatch>.rd-section-head h2{font-size:19px;gap:6px}
+ .rd-dispatch .rd-hero .rd-identity{padding-right:13px}
+}
+/* Leave room for the return bar when opening a secondary event from history. */
+.rd-issue.rd-from-archive .rd-card [data-digest-event].rd-selected-report {
+  scroll-margin-top:calc(124px + env(safe-area-inset-top));
+}
+@media(max-width:360px){.rd-dispatch .rd-hero .rd-action em{word-break:keep-all;overflow-wrap:anywhere}}
