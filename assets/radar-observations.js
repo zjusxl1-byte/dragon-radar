@@ -4,7 +4,7 @@
   const H=window.RadarHistory,esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const link=(route,query={})=>'#'+route+(Object.keys(query).length?'?'+new URLSearchParams(query):'');
   const labels={tracking:'持续观察',resolved:'阶段结论',archived:'已归档'};
-  const roles=[['local_potential','杭州潜力','优先发现新的成长'],['local_benchmark','杭州标杆','观察成熟企业的新变化'],['unresolved','归属待确认','保留解读，等待地域与阶段核实'],['external_reference','外部对标','国内外企业提供比较参照']];
+  const roles=[['local_potential','杭州潜力','优先发现新的成长'],['local_benchmark','杭州标杆','观察成熟企业的新变化'],['unresolved','更多企业','其他企业的研究解读'],['external_reference','外部对标','国内外企业提供比较参照']];
   let pending=null,data=null,version='',visible=20,updateTimer,updatePending=null,nextManifest=null,updateCandidate=null,lastCheck=Date.now();
   const params=()=>Router.getQueryParams(),nameKey=x=>String(x||'').normalize('NFKC').replace(/\s+/g,' ').trim().toLowerCase();
   function reviewedTime(value){
@@ -21,7 +21,18 @@
   }
   const locationIcon='<svg class="radar-local-location-icon" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>';
   function loading(){
-    return '<section class="radar-observation-loading" role="status"><span class="radar-ai-orbit" aria-hidden="true"><i></i><i></i><i></i></span><strong>读取观察与研判记录</strong><p>正在同步已完成的研究</p></section>';
+    const p=params(),m=window.RadarData.manifest||{},article=Router.getRoute()==='/topic';
+    const title=article?(p.company||'产业专题'):p.view==='topics'?'产业专题':p.view==='leads'?'进展线索':'企业观察';
+    // The index is already available. Give a cold start something useful to
+    // read without a second fetch, or mixing the headlines into an article.
+    const seen=new Set(),headlines=article||p.q||p.role||p.view||m.dailyLoadError?[]:(m.summary?.today?.top3||[]).filter(row=>{
+      if(!row.event_headline||!row.company||row.identity_conflict||row.identity_status==='ambiguous'||(row.day&&row.day!==m.today))return false;
+      const name=H.canonical(row.company);
+      if(seen.has(name))return false;
+      seen.add(name);return true;
+    });
+    return '<section class="journal-loading"><h1>'+esc(title)+'</h1><p role="status">正在读取观察与研判记录…</p>'+
+      (headlines.length?'<h2>'+esc(shortDate(m.today))+' 收录的企业动态</h2><ul>'+headlines.map(x=>'<li>'+esc(x.event_headline)+'</li>').join('')+'</ul>':'')+'</section>';
   }
   function unseen(topic){
     try{return topic.revision>1&&Number(sessionStorage.getItem('radar-topic-seen-'+topic.topic_id)||0)<topic.revision;}catch{return false;}
@@ -87,14 +98,31 @@
   function read(){
     const entry=window.RadarData.manifest?.observations;
     if(!entry)return Promise.resolve({companies:[],topics:[]});
-    if(entry.path!=='data/observations.json'||!/^[a-f0-9]{64}$/.test(entry.version||''))return Promise.reject(Error('观察内容版本不正确'));
+    if(entry.path!=='data/observations.json'||!/^[a-f0-9]{64}$/.test(entry.version||''))return Promise.reject(Error('暂时无法读取观察文章，请刷新后重试。'));
     if(version!==entry.version){version=entry.version;pending=null;data=null;}
-    if(!pending)pending=fetch('./'+entry.path+'?v='+version).then(r=>{if(!r.ok)throw Error('观察内容暂时无法读取');return r.json();}).then(value=>{
-      if(value.schema!=='radar-observations-v1'||!Array.isArray(value.companies)||!Array.isArray(value.topics))throw Error('观察内容暂时无法读取');
-      data=value;watchUpdates();return data;
-    }).catch(error=>{pending=null;throw error;});
+    if(!pending){
+      const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
+      const request=fetch('./'+entry.path+'?v='+version,{signal:controller.signal}).then(response=>{
+        if(!response.ok)throw Error('暂时无法读取观察文章，请重试。');
+        return response.json();
+      }).then(value=>{
+        if(value.schema!=='radar-observations-v1'||!Array.isArray(value.companies)||!Array.isArray(value.topics))throw Error('暂时无法读取观察文章，请重试。');
+        if(pending===request){data=value;watchUpdates();}
+        return value;
+      }).catch(error=>{
+        if(pending===request)pending=null;
+        throw Error(error.name==='AbortError'?'读取时间过长，请重试。':'暂时无法读取观察文章，请重试。');
+      }).finally(()=>clearTimeout(timer));
+      pending=request;
+    }
     return pending;
   }
+  // Begin the existing single-flight request as the reader selects the tab.
+  function prepareReading(event){
+    if(!pending&&window.RadarData?.manifest?.observations&&event.target.closest?.('a[data-route="/observations"],a[href^="#/topic?"]'))read().catch(()=>{});
+  }
+  document.addEventListener('pointerdown',prepareReading);
+  document.addEventListener('focusin',prepareReading);
   function companyHref(name,back=location.hash.slice(1),reading=window.RadarInterpretation.hasReading(name)){
     return link('/company',{name:H.canonical(name),...(reading?{reading:'1'}:{}),back});
   }
@@ -114,9 +142,9 @@
   }
   function companyCard(company){
     const sector=company.sector_label||company.sector||'企业进展';
-    const region=company.location&&company.location!==sector?'<span class="radar-observation-location">'+esc(company.location)+'</span>':'';
+    const region=company.location&&company.location!==sector&&!/待核|待确认|未知|未标注/.test(company.location)?'<span class="radar-observation-location">'+esc(company.location)+'</span>':'';
     const explanation=company.explanation&&typeof company.explanation.text==='string'&&company.explanation.text.trim();
-    return '<a class="radar-observation-card radar-company-observation" data-role="'+esc(company.role||'unresolved')+'" aria-label="阅读'+esc(company.company)+'的企业解读" href="'+esc(companyHref(company.company,location.hash.slice(1),true))+'"><div class="radar-observation-card-title"><h3 title="'+esc(company.company)+'">'+esc(company.display_name||company.company)+'</h3><p class="radar-observation-sector"><span class="radar-observation-field">'+esc(sector)+'</span>'+region+(company.is_new_discovery?'<span class="radar-new-discovery">近期发现</span>':'')+'</p></div><p class="radar-observation-thesis">'+esc(progressText(company,'thesis'))+'</p>'+(explanation?'<p class="radar-observation-explanation">'+esc(explanation)+'</p>':'')+'<div class="radar-observation-footer"><span>'+ (company.reading_generated_at?'解读 '+dateMarkup(company.reading_generated_at)+' · ':'')+'材料 '+dateMarkup(company.as_of)+(company.updating?' · 待更新':'')+'</span><span class="radar-observation-action">完整解读 →</span></div></a>';
+    return '<a class="radar-observation-card radar-company-observation" data-role="'+esc(company.role||'unresolved')+'" aria-label="阅读'+esc(company.company)+'的企业解读" href="'+esc(companyHref(company.company,location.hash.slice(1),true))+'"><div class="radar-observation-card-title"><h3 title="'+esc(company.company)+'">'+esc(company.display_name||company.company)+'</h3><p class="radar-observation-sector"><span class="radar-observation-field">'+esc(sector)+'</span>'+region+(company.is_new_discovery?'<span class="radar-new-discovery">近期发现</span>':'')+'</p></div><p class="radar-observation-thesis">'+esc(progressText(company,'thesis'))+'</p>'+(explanation?'<p class="radar-observation-explanation">'+esc(explanation)+'</p>':'')+'<div class="radar-observation-footer"><span>'+ (company.reading_generated_at?'解读 '+dateMarkup(company.reading_generated_at)+' · ':'')+'材料 '+dateMarkup(company.as_of)+'</span><span class="radar-observation-action">完整解读 →</span></div></a>';
   }
   function leadCard(company){
     return '<a class="radar-observation-lead" aria-label="查看'+esc(company.company)+'的已收录进展" href="'+esc(companyHref(company.company,location.hash.slice(1),false))+'"><div class="radar-observation-lead-heading"><h4 title="'+esc(company.company)+'">'+esc(company.display_name||company.company)+'</h4><span class="radar-observation-field">'+esc(company.sector_label||company.sector||'企业进展')+'</span></div><p>'+esc(progressText(company,'progress'))+'</p></a>';
@@ -196,14 +224,14 @@
   function topicUpdateDetails(item,fresh){
     const key='topic-'+item.topic_id+'-update',when=reviewedTime(item.reviewed_at);
     const first=(item.research_history||[]).find(entry=>entry.revision===1);
-    const initial=first?'<li><div><strong>初版判断</strong>'+(first.updated_at?'<time datetime="'+esc(first.updated_at)+'">'+esc(reviewedTime(first.updated_at))+'</time>':'')+'</div>'+(first.changed_reason?'<p><span>材料缘由</span>'+esc(first.changed_reason)+'</p>':'')+'</li>':'';
+    const initial=first?'<li><div><strong>初版判断</strong>'+(first.updated_at?'<time datetime="'+esc(first.updated_at)+'">'+esc(reviewedTime(first.updated_at))+'</time>':'')+'</div>'+(first.changed_reason?'<p><span>当时的资料</span>'+esc(first.changed_reason)+'</p>':'')+'</li>':'';
     const change=item.revision>1&&item.changed_reason?'<li class="'+(fresh?'radar-new-research':'')+'"><div><strong>本次判断更新</strong>'+(item.updated_at?'<time datetime="'+esc(item.updated_at)+'">'+esc(reviewedTime(item.updated_at))+'</time>':'')+'</div><p>'+esc(item.changed_reason)+'</p></li>':'';
     const review=when?'<li><div><strong>最近复核</strong><time datetime="'+esc(item.reviewed_at)+'">'+esc(when)+'</time></div></li>':'';
     return '<details class="radar-topic-update-details" data-observation-expand="'+esc(key)+'" '+(expanded(key)?'open':'')+'><summary>更新详情</summary>'+((initial||change||review)?'<ol class="radar-research-trace" aria-label="已记录的判断形成与复核">'+initial+change+review+'</ol>':'')+'<div class="radar-topic-agent-record"><span>判断第 '+Number(item.revision||1)+' 版</span><span>材料截至 '+esc(item.as_of)+'</span><button type="button" data-topic-sources>观察依据 '+item.sources.length+' 条 →</button></div></details>';
   }
   function topic(value,p){
     const item=value.topics.find(t=>t.topic_id===p.id);
-    if(!item)throw Error('该专题暂未发布，或正在重新核查依据');
+    if(!item)throw Error('该专题暂未发布，请返回产业专题查看其他文章。');
     const byID=new Map(item.sources.map((s,i)=>[s.id,{...s,number:i+1}]));
     const refs=b=>'<span class="radar-ai-refs">'+(b.evidence_ids||[]).map(id=>byID.get(id)).filter(s=>s&&H.safeURL(s.link)).map(s=>'<a class="radar-ai-citation" href="'+esc(H.safeURL(s.link))+'" target="_blank" rel="noopener noreferrer" aria-label="依据'+s.number+'：'+esc(s.article_title||s.event_headline)+'">['+s.number+']</a>').join('')+'</span>';
     const back=/^\/(?:observations|company)(?:\?|$)/.test(p.back||'')?p.back:'/observations?view=topics';

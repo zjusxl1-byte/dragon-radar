@@ -5,7 +5,7 @@
   const oldHub=O.hub,oldTopic=O.topic,oldShare=O.sharePayload;
   const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const href=(p,q={})=>'#'+p+(Object.keys(q).length?'?'+new URLSearchParams(q):'');
-  const roles=[['local_potential','杭州潜力'],['local_benchmark','杭州标杆'],['unresolved','归属待确认'],['external_reference','外部参照']];
+  const roles=[['local_potential','杭州潜力'],['local_benchmark','杭州标杆'],['unresolved','更多企业'],['external_reference','外部参照']];
   let current=null;
   function articleLink(item,topic,target){let back=Router.getRoute()==='/observations'?location.hash.slice(1):(topic?'/observations?view=topics':'/observations');if(target){const [path,query]=back.split('?'),params=new URLSearchParams(query||'');params.set('target',target);back=path+'?'+params;}return href('/topic',topic?{id:item.topic_id,back}:{company:item.company,back});}
   const todayYear=String(new Date().getFullYear());
@@ -31,8 +31,8 @@
     const labels=[];
     if(info.published)labels.push('研究更新 '+shortDate(info.published));
     else if(info.cutoff)labels.push('材料截至 '+(info.asOf||info.cutoff));
-    if(info.published&&info.cited)labels.push('引文收录至 '+shortDate(info.cited));
-    else if(info.published&&info.cutoff)labels.push('材料至 '+shortDate(info.cutoff));
+    if(info.published&&info.cited)labels.push('引用资料至 '+shortDate(info.cited));
+    else if(info.published&&info.cutoff)labels.push('资料截至 '+shortDate(info.cutoff));
     return labels.map(text=>'<span>'+esc(text)+'</span>').join('');
   }
   const companyName=x=>x.company||x.company_name||'';
@@ -45,11 +45,12 @@
     if(!today||m.dailyLoadError||!edition||(edition.date&&edition.date!==today))return changes;
     for(const item of [...(edition.targets||[]),...(edition.negatives||[])]){
       if(item.identity_conflict||item.identity_status==='ambiguous'||!companyName(item))continue;
-      const day=isoDay(item.day)||today,headline=item.event_headline||item.title;
+      const day=isoDay(item.day)||today,headline=String(item.event_headline||item.title||'').trim();
       if(day!==today||!headline)continue;
       const key=canonical(companyName(item));
       if(!changes.has(key))changes.set(key,[]);
-      changes.get(key).push({day,headline,link:item.link});
+      const report=isoDay(item.published_date);
+      changes.get(key).push({day,headline,link:item.link,reported:report&&report<=day?report:''});
     }
     return changes;
   }
@@ -58,31 +59,58 @@
     if(topic||!info.cutoff||x.identity_conflict||x.identity_status==='ambiguous')return info;
     const latest=isoDay(x.latest_material_date);
     const newer=(changes.get(canonical(x.company))||[]).filter(row=>
-      row.day>info.cutoff&&!info.sources.some(s=>s.link&&s.link===row.link)
+      row.day>info.cutoff&&!info.sources.some(s=>(s.link&&s.link===row.link)||s.event_headline===row.headline||s.article_title===row.headline)
     );
     const newest=[latest,...newer.map(row=>row.day)].sort().pop();
     if(newest>info.cutoff){
       info.newest=newest;
-      info.headline=newer.find(row=>row.day===newest)?.headline||'查看新收录的资料';
+      info.change=newer.find(row=>row.day===newest);
     }
     return info;
   }
+  const when=(day,label)=>'<time datetime="'+esc(day)+'">'+esc(shortDate(day))+' '+label+'</time>';
   function newerLink(x,info,full=false){
     if(!info.newest)return '';
-    return '<aside class="journal-new-fact"><a href="'+esc(companyPath(x.company))+'"><strong>'+esc(shortDate(info.newest))+' 收录</strong><span>'+esc(info.headline)+'</span><span class="journal-fact-action">看历次进展 →</span></a>'+
-      (full?'<p>此条收录晚于本文所据材料。下文保留原判断。</p>':'')+'</aside>';
+    const {change,newest}=info,original=change&&H.safeURL(change.link);
+    const dates=[change?.reported?when(change.reported,'报道'):'',when(newest,'收录')].filter(Boolean).join(' · ');
+    const title=change?'新收录的报道':'新收录的资料';
+    return '<aside class="journal-new-fact"><header><strong>'+title+'</strong><span>'+dates+'</span></header>'+
+      (change?'<p class="journal-fact-title">'+esc(change.headline)+'</p>':'')+
+      (full?'<p class="journal-fact-note">下文保留当时的研究判断，未纳入这条'+(change?'消息':'资料')+'。</p>':'')+
+      '<div><a href="'+esc(companyPath(x.company))+'">查看历次进展 →</a>'+
+      (original?'<a href="'+esc(original)+'" target="_blank" rel="noopener noreferrer">查看原报道 ↗</a>':'')+'</div></aside>';
   }
-  function recentSection(entries,watch,focus){
-    const active=entries.filter(e=>e.info.newest).sort((a,b)=>b.info.newest.localeCompare(a.info.newest));
-    if(!active.length&&!watch)return '';
-    const row=({x,info,index})=>'<li id="journal-recent-'+index+'"><a href="'+esc(articleLink(x,false,'journal-recent-'+index))+'"><div><strong>'+esc(x.display_name||x.company)+'</strong><time datetime="'+esc(info.newest)+'">'+esc(shortDate(info.newest))+' 收录</time></div><span>'+esc(info.headline)+'</span></a></li>';
+  function recentTitle(x,headline){
+    const name=x.display_name||x.company;
+    const matched=[name,x.company,...(x.aliases||[])].filter(n=>n&&headline.includes(n)).sort((a,b)=>b.length-a.length)[0];
+    if(!matched)return '<strong>'+esc(name)+'</strong> · '+esc(headline);
+    const pos=headline.indexOf(matched);
+    return esc(headline.slice(0,pos))+'<strong>'+esc(matched)+'</strong>'+esc(headline.slice(pos+matched.length));
+  }
+  function recentSection(entries,directory,focus){
+    const seen=new Set(),active=[];
+    const priority=e=>roleOf(e.x)==='local_potential'?0:roleOf(e.x)==='local_benchmark'?1:2;
+    const changes=entries.filter(e=>e.info.change).sort((a,b)=>b.info.newest.localeCompare(a.info.newest)||priority(a)-priority(b));
+    for(const entry of changes){
+      const key=canonical(entry.x.company);
+      // This flag lives only on the view model. Keep the full fact on the
+      // reading page and in category/search views without the digest.
+      entry.inDigest=true;
+      if(seen.has(key))continue;
+      seen.add(key);
+      active.push(entry);
+    }
+    const watch=typeof directory==='function'?directory(seen):directory;
+    if(!active.length)return watch?'<section class="journal-recent" id="journal-recent">'+watch+'</section>':'';
+    const common=active.every(e=>e.info.newest===active[0].info.newest)?active[0].info.newest:'';
+    const row=({x,info,index})=>'<li id="journal-recent-'+index+'"><a href="'+esc(articleLink(x,false,'journal-recent-'+index))+'">'+
+      '<span>'+recentTitle(x,info.change.headline)+'</span>'+(!common?when(info.newest,'收录'):'')+'<i aria-hidden="true">›</i></a></li>';
     const list=rows=>rows.length?'<ul>'+rows.map(row).join('')+'</ul>':'';
-    return '<section class="journal-recent" id="journal-recent"><header><h2>近期进展</h2>'+
-      (active.length?'<span>有新材料的观察 · '+active.length+' 篇</span>':'')+'</header>'+
-      list(active.slice(0,2))+
-      (active.length>2||watch?'<details'+(!active.length||active.slice(2).some(e=>e===focus)?' open':'')+'><summary>'+
-        [active.length>2?'其余 '+(active.length-2)+' 篇':'',watch?'跟踪依据':''].filter(Boolean).join('及')+
-        '</summary>'+list(active.slice(2))+watch+'</details>':'')+'</section>';
+    return '<section class="journal-recent" id="journal-recent"><header><h2>近期企业进展</h2><span>'+
+      (common?when(common,'收录')+' · ':'')+active.length+' 家</span></header>'+list(active.slice(0,2))+
+      (active.length>2||watch?'<details'+(active.slice(2).some(e=>e===focus)?' open':'')+'><summary>'+
+        (active.length>2?'再看 '+(active.length-2)+' 家企业':'其他企业近况')+'</summary>'+
+        list(active.slice(2))+watch+'</details>':'')+'</section>';
   }
   const sourceDate=s=>s.published_date?'发布于 '+shortDate(s.published_date):(s.collected_date?'采集于 '+shortDate(s.collected_date):'');
   const titleOf=(x,topic)=>x.article?.title||(topic?x.question:(x.display_name||x.company));
@@ -105,9 +133,9 @@
     return '<article class="journal-story'+(feature?' journal-feature':'')+(im?' journal-illustrated':'')+'" id="journal-entry-'+index+'">'+
       '<a class="journal-story-link" href="'+esc(articleLink(x,topic,'journal-entry-'+index))+'">'+(feature?kicker+im:'')+
       '<div class="journal-story-copy">'+(!feature?kicker:'')+'<h2>'+esc(previewTitle(x))+'</h2>'+
-      '<p class="journal-story-deck">'+esc(previewDeck(x,topic))+'</p><p class="journal-story-meta"><span>'+
-      readingMinutes(x.article||legacyArticle(x,topic))+' 分钟阅读</span>'+dateLine(info)+'</p></div>'+(!feature?im:'')+'</a>'+
-      (update?'<p class="journal-revision"><span>本次更新</span>'+esc(update)+'</p>':'')+newerLink(x,info)+'</article>';
+      '<p class="journal-story-meta">'+dateLine(info)+'<span>'+readingMinutes(x.article||legacyArticle(x,topic))+' 分钟阅读</span></p>'+
+      '<p class="journal-story-deck">'+esc(previewDeck(x,topic))+'</p></div>'+(!feature?im:'')+'</a>'+
+      (update?'<p class="journal-revision"><span>本次更新</span>'+esc(update)+'</p>':'')+(entry.inDigest?'':newerLink(x,info))+'</article>';
   }
   function searchForm(p){return '<form id="radar-observation-search" class="journal-search" role="search" aria-label="搜索观察" '+(!p.q?'hidden':'')+'><label class="radar-sr-only" for="radar-observation-input">搜索企业、主题或正文</label><input id="radar-observation-input" type="search" value="'+esc(p.q||'')+'" placeholder="搜索企业、主题或正文" enterkeyhint="search"><button type="submit">搜索</button></form>';}
   const pageSize=9;
@@ -147,7 +175,7 @@
   const recentFirst=(a,b)=>(b.info.newest||'').localeCompare(a.info.newest||'')||
     (b.info.published||b.info.cutoff).localeCompare(a.info.published||a.info.cutoff);
   O.hub=function(value,p,watch=''){
-    if(p.view==='leads'||p.lead_page!==undefined||p.lead_count!==undefined)return oldHub(value,p);
+    if(p.view!=='topics'&&(p.view==='leads'||p.lead_page!==undefined||p.lead_count!==undefined))return oldHub(value,p);
     document.title=(p.view==='topics'?'产业专题':'企业观察')+'｜寻龙雷达';
     const topic=p.view==='topics',all=topic?value.topics.filter(t=>t.status!=='archived'):value.companies.filter(c=>c.has_reading!==false);
     const q=String(p.q||'').normalize('NFKC').toLowerCase().trim(),terms=q.split(/\s+/).filter(Boolean);
@@ -170,7 +198,7 @@
     if(topic){
       const sorted=[...items].sort(recentFirst);
       const page=groupPage(sorted,p.page,target),to=n=>pageLink(true,p.q,'',n);
-      stories='<header class="journal-section-heading"><h1>产业专题</h1><span>'+items.length+' 篇持续研究</span></header>'+
+      stories='<header class="journal-section-heading"><h1>产业专题</h1><span>'+items.length+' 篇研究文章</span></header>'+
         (items.length?storyPages(sorted,true,page,to):'<p class="journal-empty">没有找到相关专题，试试企业名或其他关键词。</p>');
     }else{
       const leads=O.leadCandidates?.(value)||value.companies.filter(c=>c.role==='local_potential'&&c.has_reading===false);
@@ -183,8 +211,8 @@
       stories+=groups.map(({role,label,entries})=>{
         const page=groupPage(entries,p.page,target),to=n=>pageLink(false,p.q,role,n);
         const clues=role==='local_potential'&&!q&&leads.length?'<aside class="journal-leads"><header><h3>进展线索</h3><a href="#/observations?view=leads">查看全部 '+leads.length+' 家 <span aria-hidden="true">→</span></a></header>'+leads.slice(0,3).map(c=>'<a class="journal-lead" href="'+esc(companyPath(c.company))+'"><strong>'+esc(c.display_name||c.company)+'</strong><p>'+esc(c.progress||c.thesis||'查看企业进展')+'</p></a>').join('')+'</aside>':'';
-        return '<section class="journal-group" id="journal-role-'+role+'"'+(role===selected?'':' hidden')+'><header class="journal-section-heading"><h2>'+label+'</h2>'+
-          '<span>'+(pageSize*(page-1)+1)+'–'+Math.min(entries.length,page*pageSize)+' / '+entries.length+' 篇</span></header>'+
+        return '<section class="journal-group" id="journal-role-'+role+'"'+(role===selected?'':' hidden')+'><header class="journal-section-heading"><h2>研究解读</h2>'+
+          '<span>'+label+' · '+(pageSize*(page-1)+1)+'–'+Math.min(entries.length,page*pageSize)+' / '+entries.length+' 篇</span></header>'+
           storyPages(entries,false,page,to,role===selected)+clues+'</section>';
       }).join('');
       if(!items.length&&!pending.length&&!matchingLeads.length)stories+='<p class="journal-empty">没有找到相关企业，试试简称或领域。</p>';
@@ -204,7 +232,9 @@
   }
   function readingMinutes(article){return Math.max(2,Math.ceil(([article.deck,...article.sections.flatMap(s=>s.paragraphs)].reduce((n,p)=>n+p.text.length,0))/400));}
   function renderArticle(x,topic,p,value){
-    const article=x.article;if(!article)return '<div class="journal-empty"><p>研究正文正在更新。</p><a href="'+esc(href('/observations',topic?{view:'topics'}:{}))+'">返回'+(topic?'产业专题':'企业观察')+' →</a></div>';
+    const article=x.article;
+    if(!article)return '<div class="journal-empty">'+(topic?'<p>研究正文正在更新。</p>':'<p>'+esc(x.display_name||x.company)+' 暂无研究文章。</p><a href="'+esc(companyPath(x.company))+'">查看企业进展 →</a>')+
+      '<a href="'+esc(href('/observations',topic?{view:'topics'}:{}))+'">返回'+(topic?'产业专题':'企业观察')+' →</a></div>';
     const info=infoFor(x,archiveChanges(),topic);
     const sources=info.sources,sourceIndex=new Map(sources.map((s,i)=>[s.id,i+1]));
     const references=block=>'<sup class="journal-refs">'+(block.evidence_ids||[]).map(id=>sourceIndex.has(id)?'<a href="#journal-source-'+sourceIndex.get(id)+'" data-journal-source="'+sourceIndex.get(id)+'" aria-label="查看依据 '+sourceIndex.get(id)+'">'+sourceIndex.get(id)+'</a>':'').join('')+'</sup>';
@@ -212,14 +242,14 @@
     const prose=article.sections.map((s,i)=>'<section id="'+sectionId(i)+'"><h2 tabindex="-1">'+esc(s.heading)+'</h2>'+s.paragraphs.map(b=>'<p>'+esc(b.text)+references(b)+'</p>').join('')+'</section>').join('');
     const revision=topic&&Number(x.revision)>1&&x.presentation?.update_summary?'<aside class="journal-revision journal-article-revision"><span>本次更新</span>'+esc(x.presentation.update_summary)+'</aside>':'';
     const names=topic?x.companies:[x.company];
-    const history=topic&&x.research_history?.length?'<details class="journal-sources journal-research-history"><summary>判断沿革 <span>'+x.research_history.length+' 次此前判断</span></summary><ol>'+[...x.research_history].reverse().map(h=>'<li><small>'+esc(String(h.updated_at||h.as_of||'').slice(0,10))+' · 第 '+Number(h.revision)+' 版</small><p>'+esc(h.thesis?.text||'')+'</p></li>').join('')+'</ol></details>':'';
-    const directory='<aside class="journal-directory"><p>本文</p><nav aria-label="文章目录">'+article.sections.map((s,i)=>'<a href="#'+sectionId(i)+'" data-journal-section="'+sectionId(i)+'" '+(i===0?'aria-current="location"':'')+'>'+esc(s.heading)+'</a>').join('')+'</nav><div class="journal-directory-context"><span>'+(topic?'涉及企业':'企业档案')+'</span>'+names.map(n=>'<a href="'+esc(companyPath(n))+'">'+esc(O.displayName(n))+' →</a>').join('')+'</div></aside>';
+    const history=topic&&x.research_history?.length?'<details class="journal-sources journal-research-history"><summary>历次研究判断 <span>'+x.research_history.length+' 次</span></summary><ol>'+[...x.research_history].reverse().map(h=>'<li><small>'+esc(String(h.updated_at||h.as_of||'').slice(0,10))+' · 第 '+Number(h.revision)+' 版</small><p>'+esc(h.thesis?.text||'')+'</p></li>').join('')+'</ol></details>':'';
+    const directory='<aside class="journal-directory"><p>本文</p><nav aria-label="文章目录">'+article.sections.map((s,i)=>'<a href="#'+sectionId(i)+'" data-journal-section="'+sectionId(i)+'" '+(i===0?'aria-current="location"':'')+'>'+esc(s.heading)+'</a>').join('')+'</nav><div class="journal-directory-context"><span>'+(topic?'涉及企业':'企业进展')+'</span>'+names.map(n=>'<a href="'+esc(companyPath(n))+'">'+esc(O.displayName(n))+' →</a>').join('')+'</div></aside>';
     const sourceList='<details id="journal-sources" class="journal-sources"><summary>来源与资料说明 <span>'+sources.length+' 条</span></summary>'+(article.notes||[]).map(n=>'<p>'+esc(n.text)+references(n)+'</p>').join('')+'<ol>'+sources.map((s,i)=>'<li id="journal-source-'+(i+1)+'">'+(H.safeURL(s.link)?'<a href="'+esc(H.safeURL(s.link))+'" target="_blank" rel="noopener noreferrer">'+esc(s.article_title||s.event_headline||s.source||'原始资料')+'</a>':esc(s.article_title||s.event_headline||'已收录资料'))+'<small>'+esc(s.source||'原始来源')+(sourceDate(s)?' · '+esc(sourceDate(s)):'')+'</small></li>').join('')+'</ol></details>';
     const sectorKey=String(x.sector||'').split(/[／/]/)[0];
     const peers=topic?value.topics.filter(t=>t.topic_id!==x.topic_id&&t.status!=='archived'&&(t.companies.some(n=>x.companies.includes(n))||(sectorKey&&t.sector.split(/[／/]/)[0]===sectorKey))).slice(0,2):value.topics.filter(t=>t.status!=='archived'&&t.companies.some(n=>canonical(n)===canonical(x.company))).slice(0,2);
     const related=peers.length?'<section class="journal-related"><h2>延伸阅读</h2>'+peers.map(t=>'<a href="'+esc(articleLink(t,true))+'"><span>'+esc(t.sector)+'</span><h3>'+esc(previewTitle(t))+'</h3><p>'+esc(previewDeck(t,true))+'</p></a>').join('')+'</section>':'';
     const back=/^\/(?:observations|today|company|calendar|weekly|briefing|topic)?(?:\?|$)/.test(p.back||'')?p.back:(topic?'/observations?view=topics':'/observations');
-    const backRoute=back.split('?')[0],backLabel=({'/':'主页','/today':'动态','/company':'企业档案','/calendar':'日历','/weekly':'收录分布','/briefing':'简报','/topic':'上一篇观察'})[backRoute]||(topic?'产业专题':'企业观察');
+    const backRoute=back.split('?')[0],backLabel=({'/':'主页','/today':'动态','/company':'企业进展','/calendar':'日历','/weekly':'收录分布','/briefing':'简报','/topic':'上一篇观察'})[backRoute]||(topic?'产业专题':'企业观察');
     current={title:article.title,text:article.deck.text,url:location.href.split('#')[0]+href('/topic',topic?{id:x.topic_id}:{company:x.company})};
     document.title=article.title+'｜寻龙雷达';
     return '<article class="journal-reading">'+updateNotice()+'<div class="journal-breadcrumb"><a href="#'+esc(back)+'">← '+esc(backLabel)+'</a><span>'+esc(topic?'':(x.display_name||x.company))+'</span></div><header class="journal-article-head"><p class="journal-eyebrow">'+esc(topic?'产业专题 · '+x.sector:(x.sector_label||x.sector||'企业观察'))+'</p><h1>'+esc(previewTitle(x))+'</h1><div class="journal-byline"><span>寻龙研究</span><span>'+readingMinutes(article)+' 分钟阅读</span>'+dateLine(info)+'</div>'+newerLink(x,info,true)+revision+'<p class="journal-deck">'+esc(article.deck.text)+references(article.deck)+'</p></header>'+picture(x,'journal-article-picture')+'<div class="journal-layout"><div class="journal-prose">'+prose+(imageOf(x)?'<p class="journal-art-credit">配图为产业场景示意</p>':'')+sourceList+history+'</div>'+directory+'</div>'+related+'<footer class="journal-article-end"><a href="#'+esc(back)+'">返回'+esc(backLabel)+' →</a>'+(topic?'':'<a href="'+esc(companyPath(x.company))+'">查看企业完整进展 →</a>')+'</footer></article>';
@@ -229,7 +259,10 @@
       value.companies.find(c=>c.article&&c.company===p.company)||
       value.companies.find(c=>c.article&&canonical(c.company)===canonical(p.company))||
       value.companies.find(c=>c.company===p.company);
-    if(!x)return oldTopic(value,p);
+    if(!x){
+      if(!topic)return '<div class="journal-empty"><p>没有找到这家企业的研究文章。</p><a href="'+esc(companyPath(p.company))+'">查看企业进展 →</a></div>';
+      return oldTopic(value,p);
+    }
     return renderArticle(x,topic,p,value);
   };
   O.sharePayload=function(){return Router.getRoute()==='/topic'&&current?current:oldShare();};

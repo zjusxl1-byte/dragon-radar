@@ -10,7 +10,7 @@
   const routeOf=anchor=>anchor?.hash?.slice(1)||'';
   function handles(anchor){return !!anchor?.matches('.radar-company-observation,.radar-observation-lead');}
   const routeName=anchor=>H.canonical(new URLSearchParams(routeOf(anchor).split('?')[1]).get('name')||'');
-  const roleNames={local_potential:'杭州潜力',local_benchmark:'杭州标杆',external_reference:'外部对标',unresolved:'归属待确认'};
+  const roleNames={local_potential:'杭州潜力',local_benchmark:'杭州标杆',external_reference:'外部对标',unresolved:'更多企业'};
 
   async function makeSheet(kind,title,source,small=false){
     const expectedHash=location.hash;

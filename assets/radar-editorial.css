@@ -439,3 +439,91 @@ body:is(.radar-front-page,.radar-editorial)>nav[aria-label="主要页面"] .nav-
 .rd-card h3,.rd-card .rd-name{text-wrap:balance}
 .radar-company-reading-row time{white-space:nowrap}
 @media(max-width:420px){.rd-focus strong{font-size:15px}#radar-stream h3.rd-event-headline{font-size:16px}}
+
+/* Calendar navigation and day counts. No changes to the document reader. */
+.radar-calendar-view{font-variant-numeric:tabular-nums;color:var(--radar-ink)}
+.radar-calendar-view .rc-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+.radar-calendar-view .rc-title h2{font-size:25px;line-height:1.4;font-weight:750;letter-spacing:-.03em}
+.radar-calendar-view .rc-title>span{font-size:14px;color:var(--radar-muted)}
+.radar-calendar-view .radar-calendar-current{margin:0;min-height:44px;padding:0 13px;border-radius:12px;background:var(--radar-lilac);font-size:14px;font-weight:600}
+.radar-calendar-view .radar-calendar-heading{margin:0 0 12px}
+.radar-calendar-view .radar-calendar-heading .radar-open-month,.radar-calendar-view .radar-calendar-heading p{font-size:19px;line-height:1.45;font-weight:700;color:var(--radar-ink)}
+.radar-calendar-view .radar-open-month small{font-size:13px;font-weight:550;padding:3px 7px;border-radius:7px}
+.radar-calendar-view .radar-calendar-month{font-size:26px;border-color:var(--radar-line)}
+.radar-calendar-view .radar-calendar-month:disabled{background:#fafafa;color:#b9b6be;border-color:transparent}
+.radar-calendar-view .radar-calendar-weekdays,.radar-calendar-view .radar-calendar-grid{gap:6px}
+.radar-calendar-view .radar-calendar-weekdays{font-size:14px;color:#655d70;margin-bottom:8px}
+.radar-calendar-view .radar-calendar-grid .radar-calendar-day{min-height:68px;gap:2px;padding:4px 0;line-height:1.4;font-size:18px;font-weight:650}
+.radar-calendar-view .radar-calendar-grid .radar-calendar-day small{font-size:14px;font-weight:500;white-space:nowrap;line-height:1.45}
+.radar-calendar-view .radar-calendar-grid .has-records{background:#f5f3fa;color:#34294b}
+.radar-calendar-view .has-records small{color:var(--radar-iris)}
+.radar-calendar-view .radar-calendar-grid .empty-edition{border:1px solid #ddd8e8;background:white;color:#5b5364}
+.radar-calendar-view .radar-calendar-grid .no-edition{border:1px dashed #ccc7d2;background:#fbfafc;color:#706878}
+.radar-calendar-view .radar-calendar-grid .radar-calendar-day.is-today{background:#e9e3f5;color:#412d66;box-shadow:inset 0 0 0 2px var(--radar-iris)}
+.radar-calendar-view .radar-calendar-risk,.radar-calendar-view .radar-calendar-risk-key{background:#b92e42;width:7px;height:7px}
+.radar-calendar-view .radar-calendar-legend{margin-top:13px;justify-content:flex-start;padding-inline:2px;gap:6px 18px;font-size:13px;color:#605968}
+.radar-calendar-view .radar-calendar-legend b{font-weight:650}
+.radar-calendar-view .radar-calendar-summary{margin:13px 0 0;padding:12px 2px 0;border-top:1px solid var(--radar-line);color:#605968;font-size:14px}
+.radar-calendar-view .radar-calendar-summary strong{font-size:16px;font-weight:650}
+.radar-calendar-view :focus-visible{outline:2px solid var(--radar-iris);outline-offset:2px}
+@media(hover:hover){
+  .radar-calendar-view .radar-calendar-month:enabled:hover,.radar-calendar-view .radar-calendar-current:hover,.radar-calendar-view .radar-open-month:hover small{background:#e8e1f2}
+  .radar-calendar-view .radar-calendar-grid a.radar-calendar-day:hover{background:#ebe5f5;border-color:#8166ae}
+}
+@media(max-width:560px){
+  .radar-calendar-view .rc-title{margin-bottom:8px}
+  .radar-calendar-view .rc-title h2{font-size:22px}
+  .radar-front-page .radar-calendar-view .radar-calendar-card{padding:10px 8px 12px;border-radius:15px}
+  .radar-calendar-view .radar-calendar-grid,.radar-calendar-view .radar-calendar-weekdays{gap:3px}
+  .radar-calendar-view .radar-calendar-heading{margin-bottom:8px}
+  .radar-calendar-view .radar-calendar-grid .radar-calendar-day{font-size:16px;min-height:59px;border-radius:8px}
+  .radar-calendar-view .radar-calendar-grid .radar-calendar-day small{font-size:13px;letter-spacing:-.02em}
+  .radar-calendar-view .radar-calendar-risk{top:3px;right:3px;width:6px;height:6px}
+  .radar-calendar-view .radar-calendar-summary{font-size:13px}
+  .radar-calendar-view .radar-calendar-summary strong{font-size:15px}
+}
+@media(max-width:385px){
+  .radar-calendar-view .radar-calendar-card{margin-inline:-8px}
+  .radar-calendar-view .radar-calendar-grid,.radar-calendar-view .radar-calendar-weekdays{gap:2px}
+  .radar-calendar-view .radar-calendar-grid .radar-calendar-day small{font-size:12px}
+}
+
+/* Reader cover and the full daily issue share only the masthead. */
+body.radar-home-page>main{max-width:720px;padding:16px clamp(18px,5vw,36px) 0}
+body:is(.radar-front-page,.radar-editorial)>main>footer{display:none}
+body:is(.radar-front-page,.radar-editorial)>main{padding-bottom:20px}
+.rd-byline,.rd-source,.rd-continue{display:flex;align-items:center;justify-content:space-between;gap:4px 14px;flex-wrap:wrap}
+.rd-byline,.rd-continuing h2{border-bottom:2px solid var(--radar-iris);color:var(--radar-iris)}
+.rd-byline h2,.rd-continuing h2{font-weight:700;font-size:17px;letter-spacing:.06em;line-height:42px}
+.rd-byline a,.rd-source,.rd-before,.rd-citations{font-size:13px;font-weight:450;line-height:1.6}
+.rd-cover .rd-byline a,.rd-source,.rd-source span a,.rd-citations,.rd-citations a{color:#696174}
+.rd-byline a,.rd-source a,.rd-continue a,.rd-citations a{display:inline-flex;align-items:center;gap:8px;min-height:38px}
+.rd-story{padding:20px 0 10px}
+.rd-story+.rd-story{border-top:1px solid #dedbe3}
+.rd-story h3{font-size:20px;font-weight:700;line-height:1.46;text-wrap:balance}
+.rd-story h3 a{color:var(--radar-ink)}
+.rd-cover>.rd-story:first-of-type h3{font-size:clamp(23px,5.8vw,29px);line-height:1.4;font-weight:750;letter-spacing:-.02em}
+.rd-story p{font-size:16px;line-height:1.78;margin:9px 0 2px;color:#474252;text-wrap:pretty}
+.rd-source{margin-top:3px}
+.rd-source a.radar-track{background:none;border:0;padding:0;box-shadow:none;font-size:13px}
+.rd-source a.radar-track::after{content:'›';font-size:17px}
+.rd-continuing{margin-top:13px}
+.rd-continuing .rd-story h3{font-size:18px}
+.rd-story .rd-before{display:block;padding:4px 0 4px 10px;border-left:2px solid #c8bed8;margin:8px 0;color:#635575}
+.rd-continue{border-top:1px solid #d8d3e0;padding:12px 0;margin:12px 0;font-size:15px;font-weight:600}
+.rd-issue .rd-byline{margin-bottom:18px}
+.rd-issue .rd-detail{margin:8px 0 12px}
+.rd-detail h4{font-weight:650;margin-top:12px}
+.rd-analysis b{color:var(--radar-iris)}
+.rd-issue .rd-continue{justify-content:flex-start;column-gap:22px}
+.rd-issue .rd-continue a[aria-current]{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){
+  body.radar-home-page>main{padding-top:6px}
+  .rd-story{padding:15px 0 7px}
+  .rd-story h3{font-size:18px}
+  .rd-story p{font-size:15px;line-height:1.7;margin-top:7px}
+  .rd-source{margin-top:0}
+}
+@media(hover:hover){.rd-story h3 a:hover,.rd-source a:hover,.rd-continue a:hover{color:var(--radar-iris);text-decoration:underline;text-underline-offset:4px}}
+
+.rd-cover .rd-term{white-space:nowrap}
