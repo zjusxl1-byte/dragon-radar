@@ -814,7 +814,7 @@
         for(const src of choice?.sources||[])add(src);
         const meta=[...sources.values()].map(sourceLink).join(' · ');
         const share=r.lens!=='watch'&&window.RadarShare?.registerEvent?.({...r,date:day},lead?.part.fact);
-        const links=(related?'<a class="rd-reading" href="'+esc(related)+'">往期企业研究</a>':'')+
+        const links=(related?'<a class="rd-reading" href="'+esc(related)+'">企业研究</a>':'')+
           (!p.conflict&&raw!=='相关企业'?trackButton(raw):'')+
           (share?'<button type="button" data-radar-share="'+esc(share)+'">分享</button>':'');
         const accent=action.match(/进入[^，。]{2,18}(?:市场|$)|(?:超|近|数)?(?:\d+(?:\.\d+)?|数千)?(?:亿|万)元|\d+(?:\.\d+)?(?:%|万台|万辆)|与[^。]{2,8}?(?=合作)/)?.[0];
