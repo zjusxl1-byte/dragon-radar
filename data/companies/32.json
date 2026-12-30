@@ -3960,7 +3960,7 @@
     },
     {
       "date": "2026-12-30",
-      "title": "Sand.ai开放了11月25日发布的MAGI-2的基础模型权重及推理代码。基础模型有4820亿参数，采用多头潜空间混合专家架构，每个Token激活约270亿参数，可生成540P或720P有声视频。参考配置的单卡推理峰值显存占用为210GB。合作伙伴中已有部分完成适配。",
+      "title": "Sand.ai开放了11月25日发布的MAGI-2基础模型权重和推理代码。该模型拥有4820亿参数，可参考图片、视频和音频生成有声视频。模型采用多头潜空间混合专家架构，每处理一个Token激活约270亿参数。报道列出的单卡推理峰值显存占用为210GB，已有部分合作伙伴完成适配。",
       "article_title": "视频模型新源神来了！Sand.ai开源MAGI-2，放出全套代码权重",
       "event_type": "标杆",
       "link": "https://mp.weixin.qq.com/s/NTUtZ6BSYVQG6xCdWBGe7Q",
@@ -3993,7 +3993,7 @@
       "identity_status": "unresolved",
       "id": "2026-12-30-970989129312ef37fe5946a5",
       "published_date": "2026-12-29",
-      "insight": "已完成适配的国产芯片生成相同分辨率与帧率的视频时，每秒成片的推理成本是多少？",
+      "insight": "每次只激活部分参数，能减少单个Token涉及的计算量，但推理时单卡峰值显存占用仍达210GB。开发者拿到权重和代码后，能否自行部署很大程度上取决于可用显存。",
       "financing": "",
       "event_date": "",
       "event_headline": "Sand.ai开放4820亿参数MAGI-2基础模型权重和推理代码",
@@ -4708,50 +4708,6 @@
       "financing": "",
       "event_date": "",
       "event_headline": "Dataify开放智能体网页数据接口免费测试",
-      "event_signal": "material",
-      "discovery_status": "first_seen"
-    }
-  ],
-  "传芯半导体": [
-    {
-      "date": "2026-12-30",
-      "title": "据烯牛数据，传芯半导体从事半导体掩模基板业务，已获杭州杭资直投科创基金投资。文章未披露投资金额、基板规格及下游掩模厂验证进度。",
-      "article_title": "2026年，社保基金的一级市场投资，创近十年新高",
-      "event_type": "经营",
-      "link": "https://mp.weixin.qq.com/s/SPNjdAFMcvTM1WojMZIFmQ",
-      "sector": "",
-      "location": "地点待核",
-      "geography": {
-        "geography_status": "unknown",
-        "classification": "unknown",
-        "display_location": "地点待核",
-        "located_status": "unknown",
-        "display_basis": [],
-        "subject_evidence_ids": [],
-        "needs_review": true,
-        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
-        "subject": "传芯半导体",
-        "subject_locality": {
-          "status": "unknown",
-          "classification": "unknown",
-          "basis_roles": [],
-          "evidence_ids": []
-        },
-        "basis": []
-      },
-      "article_location": "",
-      "source": "烯牛数据",
-      "kind": "event",
-      "canonical_name": "传芯半导体",
-      "company_entity_id": "dr-u-a2326b0e64246daac4df",
-      "company_raw_name": "传芯半导体",
-      "identity_status": "unresolved",
-      "id": "2026-12-30-b24649e9c29d0c98cdca4db8",
-      "published_date": "2026-12-29",
-      "insight": "哪一规格的掩模基板已通过下游掩模厂的缺陷检测认证？",
-      "financing": "",
-      "event_date": "",
-      "event_headline": "传芯半导体获杭州杭资直投科创基金投资",
       "event_signal": "material",
       "discovery_status": "first_seen"
     }

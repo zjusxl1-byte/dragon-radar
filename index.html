@@ -412,6 +412,7 @@
             var articleTitle = company.event_description || company.article_title || company.title || '';
             var eventDesc = company.event_desc || '';
             var insight = company.insight || company.summary || '';
+            if (company.hz_focus && /[?？]|下次看什么|跟踪问题/.test(insight)) insight = '';
             var insightPending = window.RadarInsightQuality && window.RadarInsightQuality.needsReview(insight, window.RadarData && window.RadarData.manifest);
             if (insightPending) insight = '';
             var link = company.link || '';
@@ -1278,7 +1279,7 @@
     <script src="./assets/radar-history.js?v=digest-v1"></script>
     <script src="./assets/radar-interpretation.js?v=20261025-corpus-r3"></script>
     <script src="./assets/radar-observations.js?v=20261109-article-updates-r1"></script>
-    <script src="./assets/radar-refinements.js?v=reader-v2"></script>
+    <script src="./assets/radar-refinements.js?v=reader-v2-20261230-1"></script>
 <script src="./assets/radar-interactions.js"></script>
 <script src="./assets/radar-components.js?v=edition-status-v1"></script>
 <script src="./assets/radar-editorial.js"></script>

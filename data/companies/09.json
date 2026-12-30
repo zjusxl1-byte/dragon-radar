@@ -4852,7 +4852,7 @@
   "UC Berkeley": [
     {
       "date": "2026-12-30",
-      "title": "UC Berkeley的王彦仁（Yen-Jen Wang）与团队开源MimicNow，用世界模型筛选难以追踪的动作。12月23日的训练结果显示，单张RTX 5090训练15分钟，10次独立实验均实现129,514条参考动作仿真零失败。团队另将策略部署到宇树G1真机，以50Hz执行多种动态运动与恢复动作。",
+      "title": "UC Berkeley的王彦仁与团队开源了机器人训练框架MimicNow。12月23日公布的研究结果显示，使用单张RTX 5090训练15分钟，10次独立实验均在仿真中完成129,514条参考动作追踪，失败次数为零。团队还将控制策略部署到宇树G1上，以50Hz的控制频率完成多种动态运动与恢复动作。",
       "article_title": "一台MacBook就能训机器人，华人博士生开源世界模型新方案",
       "event_type": "标杆",
       "link": "https://mp.weixin.qq.com/s/dqOLisjeFo9zhP2My1d02g",
@@ -4885,10 +4885,10 @@
       "identity_status": "unresolved",
       "id": "2026-12-30-b23af7712dcc4863540468c8",
       "published_date": "2026-12-29",
-      "insight": "扩大真机测试动作库后，长尾动作的失败率是多少？",
+      "insight": "10次独立实验都在相同的单卡训练预算下实现仿真零失败，说明这一训练结果可以重复获得。宇树G1实测展示了部分动作从仿真迁移到真机的效果，零失败的结论仅适用于仿真。",
       "financing": "",
       "event_date": "",
-      "event_headline": "UC Berkeley团队开源MimicNow，并在宇树G1部署运控策略",
+      "event_headline": "UC Berkeley团队开源MimicNow并部署到宇树G1",
       "event_signal": "material",
       "discovery_status": "first_seen"
     }
