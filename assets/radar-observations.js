@@ -4,28 +4,20 @@
   const H=window.RadarHistory,esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const link=(route,query={})=>'#'+route+(Object.keys(query).length?'?'+new URLSearchParams(query):'');
   const labels={tracking:'持续观察',resolved:'阶段结论',archived:'已归档'};
-  const roles=[['local_potential','杭州潜力','优先发现新的成长'],['local_benchmark','杭州标杆','观察成熟企业的新变化'],['unresolved','更多企业','其他企业的研究解读'],['external_reference','外部对标','国内外企业提供比较参照']];
-  let pending=null,data=null,version='',visible=20,updateTimer,updatePending=null,nextManifest=null,updateCandidate=null,lastCheck=Date.now();
+  const roles=[['local_potential','杭州潜力','优先发现新的成长'],['local_benchmark','杭州标杆','观察成熟企业的新变化'],['unresolved','其他企业','其他企业的研究解读'],['external_reference','外部对标','国内外企业提供比较参照']];
+  let pending=null,data=null,version='',updateTimer,updatePending=null,nextManifest=null,updateCandidate=null,lastCheck=Date.now();
   const params=()=>Router.getQueryParams(),nameKey=x=>String(x||'').normalize('NFKC').replace(/\s+/g,' ').trim().toLowerCase();
-  function reviewedTime(value){
+  function updatedTime(value){
     if(!value||!Number.isFinite(new Date(value).getTime()))return '';
     return new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(value));
-  }
-  function agentStatus(value){
-    const when=reviewedTime(value.research?.reviewed_at);
-    return when?'<p class="radar-agent-observer"><span>最近复核</span><time datetime="'+esc(value.research.reviewed_at)+'">'+esc(when)+'</time></p>':'';
-  }
-  function researchSummary(value){
-    if(value.research?.mode!=='autonomous')return '';
-    return '<p class="radar-observation-research-summary">自主研究企业与产业变化</p>';
   }
   const locationIcon='<svg class="radar-local-location-icon" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>';
   function loading(){
     const p=params(),article=Router.getRoute()==='/topic';
-    const title=article?(p.company||'产业专题'):p.view==='topics'?'产业专题':p.view==='leads'?'进展线索':'企业观察';
+    const title=article?(p.company||'产业专题'):p.view==='topics'?'产业专题':p.view==='leads'?'企业进展':'企业观察';
     // The daily highlights are a different group from the paired research list.
     // Never briefly show a different set of companies while the article file loads.
-    const status=article?'正在打开研究文章…':'正在读取观察与研判记录…';
+    const status=article?'正在打开研究文章…':'正在打开观察…';
     return '<section class="journal-loading" aria-busy="true"><h1>'+esc(title)+'</h1><p role="status">'+status+'</p>'+
       '<ul aria-hidden="true"><li></li><li></li><li></li></ul></section>';
   }
@@ -137,8 +129,21 @@
   const publishedCompany=company=>hasReading(company)||(company.has_reading===false&&company.role==='local_potential'&&typeof company.progress==='string'&&company.progress.trim());
   const shortDate=value=>String(value||'').replace(/^(\d{4})-(\d{2})-(\d{2})$/,(_,year,month,day)=>(year===String(new Date().getFullYear())?'':year+'/')+Number(month)+'/'+Number(day));
   const dateMarkup=value=>'<time datetime="'+esc(value)+'" title="'+esc(H.formatDate(value))+'">'+esc(shortDate(H.formatDate(value)))+'</time>';
+  // Keep limits stated in the source, without the archive's workflow labels.
+  function readerProgress(value){
+    return String(value||'')
+      .replace(/本档案报道/g,'此前报道，')
+      .replace(/据已收录报道/g,'据此前报道')
+      .replace(/已收录报道/g,'此前报道')
+      .replace(/现有播报/g,'相关报道')
+      .replace(/现有两篇材料为累计融资回顾，不作为两次新增进展/g,'两篇报道回顾的是累计融资情况')
+      .replace(/尚未见本轮交付证据/g,'实际交付情况仍不明确')
+      .replace(/（(?:运营|项目|制造)?法人(?:全称|主体)?待核实）/g,'')
+      .replace(/主体待核实?/g,'相关主体尚未明确')
+      .replace(/(?:本|企业)档案(?:显示|记载|提及)/g,'此前报道提到');
+  }
   function progressText(company,field){
-    const text=String(company[field]||'');
+    const text=readerProgress(company[field]);
     const names=[company.company,company.display_name].filter(Boolean).sort((a,b)=>b.length-a.length);
     for(const name of names){
       if(text.startsWith(name)&&/^[\s\u3400-\u9fff，,：:]/.test(text.slice(name.length))){
@@ -149,7 +154,7 @@
   }
   function companyCard(company){
     const sector=company.sector_label||company.sector||'企业进展';
-    const region=company.location&&company.location!==sector&&!/待核|待确认|未知|未标注/.test(company.location)?'<span class="radar-observation-location">'+esc(company.location)+'</span>':'';
+    const region=company.location&&company.location!==sector&&!/待核|待确认|未知|未标注|属地已核|地点线索/.test(company.location)?'<span class="radar-observation-location">'+esc(company.location)+'</span>':'';
     const explanation=company.explanation&&typeof company.explanation.text==='string'&&company.explanation.text.trim();
     return '<a class="radar-observation-card radar-company-observation" data-role="'+esc(company.role||'unresolved')+'" aria-label="阅读'+esc(company.company)+'的企业解读" href="'+esc(companyHref(company.company,location.hash.slice(1),true))+'"><div class="radar-observation-card-title"><h3 title="'+esc(company.company)+'">'+esc(company.display_name||company.company)+'</h3><p class="radar-observation-sector"><span class="radar-observation-field">'+esc(sector)+'</span>'+region+(company.is_new_discovery?'<span class="radar-new-discovery">近期发现</span>':'')+'</p></div><p class="radar-observation-thesis">'+esc(progressText(company,'thesis'))+'</p>'+(explanation?'<p class="radar-observation-explanation">'+esc(explanation)+'</p>':'')+'<div class="radar-observation-footer"><span>'+ (company.reading_generated_at?'解读 '+dateMarkup(company.reading_generated_at)+' · ':'')+'材料 '+dateMarkup(company.as_of)+'</span><span class="radar-observation-action">完整解读 →</span></div></a>';
   }
@@ -157,18 +162,10 @@
     return '<a class="radar-observation-lead" aria-label="查看'+esc(company.company)+'的已收录进展" href="'+esc(companyHref(company.company,location.hash.slice(1),false))+'"><div class="radar-observation-lead-heading"><h4 title="'+esc(company.company)+'">'+esc(company.display_name||company.company)+'</h4><span class="radar-observation-field">'+esc(company.sector_label||company.sector||'企业进展')+'</span></div><p>'+esc(progressText(company,'progress'))+'</p></a>';
   }
   function expanded(key){try{return sessionStorage.getItem('radar-observation-open-'+key)==='1';}catch{return false;}}
-  function readingStack(items,role,query){
-    const limit=query||role==='local_potential'?items.length:3;
-    return items.slice(0,limit).map(companyCard).join('')+(items.length>limit?'<details class="radar-observation-more" data-observation-expand="'+role+'-reading" '+(expanded(role+'-reading')?'open':'')+'><summary>展开其余 '+(items.length-limit)+' 家解读</summary>'+items.slice(limit).map(companyCard).join('')+'</details>':'');
-  }
   const leadTiers=[['key','重点观察','重点'],['watch','值得关注','关注'],['follow','持续跟进','跟进'],['other','其他线索','其他']];
   const leadTier=company=>leadTiers.some(([key])=>key===company.attention?.tier)?company.attention.tier:'other';
-  const leadHref=p=>link('/observations',{view:'leads',...(p.q?{q:p.q}:{})});
-  function leadPreview(items,p){
-    if(!items.length)return '';
-    // The main page keeps its reading hierarchy; the full directory is one view.
-    const shown=nameKey(p.q)?items:items.slice(0,3);
-    return '<section class="radar-observation-leads radar-lead-preview" aria-labelledby="radar-observation-lead-title"><div class="radar-observation-leads-heading"><h4 id="radar-observation-lead-title">进展线索 <small>尚未解读 · '+items.length+'</small></h4><a class="radar-text-link" href="'+esc(leadHref(p))+'">全部 '+items.length+' 家 →</a></div>'+shown.map(leadCard).join('')+'</section>';
+  function leadPreview(items){
+    return items.length?'<section class="radar-observation-leads radar-lead-preview"><div class="radar-observation-leads-heading"><h4>企业进展 <small>'+items.length+' 家</small></h4></div>'+items.map(leadCard).join('')+'</section>':'';
   }
   function leadCandidates(value){return value.companies.filter(publishedCompany).filter(c=>c.role==='local_potential'&&!hasReading(c));}
   function leadDirectory(value,p){
@@ -179,8 +176,9 @@
     const groups=leadTiers.map(([key,label,short])=>({key,label,short,items:items.filter(c=>leadTier(c)===key)})).filter(g=>g.items.length);
     const options='<option value="">全部领域</option>'+[...families].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'zh-CN')).map(([name,count])=>'<option value="'+esc(name)+'"'+(name===field?' selected':'')+'>'+esc(name)+' · '+count+'</option>').join('');
     const nav=groups.length?'<nav class="radar-lead-index" aria-label="按关注优先级定位">'+groups.map(g=>'<button type="button" data-lead-tier="'+g.key+'">'+g.short+' <small>'+g.items.length+'</small></button>').join('')+'</nav>':'';
-    const body=groups.length?'<div class="radar-lead-directory-list">'+groups.map(g=>'<section class="radar-lead-group" id="radar-lead-'+g.key+'" data-tier="'+g.key+'"><div class="radar-lead-group-heading"><h3 tabindex="-1">'+g.label+' <small>'+g.items.length+'</small></h3><span>按关注优先级</span></div>'+g.items.map(leadCard).join('')+'</section>').join('')+'</div>':'<div class="radar-empty"><p>'+(all.length?'没有符合条件的线索企业。':'目前的杭州潜力企业均已有解读。')+'</p><a class="radar-text-link" href="'+(all.length?'#/observations?view=leads':'#/observations')+'">'+(all.length?'查看全部线索 →':'返回已有解读 →')+'</a></div>';
-    return '<section class="radar-observation-view radar-lead-directory animate-fade-in"><div class="radar-page-heading"><h2>进展线索 <small>'+(field||nameKey(p.q)?items.length+' / '+all.length:all.length)+' 家 · 尚未解读</small></h2><a class="radar-text-link radar-back-button" href="#/observations">← 返回观察</a></div><p class="radar-lead-caption radar-sr-only" role="status" aria-live="polite">杭州潜力 · 尚未解读'+(field||nameKey(p.q)?' · 找到 '+items.length+' 家':'')+'</p>'+updateNotice()+'<div class="radar-lead-toolbar"><form id="radar-observation-search" class="radar-filter" role="search" aria-label="搜索进展线索"><div class="radar-search-bar"><label class="radar-sr-only" for="radar-observation-input">搜索线索企业、英文名或领域</label><input type="search" id="radar-observation-input" value="'+esc(p.q||'')+'" placeholder="搜索企业、领域" enterkeyhint="search"><label class="radar-sr-only" for="radar-lead-sector">筛选线索领域</label><select id="radar-lead-sector">'+options+'</select><button type="submit">搜索</button></div></form>'+nav+'</div><div id="radar-observation-results">'+body+'</div><p class="radar-lead-directory-end">'+(items.length?'已显示 '+items.length+' 家线索':'')+'</p></section>';
+    const news=nameKey(p.q)?'<a class="radar-text-link" href="'+esc(link('/today',{search:'all',scope:'all',q:p.q}))+'">在企业动态中搜索「'+esc(p.q)+'」 →</a>':'';
+    const body=groups.length?'<div class="radar-lead-directory-list">'+groups.map(g=>'<section class="radar-lead-group" id="radar-lead-'+g.key+'" data-tier="'+g.key+'"><div class="radar-lead-group-heading"><h3 tabindex="-1">'+g.label+' <small>'+g.items.length+'</small></h3></div>'+g.items.map(leadCard).join('')+'</section>').join('')+'</div>':'<div class="radar-empty"><p>'+(all.length?'没有符合条件的企业。':'暂无企业进展。')+'</p><a class="radar-text-link" href="'+(all.length?'#/observations?view=leads':'#/observations')+'">'+(all.length?'清除筛选':'返回企业观察')+'</a>'+news+'</div>';
+    return '<section class="radar-observation-view radar-lead-directory animate-fade-in"><div class="radar-page-heading"><h2>企业进展 <small>'+(field||nameKey(p.q)?items.length+' / '+all.length:all.length)+' 家</small></h2><a class="radar-text-link radar-back-button" href="#/observations">← 返回观察</a></div><p class="radar-lead-caption radar-sr-only" role="status" aria-live="polite">杭州潜力'+(field||nameKey(p.q)?' · 找到 '+items.length+' 家':'')+'</p>'+updateNotice()+'<div class="radar-lead-toolbar"><form id="radar-observation-search" class="radar-filter" role="search" aria-label="搜索企业进展"><div class="radar-search-bar"><label class="radar-sr-only" for="radar-observation-input">搜索企业、英文名或领域</label><input type="search" id="radar-observation-input" value="'+esc(p.q||'')+'" placeholder="搜索企业、领域" enterkeyhint="search"><label class="radar-sr-only" for="radar-lead-sector">筛选企业领域</label><select id="radar-lead-sector">'+options+'</select><button type="submit">搜索</button></div></form>'+nav+'</div><div id="radar-observation-results">'+body+'</div><p class="radar-lead-directory-end">'+(items.length?'已显示 '+items.length+' 家企业':'')+'</p></section>';
   }
   function topicCard(topic){
     return '<a class="radar-observation-card radar-topic-card'+(unseen(topic)?' radar-new-research':'')+'" href="'+esc(link('/topic',{id:topic.topic_id,back:location.hash.slice(1)}))+'"><p class="radar-observation-sector">'+esc(topic.sector)+'<span class="radar-topic-state">'+esc(labels[topic.status]||'持续观察')+'</span></p><h3>'+esc(topic.question)+'</h3><p class="radar-observation-thesis">'+esc(topic.thesis.text)+'</p><div class="radar-observation-footer"><span>'+topic.companies.length+' 家企业 · 判断第 '+Number(topic.revision||1)+' 版'+(topic.updated_at?' · 更新 '+esc(shortDate(H.formatDate(topic.updated_at))):'')+'</span><span class="radar-observation-action">查看观察 →</span></div></a>';
@@ -193,20 +191,19 @@
   }
   function listing(value,p){
     const topics=p.view==='topics',query=p.q||'',items=(topics?value.topics.filter(t=>t.status!=='archived'):value.companies.filter(publishedCompany)).filter(item=>matches(item,query,topics));
-    const shown=items.slice(0,visible);
-    const cards=topics?shown.map(topicCard).join(''):roles.map(([role,label,caption])=>{
+    const cards=topics?items.map(topicCard).join(''):roles.map(([role,label,caption])=>{
       const group=items.filter(c=>(c.role||'unresolved')===role),readings=group.filter(hasReading),leads=group.filter(c=>!hasReading(c));
-      const localLinks=role==='local_potential'?'<div class="radar-observation-group-links">'+(readings.length?'<h4 class="radar-observation-subheading">已有解读 <small>'+readings.length+'</small></h4>':'')+(leads.length?'<a class="radar-observation-lead-jump" href="'+esc(leadHref(p))+'" aria-label="查看 '+leads.length+' 家尚未解读企业的线索名录">线索名录 <small>'+leads.length+'</small> →</a>':'')+'</div>':'';
-      return group.length?'<section class="radar-observation-group" data-group="'+role+'"><div class="radar-observation-group-heading"><h3>'+(role==='local_potential'?locationIcon:'')+label+' <small>'+group.length+'</small></h3>'+localLinks+'</div>'+(readings.length?'<div class="radar-observation-readings">'+readingStack(readings,role,query)+'</div>':'')+leadPreview(leads,p)+'</section>':'';
+      const localLinks=role==='local_potential'&&readings.length?'<h4 class="radar-observation-subheading">已有解读 <small>'+readings.length+'</small></h4>':'';
+      return group.length?'<section class="radar-observation-group" data-group="'+role+'"><div class="radar-observation-group-heading"><h3>'+(role==='local_potential'?locationIcon:'')+label+' <small>'+group.length+'</small></h3>'+localLinks+'</div>'+(readings.length?'<div class="radar-observation-readings">'+readings.map(companyCard).join('')+'</div>':'')+leadPreview(leads)+'</section>':'';
     }).join('');
-    return '<div id="radar-observation-results">'+(cards||'<p class="radar-empty">'+(query?'没有符合关键词的'+(topics?'专题。':'企业。'):topics?'暂未形成专题判断。':'暂未形成企业观察。')+'</p>')+'</div><div class="radar-observation-list-footer"><span role="status">'+items.length+' '+(topics?'个专题':'家企业 · '+items.filter(hasReading).length+' 家已有解读')+'</span>'+(topics&&items.length>visible?'<button class="radar-more" type="button" data-observation-more>再显示20个</button>':'')+'<a href="#/weekly?back=%2Fobservations">收录分布 →</a></div>';
+    return '<div id="radar-observation-results">'+(cards||'<p class="radar-empty">'+(query?'没有符合关键词的'+(topics?'专题。':'企业。'):topics?'暂未形成专题判断。':'暂未形成企业观察。')+'</p>')+'</div><div class="radar-observation-list-footer"><span role="status">'+items.length+' '+(topics?'个专题':'家企业 · '+items.filter(hasReading).length+' 家已有解读')+'</span>'+'<a href="#/weekly?back=%2Fobservations">收录分布 →</a></div>';
   }
   function hub(value,p){
     value={...value,companies:value.companies.filter(publishedCompany)};
     const topics=p.view==='topics',count=value.topics.filter(t=>t.status!=='archived').length;
     // Existing paged/continued URLs now open the full directory without losing access.
     if(!topics&&(p.view==='leads'||p.lead_page!==undefined||p.lead_count!==undefined))return leadDirectory(value,p);
-    return '<section class="radar-observation-view animate-fade-in"><div class="radar-page-heading"><h2>观察</h2>'+agentStatus(value)+'</div>'+researchSummary(value)+updateNotice()+'<div class="radar-observation-toolbar"><nav class="radar-observation-tabs" aria-label="观察内容"><a href="#/observations" '+(!topics?'aria-current="page"':'')+'>企业 <small>'+value.companies.length+'</small></a><a href="#/observations?view=topics" '+(topics?'aria-current="page"':'')+'>专题 <small>'+count+'</small></a></nav><form id="radar-observation-search" class="radar-filter" role="search" aria-label="搜索观察"><label class="radar-sr-only" for="radar-observation-input">'+(topics?'搜索专题、企业或领域':'搜索企业、英文名或领域')+'</label><div class="radar-search-bar"><input type="search" id="radar-observation-input" value="'+esc(p.q||'')+'" placeholder="'+(topics?'搜索专题、企业或领域':'搜索企业、领域')+'"><button type="submit">搜索</button></div></form></div>'+listing(value,p)+'</section>';
+    return '<section class="radar-observation-view animate-fade-in"><div class="radar-page-heading"><h2>观察</h2></div>'+updateNotice()+'<div class="radar-observation-toolbar"><nav class="radar-observation-tabs" aria-label="观察内容"><a href="#/observations" '+(!topics?'aria-current="page"':'')+'>企业 <small>'+value.companies.length+'</small></a><a href="#/observations?view=topics" '+(topics?'aria-current="page"':'')+'>专题 <small>'+count+'</small></a></nav><form id="radar-observation-search" class="radar-filter" role="search" aria-label="搜索观察"><label class="radar-sr-only" for="radar-observation-input">'+(topics?'搜索专题、企业或领域':'搜索企业、英文名或领域')+'</label><div class="radar-search-bar"><input type="search" id="radar-observation-input" value="'+esc(p.q||'')+'" placeholder="'+(topics?'搜索专题、企业或领域':'搜索企业、领域')+'"><button type="submit">搜索</button></div></form></div>'+listing(value,p)+'</section>';
   }
   function related(name){
     const topics=window.RadarData.manifest?.company_observations?.[H.canonical(name)]||[];
@@ -222,19 +219,18 @@
   }
   function researchHistory(item){
     if(!item.research_history?.length)return '';
-    return '<details class="radar-research-history"><summary>历次判断 · 第 '+Number(item.revision)+' 版</summary><ol>'+item.research_history.slice().reverse().map(entry=>'<li><span>第 '+Number(entry.revision)+' 版 · '+esc(reviewedTime(entry.updated_at))+'</span><p>'+esc(entry.thesis.text)+'</p><small>'+esc(entry.changed_reason)+'</small></li>').join('')+'</ol></details>';
+    return '<details class="radar-research-history"><summary>历次判断 · 第 '+Number(item.revision)+' 版</summary><ol>'+item.research_history.slice().reverse().map(entry=>'<li><span>第 '+Number(entry.revision)+' 版 · '+esc(updatedTime(entry.updated_at))+'</span><p>'+esc(entry.thesis.text)+'</p><small>'+esc(entry.changed_reason)+'</small></li>').join('')+'</ol></details>';
   }
   function topicUpdated(item){
-    const when=reviewedTime(item.updated_at);
+    const when=updatedTime(item.updated_at);
     return when?'<p class="radar-topic-meta">判断更新 <time datetime="'+esc(item.updated_at)+'">'+esc(when)+'</time></p>':'';
   }
   function topicUpdateDetails(item,fresh){
-    const key='topic-'+item.topic_id+'-update',when=reviewedTime(item.reviewed_at);
+    const key='topic-'+item.topic_id+'-update';
     const first=(item.research_history||[]).find(entry=>entry.revision===1);
-    const initial=first?'<li><div><strong>初版判断</strong>'+(first.updated_at?'<time datetime="'+esc(first.updated_at)+'">'+esc(reviewedTime(first.updated_at))+'</time>':'')+'</div>'+(first.changed_reason?'<p><span>当时的资料</span>'+esc(first.changed_reason)+'</p>':'')+'</li>':'';
-    const change=item.revision>1&&item.changed_reason?'<li class="'+(fresh?'radar-new-research':'')+'"><div><strong>本次判断更新</strong>'+(item.updated_at?'<time datetime="'+esc(item.updated_at)+'">'+esc(reviewedTime(item.updated_at))+'</time>':'')+'</div><p>'+esc(item.changed_reason)+'</p></li>':'';
-    const review=when?'<li><div><strong>最近复核</strong><time datetime="'+esc(item.reviewed_at)+'">'+esc(when)+'</time></div></li>':'';
-    return '<details class="radar-topic-update-details" data-observation-expand="'+esc(key)+'" '+(expanded(key)?'open':'')+'><summary>更新详情</summary>'+((initial||change||review)?'<ol class="radar-research-trace" aria-label="已记录的判断形成与复核">'+initial+change+review+'</ol>':'')+'<div class="radar-topic-agent-record"><span>判断第 '+Number(item.revision||1)+' 版</span><span>材料截至 '+esc(item.as_of)+'</span><button type="button" data-topic-sources>观察依据 '+item.sources.length+' 条 →</button></div></details>';
+    const initial=first?'<li><div><strong>初版判断</strong>'+(first.updated_at?'<time datetime="'+esc(first.updated_at)+'">'+esc(updatedTime(first.updated_at))+'</time>':'')+'</div>'+(first.changed_reason?'<p><span>当时的资料</span>'+esc(first.changed_reason)+'</p>':'')+'</li>':'';
+    const change=item.revision>1&&item.changed_reason?'<li class="'+(fresh?'radar-new-research':'')+'"><div><strong>本次判断更新</strong>'+(item.updated_at?'<time datetime="'+esc(item.updated_at)+'">'+esc(updatedTime(item.updated_at))+'</time>':'')+'</div><p>'+esc(item.changed_reason)+'</p></li>':'';
+    return '<details class="radar-topic-update-details" data-observation-expand="'+esc(key)+'" '+(expanded(key)?'open':'')+'><summary>更新详情</summary>'+((initial||change)?'<ol class="radar-research-trace" aria-label="历次研究">'+initial+change+'</ol>':'')+'<div class="radar-topic-agent-record"><span>判断第 '+Number(item.revision||1)+' 版</span><span>材料截至 '+esc(item.as_of)+'</span><button type="button" data-topic-sources>观察依据 '+item.sources.length+' 条 →</button></div></details>';
   }
   function topic(value,p){
     const item=value.topics.find(t=>t.topic_id===p.id);
@@ -249,7 +245,7 @@
   function sharePayload(){
     if(Router.getRoute()==='/observations'){
       const p=params(),topics=p.view==='topics',leads=!topics&&(p.view==='leads'||p.lead_page!==undefined||p.lead_count!==undefined);
-      return {title:(topics?'专题观察':leads?'进展线索':'企业观察')+'｜寻龙雷达',text:topics?'从企业进展看产业变化':leads?'杭州潜力企业的已收录进展':'杭州潜力企业、标杆与外部对标',url:location.href.split('#')[0]+link('/observations',topics?{view:'topics'}:leads?{view:'leads'}:{})};
+      return {title:(topics?'专题观察':leads?'企业进展':'企业观察')+'｜寻龙雷达',text:topics?'从企业进展看产业变化':leads?'杭州潜力企业的已收录进展':'杭州潜力企业、标杆与外部对标',url:location.href.split('#')[0]+link('/observations',topics?{view:'topics'}:leads?{view:'leads'}:{})};
     }
     if(Router.getRoute()!=='/topic'||!data)return null;
     const item=data.topics.find(t=>t.topic_id===params().id);if(!item)return null;
@@ -265,10 +261,9 @@
     const tier=event.target.closest('[data-lead-tier]');if(tier){const group=document.getElementById('radar-lead-'+tier.getAttribute('data-lead-tier'));if(group){group.scrollIntoView({block:'start',behavior:'instant'});group.querySelector('h3')?.focus({preventScroll:true});}return;}
     if(event.target.closest('[data-topic-sources]')){const sources=document.querySelector('.radar-topic-view .radar-ai-sources');if(sources){sources.open=true;sources.scrollIntoView({block:'start',behavior:'instant'});sources.querySelector('summary')?.focus({preventScroll:true});}return;}
     if(event.target.closest('[data-observation-refresh]')&&nextManifest){location.reload();return;}
-    if(event.target.closest('[data-observation-more]')&&data){visible+=20;const box=document.querySelector('.radar-observation-view');const previous=document.getElementById('radar-observation-results');const footer=document.querySelector('.radar-observation-list-footer');if(box&&previous&&footer){previous.insertAdjacentHTML('beforebegin',listing(data,params()));previous.remove();footer.remove();}}
   });
   document.addEventListener('visibilitychange',()=>watchUpdates(true));
   document.addEventListener('toggle',event=>{const key=event.target.getAttribute?.('data-observation-expand');if(key){try{sessionStorage.setItem('radar-observation-open-'+key,event.target.open?'1':'0');}catch{}}},true);
-  window.addEventListener('hashchange',()=>{visible=20;watchUpdates(true);showUpdate();});
-  window.RadarObservations={articleHref,leadCandidates,displayName:name=>data?.companies.find(c=>H.canonical(c.company)===H.canonical(name))?.display_name||name,read,hub,topic,related,companyHref,sharePayload,companyCard,leadCard,topicCard,matches,loading,agentStatus,checkForUpdate};
+  window.addEventListener('hashchange',()=>{watchUpdates(true);showUpdate();});
+  window.RadarObservations={readerProgress,articleHref,leadCandidates,displayName:name=>data?.companies.find(c=>H.canonical(c.company)===H.canonical(name))?.display_name||name,read,hub,topic,related,companyHref,sharePayload,companyCard,leadCard,topicCard,matches,loading,checkForUpdate};
 })();
