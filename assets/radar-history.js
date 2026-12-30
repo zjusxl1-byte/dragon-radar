@@ -93,6 +93,37 @@
     if(typeof Router!=='undefined'&&Router.getRoute?.()==='/briefing')return archiveName(name);
     return archiveNames(name)[0];
   }
+  // The 20 August report explicitly states the short name and the new
+  // company name. Bind only these two published events for continuity.
+  // Neither the registry ID, the shard key nor legal locality changes.
+  const coveragePair=[
+    {day:'2026-08-20',version:'7c4413e2a4274bddd68bcadb43d357cce30d89cd77942c6164946bb8aaf2380a',
+      name:'灵童机器人(杭州)有限公司',target:'event-471300100',entity:'dr-u-9afc1792b072e22541bf',
+      link:'https://mp.weixin.qq.com/s/kU40rTb0Qmn7vGtBzbywpA',
+      title:'灵童机器人总部迁入杭州西湖区，完成公司更名'},
+    {day:'2026-12-30',version:'23ece13732a397405b1d6609b179accfad40780aa0e34d55a5b9486aaf6c5b58',
+      name:'灵童机器人',entity:'dr-u-ecfeabd458593d36456b',id:'2026-12-30-cafee5f36f3c0cbbb872e975',
+      link:'https://mp.weixin.qq.com/s/crAXm7gh6yuzArsUlEZK7w',
+      title:'灵童机器人完成近亿元Pre-A轮融资'}
+  ];
+  function relatedReport(row){
+    if(!row||row._radarSnapshot||row.identity_conflict||row.identity_status!=='unresolved')return null;
+    const i=coveragePair.findIndex(a=>a.entity===row.company_entity_id);
+    if(i<0)return null;
+    const a=coveragePair[i],b=coveragePair[1-i],m=window.RadarData?.manifest;
+    const ownerMatches=part=>{
+      const owner=identities().get(nameKey(part.name));
+      return owner?.id===part.entity&&
+        owner.identity_status==='unresolved'&&!owner.identity_conflict;
+    };
+    const valid=part=>m?.daily_versions?.[part.day]===part.version&&ownerMatches(part);
+    if(!valid(a)||nameKey(row.company_name||row.company)!==nameKey(a.name)||a.day!==(row.date||row.day)||
+      a.link!==row.link||a.title!==row.event_headline||(a.id&&row.id!==a.id))return null;
+    // The one-day home payload deliberately omits all older entity shards.
+    if(!valid(b)&&!(i===1&&m.today===a.day&&!Object.keys(m.company_history_buckets||{}).length&&
+      !m.daily_versions[b.day]&&(!identities().has(nameKey(b.name))||ownerMatches(b))))return null;
+    return {...b};
+  }
   function firstDay(name){
     const first=window.RadarData?.manifest?.company_first_seen||{};
     return archiveNames(name).map(n=>first[n]).filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)).sort()[0]||'';
@@ -127,7 +158,8 @@
     const original=withTopics({...row,article_location:articleLocation});
     if(original.discovery_status&&!row.identity_conflict&&row.identity_status!=='ambiguous'&&row.date){
       const seen=firstDay(row.company||row.company_name);
-      if(seen&&seen<row.date)original.discovery_status='update';
+      const earlier=relatedReport(row);
+      if((seen&&seen<row.date)||(earlier&&earlier.day<row.date))original.discovery_status='update';
     }
     if(row.identity_status==='ambiguous'||row.identity_conflict){
       const geography={geography_status:'conflict',classification:'unknown',display_location:'主体待确认',
@@ -251,6 +283,8 @@
   // historical decision, a dated release or a source. Lists retain every row.
   function discovery(row,day){
     const name=row.company_name||row.company, first=window.RadarData?.manifest?.company_first_seen||{};
+    const prior=relatedReport(row);
+    if(prior&&prior.day<day&&(row.date||row.day)===day)return 'follow';
     const date=firstDay(name)||first[row.company_canonical_name]||first[name];
     return !calendarDay(date)||date>day?'unknown':date===day?'first':'follow';
   }
@@ -412,14 +446,17 @@
   function rows(history) {
     return orderHistory(Object.entries(history).flatMap(([company,records])=>records.map(r=>({...r,company,canonical_name:canonical(r.canonical_name||company)}))));
   }
+  // A roundup's headline may be about a completely different business.
+  // The archive stores the event facts in title; raw day rows use event_desc.
+  const roundup=title=>/[；;]|早报|晚报|早知道|早间新闻|速览|一周盘点|早参|每日快讯|[0-9八]点[一1]氪/.test(title||'');
   function search(records,f) {
     const terms=nameKey(f.q).split(/\s+/).filter(Boolean);
     if(f.from&&f.to&&f.from>f.to)return [];
     return orderHistory(records).filter(r=>(!f.from||r.date>=f.from)&&(!f.to||r.date<=f.to)
-      &&(!f.company||canonical(r.canonical_name||r.company)===canonical(f.company))
+      &&(!f.company||canonical(r.canonical_name||r.company)===canonical(f.company)||relatedReport(r)?.name===canonical(f.company))
       &&(!f.region||r.region===f.region)&&(!f.sector||(f.sector==='待分类'?!sectors(r).length:sectors(r).includes(f.sector)||r.sector===f.sector))
       &&(!f.type||(f.type==='风险预警'?(r.kind==='risk'||/风险|负面/.test(r.event_type)):f.type==='融资/IPO'?/融资|IPO|上市/.test(r.event_type):r.event_type===f.type))
-      &&terms.every(term=>nameKey([...names(r.canonical_name||r.company),r.company,r.event_headline,r.title,r.article_title,r.sector,...sectors(r),r.location,r.article_location,r.source,r.event_type,r.kind==='risk'?'风险预警':''].join(' ')).includes(term)));
+      &&terms.every(term=>nameKey([...names(r.canonical_name||r.company),r.company,relatedReport(r)?.name,r.event_headline,r.event_desc||r.reason||(r.title!==r.article_title?r.title:''),r.reader_search,r.sector,...sectors(r),r.location,r.article_location,r.source,r.event_type,r.kind==='risk'?'风险预警':''].join(' ')).includes(term)));
   }
   function anchor(item) {
     const name=item.company_name||item.company||'';
@@ -444,5 +481,5 @@
   }
   function safeURL(link){try{const u=new URL(link);return /^https?:$/.test(u.protocol)?u.href:'';}catch{return '';}}
   window.RadarHistory={region,canonical,archiveNames,firstDay,sectors,rows,search,anchor,grouped,weekRange,safeURL,bucket,formatDate,currentRow,currentDaily,orderDaily,orderHistory,eventKey,
-    eventTiming,editionOrder,featured,digest,discovery,localEvidence,calendarStats,expectedBriefing,shanghaiClock};
+    eventTiming,editionOrder,featured,digest,discovery,relatedReport,roundup,localEvidence,calendarStats,expectedBriefing,shanghaiClock};
 })();
