@@ -141,3 +141,74 @@ body>main:has(.journal-week){max-width:740px;padding:4px 18px 0;margin-inline:au
   .journal-recent ul,.journal-week-topics{padding-inline:12px}
   .journal-week-total span{margin-left:4px}
 }
+
+/* A news headline opens the exact report. Its quieter second row opens older research. */
+.journal-hub,.journal-reading,.journal-week{--journal-accent:#52397e;--journal-teal:#087767}
+.journal-hub .journal-categories{margin-top:0;gap:clamp(12px,3vw,28px)}
+.journal-hub .journal-categories a{min-height:45px;font-size:15px;letter-spacing:0;min-width:0}
+.journal-hub .journal-categories a[aria-current]{border-color:var(--journal-teal);color:var(--journal-teal)}
+.journal-recent,.journal-recent li,.journal-group{scroll-margin-top:calc(107px + env(safe-area-inset-top,0px))}
+.journal-recent>header{margin:2px 0 10px;align-items:center;gap:6px}
+.journal-recent h2,.journal-section-heading h2,.journal-leads h3{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:700}
+.journal-recent h2::before,.journal-section-heading h2::before,.journal-leads h3::before{content:"";height:16px;width:4px;border-radius:1px;background:var(--journal-teal)}
+.journal-recent .journal-scope{font-size:13px;line-height:1.6;margin:0}
+.journal-hub .journal-recent ul{background:none;border-radius:0;border-width:1px 0;padding:0}
+.journal-hub .journal-recent li{min-width:0}
+.journal-pair{padding:9px 0 11px}
+.journal-pair .journal-story-link,.journal-pair .journal-event-link,.journal-new-fact .journal-event-link{
+ display:grid;grid-template-columns:minmax(0,1fr) 12px;align-items:center;column-gap:8px;
+ min-height:44px;padding:4px 0;line-height:1.55;overflow-wrap:anywhere
+}
+.journal-pair :is(.journal-story-link,.journal-event-link):active,.journal-new-fact a:active{background:#f3f0f8}
+.journal-pair i,.journal-new-fact .journal-event-link i{grid-column:2;grid-row:1;text-align:right;font:normal 21px/1 system-ui;color:#82778e}
+.journal-hub .journal-news-title{font-size:17px;line-height:1.55;font-weight:600}
+.journal-hub .journal-prior{display:flex;gap:9px;align-items:baseline;color:#5d5866;font-size:14px;line-height:1.6}
+.journal-hub .journal-prior b{font-weight:550;margin:0;padding:0;border:0;color:var(--journal-teal)}
+.journal-hub .journal-story-link:hover :is(.journal-prior,h2),.journal-event-link:hover .journal-news-title{text-decoration:underline;text-underline-offset:4px}
+.journal-new-fact .journal-event-link{font-weight:600;font-size:16px;line-height:1.6;color:var(--journal-ink)}
+.journal-section-heading{justify-content:flex-start;align-items:center;gap:10px;min-height:52px;padding:8px 0 4px;border-bottom:1px solid var(--journal-line)}
+.journal-section-heading>span{font-size:13px}
+.journal-section-heading .journal-month{min-height:44px;min-width:0;margin-left:auto;font-size:14px;cursor:pointer;background:transparent;color:var(--journal-accent)}
+.journal-hub .journal-story.is-month-start:focus-within{border-top:2px solid var(--journal-teal);background:linear-gradient(#0877670a,transparent 100px)}
+.journal-hub .journal-topic-archive{padding-top:10px;margin-bottom:10px}
+.journal-hub .journal-topic-archive h2::before{background:var(--journal-accent)}
+.journal-hub .journal-leads select{max-width:55%}
+.journal-hub .journal-story-meta{font-size:13px;gap:2px 11px}
+.journal-hub .journal-story:not(.journal-pair){padding:16px 0}
+.journal-hub .journal-story-deck{line-height:1.7}
+.journal-reading .journal-refs{vertical-align:middle;top:auto;gap:1px;max-width:100%}
+.journal-reading .journal-refs a{font-size:13px;min-height:44px;min-width:44px;padding:0;position:relative;background:none;isolation:isolate}
+.journal-reading .journal-refs a::before{content:"";position:absolute;inset:7px;z-index:-1;border-radius:7px;background:#f0ecf6}
+.journal-reading .journal-refs a:is(:active,:focus-visible)::before{background:#e1d6f2}
+.journal-reading .journal-sources li>a,.journal-reading .journal-directory-context a{display:flex;align-items:center;min-height:44px;font-size:15px;color:var(--journal-accent)}
+.journal-reading .journal-sources li{padding:5px 4px 10px;border-bottom:1px solid var(--journal-line);margin:0}
+.journal-reading .journal-sources li:focus-within{background:#f4f0fa}
+.journal-reading .journal-sources small{font-size:13px;margin-top:0}
+.journal-reading .journal-sources summary{font-size:15px;font-weight:600}
+.journal-reading .journal-sources summary>span{color:var(--journal-muted)}
+.journal-reading .journal-sources ol{list-style:decimal}
+.journal-week .journal-week-day h3{display:flex;align-items:baseline;position:sticky;top:calc(53px + env(safe-area-inset-top,0px));z-index:5;background:var(--radar-paper,#f8f7f2);padding:8px 0;border-bottom:2px solid var(--journal-teal)}
+.journal-week .journal-week-day h3 span{margin-left:auto}
+.journal-week .journal-week-day time{color:var(--journal-teal)}
+.journal-week .journal-week-day li{scroll-margin-top:113px;padding:4px 0 8px}
+.journal-week a.journal-week-event{display:flex;gap:10px;justify-content:space-between;font-weight:500;line-height:1.6;color:var(--journal-ink)}
+.journal-week .journal-week-event span{font-size:21px;color:var(--journal-accent)}
+.journal-week .journal-week-day li>div{align-items:center}
+.journal-week .journal-week-day li>div>:last-child{flex-shrink:0;text-align:right}
+.journal-week .journal-week-day li>div>:first-child{min-width:0}
+.radar-calendar-view .rc-archive .rc-stamp{color:#087767}
+.radar-calendar-view .rc-archive a{scroll-margin-block:70px}
+.radar-calendar-view .rc-archive li>a:focus-visible{outline-offset:-2px}
+@media(max-width:680px){
+ .journal-hub .journal-categories{justify-content:space-between;gap:2px}
+ .journal-hub .journal-categories a{font-size:clamp(12px,3.7vw,14px)}
+ .journal-hub .journal-story-list .journal-story h2{font-size:19px;line-height:1.48}
+ .journal-hub .journal-story-list .journal-feature h2{font-size:21px}
+}
+@media(max-width:365px){
+ .journal-hub .journal-news-title{font-size:16px}
+ .journal-recent h2,.journal-section-heading h2{font-size:17px;gap:6px}
+ .journal-recent .journal-scope,.journal-recent time,.journal-section-heading>span{font-size:12px}
+ .journal-section-heading{gap:7px}
+ .journal-section-heading .journal-month{font-size:13px}
+}

@@ -704,3 +704,50 @@
   border-left-width: 1px;
   border-left-color: #e8ecff;
 }
+
+/* Reader navigation is scoped to the digest and the company timeline. */
+.radar-company-view .rd-more[data-reader-track] .rd-fact {
+  display:flex;align-items:center;gap:12px;min-height:44px;font-size:16px;line-height:1.55;
+  font-weight:650;color:#362456;overflow-wrap:anywhere;text-decoration:none;
+}
+.radar-company-view [data-reader-track] .rd-fact::after {
+  content:"";display:block;width:8px;height:8px;flex:none;margin-inline:auto 3px;
+  border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);
+}
+.radar-company-view [data-reader-track] .rd-entry p {
+  margin:4px 0 10px;font-size:15px;line-height:1.7;color:#3b3546;overflow-wrap:anywhere;
+}
+.radar-company-view [data-reader-track] .rd-entry small {font-size:13px;color:#60586d}
+.radar-company-view .radar-company-reading-row:empty {display:none}
+.radar-company-view .radar-company-heading .radar-company-reading-row p {font-size:14px;color:#60586d}
+.radar-company-view > .radar-page-heading a.radar-back-button,
+.rd-issue a.rd-return, .rd-issue .rd-continue a, .rd-issue .rd-byline a {min-height:44px}
+.rd-digest :is([data-story-event],.rd-detail) a.rd-name {
+  display:inline-flex;align-items:center;min-height:44px;min-width:44px;max-width:100%;padding-inline:4px;
+  font-size:15px;line-height:1.5;overflow-wrap:anywhere;vertical-align:middle;
+  color:#52397e;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b6a4cb;
+}
+.rd-issue .rd-card [data-digest-event].rd-selected-report > h3 {
+  border-left:3px solid #745395;padding-left:9px;color:#38245c;
+}
+.rd-issue.rd-from-archive > .rd-return {
+  display:flex;position:sticky;top:calc(52px + env(safe-area-inset-top));z-index:4;
+  padding-inline:4px;background:var(--radar-paper,#fff);border-bottom:1px solid #e3ddeb;
+  font-size:14px;color:#52397e;
+}
+.rd-issue.rd-from-archive .rd-card, .rd-issue.rd-from-archive .rd-card [data-digest-event] {
+  scroll-margin-top:calc(108px + env(safe-area-inset-top));
+}
+.radar-company-view .radar-company-heading > h2 {text-wrap:balance}
+@media(max-width:360px){
+  .radar-company-view .radar-company-heading > h2 {font-size:23px}
+}
+.radar-company-view .radar-timeline .radar-archive-extra {
+  margin:2px 0 12px;padding-bottom:12px;border-bottom:1px solid #e4deea;
+}
+.radar-company-view .radar-timeline .radar-archive-extra h3 {
+  font-size:17px;line-height:1.55;font-weight:650;color:#392861;text-wrap:balance;
+}
+.radar-company-view .radar-timeline .radar-archive-extra p {
+  margin-top:7px;font-size:15px;line-height:1.7;color:#3b3546;
+}

@@ -133,9 +133,9 @@
     showCopy(payload);
   }
   window.RadarShare={
-    registerEvent:function(item){
+    registerEvent:function(item,leadFact){
       var key='event-'+(++serial),company=item.company_name||item.company||'企业动态';
-      items.set(key,{title:shareText(company)+'｜寻龙雷达',text:shareText(item.event_desc||item.title||item.reason||'')+'\n收录日期：'+dateFor(item),url:url('/today?date='+encodeURIComponent(dateFor(item))+'&target='+encodeURIComponent(window.RadarHistory.anchor(item)))});
+      items.set(key,{title:shareText(company)+'｜寻龙雷达',text:shareText((leadFact?leadFact+'\n':'')+(item.event_desc||item.title||item.reason||''))+'\n收录日期：'+dateFor(item),url:url('/today?date='+encodeURIComponent(dateFor(item))+'&target='+encodeURIComponent(window.RadarHistory.anchor(item)))});
       return key;
     },
     eventPayload:function(key){return items.get(key);},
