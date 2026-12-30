@@ -13,6 +13,9 @@
     return name?window.RadarHistory.canonical(name):null;
   }
   function warm(anchor){
+    // The small home directory has no history buckets. Let route activation
+    // obtain the complete directory before fetching any company or analysis.
+    if(window.RadarData?.home)return;
     const name=companyTarget(anchor);if(!name||warmed.has(name))return;
     warmed.add(name);
     window.RadarReading.readCompany(name).catch(()=>warmed.delete(name));

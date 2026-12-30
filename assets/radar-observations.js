@@ -106,7 +106,7 @@
   }
   // Begin the existing single-flight request as the reader selects the tab.
   function prepareReading(event){
-    if(!pending&&window.RadarData?.manifest?.observations&&event.target.closest?.('a[data-route="/observations"],a[href^="#/topic?"]'))read().catch(()=>{});
+    if(!pending&&!window.RadarData?.home&&window.RadarData?.manifest?.observations&&event.target.closest?.('a[data-route="/observations"],a[href^="#/topic?"]'))read().catch(()=>{});
   }
   document.addEventListener('pointerdown',prepareReading);
   document.addEventListener('focusin',prepareReading);

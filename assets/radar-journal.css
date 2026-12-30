@@ -212,3 +212,99 @@ body>main:has(.journal-week){max-width:740px;padding:4px 18px 0;margin-inline:au
  .journal-section-heading{gap:7px}
  .journal-section-heading .journal-month{font-size:13px}
 }
+
+/* Companies with a recent event are separate from the dated research library.
+   Keep the active category and its month or sector picker in reach. */
+.journal-hub .journal-categories{gap:8px;justify-content:space-between}
+.journal-hub .journal-categories a{min-width:40px;flex:1;font-size:15px}
+.journal-hub .journal-categories .journal-short{display:none}
+.journal-hub .journal-categories a:is(:first-child,:last-child){position:relative}
+.journal-hub .journal-categories a[data-journal-group="journal-recent"]::after,
+.journal-hub .journal-categories a[data-journal-group="journal-role-leads"]::before{position:absolute;content:"";height:15px;width:1px;background:#d4cddd}
+.journal-hub .journal-categories a[data-journal-group="journal-recent"]::after{right:-5px}
+.journal-hub .journal-categories a[data-journal-group="journal-role-leads"]::before{left:-5px}
+.journal-recent .journal-scope{padding:0 0 10px;gap:5px 8px;font-variant-numeric:tabular-nums}
+.journal-recent .journal-scope h2{color:var(--journal-ink)}
+.journal-recent .journal-key{display:flex;align-items:center;gap:6px;flex-basis:100%;font-size:13px}
+.journal-book{display:inline-block;vertical-align:-.21em;flex-shrink:0;color:var(--journal-teal)}
+.journal-hub .journal-pair{padding:7px 0 9px}
+.journal-hub .journal-prior{display:flex;line-height:1.6;gap:7px}
+.journal-hub .journal-prior b{display:inline-block;margin-right:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.journal-hub .journal-prior .journal-book{margin-right:4px}
+.journal-hub .journal-pair .journal-story-link i{display:none}
+.journal-hub .journal-pair .journal-story-link{display:flex;align-items:center;padding:3px 0}
+.journal-hub .journal-library{display:flex;align-items:center;gap:8px;color:#432d68;font-size:19px;padding:18px 0 8px;border-bottom:2px solid var(--journal-accent)}
+.journal-library .journal-book{color:inherit;width:21px;height:21px}
+.journal-library span{font-size:13px;color:var(--journal-muted);margin-left:auto}
+.journal-hub .journal-group:not(.journal-leads) h2::before{background-color:var(--journal-accent)}
+.journal-hub .journal-group>.journal-section-heading,.journal-hub .journal-leads>header{
+  position:sticky;top:calc(98px + env(safe-area-inset-top,0px));z-index:6;background:var(--radar-paper,#f8f7f2);
+  padding:1px 0;min-height:46px
+}
+.journal-hub:not(:has(.journal-categories)) .journal-group>header{top:calc(53px + env(safe-area-inset-top,0px))}
+.journal-hub .journal-group .journal-story{scroll-margin-top:calc(151px + env(safe-area-inset-top,0px))}
+.journal-hub .journal-story-list .journal-index-row{padding:0}
+.journal-index-row a{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:4px 12px;padding:11px 0;min-height:48px}
+.journal-index-row h2{grid-column:2}
+.journal-index-summary{display:none;grid-column:1/-1;font-size:15px;line-height:1.65;color:#50495a;text-wrap:pretty}
+.journal-group:has([data-journal-summaries][aria-pressed="true"]) .journal-index-summary{display:block}
+.journal-hub [data-journal-summaries]{margin-left:auto;min-height:44px;color:var(--journal-accent);font-size:14px;white-space:nowrap}
+.journal-hub [data-journal-summaries]+.journal-month{margin-left:2px}
+.journal-hub [data-journal-summaries][aria-pressed="true"]{color:var(--journal-teal)}
+.journal-index-row time{color:var(--journal-muted);font-size:14px;font-variant-numeric:tabular-nums;min-width:3em;flex:none}
+.journal-hub .journal-story-list .journal-index-row h2{font-size:16px;line-height:1.55;letter-spacing:0;font-weight:500;margin:0}
+.journal-index-row h2 strong{font-weight:700;color:var(--journal-accent)}
+.journal-hub .journal-leads{padding-top:3px}
+.journal-hub .journal-leads header{margin-bottom:0}
+.journal-hub .journal-lead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 8px;padding:11px 0}
+.journal-hub .journal-lead strong{color:var(--journal-accent);line-height:1.45}
+.journal-hub .journal-lead time{font-variant-numeric:tabular-nums;margin:0}
+.journal-hub .journal-lead p{grid-column:1/-1;margin:0;line-height:1.6}
+.journal-matches header,.journal-matches .journal-event-link{display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.55}
+.journal-matches header{min-height:44px;border-bottom:1px solid var(--journal-line)}
+.journal-matches header h3{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:700}
+.journal-matches header h3::before{content:"";height:16px;width:4px;background:var(--journal-teal)}
+.journal-matches time{font-size:13px;color:var(--journal-muted)}
+.journal-matches .journal-event-link{padding:11px 0;min-height:44px;font-size:16px;font-weight:650;color:var(--journal-accent);border-bottom:1px solid var(--journal-line)}
+.journal-matches .journal-event-link i{font:normal 21px/1 system-ui;color:#82778e}
+.journal-hub .journal-search-result{gap:8px;padding-top:4px;flex-wrap:wrap}
+.journal-hub .journal-empty{padding:9px 0}
+.journal-hub .journal-search-news{font-size:15px;line-height:1.55}
+@media(max-width:530px){
+  .journal-hub .journal-categories a>span:first-child{display:none}
+  .journal-hub .journal-categories a>.journal-short{display:inline}
+  .journal-hub .journal-categories a{flex:auto;min-width:0;font-size:clamp(13px,3.7vw,15px)}
+}
+@media(max-width:365px){
+  .journal-hub .journal-categories{gap:4px}
+  .journal-hub .journal-categories a{font-size:13px}
+  .journal-hub .journal-group>.journal-section-heading{gap:4px}
+  .journal-hub [data-journal-summaries]{font-size:13px}
+  .journal-hub .journal-categories a[data-journal-group="journal-recent"]::after{right:-2px}
+  .journal-hub .journal-categories a[data-journal-group="journal-role-leads"]::before{left:-2px}
+  .journal-recent .journal-key{font-size:12px}
+  .journal-recent .journal-scope{font-size:12px}
+  .journal-index-row a{gap:8px}
+  .journal-index-row time{font-size:13px}
+}
+
+/* Calendar review and the corresponding historical or current day. */
+.radar-calendar-view .rc-archive h3{
+ display:flex;justify-content:space-between;align-items:baseline;gap:6px;
+ position:sticky;top:calc(52px + env(safe-area-inset-top,0px));z-index:5;background:var(--radar-paper,#f8f7f2);
+ padding:8px 0;border-bottom:2px solid var(--radar-iris)
+}
+.radar-calendar-view .rc-archive h3 span{font-size:14px;color:#554d61;font-weight:500}
+.radar-calendar-view .rc-archive ul{margin-top:0;border:0}
+.radar-calendar-view .rc-archive li>a{scroll-margin-top:calc(104px + env(safe-area-inset-top,0px));text-wrap:pretty}
+.radar-calendar-view .rc-archive .rc-stamp{font-size:14px;letter-spacing:0}
+.rc-history-return,.rd-issue.rd-from-archive>a.rc-history-return{
+ display:flex;align-items:center;min-height:44px;position:sticky;top:calc(52px + env(safe-area-inset-top,0px));z-index:6;
+ font-size:15px;color:#52397e;background:var(--radar-paper,#f8f7f2);font-weight:600;border-bottom:1px solid #d9d2e2
+}
+.rc-history-return time{margin-left:auto;font-size:13px;font-weight:500;color:#087767}
+.rd-event-return[data-calendar-preview]{position:sticky;top:calc(52px + env(safe-area-inset-top,0px));z-index:25;background:#fff}
+.rd-event-return[data-calendar-preview] .radar-calendar-return{font-size:14px;font-weight:600;color:#52397e}
+.rd-event-return[data-calendar-preview]+#radar-lanes{top:calc(96px + env(safe-area-inset-top,0px));box-shadow:0 8px #fff}
+.rd-event-return[data-calendar-preview]~#radar-stream.rd-event-list{--stick:calc(143px + env(safe-area-inset-top,0px))}
+.rd-event-return[data-calendar-preview]+#radar-lanes[hidden]~#radar-stream.rd-event-list{--stick:calc(98px + env(safe-area-inset-top,0px))}

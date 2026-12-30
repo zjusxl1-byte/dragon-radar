@@ -6,14 +6,14 @@
     <title>寻龙雷达 - 杭州未来"六小龙"发现系统</title>
     
     <script>
-        // Start the large index in parallel with styles and scripts. Cover the
+        // Begin data loading in parallel with styles and scripts. Cover the
         // response body too: a connection can stall after returning HTTP 200.
-        function readRadarJSON(url, message, timeout, options) {
+        function readRadarJSON(url, message, timeout, options, decode) {
             var controller = typeof AbortController === 'function' ? new AbortController() : null;
             var read = fetch(url, Object.assign({}, options, controller ? {signal:controller.signal} : {}))
                 .then(function(response) {
                     if (!response.ok) throw new Error(message);
-                    return response.json();
+                    return decode ? decode(response) : response.json();
                 });
             if (typeof setTimeout !== 'function') return read;
             var timer;
@@ -27,10 +27,60 @@
             });
             return Promise.race([read, expired]).finally(function() { clearTimeout(timer); });
         }
-        function readRadarManifest() {
-            return readRadarJSON('./data/manifest.json?t=' + Date.now(), '暂时无法读取雷达目录', 30000, {cache:'no-store'});
+        function readRadarManifest(decode) {
+            return readRadarJSON('./data/manifest.json?t=' + Date.now(), '暂时无法读取雷达目录', 30000, {cache:'no-store'}, decode);
         }
-        var firstRadarManifest = typeof window.fetch === 'function' ? readRadarManifest() : null;
+        // Only an unqualified home can use the small directory. Never prime the
+        // shared manifest or snapshot caches from an unverified response.
+        function ordinaryRadarHome() {
+            return !window.location.search && (!window.location.hash || window.location.hash === '#/');
+        }
+        function radarLocalDay() {
+            return new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+        }
+        async function radarDigest(input) {
+            const bytes = typeof input === 'string' ? new TextEncoder().encode(input) : input;
+            const hash = await window.crypto.subtle.digest('SHA-256', bytes);
+            return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
+        }
+        function radarManifestOK(data) {
+            return /^\d{4}-\d{2}-\d{2}$/.test(data?.today) && data.summary?.today &&
+                (data.summary.today.date == null || data.summary.today.date === data.today);
+        }
+        function radarSnapshot(manifest, day, source) {
+            return manifest.snapshot_versions?.[day]?.[source] ?? source;
+        }
+        async function readRadarHome(response) {
+            const packet = await response.json();
+            const digest = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
+            const object = value => value && typeof value === 'object' && !Array.isArray(value);
+            if (packet?.schema !== 'radar-home.v1' || typeof packet.payload_json !== 'string' ||
+                await radarDigest(packet.payload_json) !== packet.payload_sha256) return null;
+            const pack = JSON.parse(packet.payload_json);
+            const {day, source_version:source, snapshot_sha256:snapshot, manifest:m} = pack;
+            if (!['lean', 'wide'].includes(pack.mode) || day !== radarLocalDay() ||
+                !digest(pack.manifest_sha256) || !digest(source) || !digest(snapshot) ||
+                !radarManifestOK(m) || day !== m.today || !object(m.summary.today) ||
+                !Array.isArray(m.reading_entities) || !Array.isArray(m.available_dates) ||
+                m.available_dates.length !== 1 || m.available_dates[0]?.date !== day ||
+                !object(m.company_first_seen) || !object(m.company_geographies) || !object(m.company_interpretations) ||
+                m.daily_versions?.[day] !== source || radarSnapshot(m, day, source) !== snapshot ||
+                (m.daily_reading_metadata?.[day] != null && m.daily_reading_metadata[day].source_version !== source) ||
+                typeof pack.daily_json !== 'string' || await radarDigest(pack.daily_json) !== snapshot) return null;
+            for (const key of ['daily_versions','snapshot_versions','daily_reading_metadata','reader_portfolios']) {
+                if (key in m && (!object(m[key]) || Object.keys(m[key]).some(date => date !== day))) return null;
+            }
+            const data = JSON.parse(pack.daily_json);
+            if (data.date !== day || !Array.isArray(data.targets) ||
+                ['targets','negatives','radar_watch'].some(key => key in data &&
+                    (!Array.isArray(data[key]) || !data[key].every(object)))) return null;
+            return pack;
+        }
+        const useRadarHome = typeof window.fetch === 'function' && window.crypto?.subtle?.digest &&
+            typeof TextEncoder === 'function' && typeof TextDecoder === 'function' && ordinaryRadarHome();
+        var firstRadarHome = useRadarHome ? readRadarJSON('./data/home-v1.json?t=' + Date.now(),
+            '暂时无法读取首页', 5000, {cache:'no-store'}, readRadarHome).catch(() => null) : null;
+        var firstRadarManifest = !firstRadarHome && typeof window.fetch === 'function' ? readRadarManifest() : null;
         // initApp will report the actual error once the page shell is available.
         if (firstRadarManifest) firstRadarManifest.catch(function() {});
         var radarTheme = {
@@ -98,9 +148,9 @@
     <link rel="stylesheet" href="./assets/radar-share.css?v=20261015-editorial-release-r3">
     <link rel="stylesheet" href="./assets/radar-refinements.css?v=0419a97097e5b9">
 <link rel="stylesheet" href="./assets/radar-interactions.css">
-<link rel="stylesheet" href="./assets/radar-components.css?v=a7996ead559aa1">
-<link rel="stylesheet" href="./assets/radar-editorial.css?v=25e814638c8db1">
-<link rel="stylesheet" href="./assets/radar-journal.css?v=390edb49cc68b0">
+<link rel="stylesheet" href="./assets/radar-components.css?v=54a072531998e3">
+<link rel="stylesheet" href="./assets/radar-editorial.css?v=c03dabe9e80758">
+<link rel="stylesheet" href="./assets/radar-journal.css?v=a40f9d0c762c57">
 </head>
 <body class="bg-[#F4F5F7] text-gray-800 antialiased relative min-h-screen pb-[calc(3.5rem+env(safe-area-inset-bottom))]">
 
@@ -1178,99 +1228,136 @@
             return pendingBriefingsIndex;
         }
 
-        function initApp() {
-            var appContent = document.getElementById('app-content');
-            
-            var manifest = firstRadarManifest || readRadarManifest();
-            firstRadarManifest = null;
-            var briefings = loadBriefingsIndex().catch(function() { return null; });
-            return manifest.then(function(manifestData) {
-                if (!/^\d{4}-\d{2}-\d{2}$/.test(manifestData?.today) || !manifestData.summary?.today)
-                    throw new Error('雷达目录格式无效');
-                // The optional briefing index must never delay a working daily page.
-                briefings.then(function(data) {
-                    manifestData.briefings = data;
-                    manifestData.briefingsReadAt = data ? Date.now() : 0;
+        function applyRadarDaily(manifestData, dailyData) {
+            var targets = dailyData.targets || [];
+            var negatives = dailyData.negatives || [];
+            if (manifestData.company_first_seen) manifestData.summary.today.fullEdition = {...dailyData, targets, negatives, radar_watch: dailyData.radar_watch || []};
+            if (targets.length > 0 || negatives.length > 0) {
+                var finCount = 0;
+                var milestoneCountLocal = 0;
+                var milestoneTypes = ['技术突破', '重磅发布', '战略合作', '并购', '资质获批'];
+                for(var i=0; i<targets.length; i++) {
+                    if(/融资|IPO|上市/i.test(targets[i].event_type || '')) finCount++;
+                    if(milestoneTypes.indexOf(targets[i].event_type) !== -1) milestoneCountLocal++;
+                }
+                var sorted = window.RadarHistory.featured(targets, manifestData.today);
+                var maxScore = Math.max.apply(null, [0].concat(targets.map(function(t) { return Number.isFinite(t.score) ? t.score : 0; })));
+                manifestData.summary.today = Object.assign({}, manifestData.summary.today, {
+                    date: manifestData.today,
+                    total_companies: new Set(targets.map(function(t) { return String(t.company || t.company_name || '').trim(); }).filter(Boolean)).size,
+                    total_events: targets.length,
+                    negative_count: negatives.length,
+                    financing_count: finCount,
+                    milestone_count: (manifestData.summary && manifestData.summary.today && manifestData.summary.today.milestone_count !== undefined) ? manifestData.summary.today.milestone_count : milestoneCountLocal,
+                    top3: sorted,
+                    today_negatives: negatives
                 });
-                window.RadarData.manifest = manifestData;
-                if (appContent) appContent.innerHTML = Views.loading('正在读取 ' + manifestData.today + ' 的企业动态');
-                    
-                    return loadDailyData(manifestData.today, {snapshot: false, day: manifestData.today, sourceVersion: manifestData.daily_versions && manifestData.daily_versions[manifestData.today]}).then(function(dailyData) {
-                        var targets = dailyData.targets || [];
-                        var negatives = dailyData.negatives || [];
-                        
-                        if (manifestData.company_first_seen) manifestData.summary.today.fullEdition = {targets: targets, negatives: negatives, radar_watch: dailyData.radar_watch || []};
-                        if (targets.length > 0 || negatives.length > 0) {
-                            var finCount = 0;
-                            var milestoneCountLocal = 0;
-                            var milestoneTypes = ['技术突破', '重磅发布', '战略合作', '并购', '资质获批'];
-                            
-                            for(var i=0; i<targets.length; i++) {
-                                if(/融资|IPO|上市/i.test(targets[i].event_type || '')) finCount++;
-                                if(milestoneTypes.indexOf(targets[i].event_type) !== -1) milestoneCountLocal++;
-                            }
-                            var sorted = window.RadarHistory.featured(targets, manifestData.today);
-                            var maxScore = Math.max.apply(null, [0].concat(targets.map(function(t) { return Number.isFinite(t.score) ? t.score : 0; })));
-                            
-                            window.RadarData.manifest.summary.today = Object.assign({}, manifestData.summary.today, {
-                                date: manifestData.today,
-                                total_companies: new Set(targets.map(function(t) { return String(t.company || t.company_name || '').trim(); }).filter(Boolean)).size,
-                                total_events: targets.length,
-                                negative_count: negatives.length,
-                                financing_count: finCount,
-                                milestone_count: (manifestData.summary && manifestData.summary.today && manifestData.summary.today.milestone_count !== undefined) ? manifestData.summary.today.milestone_count : milestoneCountLocal,
-                                top3: sorted,
-                                today_negatives: negatives 
-                            });
-                            
-                            if (window.RadarData.manifest.recent_updates && window.RadarData.manifest.recent_updates.length > 0) {
-                                if (window.RadarData.manifest.recent_updates[0].title.indexOf('0') !== -1) {
-                                    window.RadarData.manifest.recent_updates[0] = {
-                                        title: '截获 ' + targets.length + ' 份高潜情报',
-                                        highlight: sorted.length > 0 ? '重点动态: ' + sorted[0].company : (negatives.length > 0 ? '警告：今日检出 ' + negatives.length + ' 处风险' : '')
-                                    };
-                                }
-                            }
-                            
-                            var targetDateObj = null;
-                            window.RadarData.manifest.available_dates = window.RadarData.manifest.available_dates || [];
-                            for(var j=0; j<window.RadarData.manifest.available_dates.length; j++) {
-                                if(window.RadarData.manifest.available_dates[j].date === manifestData.today) {
-                                    targetDateObj = window.RadarData.manifest.available_dates[j];
-                                    break;
-                                }
-                            }
-                            
-                            if (targetDateObj) {
-                                targetDateObj.count = targets.length;
-                                targetDateObj.has_high_score = maxScore >= 80;
-                                targetDateObj.max_score = maxScore;
-                                targetDateObj.negative_count = negatives.length; 
-                            } else {
-                                window.RadarData.manifest.available_dates.push({
-                                    date: manifestData.today,
-                                    count: targets.length,
-                                    has_high_score: maxScore >= 80,
-                                    max_score: maxScore,
-                                    negative_count: negatives.length, 
-                                    week_id: manifestData.current_week || ''
-                                });
-                            }
-                        }
-                    }).catch(function(err) {
-                        manifestData.dailyLoadError = err?.name === 'TimeoutError' ? 'timeout' : true;
+                if (manifestData.recent_updates && manifestData.recent_updates.length > 0) {
+                    if (manifestData.recent_updates[0].title.indexOf('0') !== -1) {
+                        manifestData.recent_updates[0] = {
+                            title: '截获 ' + targets.length + ' 份高潜情报',
+                            highlight: sorted.length > 0 ? '重点动态: ' + sorted[0].company : (negatives.length > 0 ? '警告：今日检出 ' + negatives.length + ' 处风险' : '')
+                        };
+                    }
+                }
+                var targetDateObj = null;
+                manifestData.available_dates = manifestData.available_dates || [];
+                for(var j=0; j<manifestData.available_dates.length; j++) {
+                    if(manifestData.available_dates[j].date === manifestData.today) {
+                        targetDateObj = manifestData.available_dates[j];
+                        break;
+                    }
+                }
+                if (targetDateObj) {
+                    targetDateObj.count = targets.length;
+                    targetDateObj.has_high_score = maxScore >= 80;
+                    targetDateObj.max_score = maxScore;
+                    targetDateObj.negative_count = negatives.length;
+                } else {
+                    manifestData.available_dates.push({
+                        date: manifestData.today,
+                        count: targets.length,
+                        has_high_score: maxScore >= 80,
+                        max_score: maxScore,
+                        negative_count: negatives.length,
+                        week_id: manifestData.current_week || ''
                     });
-                })
-                .then(function() {
-                    window.RadarData.loaded = true;
-                    window.addEventListener('hashchange', renderPage);
-                    renderPage();
-                })
-                .catch(function(error) {
-                    var message = error.name === 'TimeoutError' ? error.message : '暂时无法读取雷达数据，请检查网络后重试。';
-                    window.RadarData.error = new Error(message);
-                    if (appContent) appContent.innerHTML = Views.error(message);
+                }
+            }
+        }
+
+        // currentDaily consults the active directory for identities, geography and
+        // corrections. Bind the verified pair synchronously and roll back together.
+        function installRadarEdition(manifest, daily) {
+            const state = window.RadarData, previous = state.manifest;
+            const day = manifest.today;
+            state.manifest = manifest;
+            try {
+                const edition = window.RadarHistory.currentDaily(daily, {
+                    snapshot:false, day, sourceVersion:manifest.daily_versions[day]
                 });
+                applyRadarDaily(manifest, edition);
+            } catch (error) {
+                state.manifest = previous;
+                throw error;
+            }
+        }
+
+        async function initApp() {
+            const appContent = document.getElementById('app-content');
+            const state = window.RadarData;
+            const home = firstRadarHome;
+            firstRadarHome = null;
+            let opened = false;
+            if (home && ordinaryRadarHome()) {
+                // A tab tap during a slow home download starts the full route at once.
+                let leave;
+                const changed = new Promise(resolve => {
+                    leave = () => resolve(null);
+                    window.addEventListener('hashchange', leave, {once:true});
+                });
+                const pack = await Promise.race([home, changed]);
+                window.removeEventListener('hashchange', leave);
+                if (pack && ordinaryRadarHome() && pack.day === radarLocalDay()) {
+                    try {
+                        installRadarEdition(pack.manifest, JSON.parse(pack.daily_json));
+                        state.home = pack;
+                        opened = true;
+                    } catch { /* An incomplete projection must use the full reader. */ }
+                }
+            }
+            if (!opened) {
+                try {
+                    const pending = firstRadarManifest || readRadarManifest();
+                    firstRadarManifest = null;
+                    const briefings = loadBriefingsIndex().catch(() => null);
+                    const manifest = await pending;
+                    if (!radarManifestOK(manifest)) throw new Error('雷达目录格式无效');
+                    // Never let the optional briefing index delay daily reading.
+                    briefings.then(data => {
+                        manifest.briefings = data;
+                        manifest.briefingsReadAt = data ? Date.now() : 0;
+                    });
+                    state.manifest = manifest;
+                    if (appContent) appContent.innerHTML = Views.loading('正在读取 ' + manifest.today + ' 的企业动态');
+                    try {
+                        const daily = await loadDailyData(manifest.today, {
+                            snapshot:false, day:manifest.today, sourceVersion:manifest.daily_versions?.[manifest.today]
+                        });
+                        applyRadarDaily(manifest, daily);
+                    } catch (err) {
+                        manifest.dailyLoadError = err?.name === 'TimeoutError' ? 'timeout' : true;
+                    }
+                } catch (error) {
+                    const message = error.name === 'TimeoutError' ? error.message : '暂时无法读取雷达数据，请检查网络后重试。';
+                    state.error = new Error(message);
+                    if (appContent) appContent.innerHTML = Views.error(message);
+                    return;
+                }
+            }
+            state.loaded = true;
+            window.addEventListener('hashchange', renderPage);
+            renderPage();
         }
 
         document.addEventListener('DOMContentLoaded', initApp);
@@ -1278,11 +1365,11 @@
     <script src="./assets/radar-share.js?v=c1e7c74c5c505a"></script>
     <script src="./assets/radar-history.js?v=7609551c82188d"></script>
     <script src="./assets/radar-interpretation.js?v=20261025-corpus-r3"></script>
-    <script src="./assets/radar-observations.js?v=bd98475958d28b"></script>
-    <script src="./assets/radar-refinements.js?v=a770271acc708c"></script>
-<script src="./assets/radar-interactions.js"></script>
+    <script src="./assets/radar-observations.js?v=368749dce0e8a9"></script>
+    <script src="./assets/radar-refinements.js?v=5683d91c75ea69"></script>
+<script src="./assets/radar-interactions.js?v=ab4351c114ee81"></script>
 <script src="./assets/radar-components.js?v=ed8e17717173af"></script>
 <script src="./assets/radar-editorial.js"></script>
-<script src="./assets/radar-journal.js?v=88f38b4335e359"></script>
+<script src="./assets/radar-journal.js?v=d4e6117eefe316"></script>
 </body>
 </html>
