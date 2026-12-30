@@ -27,7 +27,8 @@
     const sources=x.article_sources||x.sources||[];
     const cited=sources.map(s=>dated(s.collected_date)).sort().pop()||'';
     const published=dated(x.article?.published_at);
-    const cutoff=[cited,isoDay(x.as_of)].sort().pop();
+    // A review of a short reading cannot extend the sources of a separate article.
+    const cutoff=x.article&&cited?[cited,published].sort().pop():[cited,isoDay(x.as_of)].sort().pop();
     return {published,cited,cutoff,sources,asOf:isoDay(x.as_of)};
   }
   function dateLine(info){
@@ -113,15 +114,16 @@
     if(!active.length)return '';
     const common=active.every(e=>e.info.newest===active[0].info.newest)?active[0].info.newest:'';
     const row=({x,info,index})=>{
-      const date=info.published?'<time datetime="'+esc(info.published)+'">'+esc(shortDate(info.published))+'</time> ':'';
+      const day=info.published||info.cutoff;
+      const date=day?'<time datetime="'+esc(day)+'">'+(info.published?'':'截至 ')+esc(shortDate(day))+'</time>':'';
       return '<li id="journal-recent-'+index+'"><article class="journal-story journal-pair" id="journal-entry-'+index+'">'+
         eventTitle(info.change,'<span class="journal-news-title">'+recentTitle(x,info.change.headline)+'</span>'+(!common?when(info.newest,'收录'):''),'/observations?target=journal-recent-'+index)+
         '<a class="journal-story-link" href="'+esc(articleLink(x,false,'journal-recent-'+index))+'">'+
-        '<span class="journal-prior"><b>'+book+date+'研究</b><span>'+esc(previewTitle(x))+'</span></span><i aria-hidden="true">›</i></a></article></li>';
+        '<span class="journal-prior"><b>'+book+'往期研究'+date+'</b><span>'+esc(previewTitle(x))+'</span></span><i aria-hidden="true">›</i></a></article></li>';
     };
     return '<section class="journal-recent" id="journal-recent"><header class="journal-scope"><h2>近期企业进展</h2>'+
       '<p>'+active.length+' 家企业'+(common?' · '+when(common,'收录'):'')+'</p>'+
-      '<p class="journal-key">'+book+'同一企业的过往研究，可能涉及其他主题</p></header><ul>'+active.map(row).join('')+'</ul></section>';
+      '<p class="journal-key">'+book+'过往研究未包含本次新收录的消息</p></header><ul>'+active.map(row).join('')+'</ul></section>';
   }
   function otherCompanies(directory,excluded){
     const other=typeof directory==='function'?directory(excluded):directory;
@@ -288,7 +290,7 @@
         const open=expandedRoles.has(role);
         const toggle=list.includes('journal-index-row')?'<button type="button" data-journal-summaries="'+role+'" aria-pressed="'+open+'">'+(open?'收起摘要':'显示摘要')+'</button>':'';
         return '<section class="journal-group" id="journal-role-'+role+'"><header class="journal-section-heading">'+
-          '<h2>'+label+'</h2><span>'+entries.length+' 篇研究</span>'+toggle+monthJump(entries)+'</header>'+list+'</section>';
+          '<h2>'+label+'</h2><span data-journal-position>'+entries.length+' 篇研究</span>'+toggle+monthJump(entries)+'</header>'+list+'</section>';
       }).join('');
       if(overview&&watch)stories+=otherCompanies(watch,known);
       stories+=leadList(progress,p);
@@ -374,7 +376,13 @@
     const group=e.target.closest('[data-journal-group]');
     if(group&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
       const node=document.getElementById(group.dataset.journalGroup);
-      if(node){e.preventDefault();node.scrollIntoView({behavior:'instant',block:'start'});const title=node.querySelector('h2,h3');title.tabIndex=-1;title.focus({preventScroll:true});}
+      if(node){
+        e.preventDefault();
+        if(node.id==='journal-recent')window.scrollTo({top:0,behavior:'instant'});
+        else node.scrollIntoView({behavior:'instant',block:'start'});
+        const title=node.querySelector('h2,h3');title.tabIndex=-1;title.focus({preventScroll:true});
+        activeSection();
+      }
       return;
     }
     const search=e.target.closest('[data-journal-search]');if(search){const form=document.getElementById('radar-observation-search');if(form){form.hidden=!form.hidden;search.setAttribute('aria-expanded',String(!form.hidden));if(!form.hidden)form.querySelector('input')?.focus();}return;}
@@ -384,6 +392,24 @@
     const source=e.target.closest('[data-journal-source]');
     if(source){e.preventDefault();const scope=source.closest('.journal-feed-article');const details=scope?scope.querySelector('.journal-sources'):document.getElementById('journal-sources');if(details)details.open=true;const node=scope?scope.querySelector('[data-journal-reference="'+source.dataset.journalSource+'"]'):document.getElementById('journal-source-'+source.dataset.journalSource);node?.scrollIntoView({behavior:'instant',block:'center'});node?.querySelector('a')?.focus({preventScroll:true});}
   });
+  // The heading stays pinned while reading a long category. Binary search
+  // uses the actual card bounds so changing font size or expanding summaries
+  // cannot change the reported position to that of an unrelated article.
+  function readingPosition(group){
+    const label=group?.querySelector('[data-journal-position]');
+    if(!label)return;
+    const items=group.querySelector('.journal-story-list')?.children;
+    if(!items?.length)return;
+    let lo=0,hi=items.length;
+    const edge=label.parentElement.getBoundingClientRect().bottom+1;
+    while(lo<hi){
+      const mid=(lo+hi)>>>1;
+      if(items[mid].getBoundingClientRect().bottom<=edge)lo=mid+1;
+      else hi=mid;
+    }
+    const title=lo?Math.min(lo+1,items.length)+' / '+items.length+' 篇':items.length+' 篇研究';
+    if(label.textContent!==title)label.textContent=title;
+  }
   let scheduled=false;
   function activeSection(){
     scheduled=false;
@@ -391,7 +417,11 @@
     if(categories.length){
       let active=categories[0];
       for(const a of categories)if(document.getElementById(a.dataset.journalGroup)?.getBoundingClientRect().top<170)active=a;
-      categories.forEach(a=>{if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+      readingPosition(document.getElementById(active.dataset.journalGroup));
+      categories.forEach(a=>{
+        if(a===active){if(!a.hasAttribute('aria-current'))a.setAttribute('aria-current','location');}
+        else if(a.hasAttribute('aria-current'))a.removeAttribute('aria-current');
+      });
     }
     const sections=[...document.querySelectorAll('.journal-prose>section')];if(!sections.length)return;
     let active=sections[0].id;for(const section of sections)if(section.getBoundingClientRect().top<170)active=section.id;
