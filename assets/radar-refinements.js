@@ -554,15 +554,42 @@
       }
       // A portfolio retrospective is one report with several distinct subjects.
       // Do not deduplicate companies by title or present the list as new deals.
-      for(const item of follow){
-        const row=item.p.row,href=A.safeURL(row.link);
-        const fund=row.event_desc?.match(/也列入([^。，]+基金)的已投名单/)?.[1];
-        if(!fund||!href||item.p.conflict)continue;
-        const matching=watch.filter(x=>!x.p.conflict&&x.group.length===1&&A.safeURL(x.p.row.link)===href&&
-          x.p.row.event_headline?.endsWith('获'+fund+'投资')&&x.p.row.event_desc?.includes(fund));
-        if(matching.length<2)continue;
+      function attachPortfolio(item,fund,matching){
         item.portfolio={fund,others:matching.map(x=>x.p)};
         for(const x of matching){item.group.push(x.p);watch.splice(watch.indexOf(x),1);}
+      }
+      // A list can be background context. Validate the full membership against
+      // the original cards before moving anything out of the watch section.
+      const lists=edition.reader_context?.portfolios??data.reader_portfolios?.[day]??
+        (!past&&data.summary?.today?.fullEdition===edition?data.summary.today.portfolios:null);
+      for(const list of Array.isArray(lists)?lists:[]){
+        if(list?.kind!=='portfolio'||!list.id||!publicField(list.fund)||list.collected_date!==day||
+            !Array.isArray(list.members)||list.members.length<2)continue;
+        const url=A.safeURL(list.link),members=list.members;
+        if(!url||new Set(members.map(m=>m?.card_id)).size!==members.length)continue;
+        const find=(m,items)=>items.find(({p,portfolio})=>{
+          const r=p.row;
+          return !portfolio&&!p.conflict&&m?.card_id&&m.card_id===r.id&&m.lens===r.lens&&
+            m.company===company(r)&&r.portfolio?.id===list.id&&r.portfolio.fund===list.fund&&
+            A.safeURL(r.link)===url&&(!list.published_date||r.published_date===list.published_date);
+        });
+        const leads=members.filter(m=>m?.lens==='news');
+        if(leads.length!==1)continue;
+        const item=find(leads[0],stories);
+        const matching=members.filter(m=>m?.lens==='watch').map(m=>find(m,watch));
+        if(!item||matching.length!==members.length-1||!matching.every(x=>x?.group.length===1))continue;
+        attachPortfolio(item,list.fund,matching);
+      }
+      // Older editions lack explicit membership and require same-source evidence.
+      for(const item of follow){
+        const row=item.p.row,href=A.safeURL(row.link);
+        if(row.portfolio||item.portfolio)continue;
+        const fund=row.event_desc?.match(/也列入([^。，]+基金)的已投名单/)?.[1];
+        if(!fund||!href||item.p.conflict)continue;
+        const matching=watch.filter(x=>!x.p.row.portfolio&&!x.p.conflict&&x.group.length===1&&A.safeURL(x.p.row.link)===href&&
+          x.p.row.event_headline?.endsWith('获'+fund+'投资')&&x.p.row.event_desc?.includes(fund));
+        if(matching.length<2)continue;
+        attachPortfolio(item,fund,matching);
       }
       return {main,follow,references,other,watch};
     }
