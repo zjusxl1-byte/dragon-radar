@@ -78,8 +78,32 @@
         }
         const useRadarHome = typeof window.fetch === 'function' && window.crypto?.subtle?.digest &&
             typeof TextEncoder === 'function' && typeof TextDecoder === 'function' && ordinaryRadarHome();
-        var firstRadarHome = useRadarHome ? readRadarJSON('./data/home-v1.json?t=' + Date.now(),
-            '暂时无法读取首页', 5000, {cache:'no-store', priority:'high'}, readRadarHome).catch(() => null) : null;
+        // The compact response is usually much smaller. If it is still in
+        // flight at five seconds, start the regular path without discarding
+        // the download. Never combine the compact day with a different index.
+        var homeDeadline;
+        function beginRadarHome() {
+            const packet = readRadarJSON('./data/home-v1.json?t=' + Date.now(),
+                '暂时无法读取首页', 14000, {cache:'no-store', priority:'high'}, readRadarHome).catch(() => null);
+            const fallback = new Promise(resolve => {
+                homeDeadline = setTimeout(() => {
+                    if (!ordinaryRadarHome() || firstRadarManifest) return;
+                    const request = firstRadarManifest = readRadarManifest();
+                    request.then(manifest => {
+                        if (radarManifestOK(manifest)) resolve(null);
+                        else if (firstRadarManifest === request) firstRadarManifest = null;
+                    }, () => {
+                        if (firstRadarManifest === request) firstRadarManifest = null;
+                    });
+                }, 5000);
+            });
+            return Promise.race([packet, fallback]).then(pack => {
+                clearTimeout(homeDeadline);
+                if (pack) firstRadarManifest = null;
+                return pack;
+            });
+        }
+        var firstRadarHome = useRadarHome ? beginRadarHome() : null;
         var firstRadarManifest = !firstRadarHome && typeof window.fetch === 'function' ? readRadarManifest() : null;
         // Recover in parallel with loading the reader itself, even when a
         // script is stalled. A navigation away hands ownership to initApp.
@@ -118,8 +142,8 @@
     <script defer fetchpriority="high" src="./assets/radar-share.js?v=c1e7c74c5c505a"></script>
     <script defer fetchpriority="high" src="./assets/radar-history.js?v=48980242e728ed"></script>
     <script defer fetchpriority="high" src="./assets/radar-interpretation.js?v=20261025-corpus-r3"></script>
-    <script defer fetchpriority="high" src="./assets/radar-observations.js?v=368749dce0e8a9"></script>
-    <script defer fetchpriority="high" onload="startHomeReader()" src="./assets/radar-refinements.js?v=fbbf0e8fb41c53"></script>
+    <script defer fetchpriority="high" src="./assets/radar-observations.js?v=4afe5bef0a44d3"></script>
+    <script defer fetchpriority="high" onload="startHomeReader()" src="./assets/radar-refinements.js?v=72185dcde9ac7a"></script>
     <script defer src="./assets/radar-interactions.js?v=ab4351c114ee81"></script>
     <script defer src="./assets/radar-components.js?v=c55e270f9c880f"></script>
     <script defer src="./assets/radar-editorial.js"></script>
@@ -1237,7 +1261,11 @@
         var pendingBriefingsIndex;
         function loadBriefingsIndex() {
             if (pendingBriefingsIndex) return pendingBriefingsIndex;
-            pendingBriefingsIndex = readRadarJSON('./data/briefings_manifest.json?t=' + Date.now(), '简报目录暂时无法读取', 15000, {cache: 'no-store'}).then(function(data) {
+            const request = () => readRadarJSON('./data/briefings_manifest.json?t=' + Date.now(), '简报目录暂时无法读取', 15000, {cache:'no-store'});
+            pendingBriefingsIndex = request().catch(error => {
+                if (window.location.hash.split('?')[0] !== '#/briefing') throw error;
+                return request();
+            }).then(function(data) {
                 if (!Array.isArray(data?.weekly) || !Array.isArray(data?.monthly)) throw new Error('简报目录格式无效');
                 return {
                     weekly: data.weekly.filter(id => /^\d{4}-W(?:0[1-9]|[1-4]\d|5[0-3])$/.test(id)),
@@ -1354,6 +1382,7 @@
                 }
             }
             if (!opened) {
+                if (home) clearTimeout(homeDeadline);
                 try {
                     const pending = firstRadarManifest || readRadarManifest();
                     firstRadarManifest = null;
