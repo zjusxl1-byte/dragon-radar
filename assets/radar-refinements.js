@@ -33,9 +33,13 @@
     if(id===due||available.some(value=>value.replace(/^(\d{4})-(\d{2})$/,'$1-M$2')===due))return '';
     return '<p class="radar-edition-note" role="status">'+esc(due)+' '+label+'尚未刊出。'+(id?'当前显示 '+esc(id)+'。':'')+'</p>';
   }
-  function timingLine(row){
+  function timingLine(row,digest=false){
     const timing=A.eventTiming(row,row.date||window.RadarData.manifest?.today);
     const parts=[timing.event?(timing.kind==='plan'?'计划 ':'事件 ')+timing.event:'',timing.published?'报道 '+timing.published:''].filter(Boolean);
+    // A press date is not necessarily the milestone date. Show only
+    // what was verified on the digest and keep full timing in the archive.
+    if(digest&&row.hz_focus&&timing.kind==='unknown')return timing.published
+      ?'<div class="radar-edition-dates"><span>报道 '+esc(timing.published)+'</span></div>':'';
     return '<div class="radar-edition-dates"><span class="is-'+timing.kind+'">'+esc(timing.label)+'</span>'+
       parts.map(text=>'<span>'+esc(text)+'</span>').join('')+'</div>';
   }
@@ -239,7 +243,7 @@
         analysis(r.insight,detail,label(r))+additional+peers+
         (other&&A.canonical(other)!==A.canonical(company(r))?'<small>同文称谓　'+esc(other)+'（主体关系待核）</small>':'')+
         (previous?'<small>上次收录　<a href="'+esc(routeLink('/',{date:previous.day}))+'">'+esc(previous.day+' · '+previous.title)+'</a></small>':'')+
-        (source&&source!==detail&&source!==label(r)?'<small>原文　'+esc(source)+'</small>':'')+'</div>';
+        (source&&(!r.hz_focus||!A.safeURL(r.link))&&source!==detail&&source!==label(r)?'<small>原文　'+esc(source)+'</small>':'')+'</div>';
     }
     function card({group,lead},index){
       const name=lead.conflict?company(lead.row):lead.row.reading_name||lead.row.company_canonical_name||A.canonical(company(lead.row));
@@ -258,10 +262,10 @@
         return '<section data-digest-event="'+esc(A.anchor(r))+'" data-lens="'+(watch?'watch':'news')+'">'+
           (i?'<p style="font-size:15px;margin:12px 0 5px;font-weight:600">'+title+'</p>':'<h3>'+title+'</h3>')+
           '<p class="rd-attribution">'+esc([...new Set(attribution)].join(' · '))+'</p>'+
-          timingLine({...r,date:day})+narrative(r,i?null:previous,summary)+(i===group.length-1?take:'')+
+          timingLine({...r,date:day},true)+narrative(r,i?null:previous,summary)+(i===group.length-1?take:'')+
           '<footer><a class="rd-open" href="'+go(r)+'">'+(watch?'企业档案':'定位动态')+' →</a>'+
           (i?'':trackButton(name)+readingBadge(name))+
-          (source?'<a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">原文 ↗</a>':'')+
+          (source?'<a href="'+esc(source)+'"'+(r.hz_focus&&r.article_title?' title="'+esc(r.article_title)+'"':'')+' target="_blank" rel="noopener noreferrer">原文 ↗</a>':'')+
           (share?'<button type="button" data-radar-share="'+esc(share)+'">分享</button>':'')+'</footer></section>';
       }).join('');
       return '<article class="rd-card" data-digest-row="'+esc(A.anchor(lead.row))+'" data-kind="'+(lead.row.lens==='watch'?'watch':'news')+'"><header><span class="rd-index">'+String(index+1).padStart(2,'0')+'</span>'+companyAnchor(name)+
