@@ -237,6 +237,23 @@
     if('requestIdleCallback' in window)requestIdleCallback(()=>load().catch(()=>{}),{timeout:2000});
     else setTimeout(()=>load().catch(()=>{}),500);
   });
-  function openReading(name){if(window.RadarData.manifest?.company_interpretations?.[H.canonical(name)]?.has_article){Router.navigate('/topic?'+new URLSearchParams({company:H.canonical(name),back:location.hash.slice(1)}));return true;}const button=[...document.querySelectorAll('[data-ai-reading]')].find(node=>H.canonical(node.dataset.aiReading)===H.canonical(name));if(!button)return false;openCompany(button,true);return true;}
+  function openReading(name){
+    const company=H.canonical(name);
+    if(window.RadarData.manifest?.company_interpretations?.[company]?.has_article){
+      // Consume a one-time deep link. Both the in-page return and the browser
+      // back gesture must land on the company, without reopening the article.
+      const [route,query]=location.hash.slice(1).split('?'),params=new URLSearchParams(query);
+      if(route==='/company'&&params.has('reading')){
+        params.delete('reading');
+        history.replaceState(history.state,'','#'+route+(params.toString()?'?'+params:''));
+      }
+      Router.navigate('/topic?'+new URLSearchParams({company,back:location.hash.slice(1)}));
+      return true;
+    }
+    const button=[...document.querySelectorAll('[data-ai-reading]')].find(node=>H.canonical(node.dataset.aiReading)===company);
+    if(!button)return false;
+    openCompany(button,true);
+    return true;
+  }
   window.RadarComponents={handles,openReading};
 })();
