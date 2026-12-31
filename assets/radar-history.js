@@ -56,21 +56,83 @@
     ['dr-u-96b633282978f7f3aaad','dr-u-a306d23045ae78e95c91'],
     ['dr-u-72bad812e257de2b629c','dr-u-9ca120a340344bca1435']
   ];
-  // Same registered company in the two independently published profiles.
-  // Join the timelines only. Each original name still selects its own card,
-  // reading, citations and share. Never infer a link from the short name.
-  const publicPair=[['纬钛机器人','dr-u-389f9667b0077c2463f5'],['纬钛','dr-u-f3dc1c3be588bfa8fb9d']];
-  function verifiedPair(name){
-    if(!publicPair.some(([n])=>n===name))return false;
-    if(typeof Router!=='undefined'&&(Router.getRoute?.()==='/briefing'||Router.getQueryParams?.()?.v))return false;
+  // A verified relationship only joins the reader timelines. Both named
+  // subjects retain their own archive keys, readings, profiles and links.
+  let pairCache;
+  function decisionNames(name){
+    if(typeof Router!=='undefined'&&(Router.getRoute?.()==='/briefing'||Router.getQueryParams?.()?.v))return;
+    const m=window.RadarData?.manifest,meta=m?.daily_reading_metadata,edition=m?.summary?.today?.fullEdition;
+    if(!meta||!Array.isArray(m.reading_entities))return;
+    const pack=window.RadarData.home?.manifest===m?window.RadarData.home:null;
+    if(pairCache?.m===m&&pairCache.meta===meta&&pairCache.entries===m.reading_entities&&
+       pairCache.edition===edition&&pairCache.pack===pack)return pairCache.names.get(name);
+    const names=new Map(),byID=new Map(),claims=new Map(),latest=new Map(),approved=[];
+    pairCache={m,meta,entries:m.reading_entities,edition,pack,names};
+    const packets=Object.entries(meta).filter(([,e])=>Array.isArray(e?.reader_v1?.identities)&&e.reader_v1.identities.length);
+    if(!packets.length)return;
     const index=identities();
-    return publicPair.every(([n,id])=>{
-      const e=index.get(nameKey(n));
-      return e?.name===n&&e.id===id&&e.identity_status==='unresolved'&&!e.identity_conflict&&!e.aliases?.length;
-    });
+    for(const e of m.reading_entities)byID.set(e.id,byID.has(e.id)?null:e);
+    const text=s=>typeof s==='string'&&s.trim()===s&&!!s;
+    const hash=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
+    const validDay=d=>/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
+    const bound=x=>hash(x.source_version)&&hash(x.snapshot_sha256)&&m.daily_versions?.[x.day]===x.source_version&&
+      m.snapshot_versions?.[x.day]?.[x.source_version]===x.snapshot_sha256;
+    const clear=e=>e&&!e.identity_conflict&&e.identity_status!=='ambiguous'&&!e._radarSnapshot;
+    const lanes=['targets','negatives','radar_watch'];
+    for(const [day,entry] of packets.sort(([a],[b])=>a.localeCompare(b))){
+      const data=entry.reader_v1;
+      if(data.day!==day||!validDay(day)||day>m.today||entry.source_version!==data.source_version||!bound(data))continue;
+      const seen=new Set();
+      for(const item of data.identities){
+        const team=[item?.canonical,item?.alias];
+        if(!text(item?.legal)||!validDay(item.first_seen)||!team.every(p=>{
+          const e=byID.get(p?.id),first=m.company_first_seen?.[p?.name];
+          return clear(e)&&text(p.name)&&/^dr-u-[a-f0-9]{20}$/.test(p.id)&&p.name===e.name&&
+            !e.aliases?.length&&index.get(nameKey(p.name))===e&&validDay(first)&&first<=day;
+        })||team[0].id===team[1].id)continue;
+        const ids=team.map(p=>p.id),labels=team.map(p=>p.name);
+        const dated=['day','source_version','snapshot_sha256'].some(k=>k in item);
+        if(dated){
+          if(!validDay(item.day)||item.day>day||!hash(item.source_version)||!hash(item.snapshot_sha256))continue;
+          // A compact home holds exactly one day. Only its verified current
+          // packet and a complete match to today's rows can carry older proof.
+          const compact=pack&&edition&&day===m.today&&pack.day===day&&pack.source_version===data.source_version&&
+            pack.snapshot_sha256===data.snapshot_sha256&&item.day<day&&!m.daily_versions?.[item.day];
+          if(!compact&&!bound(item))continue;
+        }else if(day!==m.today)continue;
+        const keys=[...ids.sort(),'legal:'+nameKey(item.legal)],signature=JSON.stringify(keys);
+        for(const key of keys){
+          claims.set(key,seen.has(key)||claims.has(key)&&claims.get(key)!==signature?null:signature);
+          seen.add(key);
+        }
+        latest.set(signature,day);
+        if(item.first_seen!==labels.map(n=>m.company_first_seen[n]).sort()[0])continue;
+        const members=item.members,rows=new Map();
+        if(!Array.isArray(members)||!members.length||!members.every(r=>{
+          if(!clear(r)||!text(r.id)||rows.has(r.id)||!lanes.includes(r.lane)||!safeURL(r.link)||
+             !text(r.event_headline)||!team.some(p=>p.name===r.company&&p.id===r.company_entity_id))return false;
+          rows.set(r.id,r);return true;
+        })||!dated&&!ids.every(id=>members.some(r=>r.company_entity_id===id)))continue;
+        if(day===m.today&&edition){
+          if(edition.date!==day||!lanes.every(lane=>Array.isArray(edition[lane]||[])&&(edition[lane]||[]).every(row=>{
+            const n=row.company_name||row.company;
+            if(!labels.includes(n)&&!ids.includes(row.company_entity_id)&&!rows.has(row.id))return true;
+            const r=rows.get(row.id);rows.delete(row.id);
+            return clear(row)&&r?.lane===lane&&r.company===n&&r.company_entity_id===row.company_entity_id&&
+              r.link===row.link&&r.event_headline===row.event_headline&&
+              (!r.source_sha256||r.source_sha256===row.source_evidence?.sha256);
+          }))||rows.size)continue;
+        }
+        approved.push({day,keys,labels,signature});
+      }
+    }
+    for(const {day,keys,labels,signature}of approved)if(day===latest.get(signature)&&keys.every(k=>claims.get(k)===signature))
+      for(const n of labels)names.set(n,labels);
+    return names.get(name);
   }
+  function verifiedPair(name){return !!decisionNames(name);}
   function archiveNames(name){
-    if(verifiedPair(name))return publicPair.map(([n])=>n);
+    const joined=decisionNames(name);if(joined)return joined.slice();
     const m=window.RadarData?.manifest||{},edition=m.summary?.today?.fullEdition;
     const namesIndex=identities();
     if(joinedManifest!==m.reading_entities||joinedEdition!==edition){

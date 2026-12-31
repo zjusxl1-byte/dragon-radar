@@ -511,8 +511,7 @@
     // Keep both verified publisher IDs separate when retrieving the two
     // archives. Never generalise this to legacy reading groups.
     if(A.verifiedPair?.(name)){
-      const pair=[['纬钛机器人','dr-u-389f9667b0077c2463f5'],['纬钛','dr-u-f3dc1c3be588bfa8fb9d']];
-      const names=A.archiveNames(name);
+      const names=A.archiveNames(name),pair=names.map(n=>[n,owner(n)?.id]);
       const valid=pair.some(([n,id])=>n===name&&(requestedID===undefined||requestedID===id))&&
         names.length===2&&pair.every(([n,id])=>{
           const e=owner(n);
@@ -811,80 +810,54 @@
     }
     return null;
   }
-  // Editorial summaries belong to this exact edition. An earlier share may
-  // reuse a card ID for a different fact, so never attach by ID alone.
-  const reviewedItems={
-  "2026-12-31-132672152f7704040a5c251a": [
-    "鸿石智能",
-    "dr-u-4c9b1d9ad2bcba2b1795",
-    "https://mp.weixin.qq.com/s/hkt1A_J4zSkYP28qXjCXbQ",
-    "鸿石智能微显示芯片项目获德清官方列为杭州产业配套"
-  ],
-  "2026-12-31-a795d8f915864b8452225e1f": [
-    "诺视科技",
-    "dr-u-6e8b6b603dbf3edd4a0a",
-    "https://mp.weixin.qq.com/s/hkt1A_J4zSkYP28qXjCXbQ",
-    "诺视科技微显示芯片项目获德清官方列为杭州产业配套"
-  ],
-  "2026-12-31-cb414d46bd4308107487f564": [
-    "烟雨半导体",
-    "dr-u-9c4d526c27d19da254b2",
-    "https://mp.weixin.qq.com/s/hkt1A_J4zSkYP28qXjCXbQ",
-    "烟雨半导体微显示芯片项目获德清官方列为杭州产业配套"
-  ],
-  "2026-12-31-dad8374b50316e054f8354a5": [
-    "引力国际",
-    "dr-u-a2d4804fd3b5b8abc735",
-    "https://mp.weixin.qq.com/s/XvHnqCL4d05ru8l25mVXww",
-    "引力国际（中国）总部正式落户杭州滨江"
-  ],
-  "2026-12-31-3ed059589ec2cc24535e539e": [
-    "杭州具身智能中试基地科技有限公司",
-    "dr-u-713ad460b3b1beca44ef",
-    "https://mp.weixin.qq.com/s/rh0kPcvsGpIZ4WvYMFxFow",
-    "滨江中试基地已搭建40多个应用场景"
-  ],
-  "2026-12-31-b9ff5082a40bab9269c7a88d": [
-    "纬钛",
-    "dr-u-f3dc1c3be588bfa8fb9d",
-    "https://mp.weixin.qq.com/s/tO5X8cY4jFyA0eJbgMBvbw",
-    "纬钛实现五指视触觉传感器量产供货"
-  ],
-  "2026-12-31-0b66de24189b8ab2b5b77f25": [
-    "纬钛",
-    "dr-u-f3dc1c3be588bfa8fb9d",
-    "https://mp.weixin.qq.com/s/tO5X8cY4jFyA0eJbgMBvbw",
-    "纬钛视触觉传感器通过小米手机产线概念验证"
-  ],
-  "2026-12-31-ef2ac1808e0fbca58b140e41": [
-    "纬钛机器人",
-    "dr-u-389f9667b0077c2463f5",
-    "https://mp.weixin.qq.com/s/tO5X8cY4jFyA0eJbgMBvbw",
-    "纬钛机器人发布视触觉数采手套VT-TacGlove"
-  ]
-};
-  function reviewedDay(r,day){
-    if(day!=='2026-12-31'||r._radarSnapshot||r.identity_conflict||r.identity_status==='ambiguous'||params().v)return false;
-    const m=window.RadarData.manifest,source=m?.daily_versions?.[day];
-    if(source!=='f851daebe081bef41f1236850cb291f80719bdc90473124520b2f134e26dd98d'||radarSnapshot(m,day,source)!=='f016ca7934de33d34a0f2452ef6de8ac6fcbdcb2dadc110ac8d24a338709ddc0')return false;
-    const item=reviewedItems[r.id];
-    return Array.isArray(item)&&item[0]===rowName(r)&&item[1]===r.company_entity_id&&item[2]===r.link&&item[3]===r.event_headline;
+  // A card ID may recur with a different fact in an earlier snapshot. Apply
+  // reading material only to the matching published edition and exact rows.
+  function editionCopy(records,day){
+    const m=window.RadarData.manifest,meta=m?.daily_reading_metadata?.[day];
+    const v=meta?.reader_v1,source=m?.daily_versions?.[day],result=new Map();
+    if(!v||params().v||v.day!==day||!publicationID(source)||meta.source_version!==source||
+       v.source_version!==source||!publicationID(v.snapshot_sha256)||
+       m.snapshot_versions?.[day]?.[source]!==v.snapshot_sha256)return result;
+    const exact=new Map(),claims=new Map();
+    for(const row of records){
+      if(!row.id)continue;
+      exact.set(row.id,exact.has(row.id)?null:row);
+    }
+    const usable=(value,max)=>publicField(value)&&value.length<=max&&!/[<>\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(value);
+    const same=a=>{
+      const row=exact.get(a?.id);
+      return row&&!row._radarSnapshot&&!row.identity_conflict&&row.identity_status!=='ambiguous'&&
+        row.lens!=='watch'&&row.kind!=='risk'&&a.lane==='targets'&&a.company===rowName(row)&&
+        !!a.company_entity_id&&a.company_entity_id===row.company_entity_id&&
+        !!a.event_headline&&a.event_headline===row.event_headline&&a.link===row.link&&A.safeURL(a.link);
+    };
+    const cards=Array.isArray(v.cards)?v.cards:[],groups=Array.isArray(v.shared_facts)?v.shared_facts:[];
+    const members=(item,shared)=>shared?(Array.isArray(item?.members)?item.members:[]):[item?.member];
+    for(const list of [cards,groups])for(const item of list){
+      for(const a of members(item,list===groups))if(a?.id)claims.set(a.id,1+(claims.get(a.id)||0));
+    }
+    for(const list of [cards,groups])for(const item of list){
+      const shared=list===groups,rows=members(item,shared);
+      if(!usable(item?.title,240)||!usable(item.summary,900)||(item.insight!==''&&!usable(item.insight,1600))||
+        !rows.every(a=>same(a)&&claims.get(a.id)===1))continue;
+      if(shared&&(rows.length<2||new Set(rows.map(a=>a.link)).size!==1||
+         new Set(rows.map(a=>a.company_entity_id)).size!==rows.length))continue;
+      const note={title:item.title,summary:item.summary,insight:item.insight,shared,
+        ids:rows.map(a=>a.id),key:JSON.stringify(rows.map(a=>a.id))};
+      for(const a of rows)result.set(a.id,note);
+    }
+    return result;
   }
   function projectLinks(rows){
     return '<span style="display:inline-flex;flex-wrap:wrap;gap:0 .65em;font-size:16px">'+
       rows.map(row=>profileLink(row,rowName(row))).join('')+'</span>';
-  }
-  function commonDisplay(r,day){
-    return reviewedDay(r,day)&&r.link==='https://mp.weixin.qq.com/s/hkt1A_J4zSkYP28qXjCXbQ'&&
-      ['鸿石智能','诺视科技','烟雨半导体'].includes(rowName(r))&&
-      r.event_headline===rowName(r)+'微显示芯片项目获德清官方列为杭州产业配套';
   }
   function pairedRow(r){
     const name=rowName(r);
     return !r._radarSnapshot&&!blockedSubject(r)&&A.verifiedPair(name)&&owner(name)?.id===r.company_entity_id;
   }
   function readerIndex(records,day,edition){
-    const index=new Map(),groups=new Map();
+    const index=new Map(),groups=new Map(),copy=editionCopy(records,day);
     const nameOf=r=>String(r.company_name||r.company||'');
     for(const r of records){
       const name=nameOf(r),conflict=r.identity_conflict||r.identity_status==='ambiguous';
@@ -1056,20 +1029,9 @@
         if(/非遗知识图谱/.test(headline)&&/协同标注/.test(desc))short='知识图谱';
         if(/浙江非遗数字平台建设/.test(headline+desc))short='省级平台';
         if(/带宽设计值/.test(headline))short='芯片带宽设计值';
-        let reviewed=false;
-        if(reviewedDay(r,day)){
-          if(raw==='纬钛机器人'&&r.id==='2026-12-31-ef2ac1808e0fbca58b140e41'&&desc.includes('指尖')&&desc.includes('轨迹')){
-            why='手套同步记录五指受力、滑移和手部轨迹，可搭配头戴设备采集第一人称画面。';reviewed=true;
-          }
-          if(r.id==='2026-12-31-dad8374b50316e054f8354a5'&&raw==='引力国际'&&desc.includes('150人')&&desc.includes('社交营销')){
-            why='据引力传媒介绍，团队已超过 150 人，为大疆、传音等品牌提供海外社交营销服务。';reviewed=true;
-          }
-          if(r.id==='2026-12-31-3ed059589ec2cc24535e539e'&&desc.includes('免费租借')&&desc.includes('开放部分数据')){
-            why='企业可免费租借机器人本体，利用基地提供的测试场景和部分开放数据，减少自建测试线的投入。';reviewed=true;
-          }
-          if(commonDisplay(r,day)){
-            why='微显示芯片位于显示设备上游，报道未披露具体采购方或交付记录。';reviewed=true;
-          }
+        const reviewed=copy.get(r.id);
+        if(reviewed&&!reviewed.shared){
+          headline=reviewed.title;why=reviewed.summary;short='';
         }
         index.set(A.anchor(r),{lane,feature,reviewed,name:readerCopy(name),sector:publicField(sector)?sector:'',
           headline:readerCopy(headline),short,why:readerCopy(why||evidence),lead,reason,before:readerCopy(before)});
@@ -1275,18 +1237,24 @@
     }
     function cover({main,follow,references,other,watch}){
       const chosenBySubject=chosen(),companyCount=main.length;
-      // A shared sentence names three independent projects. Keep each profile,
-      // event anchor and evidence. No other company from the article qualifies.
-      const joint=main.filter(x=>commonDisplay(x.p.row,day));
-      if(joint.length===3&&new Set(joint.map(x=>company(x.p.row))).size===3){
-        joint[0]={...joint[0],group:joint.flatMap(x=>x.group),members:joint.map(x=>x.p)};
-        let first=true;
-        main=main.flatMap(x=>{
-          if(!commonDisplay(x.p.row,day))return [x];
-          if(!first)return [];
-          first=false;return [joint[0]];
+      // Combine an exact group only when all of its individual profiles
+      // are available together in this section. Do not change company counts.
+      function joinStories(list){
+        const bins=new Map();
+        for(const story of list){
+          const copy=note(story.p).reviewed;
+          if(!copy?.shared||story.portfolio||story.p.conflict)continue;
+          if(!bins.has(copy))bins.set(copy,[]);
+          bins.get(copy).push(story);
+        }
+        return list.flatMap(story=>{
+          const copy=note(story.p).reviewed,items=bins.get(copy);
+          if(!items||items.length!==copy.ids.length||!items.includes(story)||
+             copy.ids.some(id=>!items.some(x=>x.p.row.id===id)))return [story];
+          return items[0]===story?[{...story,group:items.flatMap(x=>x.group),members:items.map(x=>x.p)}]:[];
         });
       }
+      main=joinStories(main);
       // These glyphs distinguish sections. They are not controls or quality marks.
       const icons={
         first:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12 20 4"/>',
@@ -1313,15 +1281,16 @@
       function story({p,group,choice,portfolio,members},mode=''){
         const r=p.row,raw=company(r),g=note(p),name=g.name||readerCopy(raw);
         const profile=p.conflict?'':profileHref(r);
-        const lead=introduction({p,group,choice});
+        const copyNote=g.reviewed&&(!g.reviewed.shared||members)?g.reviewed:null;
+        const lead=copyNote?null:introduction({p,group,choice});
         const concise=choice&&!choice.part&&g.why&&(g.reason||r.event_type==='融资');
-        const title=members?'德清三家微显示芯片项目为杭州视觉智能产业配套':readerCopy(lead?.title||(concise?g.headline:choice?.change)||g.headline||label(r));
+        const title=copyNote?readerCopy(copyNote.title):readerCopy(lead?.title||(concise?g.headline:choice?.change)||g.headline||label(r));
         const strip=t=>{
           const prefix=t.startsWith(raw)?raw:t.startsWith(name)?name:'';
           const rest=t.slice(prefix.length).trim();
           return rest&&!/^[（(]|^(?:科技|股份|有限)公司|^科技(?!类|成果)/.test(rest)?rest:t;
         };
-        let action=title.startsWith('回顾｜'+name)?'回顾｜'+strip(title.slice(3)):strip(title);
+        let action=members?title:title.startsWith('回顾｜'+name)?'回顾｜'+strip(title.slice(3)):strip(title);
         if(mode==='watch'&&!title.includes(name))action=title;
         if(p.timing.kind==='plan'&&!/计划|拟|预计/.test(title))action='计划｜'+action;
         if(p.timing.kind==='history'&&!/^回顾/.test(title))action='回顾｜'+action;
@@ -1329,7 +1298,7 @@
         const submitted=edition.reader_context?.focus||(!past&&data.summary?.today?.reviewed_focus);
         const stale=!choice&&Array.isArray(submitted)&&submitted.length&&
           (!chosenBySubject.size||submitted.some(f=>group.some(item=>item.row.id&&item.row.id===f?.card_id)));
-        const why=members?'德清县相关部门在同一次采访中提到这三家上游企业，未披露具体采购方或交付记录。':g.reviewed?g.why:stale?'':lead?.why||(concise?g.why:choice?.basis)||g.why;
+        const why=copyNote?copyNote.summary:stale?'':lead?.why||(concise?g.why:choice?.basis)||g.why;
         const fact=r.event_desc||r.reason||'';
         const firstFact=fact.match(/^([^。！？]{6,66}[。！？])(?!但|不过|尚|仍|实际|其中|然而|未|该结果)/)?.[1];
         const summary=why&&why!==action&&why!==title?why:fact&&fact!==title&&fact!==action&&mode!=='watch'?(firstFact&&!title.includes(firstFact.slice(0,-1))?firstFact:fact):'';
@@ -1364,8 +1333,10 @@
           if(focusPart)for(const src of focusPart.analysis_sources||[])add(src);
           // The lead already presents the markets and their significance.
           const featureBody=focusPart?(line(focusPart.fact)+(!stale&&readableInsight(focusPart.insight)&&/未披露|没有给出|尚不|尚无/.test(focusPart.insight)?line(focusPart.insight):'')+line(label(row),'h4')):'';
+          const detail=note(q).reviewed;
+          const edited=detail&&(!detail.shared||members);
           const body=featureBody+
-            line(row.event_desc||row.reason)+(!stale&&readableInsight(row.insight)?line(evidenceInsight(row,focusPart)):'')+
+            line(row.event_desc||row.reason)+(edited?line(detail.insight):!stale&&readableInsight(row.insight)?line(evidenceInsight(row,focusPart)):'')+
             (row.additional||[]).filter(a=>a!==focusPart).map(a=>line(a.title,'h4')+line(a.fact)+(!stale&&readableInsight(a.insight)?line(a.insight):'')).join('');
           const paired=portfolio?.others.includes(q)?'<div class="rd-member">'+profileLink(row,company(row),true)+'</div>':'';
           const peers=(row.hz_peers||[]).length?'<p>共同参与　'+row.hz_peers.map(companyAnchor).join(' · ')+'</p>':'';
@@ -1401,7 +1372,7 @@
       const date='<a class="rd-issue-date" href="'+esc(routeLink('/calendar',{month:day.slice(0,7)}))+'" aria-label="按日期浏览，当前为'+esc(day)+'"><time datetime="'+esc(day)+'">'+esc(monthDay(day))+'</time>收录 ›</a>';
       const first=main.length&&note(main[0].p).lane==='first';
       const title=d.retrospective?'本期回顾':first?'新发现':main.length?'本期重点':'本期动态';
-      const section=(list,key,title,mode=key)=>list.length?'<section class="rd-'+mode+'">'+heading(key,title,'',list.length+(key==='follow'?' 家':' 组'))+list.map(s=>story(s,mode)).join('')+'</section>':'';
+      const section=(list,key,title,mode=key)=>list.length?'<section class="rd-'+mode+'">'+heading(key,title,'',list.length+(key==='follow'?' 家':' 组'))+(key==='follow'?joinStories(list):list).map(s=>story(s,mode)).join('')+'</section>':'';
       const leads=main.length?'<div class="rd-leads"><div class="rd-hero">'+story(main[0])+'</div>'+
         (main.length>1?'<div class="rd-side">'+main.slice(1,3).map(s=>story(s)).join('')+'</div>':'')+'</div>'+
         (main.length>3?'<div class="rd-rest">'+main.slice(3).map(s=>story(s)).join('')+'</div>':''):'';
@@ -1640,7 +1611,7 @@
       .replace(/[（(](?:([^（）()；;，,]+)[；;，,])?(?:运营|项目|制造)?法人(?:全称|主体)?待核实[）)]/g,
         (_,qualifier)=>qualifier?'（'+qualifier+'）':'')
       .replace(/企业相关报道已收录，事件要点待补充/g,'早期报道')
-      .replace(/待核实/g,'尚未确认').replace(/正文提及/g,'报道提到')
+      .replace(/尚?待核实/g,'尚未确认').replace(/正文提及/g,'报道提到')
       .replace(/，这些事实已有历史收录，不作为本次新增成果/g,'，均为此前进展')
       .replace(/属于此前已收录的背景，不计作本次新增招聘节点/g,'属于此前的招聘动态')
       .replace(/该后续期间规模信息作为本轮增量保留；/g,'')
@@ -1676,14 +1647,14 @@
     if(!name||!A.safeURL(r.link)||!A.roundup(r.article_title))return '';
     return '<p class="rd-find-source">这篇是综合报道，可在原文中搜索「'+esc(name)+'」。</p>';
   }
-  function fullCard(r){
+  function fullCard(r,reviewed){
     const risk=r.kind==='risk'||/风险|负面/.test(r.event_type||'');
     const facts=r.title||r.event_desc||r.reason||'';
     const info=[['资本动作',r.financing_info||r.financing],['核心技术',r.core_tech],
       ['官方认定',r.official_evaluation],['创始人',r.founder_info]]
       .filter(([,value])=>publicField(value)&&!facts.includes(value.trim()));
     const feature=Router.getRoute()==='/today'&&streamNotes.get(rowKey(r))?.feature;
-    const insight=publicField(r.insight)&&readableInsight(r.insight)&&r.insight!==facts?readerCopy(evidenceInsight(r,feature)):'';
+    const insight=reviewed?readerCopy(reviewed.insight):publicField(r.insight)&&readableInsight(r.insight)&&r.insight!==facts?readerCopy(evidenceInsight(r,feature)):'';
     const link=A.safeURL(r.link),shareKey=window.RadarShare?.registerEvent({...r,event_desc:facts},feature?.part?.fact);
     const name=readerCopy(r.company_name||r.company||'');
     return '<div id="detail-'+esc(rowKey(r))+'" class="rd-event-text">'+
@@ -1701,7 +1672,7 @@
       '</div></div>';
   }
   function rowKey(r){return r.date+'-'+A.anchor(r);}
-  function readingBody(r){return {body:fullCard(r)};}
+  function readingBody(r,reviewed){return {body:fullCard(r,reviewed)};}
   function observations(r){
     return (r.observations||[]).length>1?'<details class="radar-observations"><summary>'+r.observations.length+' 篇相关报道</summary>'+r.observations.map(o=>'<p>'+esc(o.date)+' · '+esc(readerCopy(o.company))+' · '+esc(o.source||'来源见原文')+' <a href="'+esc(eventLink(o))+'">查看记录</a>'+(A.safeURL(o.link)?' · <a target="_blank" rel="noopener noreferrer" href="'+esc(A.safeURL(o.link))+'">原文</a>':'')+'</p>').join('')+'</details>':'';
   }
@@ -1858,7 +1829,7 @@
       (grouped?'':storyMeta(r,timing,note.lane));
     const eventDate=timing.event?(timing.kind==='plan'?'计划 ':'事件 ')+timing.event:'';
     const dates=[eventDate,timing.published&&r.date!==timing.published?'收录 '+r.date:''].filter(Boolean).join(' · ');
-    const body=r.previewOnly?'<p class="radar-detail-loading" role="status">正在读取详情…</p>':readingBody(r).body;
+    const body=r.previewOnly?'<p class="radar-detail-loading" role="status">正在读取详情…</p>':readingBody(r,note.joint||!note.reviewed?.shared?note.reviewed:null).body;
     const profile=profileHref(r);
     const heading=streamHeading(r,note,meta,grouped,(byline,headline)=>byline+
       '<details class="radar-event-details" data-event-details="'+esc(key)+'" '+(open?'open':'')+'>'+
@@ -1978,7 +1949,8 @@
     if(row.identity_conflict||row.identity_status==='ambiguous'||row.kind==='risk'||/风险|负面/.test(row.event_type||''))return '';
     const url=A.safeURL(row.link).split('#')[0];
     const subject=streamSubject(row);
-    if(commonDisplay(row,row.date))return JSON.stringify([row.date,url,'shared-display-projects',streamSection(row)]);
+    const copy=streamNotes.get(rowKey(row))?.reviewed;
+    if(copy?.shared)return JSON.stringify([row.date,url,'shared',copy.key,streamSection(row)]);
     return url&&subject?JSON.stringify([row.date,row.published_date||'',url,subject,streamSection(row)]):'';
   }
   function streamSection(row){
@@ -2203,8 +2175,18 @@
         if(note.why||row.date===window.RadarData.manifest.today&&!row._radarSnapshot)return note;
         return {...note,why:streamPreview(row).why};
       });
+      const copy=notes[0].reviewed;
+      const shared=copy?.shared&&group.length===copy.ids.length&&notes.every(n=>n.reviewed===copy);
+      if(group.length>1&&copy?.shared&&!shared){
+        // A single-company or sector filter must not imply the other members matched.
+        for(let j=0;j<group.length;j++){
+          const item=group[j];
+          html+=streamRow(item,opened.has(rowKey(item))||A.anchor(item)===target,false,false,notes[j]);
+        }
+        continue;
+      }
       if(group.length>1){
-        const note=notes[0],shared=group.every(item=>commonDisplay(item,item.date));
+        const note=notes[0];
         const name=pairedRow(r)?A.archiveNames(rowName(r))[0]:readerCopy(note.name||r.company||r.company_name||'');
         const byline=shared?projectLinks(group):profileLink(group.find(x=>rowName(x)===name)||r,name);
         const sector=publicField(note.sector)?'<span class="rd-event-sector">'+esc(note.sector)+'</span>':'';
@@ -2217,9 +2199,11 @@
         // A shared source gets one prominent reason and compact sibling
         // headlines. Every sibling keeps its own anchor and original facts.
         const reading={...note,compact:j>0,why:j?'':note.why,before:!j&&params().lane==='follow'?note.before:''};
-        if(group.length>1&&commonDisplay(row,row.date)){
-          reading.headline=j?rowName(row)+'的项目资料':'德清微显示芯片项目与杭州产业配套';
+        if(shared){
+          reading.headline=j?rowName(row)+'的报道详情':copy.title;
           reading.short=j?reading.headline:'';
+          reading.why=j?'':copy.summary;
+          reading.joint=true;
         }
         const open=opened.has(rowKey(row))||A.anchor(row)===target||generateSafeId(row.company)===target;
         html+=streamRow(row,open,false,false,reading,group.length>1);
