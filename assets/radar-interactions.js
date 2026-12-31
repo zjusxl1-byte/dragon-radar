@@ -18,7 +18,8 @@
     if(window.RadarData?.home)return;
     const name=companyTarget(anchor);if(!name||warmed.has(name))return;
     warmed.add(name);
-    window.RadarReading.readCompany(name).catch(()=>warmed.delete(name));
+    const id=new URLSearchParams(anchor.hash.split('?')[1]).get('entity');
+    window.RadarReading.readCompany(name,id).catch(()=>warmed.delete(name));
     const entry=window.RadarData.manifest?.company_interpretations?.[name];
     if(entry?.path)window.RadarInterpretation.staticReading(name,entry).catch(()=>{});
   }

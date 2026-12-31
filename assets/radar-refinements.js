@@ -289,11 +289,11 @@
   },true);
 
   const dataRequests=new Map(),companyRequests=new Map();
-  function reuseRequest(cache,key,load){
+  function reuseRequest(cache,key,load,limit=32){
     if(cache.has(key))return cache.get(key);
-    const pending=Promise.resolve().then(load).catch(error=>{cache.delete(key);throw error;});
+    const pending=Promise.resolve().then(load).catch(error=>{if(cache.get(key)===pending)cache.delete(key);throw error;});
     cache.set(key,pending);
-    if(cache.size>32)cache.delete(cache.keys().next().value);
+    if(cache.size>limit)cache.delete(cache.keys().next().value);
     return pending;
   }
   const readIndexJSON=readRadarJSON;
@@ -314,14 +314,84 @@
     return '<a class="rd-profile-link'+(styled?' rd-name':'')+'" data-profile-event="'+esc(A.anchor(row))+
       '"'+reportAttribute(row)+' href="'+esc(href)+'" aria-label="查看'+esc(name)+'的企业档案">'+esc(name)+'</a>';
   }
+  // Never send search terms, route URLs or names off-site. Only a date window
+  // or an exact, public directory ID can be used with the read-only service.
+  const rangeRequests=new Map();
+  const publicationID=value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
+  function publicDay(day){
+    if(typeof day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(day))return NaN;
+    const stamp=Date.parse(day+'T00:00:00Z');
+    return Number.isFinite(stamp)&&new Date(stamp).toISOString().slice(0,10)===day?stamp:NaN;
+  }
+  function publicSlice(manifest,query,local){
+    const {kind,v,id,from,to}=query;
+    if(!publicationID(v)||!window.crypto?.subtle?.digest||typeof TextDecoder!=='function'||
+       typeof Promise.any!=='function'||params().v||Router.getRoute()==='/briefing')return local();
+    const client='reader_public_v1_6IFia7ug18zylRpjGgxkkESFb9xNWBGV'; // Public reader identifier, scoped to published queries only.
+    const endpoint='https://goamejspdrnxyfrsrpvi.supabase.co/functions/v1/radar-public-v1?';
+    const url=endpoint+new URLSearchParams({app:'radar-mobile-v1',...query});
+    const range=kind==='range';
+    const verify=async response=>{
+      const hash=response.headers.get('X-Radar-Sha256');
+      if(!publicationID(hash))throw Error('missing_digest');
+      const bytes=await response.arrayBuffer();
+      if(await radarDigest(bytes)!==hash||window.RadarData.manifest!==manifest)throw Error('changed');
+      const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+      if(data?.version!==v||!data.rows||typeof data.rows!=='object'||Array.isArray(data.rows)||
+         !Number.isSafeInteger(data.count)||data.count<0||
+         (range?data.from!==from||data.to!==to:data.id!==id||!data.count))throw Error('mismatch');
+      const totals=new Map();
+      let count=0;
+      for(const [name,rows] of Object.entries(data.rows)){
+        const entry=owner(name);
+        if(!entry||(entry.name!==name&&!entry.aliases?.includes(name))||!Array.isArray(rows)||!rows.length||
+           (!range&&(entry.id!==id||entry.name!==name)))throw Error('unknown_entity');
+        for(const row of rows){
+          const day=row?.date;
+          if(!Number.isFinite(publicDay(day))||row.company_entity_id!==entry.id||
+             row.canonical_name!==entry.name||typeof row.event_headline!=='string'||!['event','risk'].includes(row.kind)||
+             (range?day<from||day>to:row.identity_status==='ambiguous'||row.identity_conflict))
+            throw Error('invalid_row');
+          totals.set(day,(totals.get(day)||0)+1);
+          count++;
+        }
+      }
+      if(count!==data.count)throw Error('incomplete');
+      // Supplements can raise a daily total. Never accept fewer than published.
+      if(range&&manifest.available_dates.some(d=>d.date>=from&&d.date<=to&&
+        (totals.get(d.date)||0)<(d.count||0)+(d.negative_count||0)))throw Error('partial');
+      const rows=A.rows(data.rows);
+      return range?rows.map(r=>({...r,previewOnly:true})):rows;
+    };
+    return reuseRequest(range?rangeRequests:companyRequests,url,()=>{
+      // Let a small query finish before starting the larger static transfer.
+      // An error starts the fallback immediately. The first valid result wins.
+      let timer,start;
+      const fallback=new Promise((resolve,reject)=>{
+        start=()=>{if(!start)return;start=null;Promise.resolve().then(local).then(resolve,reject);};
+        timer=setTimeout(start,range?2800:850);
+      });
+      const remote=readIndexJSON(url,'查询暂不可用',range?9500:4500,
+        {mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',
+          headers:{'X-Radar-Reader':client}},verify)
+        .catch(error=>{start?.();throw error;});
+      return Promise.any([fallback,remote]).catch(error=>{throw error.errors[0];})
+        .finally(()=>{clearTimeout(timer);start=null;});
+    },range?2:32); // Retain at most two multi-day results on a phone.
+  }
   // History is large, so let a progressing download finish. Only immutable,
   // content-addressed versions may reuse HTTP cache across reader sessions.
   let historyKey='';
-  function readHistory(){
+  function readHistory(bounds){
     const manifest=window.RadarData.manifest;
     const light=manifest.history_search_version,version=light||manifest.history_version||'';
     const url='./data/'+(light?'history-search':'company-history')+'.json?v='+encodeURIComponent(version);
     if(historyPromise&&historyKey===url)return historyPromise;
+    if(bounds&&light){
+      const {from,to}=bounds,span=publicDay(to)-publicDay(from);
+      if(span>=0&&span<=30*86400000)
+        return publicSlice(manifest,{kind:'range',v:light,from,to},()=>readHistory());
+    }
     historyKey=url;
     historyRows=null;
     const verified=light&&/^[a-f0-9]{64}$/.test(light)&&window.crypto?.subtle?.digest&&typeof TextDecoder==='function';
@@ -344,16 +414,26 @@
     historyPromise=pending;
     return pending;
   }
-  function readCompany(name){
-    const versions=window.RadarData.manifest.company_history_buckets||{};
+  function readCompany(name,requestedID){
+    const manifest=window.RadarData.manifest,versions=manifest.company_history_buckets||{};
     const readArchive=async n=>{
       const canonical=A.canonical(n),matches=r=>A.canonical(r.company)===canonical;
       const keys=[...new Set(A.archiveNames(n).map(A.bucket))];
       if(historyRows&&!window.RadarData.manifest.history_search_version)return historyRows.filter(matches);
       if(keys.some(k=>!versions[k]))return (await readHistory()).filter(matches);
-      const groups=await Promise.all(keys.map(key=>reuseRequest(companyRequests,key+':'+versions[key],()=>
-        readIndexJSON('./data/companies/'+key+'.json?v='+encodeURIComponent(versions[key]),'企业记录暂时无法读取，请重试',20000).then(A.rows))));
-      return A.orderHistory(groups.flat().filter(matches));
+      const loadBuckets=async()=>{
+        const groups=await Promise.all(keys.map(key=>reuseRequest(companyRequests,key+':'+versions[key],()=>
+          readIndexJSON('./data/companies/'+key+'.json?v='+encodeURIComponent(versions[key]),'企业记录暂时无法读取，请重试',20000).then(A.rows))));
+        return A.orderHistory(groups.flat().filter(matches));
+      };
+      // Keep aliases, reading groups, conflicting names and related reports
+      // on the original bucket path. A route parameter alone proves nothing.
+      const entry=owner(n);
+      if(entry&&n===name&&canonical===n&&entry.name===n&&entry.id===requestedID&&
+         /^dr-u-[a-f0-9]{20}$/.test(entry.id)&&!entry.aliases?.length&&
+         A.archiveNames(n).length===1&&!blockedSubject(entry))
+        return publicSlice(manifest,{kind:'company',v:manifest.history_version,id:entry.id},loadBuckets);
+      return loadBuckets();
     };
     return readArchive(name).then(async own=>{
       // Never equate names. A replay, a changed ID, ambiguity, or an unavailable
@@ -1531,7 +1611,7 @@
     if(!record?.previewOnly||article.dataset.loading==='true')return;
     article.dataset.loading='true';body.innerHTML='<p class="radar-detail-loading" role="status">正在读取详情…</p>';
     try{
-      const rows=await readCompany(record.company),full=rows.find(r=>rowKey(r)===rowKey(record));
+      const rows=await readCompany(record.company,record.company_entity_id),full=rows.find(r=>rowKey(r)===rowKey(record));
       if(!full)throw Error('record_missing');
       Object.assign(record,full,{previewOnly:false});
       if(article.isConnected)body.innerHTML=readingBody(record).body;
@@ -2043,7 +2123,7 @@
       const edition=preview?A.currentDaily(JSON.parse(compact.daily_json),{
         snapshot:false,day,sourceVersion:compact.source_version
       }):single?await loadDailyData(day):null;
-      let records=single?dailyRows(edition,day):(await readHistory()).filter(r=>(!f.from||r.date>=f.from)&&(!f.to||r.date<=f.to));
+      let records=single?dailyRows(edition,day):(await readHistory(f)).filter(r=>(!f.from||r.date>=f.from)&&(!f.to||r.date<=f.to));
       if(!current())return;
       if(digest)digest.hidden=!single||!records.length;
       streamNotes=new Map();
@@ -2215,7 +2295,7 @@
         if(saved){field('radar-filter-more').hidden=!saved.advanced;document.querySelector('[data-toggle-filter]').setAttribute('aria-expanded',String(saved.advanced));}
         await filter(false);return;
       }else if(r==='/company'){
-        const [records,profiles]=await Promise.all([readCompany(p.name||''),profileRequest]);
+        const [records,profiles]=await Promise.all([readCompany(p.name||'',p.entity),profileRequest]);
         if(!current())return;
         if(p.name)document.title=readerCopy(window.RadarObservations?.displayName(p.name)||p.name)+'｜企业档案｜寻龙雷达';
         mount(companyPage(p.name||'',records,profiles));if(currentRows.length)showRows(true);
@@ -2230,7 +2310,7 @@
         const back=/^\/observations(?:\?|$)/.test(p.back||'')?p.back:'/observations';
         const range=A.weekRange(week);
         mount('<section class="journal-loading" aria-busy="true"><h1>收录分布</h1><p role="status">正在读取本周动态…</p><ul aria-hidden="true"><li></li><li></li></ul></section>');
-        const index=await readHistory().catch(()=>null);
+        const index=await readHistory(range).catch(()=>null);
         if(seq!==renderSequence)return;
         const rows=index?.filter(r=>r.date>=range.from&&r.date<=range.to);
         // History may contain approved extra reports from older weeks, but a
