@@ -9,19 +9,20 @@
     <script>
         // Begin data loading in parallel with styles and scripts. Cover the
         // response body too: a connection can stall after returning HTTP 200.
-        var radarMobileRelease='mobile-2';
+        var radarMobileRelease='mobile-3';
         if ('serviceWorker' in navigator && window.isSecureContext && !location.search &&
             (location.pathname.endsWith('/dragon-radar/') || location.pathname.endsWith('/dragon-radar/index.html'))) {
             window.addEventListener('load',()=>{
                 navigator.serviceWorker.register('./radar-reader-sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
             },{once:true});
         }
-        // Only immutable daily snapshots and the digest-checked home format
-        // have enough information to validate two independent responses.
+        // The alternate transport only accepts these exact public editions.
+        // Both routes require the same payload checks and existing identity rules.
         function readRadarJSON(url, message, timeout, options, decode) {
             const daily = /^\.\/data\/releases\/(\d{4}-\d\d-\d\d)\/([a-f0-9]{64})\.json$/.exec(url);
             const home = /^\.\/data\/home-v1\.json\?t=\d+$/.test(url) && decode===readRadarHome;
-            if ((!home && !daily) || typeof Promise.any!=='function' || typeof AbortController!=='function' ||
+            const profile = /^\.\/data\/profiles-v1\/([0-3][0-9a-f])\.json\?t=\d+$/.exec(url);
+            if ((!home && !daily && !profile) || typeof Promise.any!=='function' || typeof AbortController!=='function' ||
                 !window.crypto?.subtle?.digest || typeof TextDecoder!=='function' ||
                 (options && (options.method || options.signal)))
                 return readRadarOnce(url,message,timeout,options,decode);
@@ -30,9 +31,18 @@
             const load=async second=>{
                 const control=new AbortController();
                 stops.push(control);
-                const alt=url+(home?'&':'?')+'retry=1';
-                const r=await fetch(second?alt:url,{...options,signal:control.signal});
+                const kind=home?'home':daily?'daily&date='+daily[1]+'&sha='+daily[2]:'profile&bucket='+profile[1];
+                const alt='https://goamejspdrnxyfrsrpvi.supabase.co/functions/v1/radar-delivery-v1?app=radar-mobile-v1&kind='+kind;
+                const via=second?{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',
+                    redirect:'error',cache:'no-store',headers:{'X-Radar-Reader':'reader_public_v1_6IFia7ug18zylRpjGgxkkESFb9xNWBGV'}}:options;
+                const r=await fetch(second?alt:url,{...via,signal:control.signal});
                 if(!r.ok) throw Error(message);
+                if(profile){
+                    const data=await r.json();
+                    if(data?.schema!=='radar-profiles.v1'||data.bucket!==profile[1]||
+                       !Array.isArray(data.profiles)) throw Error(message);
+                    return data;
+                }
                 if(home){
                     const packet=await decode(r);
                     if(!packet) throw Error(message);
@@ -47,7 +57,7 @@
             };
             const backup=new Promise((resolve,reject)=>{
                 start=()=>{if(!start)return;start=null;load(true).then(resolve,reject)};
-                timer=setTimeout(start,home?1550:1900);
+                timer=setTimeout(start,profile?330:home?520:600);
             });
             const expires=new Promise((_,reject)=>{
                 limit=setTimeout(()=>{const error=Error(message);error.name='TimeoutError';reject(error)},timeout);
