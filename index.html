@@ -1,63 +1,9 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="radar-shell" content="ea65186b7748dc6c51f7a26b111ebfc6aecfb672095e698ddf66c074cef837de">
-<link rel="preconnect" href="https://goamejspdrnxyfrsrpvi.supabase.co" crossorigin>
+<meta name="radar-shell" content="e7f79e5730b044b284064d1da73aedc291d913a24c9e956a868278a6846923d6">
 <title>寻龙雷达</title>
-<style>body{margin:0;color:#281e38;background:#faf9f7;font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{max-width:29rem;margin:auto;padding:1rem 1.25rem}header{display:flex;align-items:center;gap:.55rem;color:#38285b;font-weight:650;font-size:18px}svg{color:#523383}p{margin:3.4rem 0 1rem}a,button{display:inline-block;text-decoration:none;color:#523383;font:inherit;margin-right:.6rem;background:#efe8fa;padding:.6rem .9rem;border:0;border-radius:.62rem}i{display:block;height:13px;background:#ece9f0;border-radius:5px;margin:18px 0;width:96%}i:first-child{height:21px;background:#e4dced;width:45%}i:last-child{width:73%}div{margin:2.8rem 0}</style></head>
-<body><main><header><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 9a9.7 9.7 0 1 1-6-6M17 11a5.2 5.2 0 1 1-5-4"/><path d="m11 13 9-9m-5 0h5v5" stroke="#008578"/></svg>寻龙雷达</header><section aria-live="polite"><p id="msg">正在载入…</p><nav hidden><button onclick="location.reload()">重试</button><a id="alt" href="https://xunlong-radar.leoz1982.chatgpt.site/dragon-radar/">换个入口</a></nav></section><div><i></i><i></i><i></i></div><div><i></i><i></i><i></i></div></main>
-<script>
-(()=>{
- window.radarEntryStarted={key:location.hash,at:performance.now()};
- const version='ea65186b7748dc6c51f7a26b111ebfc6aecfb672095e698ddf66c074cef837de', alt=document.getElementById('alt'), msg=document.getElementById('msg');
- const help=text=>{msg.textContent=text;document.querySelector('nav').hidden=false};
- const route=location.hash, q=new URLSearchParams(route.split('?')[1]||'');
- const fixed=/^#\/(?:today)?\?/.test(route)&&q.has('v');
- const day=q.get('date'),v=q.get('v');
- const malformed=fixed&&(!/^\d{4}-\d\d-\d\d$/.test(day)||!Number.isFinite(Date.parse(day))||new Date(day).toISOString().slice(0,10)!==day||!/^[0-9a-f]{64}$/.test(v)||q.getAll('date').length!==1||q.getAll('v').length!==1);
- if(fixed)msg.textContent=malformed?'分享链接中的日期或版本号有误，请核对完整链接。':'正在读取分享的历史版本…';
- else if(route.startsWith('#/briefing'))msg.textContent='正在读取简报…';
- else if(route.startsWith('#/company'))msg.textContent='正在读取企业档案…';
- else msg.textContent='正在读取企业动态…';
- if(/^#\/(today|company|briefing|calendar|observations|topic|weekly)?(\?|$)/.test(route))alt.hash=route;
- if(location.hash!==route)return;
- const api='https://goamejspdrnxyfrsrpvi.supabase.co/functions/v1/radar-';
- const options={credentials:'omit',redirect:'error',mode:'cors',referrerPolicy:'no-referrer',headers:{'X-Radar-Reader':'reader_public_v1_6IFia7ug18zylRpjGgxkkESFb9xNWBGV'}};
- const url=new URL('./assets/radar-shell.html?rev='+version,location.href).href;
- if(!malformed&&!location.search&&(!route||/^#\/(?:today|company|briefing)?(?:\?|$)/.test(route))){
-   window.radarEarlyHome={at:Date.now(),route,request:fetch(api+'delivery-v1?app=radar-mobile-v1&kind=home',{...options,cache:'no-store'}).then(async r=>{if(!r.ok)return null;return new Response(await r.arrayBuffer())}).catch(()=>null)};
- }
- let displayed=false,late,start,deadline;
- const controllers=[];
- const slow=setTimeout(()=>{if(!displayed&&!malformed)help('网络较慢，正在继续读取。')},2250);
- const load=async target=>{
-   const ctrl=new AbortController();controllers.push(ctrl);
-   const r=await fetch(target,target===url?{signal:ctrl.signal,redirect:'error',credentials:'omit'}:{...options,signal:ctrl.signal});
-   if(!r.ok)throw Error();
-   const b=await r.arrayBuffer();
-   if(Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('')!==version)throw Error();
-   return b;
- };
- const close=()=>{[deadline,slow,late].forEach(clearTimeout);controllers.forEach(c=>c.abort())};
- const launch=async()=>{
-   if(!window.crypto?.subtle||!window.AbortController||!window.Promise.any){location.replace(url+location.hash);return}
-   const spare=new Promise((ok,no)=>{
-     start=()=>{if(!start)return;start=null;load(url).then(ok,no)};
-     late=setTimeout(start,210)
-   });
-   const first=load(api+'entry-v1?app=radar-mobile-v1&kind=shell&v='+version).catch(e=>{start?.();throw e});
-   const expired=new Promise((ok,no)=>{deadline=setTimeout(()=>no(Error()),10000)});
-   const bytes=await Promise.race([Promise.any([first,spare]),expired]);
-   const html=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
-   close(); displayed=true;
-   if('caches' in window && !location.search) {
-    caches.open('dragon-radar:prefetch:'+version).then(async c=>{
-      const live=(await caches.keys()).includes('dragon-radar:mobile:shell:'+version);
-      if(live){await caches.delete('dragon-radar:prefetch:'+version);return}
-      await c.put(url,new Response(bytes,{headers:{'Content-Type':'text/html; charset=utf-8'}}));
-    }).catch(()=>{});
-   }
-   document.open();document.write(html);document.close();
- };
- launch().catch(()=>{close();help('暂时无法打开页面，请重试或换个入口。')});
-})();
-</script></body></html>
+<script>window.radarStart=(()=>{const t="e7f79e5730b044b284064d1da73aedc291d913a24c9e956a868278a6846923d6",n=location.hash,l=performance.now(),d="https://goamejspdrnxyfrsrpvi.supabase.co/functions/v1/radar-",u={credentials:"omit",redirect:"error",mode:"cors",referrerPolicy:"no-referrer"},h={...u,headers:{"X-Radar-Reader":"reader_public_v1_6IFia7ug18zylRpjGgxkkESFb9xNWBGV"}},w="assets/radar-shell.html?rev="+t,R="https://zjusxl1-byte.github.io/dragon-radar/",p="https://xunlong-radar.leoz1982.chatgpt.site/dragon-radar/",o=location.origin===new URL(p).origin,i=new URL("./"+w,location.href).href,m=p+"assets/reader-v1.bin?rev="+t;if(!window.fetch||!window.crypto?.subtle||!window.AbortController||!window.Promise?.any)return location.replace((o?location.pathname+"?plain=1":i)+n),null;const f=new AbortController,S=f.signal,s=async(a,e=u)=>{const c=await fetch(a,{...e,signal:S});if(!c.ok||c.redirected)throw Error();const P=await c.arrayBuffer();if(Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",P)),A=>A.toString(16).padStart(2,"0")).join("")!==t)throw Error();return P},b=s(d+"entry-v1?app=radar-mobile-v1&kind=shell&v="+t,h),y=s(o?m:i);let g,v,r;const k=new Promise((a,e)=>{r=()=>{r&&(r=null,s(o?R+w:m).then(a,e))},g=setTimeout(r,260)});b.catch(()=>r?.()),y.catch(()=>r?.());const x=Promise.race([Promise.any([b,y,k]),new Promise((a,e)=>{v=setTimeout(()=>e(Error()),8e3)})]).catch(()=>null).finally(()=>{r=null,clearTimeout(g),clearTimeout(v),f.abort()});return window.radarEntryStarted={key:n,at:l},{version:t,route:n,at:l,url:i,here:o,result:x,api:d,options:h}})();</script>
+<script>if(window.radarStart){const{api:r,options:o,route:e}=window.radarStart,d=e.startsWith("#/briefing")&&new URLSearchParams(e.split("?")[1]).get("original")==="1";if(!location.search&&!d&&(!e||/^#\/(?:today|company|briefing)?(?:\?|$)/.test(e))){const t=new AbortController,n=setTimeout(()=>t.abort(),5200);window.radarEarlyHome={at:Date.now(),route:e,request:fetch(r+"delivery-v1?app=radar-mobile-v1&kind=home",{...o,signal:t.signal,cache:"no-store"}).then(async a=>a.ok?new Response(await a.arrayBuffer()):null).catch(()=>null).finally(()=>clearTimeout(n))}}if(!location.search&&/^#\/briefing(?:\?|$)/.test(e)){const t=new URLSearchParams(e.split("?")[1]),n=t.get("id"),a=t.get("original")==="1",s=new Map,w=a&&t.get("type")==="weekly"&&/^\d{4}-W(?:0[1-9]|[1-4]\d|5[0-3])$/.test(n),i=l=>{const c=new AbortController,g=setTimeout(()=>c.abort(),4600);s.set(l,fetch(r+"entry-v1?app=radar-mobile-v1&kind=brief&path="+encodeURIComponent(l),{...o,signal:c.signal,cache:"no-store"}).then(f=>f.ok?f.arrayBuffer():null).catch(()=>null).finally(()=>clearTimeout(g)))};window.radarEarlyBrief={at:Date.now(),route:e,files:s},i("briefings_manifest.json"),w?i("briefing/weekly_"+n+".json"):a||i("briefing/revisions/index.json")}}</script>
+<style>body{margin:0;color:#281e38;background:#faf9f7;font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{max-width:29rem;margin:auto;padding:1rem 1.25rem}header{color:#38285b;font-weight:650;font-size:18px}p{margin:3rem 0 1rem}button{color:#523383;font:inherit;background:#efe8fa;padding:.6rem 1rem;border:0;border-radius:.62rem}i{display:block;height:13px;background:#ece9f0;border-radius:5px;margin:18px 0;width:96%}i:first-child{height:21px;background:#e4dced;width:45%}i:last-child{width:73%}div{margin:2.8rem 0}</style></head>
+<body><main><header>寻龙雷达</header><section aria-live="polite"><p id="msg">正在载入…</p><nav hidden><button onclick="location.reload()">重试</button></nav></section><div><i></i><i></i><i></i></div><div><i></i><i></i><i></i></div></main>
+<script>(async()=>{if(!window.radarStart)return;const{version:n,route:t,at:l,url:h,here:m,result:u}=window.radarStart,c=document.getElementById("msg"),d=s=>{c.textContent=s,document.querySelector("nav").hidden=!1},e=new URLSearchParams(t.split("?")[1]||""),i=/^#\/(?:today)?\?/.test(t)&&e.has("v"),a=e.get("date"),w=e.get("v"),r=i&&(!/^\d{4}-\d\d-\d\d$/.test(a)||!Number.isFinite(Date.parse(a))||new Date(a).toISOString().slice(0,10)!==a||!/^[0-9a-f]{64}$/.test(w)||e.getAll("date").length!==1||e.getAll("v").length!==1);c.textContent=r?"分享链接中的日期或版本号有误，请核对完整链接。":i?"正在读取分享的历史版本…":t.startsWith("#/briefing")?"正在读取简报…":t.startsWith("#/company")?"正在读取企业档案…":"正在读取企业动态…";const f=setTimeout(()=>{r||d("网络较慢，正在继续读取。")},Math.max(0,2250-(performance.now()-l))),o=await u;if(clearTimeout(f),delete window.radarStart,!o){r||d("暂时无法打开页面，请重试。");return}!m&&!location.search&&"caches"in window&&caches.open("dragon-radar:prefetch:"+n).then(async s=>{if((await caches.keys()).includes("dragon-radar:mobile:shell:"+n)){await caches.delete("dragon-radar:prefetch:"+n);return}await s.put(h,new Response(o,{headers:{"Content-Type":"text/html; charset=utf-8"}}))}).catch(()=>{});const g=new TextDecoder("utf-8",{fatal:!0}).decode(o);document.open(),document.write(g),document.close()})();</script></body></html>

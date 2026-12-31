@@ -11,8 +11,14 @@
       return {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c];
     });
   }
+  // Both hosts publish one durable share address. Keep hash parameters,
+  // including a pinned snapshot, while stripping transport query strings.
+  function shareRoot() {
+    return ['zjusxl1-byte.github.io','xunlong-radar.leoz1982.chatgpt.site'].includes(location.hostname)
+      ? 'https://zjusxl1-byte.github.io/dragon-radar/' : location.href;
+  }
   function url(route) {
-    var result = new URL(location.href);
+    var result = new URL(shareRoot());
     result.search = '';
     if(route.indexOf('/today?')===0){
       var parts=route.split('?'), q=new URLSearchParams(parts[1]);
@@ -69,14 +75,17 @@
   function currentPayload() {
     var route = Router.getRoute();
     var params = Router.getQueryParams();
-    if((route === '/topic' || route === '/observations') && window.RadarObservations){var observation=window.RadarObservations.sharePayload();if(observation)return observation;}
+    if((route === '/topic' || route === '/observations') && window.RadarObservations){var observation=window.RadarObservations.sharePayload();if(observation){
+        var dest=new URL(shareRoot());dest.search='';dest.hash=new URL(observation.url,location.href).hash;
+        return Object.assign({},observation,{url:dest.href});
+    }}
     if (route === '/briefing' && selectedBrief) {
       var type = params.type || selectedBrief.type || 'weekly';
-      var id = params.id || (window.RadarData.manifest.briefings[type] || [])[0];
+      var id = selectedBrief.id || params.id || (window.RadarData.manifest?.briefings?.[type] || [])[0];
       return {title:'寻龙雷达' + (type === 'monthly' ? '月' : '周') + '简报', text:id,
-        url:url('/briefing?type=' + encodeURIComponent(type) + '&id=' + encodeURIComponent(id))};
+        url:url('/briefing?type=' + encodeURIComponent(type) + '&id=' + encodeURIComponent(id)+(params.original==='1'?'&original=1':''))};
     }
-    if(route === '/company')return {title:shareText(params.name||'企业')+'｜寻龙雷达',text:'已收录企业动态与研判',url:url('/company?name='+encodeURIComponent(params.name||''))};
+    if(route === '/company')return {title:shareText(params.name||'企业')+'｜寻龙雷达',text:'已收录企业动态与研判',url:url('/company?name='+encodeURIComponent(params.name||'')+(/^dr-u-[a-f0-9]{20}$/.test(params.entity||'')?'&entity='+params.entity:'')+(params.reading==='1'?'&reading=1':''))};
     var day = params.date || window.RadarData.manifest.today;
     if(route==='/'){
       var issue=new URLSearchParams({date:day});

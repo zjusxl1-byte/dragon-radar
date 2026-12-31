@@ -2352,7 +2352,26 @@
     try{
       const state=window.RadarData,pin=radarPin(true);
       if(pin&&!pin.valid)throw pinIssue('format');
-      if(state.deferredDaily&&!pin){
+      if(r==='/briefing') {
+        const m=state.manifest;
+        const index=m.briefings&&Date.now()-m.briefingsReadAt<=60000
+          ? Promise.resolve(m.briefings) : loadBriefingsIndex().catch(()=>null);
+        primeBriefing(index);
+      }
+      if(state.weeklyOriginal&&!weeklyOriginalOnly()){
+        mount(Views.loading());
+        const manifest=await readRadarManifest();
+        if(!current())return;
+        if(!radarManifestOK(manifest))throw Error('暂时无法读取雷达目录');
+        const daily=await verifiedEntryDaily(manifest).catch(()=>null);
+        if(!current())return;
+        state.manifest=manifest;
+        state.weeklyOriginal=false;
+        if(daily)applyRadarDaily(manifest,daily);
+        else state.deferredDaily=true;
+        document.title=routeTitle(r,p,manifest);
+      }
+      if(state.deferredDaily&&!pin&&r!=='/briefing'){
         const manifest=state.manifest;
         mount(Views.loading());
         try{
