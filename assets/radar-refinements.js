@@ -2477,7 +2477,14 @@
   document.addEventListener('visibilitychange',checkHomeDate);
   // URLSearchParams also correctly decodes spaces and names containing '&'.
   Router.getQueryParams=function(){
-    const p=Object.fromEntries(new URLSearchParams((location.hash.split('?')[1]||'')));
+    const [route,query]=location.hash.split('?'),q=new URLSearchParams(query||''),p=Object.fromEntries(q);
+    if((route==='#/today'||route==='#/')&&q.has('v')&&
+       (q.getAll('v').length!==1||q.getAll('date').length!==1||
+        !/^[a-f0-9]{64}$/.test(p.v)||!/^\d{4}-\d\d-\d\d$/.test(p.date))){
+      // Malformed or ambiguous pins must never open the live day.
+      p.v='invalid';
+      if(!p.date)p.date='invalid';
+    }
     if(!p.search&&['q','company','region','type','sector','from','to'].some(key=>p[key])){
       p.search='all';
       if(p.date&&!p.from&&!p.to){p.from=p.date;p.to=p.date;}

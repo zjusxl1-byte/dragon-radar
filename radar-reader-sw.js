@@ -2,7 +2,7 @@
    Nothing from /data, queries, company records, or the API is intercepted. */
 'use strict';
 const ROOT=new URL(self.registration.scope), PAGE=new URL('index.html',ROOT).href;
-const SHA='d525718836ad58bdb946220f44aa2ae68e66c5327d6f307601ccd3f849d6c84a';
+const SHA='6c9d92840304823814e03215e07f513c5608eebc0824c09b0d74e82fd79220f7';
 const PREFIX='dragon-radar:mobile:shell:';
 const STORE=PREFIX+SHA;
 const TTL=86400000;
