@@ -4,6 +4,210 @@
   const A=window.RadarHistory;
   const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const params=()=>Router.getQueryParams();
+  // Public editorial profiles. Keys are existing public reading IDs, never
+  // registry IDs. A name or an external URL supplied by a reader is not proof.
+  const profiles=new Map([
+    {"name":"月之暗面","id":"dr-u-481243d2f2a235c100b3","legal":"北京月之暗面科技有限公司","site":"https://www.moonshot.cn/","sources":["https://www.moonshot.cn/about"]},
+    {"name":"强脑科技","id":"dr-u-eaf87eb8fe1f87016746","legal":"浙江强脑科技有限公司","site":"https://www.brainco.cn/","sources":["https://www.brainco.cn/"]},
+    {"name":"智元机器人","id":"dr-u-ed71c3420dbf50a96a81","site":"https://www.agibot.com/","sources":["https://www.agibot.com/filepage/317.html"]},
+    {"name":"轻舟智航","id":"dr-u-45d4e09fc97bcfd7b905","site":"https://www.qcraft.ai/cn","sources":["https://www.qcraft.ai/cn"]},
+    {"name":"英伟达","id":"dr-u-60094bcf5292c4909fad","site":"https://www.nvidia.cn/","sources":["https://www.nvidia.cn/newsroom/"],"foreign":true},
+    {"name":"Waymo","id":"dr-u-7931b6d10b3c8a5fd045","site":"https://waymo.com/","sources":["https://waymo.com/contact/"],"foreign":true},
+    {"name":"行云科技","id":"dr-u-619cc85d2ee7323b3783","site":"https://www.xingyuntech.com.cn/","sources":["https://www.xingyuntech.com.cn/about"]},
+    {"name":"百度","id":"dr-u-455ece81de5605d85e54","site":"https://home.baidu.com/","sources":["https://home.baidu.com/"]},
+    {"name":"三星电机","id":"dr-u-a05bd25dcce3fbbc9cdd","site":"https://www.samsungsem.com/cn/index.do","sources":["https://www.samsungsem.com/cn/index.do"],"foreign":true},
+    {"name":"Lumentum","id":"dr-u-b9eeb4894a166459c6ee","site":"https://www.lumentum.com/","sources":["https://www.lumentum.com/en"],"foreign":true},
+    {"name":"乐聚机器人","id":"dr-u-e2b85836124786cc5849","site":"https://www.lejurobot.com/zh","sources":["https://www.lejurobot.com/zh"]},
+    {"name":"深圳乐动机器人股份有限公司","id":"dr-u-10b7a6080c408f8381d0","legal":"深圳乐动机器人股份有限公司","site":"https://www.ldrobot.com/","sources":["https://www.ldrobot.com/"]},
+    {"name":"北京面壁智能科技股份有限公司","id":"dr-u-b29a91afa2b8e30e3241","legal":"北京面壁智能科技股份有限公司","site":"https://modelbest.cn/","sources":["https://modelbest.cn/en"]},
+    {"name":"IBM","id":"dr-u-916a98f0fa2a39af1a73","site":"https://www.ibm.com/","sources":["https://www.ibm.com/about"],"foreign":true},
+    {"name":"杭州微纳核芯电子科技有限公司","id":"dr-u-6535648b340d6536dfda","legal":"杭州微纳核芯电子科技有限公司","site":"https://www.nanocorechip.com/","sources":["https://www.nanocorechip.com/index/news/detail?id=58#content"]},
+    {"name":"长鑫科技集团股份有限公司","id":"dr-u-a14084a74b0e624fa16c","legal":"长鑫科技集团股份有限公司","site":"https://www.cxmt.com/","sources":["https://www.cxmt.com"]},
+    {"name":"烯牛数据","id":"dr-u-ff1411a0ba8324ec1cb3","site":"https://www.xiniudata.com/","sources":["https://www.xiniudata.com/"]},
+    {"name":"小马智行","id":"dr-u-d1ec3d76d07862d99763","site":"https://www.pony.ai/?lang=zh","sources":["https://www.pony.ai/?lang=zh"]},
+    {"name":"黑漫科技","id":"dr-u-14bdd8f149e659d7a98a","legal":"杭州黑漫科技有限公司","site":"https://www.heymanbot.com/","sources":["https://www.heymanbot.com/solutions/sg100"]},
+    {"name":"瑞芯微","id":"dr-u-828638fdaf3958ae3903","legal":"瑞芯微电子股份有限公司","site":"https://www.rock-chips.com/","sources":["https://www.rock-chips.com"]},
+    {"name":"后摩智能","id":"dr-u-a4de3a0231cca63a88e7","site":"https://www.houmoai.com/","sources":["https://www.houmoai.com/AboutUs.html"]},
+    {"name":"杭州地铁建设管理有限公司","id":"dr-u-e24318f0638b02d3f35c","about":"负责城市轨道交通工程建设管理，承建杭州地铁10号线二期、三期。","legal":"杭州地铁建设管理有限公司","city":"杭州","sources":["https://ori.hangzhou.com.cn/ornews/content/2026-12/26/content_9443529.htm","https://hznews.hangzhou.com.cn/chengshi/content/2026-09/05/content_9299065.htm"]},
+    {"name":"鸿石智能","id":"dr-u-4c9b1d9ad2bcba2b1795","about":"在湖州德清建设微显示芯片生产基地，项目涵盖芯片制造与封装。","legal":"浙江鸿石光电科技有限公司","city":"湖州德清","sources":["https://hongshizn.com/n/3529.html","https://news.hangzhou.com.cn/zjnews/content/2024-01/04/content_8669794.htm"],"role":"德清项目公司","site":"https://hongshizn.com/n/3529.html","siteLabel":"品牌项目介绍","reports":["https://mp.weixin.qq.com/s/hkt1A_J4zSkYP28qXjCXbQ"]},
+    {"name":"边界智控","id":"dr-u-35b90a74fcf00da7ae86","about":"为民用飞机和电动垂直起降飞行器研发飞行控制、导航与感知系统。","legal":"深圳市边界智控科技有限公司","city":"深圳","founded":"2020年","site":"https://www.boundaryai.com/","sources":["https://www.boundaryai.com/news/146.html","https://www.boundaryai.com/news/116.html","https://www.boundaryai.com/products"],"funding":"2026年12月宣布完成超亿元 B+ 轮融资"},
+    {"name":"灵巧智能","id":"dr-u-b2712966b661e6181b5d","about":"研发机器人灵巧手，用触觉和视觉信息帮助机器人抓取、操作物体。","legal":"浙江灵巧智能科技有限公司","city":"绍兴","founded":"2024年","site":"https://www.dex-robot.com/","sources":["https://www.dex-robot.com/clause","https://hznews.hangzhou.com.cn/chengshi/content/2026-08/12/content_9278082.htm","https://static.cninfo.com.cn/finalpage/2026-12-08/1225712168.PDF#page=4","https://app.xinhuanet.com/news/article.html?articleId=20260723d9a5559888834f72a8c4515f3cc30eae","https://www.worldrobotconference.com/expo/company/511.html"],"funding":"2026年7月宣布完成数亿元 A 轮融资"},
+    {"name":"青瞳视觉","id":"dr-u-c4892f1f5db080e8c593","about":"用动作捕捉设备采集人的操作过程，为机器人训练和动作验证提供数据。","legal":"青瞳（杭州）机器人科技有限公司","city":"杭州","site":"https://www.chingmu.com/","sources":["https://www.chingmu.com/contact.shtml","https://hznews.hangzhou.com.cn/chengshi/content/2026-08/12/content_9278082.htm","https://www.cac.gov.cn/2026-03/23/c_1776001865094155.htm","https://hznews.hangzhou.com.cn/jingji/content/2026-07/30/content_9267708.htm"],"role":"滨江项目公司","siteLabel":"品牌官网","reports":["https://mp.weixin.qq.com/s/rh0kPcvsGpIZ4WvYMFxFow"]},
+    {"name":"万事利","id":"dr-u-d6f237d1e3e2b4ac8682","about":"设计、生产和销售丝绸产品，开发 TC68 纺织智能体，辅助花型设计和生产下单。","legal":"杭州万事利丝绸文化股份有限公司","city":"杭州","founded":"2007年","site":"https://www.wensli.cn/","sources":["https://static.cninfo.com.cn/finalpage/2026-08-26/1225502046.PDF#page=13","https://static.cninfo.com.cn/finalpage/2025-07-30/1224328744.PDF#page=7","https://static.cninfo.com.cn/finalpage/2026-08-26/1225502046.PDF#page=73"],"role":"TC68 所属企业","reports":["https://mp.weixin.qq.com/s/b8PCqUAtYgnmKMkn-DEpxQ"]},
+    {"name":"Video Rebirth","id":"dr-u-1959c4221a7a85ae0ae2","about":"研发视频生成模型 BACH，帮助影视和品牌团队用自有素材制作视频。","legal":"Video Rebirth Private Limited","city":"新加坡","founded":"2024年","site":"https://www.videorebirth.com/cn","sources":["https://www.videorebirth.com/trust","https://www.videorebirth.com/about","https://www.videorebirth.com/press/video_rebirth_secures_80"],"funding":"2026年3月宣布完成总额 8000 万美元的融资","foreign":true},
+    {"name":"纬钛","id":"dr-u-f3dc1c3be588bfa8fb9d","about":"研发视触觉传感器和数据采集设备，让机器人感知指尖接触、受力和滑移。","legal":"上海纬钛科技有限公司","city":"上海","founded":"2024年1月","site":"https://www.vit.ai/","sources":["https://www.vit.ai/contact","https://www.vit.ai/about","https://hczb2019.com/hcdt/article-2134.html"],"funding":"2026年完成 A 轮融资"},
+    {"name":"模思智能MOSS","id":"dr-u-317d7a1f4a29afafc30e","about":"研发多模态大模型，旗下 MOSS-Live 能同步处理语音、画面和用户指令。","legal":"上海模思智能科技有限公司","city":"上海","founded":"2024年11月","site":"https://www.moss.cn/","sources":["https://www.moss.cn/about","https://www.moss.cn/models/moss-live","https://www.moss.cn/news/moss-ai-1b-pre-a-funding-all-modal-realtime-interaction-base","https://www.junhe.com/deals/1051"],"funding":"2026年10月宣布完成超10亿元 Pre-A 轮融资"},
+    {"name":"浙江算力科技有限公司","id":"dr-u-a682fda9a384e0e6d2e1","about":"建设浙江新型算力中心，运营杭州市算力资源调度服务平台，为企业和科研机构提供算力。","legal":"浙江算力科技有限公司","city":"杭州","founded":"2023年5月","site":"https://www.zj-computility.com/","sources":["https://www.zj-computility.com/company-profile","https://www.zj-computility.com/contact-us"],"track":["2026-12-31","浙江算力科技对接西部算力已服务超150家企业","watch"]},
+    {"name":"纬钛机器人","id":"dr-u-389f9667b0077c2463f5","about":"研发视触觉传感器和数据采集设备，让机器人感知指尖接触、受力和滑移。","legal":"上海纬钛科技有限公司","city":"上海","founded":"2024年1月","site":"https://www.vit.ai/","sources":["https://www.vit.ai/contact","https://www.vit.ai/about","https://hczb2019.com/hcdt/article-2134.html"],"funding":"2026年完成 A 轮融资"},
+    {"name":"MOSS","id":"dr-u-9e135ab954828446379a","about":"研发多模态大模型，旗下 MOSS-Live 能同步处理语音、画面和用户指令。","legal":"上海模思智能科技有限公司","city":"上海","founded":"2024年11月","site":"https://www.moss.cn/","sources":["https://www.moss.cn/about","https://www.moss.cn/models/moss-live","https://www.moss.cn/news/moss-ai-1b-pre-a-funding-all-modal-realtime-interaction-base","https://www.junhe.com/deals/1051"],"funding":"2026年10月宣布完成超10亿元 Pre-A 轮融资","reports":["https://mp.weixin.qq.com/s/SJ0Jy-XGEFe-LMZGwAX1GA"],"track":["2026-12-31","回顾 MOSS-Live 1.1版本升级主动视觉和多人交互","watch"]},
+    {"name":"无忧传媒","id":"dr-u-01b1b9a23fa94fa5504d","about":"为内容创作者提供经纪和运营服务，业务涵盖网络直播、短视频制作与直播电商。","legal":"杭州无忧传媒有限公司","site":"https://www.wuyou.com/","sources":["https://www.wuyou.com/about/","https://www.wuyou.com/"],"role":"杭州运营主体","siteLabel":"品牌官网","reports":["https://mp.weixin.qq.com/s/b8PCqUAtYgnmKMkn-DEpxQ"]},
+    {"name":"引力国际","id":"dr-u-a2d4804fd3b5b8abc735","about":"引力传媒旗下的出海营销品牌，为中国企业提供海外社交媒体推广、创作者合作和跨境广告投放服务。","sources":["https://www.yinlimedia.com/index.php/business.html","https://www.yinlimedia.com/index.php/newsinfo/49.html"],"role":"出海品牌","site":"https://www.yinlimedia.com/index.php/business.html","siteLabel":"官方品牌介绍","reports":["https://mp.weixin.qq.com/s/XvHnqCL4d05ru8l25mVXww"]},
+    {"name":"烟雨半导体","id":"dr-u-9c4d526c27d19da254b2","about":"在浙江德清建设 MicroLED 新型显示器件项目，参与当地微显示芯片产业配套。","legal":"烟雨半导体（湖州）有限公司","sources":["https://dqnews.zjol.com.cn/dqnews/system/2026/03/11/035170755.shtml","https://m.bidcenter.com.cn/news-17-419293003.html","https://yanshantech.com/news-detail-1.html"],"role":"德清项目公司","reports":["https://mp.weixin.qq.com/s/hkt1A_J4zSkYP28qXjCXbQ"]},
+    {"name":"诺视科技","id":"dr-u-6e8b6b603dbf3edd4a0a","about":"在浙江德清建设微显示芯片产线，为增强现实眼镜等设备的光学显示系统提供 MicroLED 芯片。","legal":"诺视科技（浙江）有限公司","sources":["https://www.innvist.com/about/1.html","https://www.innvist.com/contact.html"],"role":"德清项目公司","site":"https://www.innvist.com/about/1.html","siteLabel":"总部项目介绍","reports":["https://mp.weixin.qq.com/s/hkt1A_J4zSkYP28qXjCXbQ"]},
+    {"name":"原粒半导体","id":"dr-u-9dd4463d8e47a72d1b07","about":"开发可组合的人工智能芯粒和配套软件工具，帮助设备厂商在终端上运行多模态模型。","legal":"原粒（北京）半导体技术有限公司","site":"https://www.calculet.com.cn/","sources":["https://www.sae-china.org/omember/info.php?id=115332","https://www.calculet.com.cn/"]},
+    {"name":"杭州具身智能中试基地科技有限公司","id":"dr-u-713ad460b3b1beca44ef","about":"向机器人研发企业提供训练数据、算力和测试场景，帮助企业在进入实际应用前验证机器人的作业能力。","legal":"杭州市具身智能应用中试基地有限公司","site":"https://www.jszn.cn/","sources":["https://www.jszn.cn/article/102402648693545986","https://www.jszn.cn/article/87492350452968962","https://www.jszn.cn/article/90761454885541890"],"role":"现用全称"},
+    {"name":"蚂蚁灵波科技","id":"dr-u-23558deb69a5f70c02b6","about":"研发可适配多类机器人的 LingBot 具身智能模型和 R2 机器人，面向物流分拣、药房取药和工业上下料等场景。","legal":"上海蚂蚁灵波科技有限公司","site":"https://www.robbyant.com/","sources":["https://www.shanghai.gov.cn/nw15343/20250312/f35f40cbda804fa988a53c3e21260e23.html","https://www.worldrobotconference.com/expo/company/765.html","https://www.robbyant.com/"],"role":"运营主体"},
+    {"name":"未名拾光","id":"dr-u-f32c7e97a7e46ea8a511","about":"结合人工智能与生物技术研发、生产生物基功能原料，面向个人护理和医疗领域。","legal":"浙江未名拾光生物技术有限公司","sources":["https://www.hzsrcjt.com/content/content_1310.html","https://news.pedaily.cn/202612/573514.shtml"]},
+    {"name":"英特尔","id":"dr-u-a517b1e8d2bf70a63530","about":"设计和制造处理器等芯片，为个人电脑和数据中心提供计算硬件。","legal":"Intel Corporation","city":"美国圣克拉拉","founded":"1968年","site":"https://www.intel.cn/content/www/cn/zh/homepage.html","sources":["https://www.intel.cn/content/www/cn/zh/company-overview/company-overview.html","https://www.intel.cn/content/www/cn/zh/products/details/processors.html","https://www.intc.com/stock-info/faq","https://www.intc.com/filings-reports/annual-reports/content/0000050863-26-000011/0000050863-26-000011.pdf#page=1"],"foreign":true},
+    {"name":"宁德时代","id":"dr-u-6f1a9695e1b7b7cd534d","about":"为电动汽车和储能系统研发、生产电池，并开展电池回收业务。","legal":"宁德时代新能源科技股份有限公司","city":"宁德","founded":"2011年","site":"https://www.catl.com/","sources":["https://www.catl.com/about/profile/","https://www.catl.com/uploads/1/file/public/202503/20250317094543_6ig9e0mwng.pdf#page=136"]},
+    {"name":"摩尔线程","id":"dr-u-412b57e71203903216a4","about":"研发图形处理器（GPU）和配套软件，搭建用于大模型训练和推理的计算集群。","legal":"摩尔线程智能科技（北京）股份有限公司","city":"北京","founded":"2020年","site":"https://www.mthreads.com/","sources":["https://www.mthreads.com/about","https://www.mthreads.com/news/303","https://mt-website-prod.mthreads.com/uploaded/investor/2026-04-27-688795.SH-%E6%91%A9%E5%B0%94%E7%BA%BF%E7%A8%8B-688795%E6%91%A9%E5%B0%94%E7%BA%BF%E7%A8%8B2025%E5%B9%B4%E5%BA%A6%E5%AE%A1%E8%AE%A1%E6%8A%A5%E5%91%8A%E5%8F%8A%E8%B4%A2%E5%8A%A1%E6%8A%A5%E8%A1%A8.pdf#page=25"]},
+    {"name":"京东","id":"dr-u-81baf57e05f112764536","about":"京东集团经营零售和物流业务，也为商家提供仓储、配送和供应链技术服务。","site":"https://ir.jd.com/zh-hans/about-JD","sources":["https://ir.jd.com/zh-hans/about-JD","https://ir.jd.com/zh-hans/management/caopeng","https://corporate.jd.com/about/"],"role":"集团","siteLabel":"集团官网"},
+    {"name":"信达生物","id":"dr-u-3abe080e36f4f56f8288","about":"研发和生产创新药，覆盖肿瘤、肥胖和糖尿病等领域。","site":"https://www.innoventbio.com/","sources":["https://www.innoventbio.com/about","https://www.hkexnews.hk/listedco/listconews/sehk/2026/0529/2026052900801_c.pdf#page=6","https://img.innoventbio.com/product/W10030842001.pdf#page=4"],"role":"集团"},
+    {"name":"吉利","id":"dr-u-87d7bfad176bce736a12","about":"吉利控股集团的业务涵盖乘用车、商用车和共享出行。","site":"https://zgh.com/","sources":["https://zgh.com/wp-content/uploads/%E5%90%89%E5%88%A9%E6%8E%A7%E8%82%A1%E9%9B%86%E5%9B%A2%E5%91%98%E5%B7%A5%E6%9D%83%E7%9B%8A%E5%A3%B0%E6%98%8EEmployee-Rights-Sta-tement.pdf#page=1","https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-30/243188_20260430_0N17.pdf#page=6","https://www.geely.com/brand"],"role":"吉利控股集团"},
+    {"name":"吉利汽车","id":"dr-u-0d6a48b2ccbee2cf3ce5","about":"吉利汽车研发、生产和销售乘用车，产品包括燃油车、混合动力车和纯电动车。","site":"https://www.geely.com/","sources":["https://www.geely.com/brand","https://geelyauto.com.hk/zh-cn/%E5%85%AC%E5%8F%B8%E7%AE%80%E4%BB%8B-2/"],"role":"汽车品牌","siteLabel":"品牌官网"},
+    {"name":"曹操出行","id":"dr-u-9feed89a9a43625d68c6","about":"提供网约车和企业用车服务，并在多个城市开展自动驾驶出租车运营。","site":"https://www.caocao.com.cn/","sources":["https://www.caocao.com.cn/about","https://www.caocao.com.cn/legal/privacy","https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402099_c.pdf#page=88","https://www.hkexnews.hk/listedco/listconews/sehk/2026/0513/2026051300331_c.pdf#page=20"],"role":"出行品牌","siteLabel":"品牌官网"},
+    {"name":"珀莱雅","id":"dr-u-508729683aab82f4962f","about":"研发、生产和销售护肤品与彩妆，旗下品牌包括珀莱雅、彩棠。","legal":"珀莱雅化妆品股份有限公司","city":"杭州","founded":"2006年","site":"https://www.proya-group.com/","sources":["https://proya-group.com/about","https://www.proya-group.com/local_upload/20260423/2047151919877193728.pdf#page=135","https://finance.sina.com.cn/cj/2026-04-15/doc-inhupvfe0994750.shtml"],"track":["2026-12-31","回顾｜珀莱雅与浙江大学-未名拾光AI生物学联合研究中心签署战略合作备忘录","watch"]},
+    {"name":"润达医疗科技股份有限公司","id":"dr-u-c00c33abbc12740ef08b","about":"为医学实验室供应体外诊断产品和技术服务，并开发医疗数据管理平台。","legal":"上海润达医疗科技股份有限公司","city":"上海","founded":"1999年","site":"https://www.rundamedical.com/","sources":["https://www.rundamedical.com/site/aboutUs","https://static.cninfo.com.cn/finalpage/2026-04-29/1225234280.PDF#page=21","https://static.cninfo.com.cn/finalpage/2020-07-09/1208016368.PDF#page=5"],"track":["2026-12-31","润达医疗参与肝癌智能体项目并以CDx平台质控","watch"]},
+    {"name":"宇树科技股份有限公司","id":"dr-u-35826112ed957325dfd4","about":"研发和生产四足机器人、人形机器人及相关零部件。","legal":"宇树科技股份有限公司","city":"杭州","founded":"2016年","site":"https://www.unitree.com/cn/","sources":["https://www.unitree.com/operate/company/","https://star.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=688836","https://static.sse.com.cn/stock/disclosure/announcement/c/202605/002178_20260525_7RVL.pdf#page=40"]},
+    {"name":"零跑汽车","id":"dr-u-9bf1b447e92eead1fb7f","about":"研发、生产和销售新能源汽车，产品包括纯电和增程车型。","legal":"浙江零跑科技股份有限公司","city":"杭州","founded":"2015年","site":"https://cn.leapmotor.com/","sources":["https://cn.leapmotor.com/privacy-agreement.html","https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042905423_c.pdf#page=94"]},
+    {"name":"杭州深度求索人工智能基础技术研究有限公司","id":"dr-u-1407b719acc8f55195ab","about":"研发 DeepSeek 大语言模型，提供对话应用和供开发者使用的模型接口。","legal":"杭州深度求索人工智能基础技术研究有限公司","city":"杭州","founded":"2023年","site":"https://www.deepseek.com/","sources":["https://cdn.deepseek.com/policies/zh-CN/deepseek-terms-of-use.html","https://www.cnipa.gov.cn/art/2025/2/25/art_53_197649.html","https://www.szlh.gov.cn/zmhd/wdzsk/content/post_12009943.html"]},
+    {"name":"可帮基因","id":"dr-u-e30f0efff9dcf01cb413","about":"研发肿瘤 RNA 分子诊断产品，包括用于判断肿瘤组织来源的检测试剂。","legal":"杭州可帮基因科技有限公司","city":"杭州","site":"https://www.canhelpdx.com/","sources":["https://www.canhelpdx.com/about/introduction","https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3095/site/attach/0/2e6d4bca5cc64cd68833aff40acc34d0.pdf#page=61"]},
+    {"name":"杭州昆泰磁悬浮技术有限公司","id":"dr-u-7a6b182999af486658a6","about":"研发高速磁悬浮电机和分子泵，用于半导体制造、显示和科研设备。","legal":"杭州昆泰磁悬浮技术有限公司","city":"杭州","founded":"2022年","sources":["https://stbrain.kjt.zj.gov.cn/WebContent/AdvSearch/carrierinfo.aspx?pid=75085f75-c944-4705-b533-b7576a9820fd","https://ee.seu.edu.cn/2024/1112/c25267a510520/page.htm","https://www.cnstock.com/commonDetail/848406"]},
+    {"name":"八维艺典","id":"dr-u-e31fa5058398557b4d09","about":"用影像和三维重建记录非遗技艺，整理工艺资料并开发文创产品。","legal":"浙江八维艺典科技有限公司","city":"杭州","sources":["https://whyj.whsu.edu.cn/info/1015/2538.htm","https://tm.aliyun.com/detail/f8cf_93324375_28","https://hainan.ifeng.com/c/8x4wGsmbZr3"]},
+    {"name":"杭州可帮基因科技有限公司","id":"dr-u-0ea3e5f5a718d34e6a62","about":"研发肿瘤 RNA 分子诊断产品，包括用于判断肿瘤组织来源的检测试剂。","legal":"杭州可帮基因科技有限公司","city":"杭州","site":"https://www.canhelpdx.com/","sources":["https://www.canhelpdx.com/about/introduction","https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3095/site/attach/0/2e6d4bca5cc64cd68833aff40acc34d0.pdf#page=61"]},
+    {"name":"浙江八维艺典科技有限公司","id":"dr-u-df205597e236011b5be3","about":"用影像和三维重建记录非遗技艺，整理工艺资料并开发文创产品。","legal":"浙江八维艺典科技有限公司","city":"杭州","sources":["https://whyj.whsu.edu.cn/info/1015/2538.htm","https://tm.aliyun.com/detail/f8cf_93324375_28","https://hainan.ifeng.com/c/8x4wGsmbZr3"]},
+    {"name":"浙江零跑科技股份有限公司","id":"dr-u-60007143b6eb8ed70647","about":"研发、生产和销售新能源汽车，产品包括纯电和增程车型。","legal":"浙江零跑科技股份有限公司","city":"杭州","founded":"2015年","site":"https://cn.leapmotor.com/","sources":["https://cn.leapmotor.com/privacy-agreement.html","https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042905423_c.pdf#page=94"]},
+    {"name":"京东集团","id":"dr-u-a236d6f921ddf3002e8e","about":"京东集团经营零售和物流业务，也为商家提供仓储、配送和供应链技术服务。","site":"https://ir.jd.com/zh-hans/about-JD","sources":["https://ir.jd.com/zh-hans/about-JD","https://ir.jd.com/zh-hans/management/caopeng","https://corporate.jd.com/about/"],"siteLabel":"集团官网"},
+    {"name":"浙江吉利控股集团有限公司","id":"dr-u-3637570527c39f024e42","about":"吉利控股集团的业务涵盖乘用车、商用车和共享出行。","legal":"浙江吉利控股集团有限公司","city":"杭州","site":"https://zgh.com/","sources":["https://zgh.com/wp-content/uploads/%E5%90%89%E5%88%A9%E6%8E%A7%E8%82%A1%E9%9B%86%E5%9B%A2%E5%91%98%E5%B7%A5%E6%9D%83%E7%9B%8A%E5%A3%B0%E6%98%8EEmployee-Rights-Sta-tement.pdf#page=1","https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-30/243188_20260430_0N17.pdf#page=6"]},
+    {"name":"吉利汽车集团","id":"dr-u-ba10bbf19ee3e97a4f50","about":"吉利汽车集团从事乘用车研发、制造和销售。","site":"https://www.geely.com/","sources":["https://www.geely.com/brand","https://geelyauto.com.hk/zh-cn/%E5%85%AC%E5%8F%B8%E7%AE%80%E4%BB%8B-2/"]},
+    {"name":"浙江具身智能数据运营公司","id":"dr-u-c79050e624f0f67b9286","about":"采集和处理机器人训练数据，涵盖第一视角、手部动作和遥操作等场景。","legal":"浙江具身智能数据运营有限公司","city":"杭州","founded":"2026年8月","sources":["https://www.dskb.cn/articles/2026-09-29/iRXEMNx2gfo","https://www.jinglianwen.com/about/","https://www.nbd.com.cn/articles/2026-08-24/4552450.html","https://vc.pedaily.cn/company/905066.html"],"reports":["https://mp.weixin.qq.com/s/rh0kPcvsGpIZ4WvYMFxFow"],"track":["2026-12-31","回顾｜浙江具身智能数据运营公司参与采集的1万小时真实数据已发布","watch"]},
+    {"name":"蚂蚁集团","id":"dr-u-d30e5ffc0ba9150b4367","about":"以支付宝为起点，业务涵盖数字支付、金融科技和人工智能。","legal":"蚂蚁科技集团股份有限公司","city":"杭州","site":"https://www.antgroup.com/","sources":["https://www.antgroup.com/tech","https://www.bjnews.com.cn/detail/1798513550129409.html","https://www.cnstock.com/commonDetail/848936"]},
+    {"name":"灵心巧手","id":"dr-u-11d1fb9f575b222fe9e3","about":"开发 Linker Hand 系列机器人灵巧手、遥操作设备和训练数据采集系统。","legal":"灵心巧手（北京）科技股份有限公司","city":"北京","site":"https://www.linkerhand.com/","sources":["https://www.linkerhand.com/about/","https://www.stcn.com/article/detail/3722636.html"]},
+    {"name":"杭实集团","about":"杭州的国有产业投资集团，投资方向包括工业制造和低空经济。","legal":"杭州市实业投资集团有限公司","city":"杭州","founded":"2001年","site":"https://www.hziam.com/","sources":["https://www.hziam.com/jbxx.jhtml","https://www.boundaryai.com/news/146.html"],"track":["2026-12-31","边界智控完成超亿元B+轮融资，杭实集团及杭州低空公司领投","picks"]},
+    {"name":"杭州低空公司","about":"杭实集团旗下企业，建设低空起降设施，运营杭州市低空综合管理服务平台。","legal":"杭州低空产业发展有限公司","city":"杭州","sources":["https://www.hziam.com/jtxw1/39745.jhtml","https://www.hziam.com/jtxw1/38770.jhtml","https://ori.hangzhou.com.cn/ornews/content/2026-12/29/content_9444783.htm"],"track":["2026-12-31","边界智控完成超亿元B+轮融资，杭实集团及杭州低空公司领投","picks"]},
+    {"name":"雷诺","about":"法国汽车集团，与吉利在巴西合作生产和销售汽车。","site":"https://www.renaultgroup.com/en/","sources":["https://media.renaultgroup.com/renault-group-and-geely-holding-group-sign-a-framework-agreement-for-a-new-strategic-cooperation-in-brazil/?lang=eng","https://www.renaultgroup.com/en/group/locations/curitiba-plant/"],"track":["2026-12-31","回顾吉利与雷诺合作迎来巴西首车下线","watch"],"siteLabel":"集团官网","foreign":true},
+    {"name":"引力传媒","about":"提供品牌营销、社交媒体营销和电商运营服务，海外业务包括跨境社交营销。","legal":"引力传媒股份有限公司","city":"北京","site":"https://www.yinlimedia.com/","sources":["https://static.cninfo.com.cn/finalpage/2026-08-29/1225528522.PDF#page=6","https://www.china-caa.org/cnaa/newsdetail/1005","https://m.10jqka.com.cn/20261229/c683399504.shtml"],"track":["2026-12-31","引力国际（中国）总部正式落户杭州滨江","picks"]}
+  ].map(d=>[d.id||'peer:'+d.name,d]));
+  const keyName=v=>String(v||'').normalize('NFKC').replace(/\s+/g,' ').trim().toLowerCase();
+  const rowName=r=>r.company_name||r.company||r.name||'';
+  const blockedSubject=r=>!!r.identity_conflict||r.identity_status==='ambiguous'||
+    ['product','research_team','institution','university','person','project'].includes(r.subject_type)||
+    ['千问','蚂蚁灵光','应奇'].includes(rowName(r))||
+    /(?:保护中心|大学|高校|学院|实验室|团队|课题组|研究小组|研究中心|项目部|产业园|委员会|研究院|联合体|协会|工作组|产业联盟|政府|人民医院)$|\b(?:university|college|school|institute)\b/i.test(rowName(r));
+  let directoryVersion,owners;
+  function owner(name){
+    const entries=window.RadarData?.manifest?.reading_entities||[];
+    if(directoryVersion!==entries){
+      directoryVersion=entries;owners=new Map();
+      for(const e of entries)for(const a of [e.name,...(e.aliases||[])]){
+        const k=keyName(a),old=owners.get(k);
+        owners.set(k,old===undefined||old?.id===e.id?e:null);
+      }
+    }
+    return owners.get(keyName(name));
+  }
+  function canOpen(row){
+    const name=rowName(row),item=owner(name);
+    return !!name&&name!=='相关企业'&&!blockedSubject(row)&&item!==null&&
+      (!item||(!blockedSubject(item)&&(!row.company_entity_id||item.id===row.company_entity_id)));
+  }
+  function profileURL(row,base){
+    if(!canOpen(row))return '';
+    const name=rowName(row),id=row.company_entity_id||owner(name)?.id;
+    const q=new URLSearchParams(base.split('?')[1]);
+    // Preserve the named participant even when several brands share a story.
+    q.set('name',name);
+    if(id)q.set('entity',id);
+    return '#/company?'+q;
+  }
+  window.RadarProfile={canOpen,href:profileURL};
+  function selectProfile(name,records){
+    const m=window.RadarData?.manifest,day=m?.summary?.today?.fullEdition;
+    const requested=params().entity,entry=owner(name);
+    if(!name||entry===null||blockedSubject({company:name})||entry&&blockedSubject(entry))return null;
+    const current=[...(day?.targets||[]),...(day?.radar_watch||[]),...(day?.negatives||[])];
+    const exact=[...current,...records].filter(r=>keyName(rowName(r))===keyName(name));
+    const ids=new Set(exact.map(r=>r.company_entity_id).filter(Boolean));
+    if(entry?.id)ids.add(entry.id);
+    // Watch-only reports and co-participants can have no archive shard and
+    // no stable identity. Permit a search for the indexed text only. A URL
+    // parameter never introduces a business identity or an external link.
+    if(exact.some(blockedSubject)||ids.size>1)return null;
+    if(!ids.size){
+      const tracks=m?.reader_tracks;
+      if(!tracks||!Object.hasOwn(tracks,name)||!Array.isArray(tracks[name])||!tracks[name].length)return null;
+      const clean=readerCopy(name).trim();
+      const participant=profiles.get(requested||'peer:'+name);
+      const ref=participant?.track;
+      const bound=ref&&participant.name===name&&tracks[name].length===1&&
+        ref.length===tracks[name][0].length&&ref.every((v,i)=>v===tracks[name][0][i]);
+      return clean&&clean.length<=110?{card:bound?participant:{},clean,rows:[]}:null;
+    }
+    const [id]=ids;
+    if(requested&&id!==requested)return null;
+    const item=profiles.get(id);
+    const same=item&&item.id===id&&(entry?entry.name===item.name&&entry.id===item.id:name===item.name)&&
+      (name===item.name||entry?.identity_status!=='unresolved');
+    const rows=[...current,...records].filter(r=>r.company_entity_id===id&&!blockedSubject(r));
+    // Some profiles describe a project company or the operator in one
+    // particular report. Never carry that attribution to a different story.
+    const first=rows.find(r=>rowName(r)===name)||rows[0];
+    const fromReport=screenStates.get(activeKey)?.origin;
+    const selected=fromReport&&rows.find(r=>A.anchor(r)===fromReport);
+    const usable=same&&(!item.reports||item.reports.includes((selected||first)?.link));
+    const card=usable?item:{};
+    const clean=readerCopy(entry?.name||name).trim();
+    if(!clean||clean.length>110)return null;
+    return {card,clean,rows,first:selected||first,id};
+  }
+  const glyph={
+    book:'<path d="M3 21h18M5 21V4l10-2v19m0-13h5v13M8.5 7h3m-3 4h3m-3 4h3"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/>',
+    search:'<circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5.5 5.5"/>',
+    arrow:'<path d="M6 18 18 6M6 6h12v12"/>'
+  };
+  const picture=k=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+glyph[k]+'</svg>';
+  const ext=(u,label,style='',icon='')=>'<a class="'+style+'" target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">'+(icon?picture(icon):'')+esc(label)+picture('arrow')+'</a>';
+  const profileTop=label=>'<div class="radar-page-heading"><h2>'+label+'</h2><a class="radar-text-link radar-back-button" href="#'+esc(safeBack(params().back||'/'))+'">← 返回</a></div>';
+  function profileHead(name,records){
+    const info=selectProfile(name,records);
+    const label=readerCopy(window.RadarObservations?.displayName(name)||name);
+    const title='<h2 title="'+esc(readerCopy(name))+'">'+esc(label)+'</h2>';
+    if(!info)return profileTop('历次进展')+'<div class="radar-company-heading">'+title;
+    const {card:c,clean,first}=info;
+    const term=c.legal||clean,domestic=!c.foreign;
+    const topic=first?.sector;
+    const sector=publicField(topic)&&!/未知|待|未分类|未披露|暂无|正文提及|其他/.test(topic)?topic:'';
+    const meta=[c.city,c.founded&&c.founded+'成立',sector].filter(Boolean);
+    const registry='https://www.tianyancha.com/search?key='+encodeURIComponent(term);
+    const search=q=>'https://www.bing.com/search?q='+encodeURIComponent(q);
+    const action=domestic?ext(registry,c.legal?'查工商':'按名称查工商','rp-primary','book'):
+      ext(search('"'+term+'" company'),'查询公司资料','rp-primary','search');
+    const official=c.site?ext(c.site,c.siteLabel||'访问官网','rp-site','globe'):
+      ext(search('"'+term+'" 官网'),'搜索官网','rp-site','search');
+    const siteName=u=>new URL(u).hostname.replace(/^www\./,'');
+    const links=(c.sources||[]).map((u,i)=>ext(u,(i+1)+' · '+siteName(u))).join('');
+    const fact=c.legal&&c.legal!==label?'<div class="rp-legal"><span>'+esc(c.role||'全称')+'</span>'+esc(c.legal)+'</div>':'';
+    const fallback=!c.about&&first?.event_headline&&readerCopy(first.event_headline);
+    const intro=c.about||fallback||'';
+    const explainer=domestic&&!c.legal?'<div class="rp-note">按报道名称检索，请核对同名企业。</div>':'';
+    return profileTop('企业档案')+'<div class="radar-company-heading rp-card">'+title+
+      '<div class="rp-overview">'+fact+
+      (meta.length?'<div class="rp-meta">'+meta.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>':'')+
+      (intro?'<div class="rp-intro">'+(!c.about?'<b>报道提到</b>':'')+esc(intro)+'</div>':'')+
+      (c.funding?'<div class="rp-funding"><b>融资</b>'+esc(c.funding)+'</div>':'')+
+      '<div class="rp-actions">'+action+official+'</div>'+explainer+
+      '<div class="rp-tools"><button type="button" data-copy-name="'+esc(term)+'" aria-live="polite">'+(c.legal?'复制全称':'复制名称')+'</button>'+
+      '<details><summary>资料来源与查询</summary><div class="rp-sources">'+links+
+      (domestic?ext('https://m.qcc.com/search?key='+encodeURIComponent(term),'企查查 · '+term):'')+
+      ext(search('"'+term+'"'),'搜索公开资料')+'</div></details></div></div>';
+  }
+  // Keep an attributed measurement or a concrete service from the published
+  // sentence when the compact teaser just repeats the title. No new claims.
+  function publicDetail(row,teaser){
+    const text=row.event_desc||row.title||'';
+    const quote=text.match(/(?:^|。)([^。]{2,16}称，其智能剪辑系统将视频生产效率提升了[0-9.]+倍。)/);
+    if(quote&&/剪辑提速/.test(teaser))return quote[1];
+    const service=text.match(/(入驻企业可直接使用场景、免费租借机器人本体，部分数据已开源。)/);
+    if(service&&/搭建.{1,6}个应用场景/.test(teaser))return service[1];
+    return teaser;
+  }
+  function companyShell(name,error=false){
+    return '<div class="radar-company-view radar-single-month">'+profileHead(name,[])+
+      '<div class="rp-pending" role="status">'+(error?'历次报道暂时无法读取。<button class="radar-text-link" type="button" data-retry-page>重新读取</button>':
+      '正在读取历次进展…<div class="radar-ai-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>')+'</div></div></div>';
+  }
+
   function routeTitle(route,p,m){
     const suffix='｜寻龙雷达';
     if(route==='/briefing'){
@@ -13,7 +217,7 @@
     }
     if(route==='/company'){
       const name=window.RadarObservations?.displayName(A.canonical(p.name||''))||A.canonical(p.name||'');
-      return (name?readerCopy(name)+'｜':'')+'企业进展'+suffix;
+      return (name?readerCopy(name)+'｜':'')+(p.entity?'企业档案':'企业进展')+suffix;
     }
     if(route==='/topic')return (p.company?'企业观察':'产业专题')+suffix;
     if(route==='/observations')return (p.view==='topics'?'产业专题':p.view==='leads'?'进展线索':'企业观察')+suffix;
@@ -55,6 +259,7 @@
   const routeLink=(route,q={})=>'#'+route+(Object.keys(q).length?'?'+new URLSearchParams(q):'');
   let historyPromise,historyRows,renderSequence=0,filterSequence=0,currentRows=[],visibleCount=20,activeKey='',filterTimer,pendingReadingRestore=null;
   const screenStates=new Map(),reportOrigins=new Map();
+  let profileReturn=null;
   // An explicit reading link overrides a previously closed reader. Back/forward
   // still restores the saved screen because it does not produce a link click.
   document.addEventListener('click',event=>{
@@ -70,9 +275,16 @@
     }
     if(path==='/company'){
       const entry=anchor.closest?.('[data-story-event],[data-focus-event],[data-digest-event],[data-digest-row],[data-row]');
-      if(entry){
-        const d=entry.dataset;
-        const origin=d.storyEvent||d.focusEvent||d.digestEvent||d.digestRow||d.row?.match(/event-\d+$/)?.[0];
+      if(anchor.hasAttribute('data-profile-event')){
+        // Group headers, risk notices and portfolio members have their own
+        // identity. Do not inherit the lead event of the whole article.
+        profileReturn={source:activeKey,destination:anchor.hash,event:anchor.dataset.profileEvent,
+          index:[...document.querySelectorAll('a[data-profile-event]')].indexOf(anchor),
+          scroll:window.scrollY||0,top:anchor.getBoundingClientRect().top};
+      }
+      if(entry||anchor.hasAttribute('data-profile-event')){
+        const d=entry?.dataset||{};
+        const origin=anchor.dataset.profileEvent||d.storyEvent||d.focusEvent||d.digestEvent||d.digestRow||d.row?.match(/event-\d+$/)?.[0];
         if(origin)screenStates.set(anchor.hash,{...screenStates.get(anchor.hash),origin,scroll:0});
       }
     }
@@ -104,6 +316,19 @@
   const field=id=>document.getElementById(id);
   const safeBack=value=>/^\/(?:today|company|calendar|weekly|briefing|observations|topic)?(?:\?|$)/.test(value||'')?value:'/today';
   function companyLink(name){return routeLink('/company',{name:A.canonical(name),back:safeBack(location.hash.slice(1)||'/')});}
+  // The route is based on the published identity. A shortened headline or a
+  // fund's lead company must never supply another participant's destination.
+  function profileHref(row){
+    const name=row.company_name||row.company;
+    if(!name||row.identity_conflict||row.identity_status==='ambiguous'||!window.RadarProfile?.canOpen(row))return '';
+    return window.RadarProfile.href(row,companyLink(name));
+  }
+  function profileLink(row,label,styled=false,href=profileHref(row)){
+    const name=readerCopy(label);
+    if(!name||!href)return styled?'<span class="rd-name">'+esc(name)+'</span>':esc(name);
+    return '<a class="rd-profile-link'+(styled?' rd-name':'')+'" data-profile-event="'+esc(A.anchor(row))+
+      '" href="'+esc(href)+'" aria-label="查看'+esc(name)+'的企业档案">'+esc(name)+'</a>';
+  }
   // History is large, so let a progressing download finish. Only immutable,
   // content-addressed versions may reuse HTTP cache across reader sessions.
   let historyKey='';
@@ -233,7 +458,10 @@
   const originalWeeklyLoad=loadWeeklyData,originalBriefingLoad=loadBriefingData;
   loadWeeklyData=week=>reuseRequest(dataRequests,'week:'+week,()=>originalWeeklyLoad(week));
   loadBriefingData=(type,id)=>reuseRequest(dataRequests,'brief:'+type+':'+id+':'+(params().original==='1'?'original':'latest:'+Math.floor(Date.now()/60000)),()=>originalBriefingLoad(type,id));
-  function trackButton(name){return '<a class="radar-track" href="'+esc(companyLink(name))+'" aria-label="查看'+esc(name)+'历次进展">历次进展</a>';}
+  function trackButton(name,profile){
+    const label=profile===''?'历次报道':profile?'企业档案':'历次进展';
+    return '<a class="radar-track" href="'+esc(profile||companyLink(name))+'" aria-label="查看'+esc(name)+label+'">'+label+'</a>';
+  }
   function readingBadge(name){return window.RadarInterpretation?.badge(name,safeBack(location.hash.slice(1)||'/'))||'';}
   function originTitle(title){return title&&!A.roundup(title)?'<details class="radar-original-source"><summary>原文标题</summary><p>'+esc(title)+'</p></details>':'';}
   function extendCard(html,item,compact){
@@ -596,7 +824,7 @@
     const active=target?(entries.watch.some(p=>A.anchor(p.row)===target)?'watch':'edition'):
       Object.hasOwn(titles,view)?view:'picks';
     const label=r=>portfolioHeadline(r,edition)||r.event_headline||r.event_desc||r.reason||r.title||r.article_title||company(r);
-    const companyAnchor=n=>'<a class="rd-name" href="'+esc(companyLink(n))+'">'+esc(readerCopy(n))+'</a>';
+    const companyAnchor=n=>profileLink({company:n},n,true);
     const go=r=>esc(r.lens==='watch'?companyLink(company(r)):eventLink({...r,date:day}));
     const monthDay=t=>/^\d{4}-\d\d-\d\d$/.test(t)?(t.slice(0,4)!==shanghaiDay().slice(0,4)?t.slice(0,4)+'年':'')+Number(t.slice(5,7))+'月'+Number(t.slice(8))+'日':'';
     const mast=title=>'<div class="rd-byline"><h2>'+esc(readerCopy(title))+'</h2><a href="'+esc(routeLink('/calendar',{month:day.slice(0,7)}))+'" aria-label="按日期浏览，当前为'+esc(day)+'"><time datetime="'+esc(day)+'">'+esc(monthDay(day))+'</time>  ›</a></div>';
@@ -605,8 +833,11 @@
       const origin=link?'<a href="'+esc(link)+'"'+(r.article_title?' title="'+esc(r.article_title)+'"':'')+' target="_blank" rel="noopener noreferrer" aria-label="阅读'+esc(r.source||'报道')+'原文">'+esc(r.source||'原文')+' ↗</a>':esc(r.source);
       return origin+(published?(origin?' · ':'')+'<time datetime="'+esc(date)+'">'+esc(published)+'</time>'+(active==='picks'?'报道':''):'');
     };
-    const risks=d.risks.length?'<aside class="rd-risk"><h3>风险提示</h3><ul>'+d.risks.map(r=>
-      '<li><a href="'+go(r)+'">'+esc(readerCopy(label(r).includes(company(r))?label(r):company(r)+'｜'+label(r)))+'</a></li>').join('')+'</ul></aside>':'';
+    const risks=d.risks.length?'<aside class="rd-risk"><h3>风险提示</h3><ul>'+d.risks.map(r=>{
+      const name=company(r),headline=readerCopy(label(r)),profile=profileHref(r);
+      if(!profile)return '<li><a href="'+go(r)+'">'+esc(headline.includes(name)?headline:name+'｜'+headline)+'</a></li>';
+      return '<li>'+profileLink(r,name,false,profile)+'<a href="'+go(r)+'">'+esc(headline)+'</a></li>';
+    }).join('')+'</ul></aside>':'';
     const intro=past?'':editionNotice(data);
     const empty='<p class="rd-empty">这一期没有相应的企业动态。</p>';
     // Only use an editorial choice tied to a specific part of this exact issue.
@@ -753,13 +984,14 @@
       }
       function story({p,group,choice,portfolio},mode=''){
         const r=p.row,raw=company(r),g=note(p),name=g.name||readerCopy(raw);
+        const profile=p.conflict?'':profileHref(r);
         const lead=introduction({p,group,choice});
         const concise=choice&&!choice.part&&g.why&&(g.reason||r.event_type==='融资');
         const title=readerCopy(lead?.title||(concise?g.headline:choice?.change)||g.headline||label(r));
         const strip=t=>{
           const prefix=t.startsWith(raw)?raw:t.startsWith(name)?name:'';
           const rest=t.slice(prefix.length).trim();
-          return rest&&!/^(?:科技|股份|有限)公司|^科技(?!类|成果)/.test(rest)?rest:t;
+          return rest&&!/^[（(]|^(?:科技|股份|有限)公司|^科技(?!类|成果)/.test(rest)?rest:t;
         };
         let action=title.startsWith('回顾｜'+name)?'回顾｜'+strip(title.slice(3)):strip(title);
         if(mode==='watch'&&!title.includes(name))action=title;
@@ -781,7 +1013,7 @@
           return '<span class="rd-watch-extra">'+esc(headline)+'</span>';
         }).join('');
         const portfolioList=portfolio?'<span class="rd-fund">'+esc(portfolio.fund)+'已投企业'+
-          '<span>'+[p,...portfolio.others].map(x=>esc(note(x).name||company(x.row))).join('、')+'</span></span>':'';
+          '<span>'+[p,...portfolio.others].map(x=>profileLink(x.row,note(x).name||company(x.row))).join('')+'</span></span>':'';
         const published=A.eventTiming(r,day).published;
         const imprint=published?'<time class="rd-pub" datetime="'+esc(published)+'">'+esc(published.slice(0,4)===day.slice(0,4)?published.slice(5).replace('-','/'):published)+' 报道</time>':'';
         const stamp=!r.event_headline&&p.timing.event?'<small>事件 '+esc(p.timing.event)+'</small>':'';
@@ -807,7 +1039,7 @@
           const body=featureBody+
             line(row.event_desc||row.reason)+(!stale&&readableInsight(row.insight)?line(evidenceInsight(row,focusPart)):'')+
             (row.additional||[]).filter(a=>a!==focusPart).map(a=>line(a.title,'h4')+line(a.fact)+(!stale&&readableInsight(a.insight)?line(a.insight):'')).join('');
-          const paired=portfolio?.others.includes(q)?'<div class="rd-member">'+companyAnchor(company(row))+'</div>':'';
+          const paired=portfolio?.others.includes(q)?'<div class="rd-member">'+profileLink(row,company(row),true)+'</div>':'';
           const peers=(row.hz_peers||[]).length?'<p>共同参与　'+row.hz_peers.map(companyAnchor).join(' · ')+'</p>':'';
           return '<section data-story-event="'+esc(A.anchor(row))+'">'+(paired||(q!==p||choice?.part?line(label(row),'h4'):''))+body+peers+'</section>';
         }).join('');
@@ -815,7 +1047,7 @@
         const meta=[...sources.values()].map(sourceLink).join(' · ');
         const share=r.lens!=='watch'&&window.RadarShare?.registerEvent?.({...r,date:day},lead?.part.fact);
         const links=(related?'<a class="rd-reading" href="'+esc(related)+'">企业研究</a>':'')+
-          (!p.conflict&&raw!=='相关企业'?trackButton(raw):'')+
+          (!p.conflict&&raw!=='相关企业'?trackButton(raw,profile):'')+
           (share?'<button type="button" data-radar-share="'+esc(share)+'">分享</button>':'');
         const accent=action.match(/进入[^，。]{2,18}(?:市场|$)|(?:超|近|数)?(?:\d+(?:\.\d+)?|数千)?(?:亿|万)元|\d+(?:\.\d+)?(?:%|万台|万辆)|与[^。]{2,8}?(?=合作)/)?.[0];
         const emphasis=accent?'<em>'+esc(accent)+'</em>':'';
@@ -823,19 +1055,20 @@
         const relatedPast=g.lane==='follow'&&A.relatedReport?.(r);
         const prior=g.before||(relatedPast&&relatedPast.day<day?monthDay(relatedPast.day)+' · '+relatedPast.title:'');
         const context=prior&&g.lane==='follow'&&!portfolio?'<span class="rd-before">'+esc(prior)+'</span>':'';
-        const mark=sector?subjectIcon(g.sector):'';
-        const copy=esc(readerCopy(summary));
+        const industry=sector?'<span class="rd-industry">'+subjectIcon(g.sector)+sector+'</span>':'';
+        const copy=esc(readerCopy(publicDetail(r,summary)));
         const angle=copy;
         const cue=earlierCoverage(r)+sourceCue(r,name);
         const otherNews=group.filter(x=>x!==p&&x.row.lens!=='watch'&&!portfolio?.others.includes(x));
         const contextLine=otherNews.map(x=>note(x).headline||label(x.row)).filter(h=>h&&/仅此一家|唯一获评/.test(h)).slice(0,1)
           .map(h=>'<span class="rd-related-fact">'+esc(readerCopy(h.replace(/^.*?入选/,'入选')))+'</span>').join('');
-        return '<article class="rd-story" data-focus-event="'+esc(A.anchor(r))+'"><details><summary>'+
-          '<h3 title="'+esc(readerCopy(raw))+'" aria-label="'+esc(readerCopy(title))+'"><span class="rd-identity"><strong>'+esc(readerCopy(name))+'</strong>'+mark+sector+imprint+'</span>'+
+        return '<article class="rd-story" data-focus-event="'+esc(A.anchor(r))+'">'+
+          '<div class="rd-identity"><strong>'+profileLink(r,name,false,profile)+'</strong>'+industry+imprint+'</div>'+
+          '<details><summary><h3 title="'+esc(readerCopy(raw))+'" aria-label="'+esc(readerCopy(title))+'">'+
           (action?'<span class="rd-action">'+headingText+'</span>':'')+'</h3>'+
-          (summary?'<span class="rd-angle">'+angle+'</span>':'')+contextLine+stamp+context+portfolioList+relatedFacts+
+          (summary?'<span class="rd-angle">'+angle+'</span>':'')+contextLine+stamp+context+relatedFacts+
           '</summary><div class="rd-evidence">'+parts+cue+'<div class="rd-source">'+(meta?'<span>'+meta+'</span>':'')+
-          '<span class="rd-read-links">'+links+'</span></div></div></details></article>';
+          '<span class="rd-read-links">'+links+'</span></div></div></details>'+portfolioList+'</article>';
       }
       const date='<a class="rd-issue-date" href="'+esc(routeLink('/calendar',{month:day.slice(0,7)}))+'" aria-label="按日期浏览，当前为'+esc(day)+'"><time datetime="'+esc(day)+'">'+esc(monthDay(day))+'</time>收录 ›</a>';
       const first=main.length&&note(main[0].p).lane==='first';
@@ -872,8 +1105,9 @@
       }).join('');
       const links=[...sources.values()].map(sourceLink).join(' · ');
       const share=lead.row.lens!=='watch'&&window.RadarShare?.registerEvent?.({...lead.row,date:day});
-      return '<article class="rd-card" data-kind="'+(lead.row.lens==='watch'?'watch':'news')+'" data-digest-row="'+esc(A.anchor(lead.row))+'" tabindex="-1"><header>'+companyAnchor(name)+'</header>'+parts+
-        (links?'<div class="rd-citations">'+links+'</div>':'')+'<footer>'+trackButton(name)+readingBadge(name)+
+      const profile=lead.conflict?'':profileHref(lead.row);
+      return '<article class="rd-card" data-kind="'+(lead.row.lens==='watch'?'watch':'news')+'" data-digest-row="'+esc(A.anchor(lead.row))+'" tabindex="-1"><header>'+profileLink(lead.row,name,true,profile)+'</header>'+parts+
+        (links?'<div class="rd-citations">'+links+'</div>':'')+'<footer>'+(lead.conflict?'':trackButton(name,profile))+readingBadge(name)+
         (share&&group.length===1?'<button type="button" data-radar-share="'+esc(share)+'">分享</button>':'')+'</footer></article>';
     }
     const rows=active==='risk'?[]:layout(entries[active]||news);
@@ -1198,6 +1432,7 @@
       '<p>'+esc(readerCopy(a.fact))+'</p></section>').join('');
   }
   function lookupCompany(r,name){
+    if(window.RadarProfile)return !!name&&window.RadarProfile.canOpen(r);
     if(!name||r.identity_conflict||r.identity_status==='ambiguous')return false;
     if(['product','research_team','institution','university','person','project'].includes(r.subject_type))return false;
     if(/(?:大学|学院|实验室|研究团队|研究小组|课题组|研究中心|高校)$|\b(?:universit(?:y|ies)|college|school|institute|UC\s+[A-Za-z]+)\b/i.test(name))return false;
@@ -1251,14 +1486,15 @@
       candidates.find(t=>/用于|投向|量产|计划|目标|交付|获批/.test(t))||candidates[0]||'';
     return {name,headline:title,sector:!r.reader_sector_basis&&A.sectors(r)[0],why};
   }
-  function streamHeading(r,note,meta='',grouped=false){
+  function streamHeading(r,note,meta='',grouped=false,wrap=(byline,headline)=>byline+headline,profile=profileHref(r)){
     // Mirror the exact calendar headline on arrival. Moving the leading name
     // to a different line would break the title the reader just selected.
     if(note?.calendarTitle){
-      const title=note.calendarTitle,name=note.name;
-      const subject=name&&title.startsWith(name)?'<strong class="rd-event-name">'+esc(name)+'</strong>':'';
+      const title=note.calendarTitle,name=note.name||r.company_name||r.company;
+      const subject='<strong class="rd-event-name">'+profileLink(r,name,false,profile)+'</strong>';
       const tag=publicField(note.sector)?'<span class="rd-event-sector">'+esc(note.sector)+'</span>':'';
-      return '<span class="rd-flash-byline">'+tag+meta+'</span><h3 class="rd-event-headline" aria-label="'+esc(title)+'">'+subject+streamAction(subject?title.slice(name.length):title)+'</h3>';
+      return wrap(grouped?'':'<span class="rd-flash-byline">'+subject+tag+meta+'</span>',
+        '<h3 class="rd-event-headline" aria-label="'+esc(title)+'">'+streamAction(title)+'</h3>');
     }
     const name=readerCopy(note?.name||r.company_name||r.company||'').trim();
     const sourceTitle=readerCopy(note?.headline||timelineEventText(r).headline).trim();
@@ -1267,21 +1503,23 @@
     // beginning with a date, quotation or another participant in its entirety.
     const prefix=headline.match(/^回顾[｜|]/)?.[0]||'';
     const rest=name&&headline.startsWith(prefix+name)?headline.slice(prefix.length+name.length).trim():'';
-    const action=rest&&!/^[，。！？、；：:.,!?）)》”"’]|^(?:股份|有限|科技有限)公司/.test(rest)?rest:headline;
+    const action=rest&&!/^[（(，。！？、；：:.,!?）)》”"’]|^(?:股份|有限|科技有限)公司/.test(rest)?rest:headline;
     const sector=note?note.sector:!r.reader_sector_basis&&A.sectors(r)[0];
-    const why=publicField(note?.why)?readerCopy(note.why).trim():'',plain=text=>text.replace(/[\s。！？!?]+$/g,'');
+    const why=publicField(note?.why)?readerCopy(publicDetail(r,note.why)).trim():'',plain=text=>text.replace(/[\s。！？!?]+$/g,'');
     const repeated=[headline,action,r.title].some(t=>t&&plain(t)===plain(why));
     const marked=esc(why);
     const lead=prefix&&action!==headline?'<span class="rd-event-leadin">'+esc(prefix)+'</span>':'';
-    if(grouped&&note?.compact&&note.short)return '<h3 class="rd-event-headline" aria-label="'+esc(headline)+'">'+esc(note.short)+'</h3>';
-    const identity='<span class="rd-event-identity">'+lead+'<strong class="rd-event-name">'+esc(name)+'</strong>'+
+    if(grouped&&note?.compact&&note.short)return wrap('','<h3 class="rd-event-headline" aria-label="'+esc(headline)+'">'+esc(note.short)+'</h3>');
+    const identity=grouped?'':'<span class="rd-event-identity">'+lead+'<strong class="rd-event-name">'+profileLink(r,name,false,profile)+'</strong>'+
       (publicField(sector)&&sector!==name?'<span class="rd-event-sector">'+esc(sector)+'</span>':'')+'</span>';
     const before=note?.lane==='follow'&&publicField(note.before)?readerCopy(note.before):'';
     const category=grouped?streamCategory(r,A.eventTiming(r,r.date)):'';
     const tag=grouped&&prefix&&action!==headline?prefix:category&&!action.startsWith(category)?category+'｜':'';
-    return '<span class="rd-flash-byline">'+identity+meta+'</span><h3 class="rd-event-headline" aria-label="'+esc(headline)+'">'+esc(tag)+streamAction(action)+'</h3>'+
+    return wrap(grouped?'':'<span class="rd-flash-byline">'+identity+meta+'</span>',
+      '<h3 class="rd-event-headline" aria-label="'+esc(headline)+'">'+esc(tag)+streamAction(action)+'</h3>'+
       (why&&!repeated?'<span class="rd-event-why">'+marked+'</span>':'')+
-      (before?'<span class="rd-event-before"><b>此前</b>'+esc(before)+'</span>':'');
+      (before?'<span class="rd-event-before"><b>此前</b>'+esc(before)+'</span>':''));
+
   }
   function streamRow(r,open=false,inCompany=false,latest=false,reading,grouped=false){
     if(inCompany)return timelineRow(r,open,latest);
@@ -1293,12 +1531,14 @@
     const eventDate=timing.event?(timing.kind==='plan'?'计划 ':'事件 ')+timing.event:'';
     const dates=[eventDate,timing.published&&r.date!==timing.published?'收录 '+r.date:''].filter(Boolean).join(' · ');
     const body=r.previewOnly?'<p class="radar-detail-loading" role="status">正在读取详情…</p>':readingBody(r).body;
-    return '<article class="radar-stream-item radar-dynamic-item'+(note.compact&&note.short?' rd-inline-news':'')+(category==='风险'?' radar-risk-item':'')+'" data-row="'+esc(key)+'" data-lane="'+esc(note?.lane)+'">'+
+    const profile=profileHref(r);
+    const heading=streamHeading(r,note,meta,grouped,(byline,headline)=>byline+
       '<details class="radar-event-details" data-event-details="'+esc(key)+'" '+(open?'open':'')+'>'+
-      '<summary>'+streamHeading(r,note,meta,grouped)+'</summary>'+
+      '<summary>'+headline+'</summary>',profile);
+    return '<article class="radar-stream-item radar-dynamic-item'+(note.compact&&note.short?' rd-inline-news':'')+(category==='风险'?' radar-risk-item':'')+'" data-row="'+esc(key)+'" data-lane="'+esc(note?.lane)+'">'+heading+
       (dates?'<p class="rd-event-dates">'+esc(dates)+'</p>':'')+
       '<div class="radar-event-body" tabindex="-1">'+body+'</div>'+
-      '<div class="rd-event-actions">'+(params().target===A.anchor(r)?streamBack(params().back,'rd-stream-back'):'')+'<a class="rd-event-company" href="'+esc(companyLink(r.company))+'" aria-label="查看'+esc(readerCopy(company))+'历次进展">'+(lookupCompany(r,readerCopy(company))?'企业进展':'历次报道')+' →</a>'+
+      '<div class="rd-event-actions">'+(params().target===A.anchor(r)?streamBack(params().back,'rd-stream-back'):'')+'<a class="rd-event-company" href="'+esc(profile||companyLink(r.company))+'" aria-label="查看'+esc(readerCopy(company))+'历次报道">'+(profile?'企业进展':'历次报道')+' →</a>'+
       '<button type="button" data-collapse-record aria-label="收起'+esc(readerCopy(company))+'的动态详情">收起 ↑</button></div></details>'+observations(r)+'</article>';
   }
   async function hydrateRecord(article){
@@ -1522,6 +1762,26 @@
         }
       }
     }
+    // On return, restore the tapped name even for a filtered or calendar
+    // URL whose original target sits much further up the list.
+    if(profileReturn?.source===key&&returnRoute.startsWith('/company?')){
+      const prev=profileReturn;profileReturn=null;
+      const links=[...document.querySelectorAll('a[data-profile-event]')];
+      const same=a=>a?.dataset.profileEvent===prev.event&&a.hash===prev.destination&&!a.closest('details:not([open])');
+      const anchor=same(links[prev.index])?links[prev.index]:links.find(same);
+      if(anchor){
+        window.scrollTo({top:prev.scroll,behavior:'instant'});
+        anchor.focus({preventScroll:true});
+        // The route-specific layout class lands in the current paint. Measure
+        // after that frame, and never counteract a reader who already scrolled.
+        if(prev.scroll&&!anchor.closest('.rd-flash-owner'))requestAnimationFrame(()=>{
+          if(!anchor.isConnected||activeKey!==key||Math.abs(window.scrollY-prev.scroll)>1)return;
+          const offset=anchor.getBoundingClientRect().top-prev.top;
+          if(Math.abs(offset)>1)window.scrollBy({top:offset,behavior:'instant'});
+        });
+        return;
+      }
+    }
     if(target){
       if(Router.getRoute()==='/'&&/^event-\d+$/.test(target)){
         const el=document.querySelector('[data-digest-event="'+target+'"]'),card=el?.closest('.rd-card');
@@ -1610,7 +1870,7 @@
         const note=notes[0],name=readerCopy(note.name||r.company||r.company_name||'');
         const sector=publicField(note.sector)?'<span class="rd-event-sector">'+esc(note.sector)+'</span>':'';
         html+='<div class="rd-event-story" role="group" aria-label="'+esc(name)+'">'+
-          '<div class="rd-flash-owner"><strong class="rd-event-name">'+esc(name)+'</strong>'+sector+
+          '<div class="rd-flash-owner"><strong class="rd-event-name">'+profileLink(r,name)+'</strong>'+sector+
           storyMeta(r,A.eventTiming(r,r.date),note.lane)+'</div>';
       }
       for(const [j,row] of group.entries()){
@@ -1881,9 +2141,8 @@
     const timeline=grouped.length?'<div id="radar-stream" class="radar-timeline" aria-label="历次报道与解读"></div><div data-stream-end aria-hidden="true" hidden></div>':'';
     const months=timelineMonths(grouped),multiYear=new Set(months.map(item=>item.key.slice(0,4))).size>1,contexts=new Set(screenStates.get(activeKey)?.contexts||[]);
     const monthIndex=months.length>1?'<nav id="radar-month-index" class="radar-month-index" aria-label="按月份定位">'+months.map(item=>'<button type="button" data-timeline-month="'+esc(item.key)+'" aria-label="定位'+esc(item.key==='undated'?'未标注日期':item.key.slice(0,4)+'年'+Number(item.key.slice(5))+'月')+'" aria-current="false">'+esc(item.key==='undated'?'未标注日期':(multiYear?item.key.slice(0,4)+'年 ':'')+Number(item.key.slice(5))+'月')+'</button>').join('')+'</nav>':'';
-    return '<div class="radar-company-view'+(months.length<2?' radar-single-month':'')+'"><div class="radar-page-heading"><h2>历次进展</h2><a class="radar-text-link radar-back-button" href="#'+esc(safeBack(params().back))+'">← 返回</a></div><div class="radar-company-heading"><h2 title="'+esc(readerCopy(canonical))+'">'+esc(readerCopy(window.RadarObservations?.displayName(canonical)||canonical))+'</h2>'+
-      '<p>'+esc(latest?[latest.sector,latest.location].filter(v=>publicField(v)&&!/未知|待核|待分类|待确认|未分类|未披露|待补|暂无|地点线索|正文提及/.test(v)).join(' · '):readerTracks.length?'':'暂无相关报道')+'</p>'+
-      '<div class="radar-company-reading-row">'+(grouped.length?'<p>'+grouped.length+' 项动态'+(all.length!==grouped.length?' · '+all.length+' 条报道':'')+(originalCount?' · '+originalCount+' 篇来源':'')+(earliest?' · 最早记录 <time>'+esc(earliest)+'</time>':'')+'</p>':'')+(window.RadarInterpretation?.control(canonical)||'')+'</div><div class="radar-company-utilities">'+
+    return '<div class="radar-company-view'+(months.length<2?' radar-single-month':'')+ '">'+profileHead(name,own)+
+      '<div class="radar-company-reading-row">'+(grouped.length?'<p><strong>历次进展</strong>'+grouped.length+' 项动态'+(all.length!==grouped.length?' · '+all.length+' 条报道':'')+(originalCount?' · '+originalCount+' 篇来源':'')+(earliest&&grouped.length>1?' · 最早记录 <time>'+esc(earliest)+'</time>':'')+'</p>':'')+(window.RadarInterpretation?.control(canonical)||'')+'</div><div class="radar-company-utilities">'+
       (all.some(row=>row.identity_status==='ambiguous')?'<span>同名企业的报道分开列出</span>':'')+
       (names.length>1?'<details class="radar-company-context" data-company-context="names" '+(contexts.has('names')?'open':'')+'><summary>报道中的名称 '+names.length+'</summary><p>'+names.map(esc).join('、')+'</p>'+(entity&&A.safeURL(entity.source)?'<a href="'+esc(entity.source)+'" target="_blank" rel="noopener noreferrer">名称沿革</a>':'')+'</details>':'')+
       (refs.length?'<details class="radar-company-context" data-company-context="briefings" '+(contexts.has('briefings')?'open':'')+'><summary>简报收录 '+refs.length+'</summary><div class="radar-brief-links">'+refs.slice().reverse().map(b=>'<a href="'+esc(routeLink('/briefing',{type:b.type,id:b.id,back:location.hash.slice(1)}))+'">'+esc((b.type==='weekly'?'周简报 ':'月简报 ')+b.id)+'</a>').join('')+'</div></details>':'')+'</div>'+(window.RadarInterpretation?.panel(canonical)||'')+(window.RadarObservations?.related(canonical)||'')+'</div>'+
@@ -1916,7 +2175,7 @@
       const state=window.RadarData;
       const plainFeed=location.hash==='#/today'&&!location.search;
       if(state.home&&((!ordinaryRadarHome()&&!plainFeed)||state.home.day!==radarLocalDay())){
-        mount(Views.loading());
+        mount(r==='/company'?companyShell(p.name||''):Views.loading());
         const full=await completeDirectory(state.home);
         if(!current())return;
         installDirectory(full);
@@ -1956,8 +2215,9 @@
         if(saved){field('radar-filter-more').hidden=!saved.advanced;document.querySelector('[data-toggle-filter]').setAttribute('aria-expanded',String(saved.advanced));}
         await filter(false);return;
       }else if(r==='/company'){
-        mount('<div class="radar-page-heading"><h2>历次进展</h2><a class="radar-text-link radar-back-button" href="#'+esc(safeBack(p.back))+'">← 返回</a></div><div class="radar-company-heading radar-company-loading"><h2>'+esc(readerCopy(window.RadarObservations?.displayName(A.canonical(p.name||''))||A.canonical(p.name||'')))+'</h2><p role="status">正在读取历次进展…</p><div class="radar-ai-skeleton" aria-hidden="true"><span></span><span></span><span></span></div></div>');const records=await readCompany(p.name||'');if(seq!==renderSequence)return;
-        if(p.name)document.title=readerCopy(window.RadarObservations?.displayName(A.canonical(p.name))||A.canonical(p.name))+'｜历次进展｜寻龙雷达';
+        mount(companyShell(p.name||''));
+        const records=await readCompany(p.name||'');if(!current())return;
+        if(p.name)document.title=readerCopy(window.RadarObservations?.displayName(p.name)||p.name)+'｜企业档案｜寻龙雷达';
         mount(companyPage(p.name||'',records));if(currentRows.length)showRows(true);
         const subject=A.canonical(p.name||'');
         const articleRequest=p.reading==='1'&&m.company_interpretations?.[subject]?.has_article;
@@ -2007,7 +2267,9 @@
         if(seq!==renderSequence)return;restoreScreen(key,p.target);
         if(autoReading&&!window.RadarComponents?.openReading(autoReading)){pendingReadingRestore={key,saved};window.RadarInterpretation?.open(autoReading);}
       });
-    }catch(error){if(seq===renderSequence){mount('<div class="radar-empty" role="alert">'+esc(error.message||'内容暂时无法读取')+'<p><button class="radar-text-link" type="button" data-retry-page>重新读取</button> · '+returnAfterFailure(p,r)+'</p></div>');}}
+    }catch(error){if(seq===renderSequence){
+      if(r==='/company'&&p.name&&selectProfile(p.name,[])){mount(companyShell(p.name,true));return;}
+      mount('<div class="radar-empty" role="alert">'+esc(error.message||'内容暂时无法读取')+'<p><button class="radar-text-link" type="button" data-retry-page>重新读取</button> · '+returnAfterFailure(p,r)+'</p></div>');}}
   };
   // A restored mobile tab must not hold yesterday's compact issue indefinitely.
   function checkHomeDate(){
@@ -2028,6 +2290,13 @@
   const nav=Router.updateNavActive;
   Router.updateNavActive=function(){nav.call(this);const route=this.getRoute();if(route==='/company'){document.querySelector('[data-route="'+(/^\/(observations|topic)/.test(params().back||'')?'/observations':'/today')+'"]')?.classList.add('active');}if(route==='/topic'||route==='/weekly')document.querySelector('[data-route="/observations"]')?.classList.add('active');document.querySelectorAll?.('.nav-item').forEach(item=>{if(item.classList.contains('active'))item.setAttribute('aria-current','page');else item.removeAttribute('aria-current');});};
   document.addEventListener('click',e=>{
+    // Keep metadata and whitespace tappable without putting a link inside a
+    // disclosure control. Enter and Space still use the native summary.
+    const byline=e.target.closest('.rd-story>.rd-identity,.rd-story>.rd-fund,.radar-dynamic-item>.rd-flash-byline,.rd-event-story>.rd-flash-owner');
+    if(byline&&!e.target.closest('a')){
+      byline.parentElement.querySelector('details>summary')?.click();
+      return;
+    }
     const copy=e.target.closest('[data-copy-name]');
     if(copy){
       const name=copy.dataset.copyName;
@@ -2038,7 +2307,7 @@
         copy.replaceWith(text);text.focus({preventScroll:true});text.select();text.setSelectionRange(0,name.length);
       };
       if(navigator.clipboard?.writeText)navigator.clipboard.writeText(name).then(()=>{
-        copy.textContent='已复制';setTimeout(()=>{copy.textContent='复制名称';},1800);
+        copy.dataset.label||=copy.textContent;copy.textContent='已复制';setTimeout(()=>{copy.textContent=copy.dataset.label;},1800);
       },fallback);
       else fallback();
       return;
