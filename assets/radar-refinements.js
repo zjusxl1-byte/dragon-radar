@@ -68,9 +68,22 @@
   }
   async function readProfiles(bucket){
     try{
-      if(!/^[0-3][a-f0-9]$/.test(bucket))return new Map();
-      const packet=await readRadarJSON('./data/profiles-v1/'+bucket+'.json?t='+Date.now(),
-        '暂时无法读取企业档案',3000,{cache:'no-store',mode:'same-origin',redirect:'error',priority:'high'});
+      if(!/^[0-3][a-f0-9]$/.test(bucket))return null;
+      const key=location.hash;
+      const load=timeout=>readRadarJSON('./data/profiles-v1/'+bucket+'.json?t='+Date.now(),
+        '暂时无法读取企业档案',timeout,{cache:'no-store',mode:'same-origin',redirect:'error',priority:'high'});
+      try{return await load(1700);}
+      catch(error){
+        // A stalled small shard can be retried once on this visit only.
+        if(error.name==='TimeoutError'&&location.hash===key)return await load(3000);
+        return null;
+      }
+    }catch{return null;}
+  }
+  // Validate against the directory in force at display time, even if the
+  // packet arrived earlier than the full directory.
+  function profileCards(bucket,packet){
+    try{
       if(packet?.schema!=='radar-profiles.v1'||packet.bucket!==bucket||!Array.isArray(packet.profiles))return new Map();
       const result=new Map(),names=new Map();
       for(const card of packet.profiles){
@@ -183,7 +196,9 @@
     return teaser;
   }
   function companyShell(name,error=false,profiles=null){
-    return '<div class="radar-company-view radar-single-month">'+profileHead(name,[],profiles)+
+    const event=!profiles&&profileVisit?.hash===activeKey&&currentReport(name,params().entity,profileVisit);
+    const intro=event&&canOpen(event)&&publicField(event.event_headline)?'<div class="rp-intro"><b>报道提到</b>'+esc(readerCopy(event.event_headline))+'</div>':'';
+    return '<div class="radar-company-view radar-single-month">'+profileHead(name,[],profiles)+intro+
       '<div class="rp-pending" role="status">'+(error?'历次报道暂时无法读取。<button class="radar-text-link" type="button" data-retry-page>重新读取</button>':
       '正在读取历次进展…<div class="radar-ai-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>')+'</div></div></div>';
   }
@@ -323,20 +338,72 @@
     const stamp=Date.parse(day+'T00:00:00Z');
     return Number.isFinite(stamp)&&new Date(stamp).toISOString().slice(0,10)===day?stamp:NaN;
   }
-  function publicSlice(manifest,query,local){
-    const {kind,v,id,from,to}=query;
-    if(!publicationID(v)||!window.crypto?.subtle?.digest||typeof TextDecoder!=='function'||
-       typeof Promise.any!=='function'||params().v||Router.getRoute()==='/briefing')return local();
-    const client='reader_public_v1_6IFia7ug18zylRpjGgxkkESFb9xNWBGV'; // Public reader identifier, scoped to published queries only.
+  function sliceURL(query){
     const endpoint='https://goamejspdrnxyfrsrpvi.supabase.co/functions/v1/radar-public-v1?';
-    const url=endpoint+new URLSearchParams({app:'radar-mobile-v1',...query});
-    const range=kind==='range';
+    return endpoint+new URLSearchParams({app:'radar-mobile-v1',...query});
+  }
+  function fetchSlice(url,range){
+    const client='reader_public_v1_6IFia7ug18zylRpjGgxkkESFb9xNWBGV'; // Public reader identifier, scoped to published queries only.
     const verify=async response=>{
       const hash=response.headers.get('X-Radar-Sha256');
       if(!publicationID(hash))throw Error('missing_digest');
       const bytes=await response.arrayBuffer();
-      if(await radarDigest(bytes)!==hash||window.RadarData.manifest!==manifest)throw Error('changed');
-      const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+      if(await radarDigest(bytes)!==hash)throw Error('changed');
+      return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+    };
+    return readIndexJSON(url,'查询暂不可用',range?9500:4500,
+        {mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',
+          headers:{'X-Radar-Reader':client}},verify);
+  }
+  // A tap may identify the exact public subject before the directory arrives.
+  // No user-entered text is sent. Unchecked rows never enter the reader cache.
+  function currentReport(name,id,tap,day=window.RadarData?.manifest?.summary?.today?.fullEdition){
+    if(!day||!name||!/^dr-u-[a-f0-9]{20}$/.test(id))return;
+    const rows=[...(day.targets||[]),...(day.radar_watch||[]),...(day.negatives||[])]
+      .filter(r=>keyName(rowName(r))===keyName(name));
+    if(rows.some(r=>blockedSubject(r)||r._radarSnapshot||r.company_entity_id!==id))return;
+    const matches=rows.filter(r=>rowName(r)===name&&(!tap||tap.link&&tap.link===r.link&&tap.event===A.anchor(r)));
+    return matches.length===1?matches[0]:null;
+  }
+  let entryCompany;
+  function planCompany(home,tap){
+    if(!home||home.day!==radarLocalDay()||!radarQueryRoute()||!location.hash.startsWith('#/company?')||
+       !publicationID(home.manifest?.history_version)||typeof Promise.any!=='function')return;
+    const {name,entity:id}=Object.fromEntries(new URLSearchParams(location.hash.split('?')[1]));
+    if(!name||!/^dr-u-[a-f0-9]{20}$/.test(id))return;
+    const entries=home.manifest.reading_entities.filter(e=>e.id===id||
+      [e.name,...(e.aliases||[])].some(a=>keyName(a)===keyName(name)));
+    const e=entries[0];
+    if(entries.length!==1||e.name!==name||e.id!==id||e.aliases?.length||blockedSubject(e))return;
+    const day=tap?home.manifest.summary.today.fullEdition:JSON.parse(home.daily_json);
+    const report=currentReport(name,id,tap,day);
+    if(!report||report.reading_group||tap&&A.archiveNames(name).length!==1)return;
+    const url=sliceURL({kind:'company',v:home.manifest.history_version,id});
+    return {key:location.hash,version:home.manifest_sha256,day:home.day,url,started:Date.now(),
+      data:fetchSlice(url,false).catch(()=>null)};
+  }
+  // A direct link can prepare the same query from a freshly verified home.
+  // Discard it across navigation and only consume it on the matching edition.
+  function prepareCompany(home){
+    if(window.RadarData?.loaded||entryCompany)return;
+    try{
+      const plan=planCompany(home);
+      if(!plan)return;
+      plan.bucket=A.bucket(new URLSearchParams(location.hash.split('?')[1]).get('name'));
+      plan.packet=readProfiles(plan.bucket);
+      entryCompany=plan;
+      const drop=()=>{if(entryCompany===plan)entryCompany=null;};
+      window.addEventListener('hashchange',drop,{once:true});
+      setTimeout(drop,30000);
+    }catch{ /* Optional preparation never blocks normal entry. */ }
+  }
+  function publicSlice(manifest,query,local,prepared){
+    const {kind,v,id,from,to}=query;
+    if(!publicationID(v)||!window.crypto?.subtle?.digest||typeof TextDecoder!=='function'||
+       typeof Promise.any!=='function'||params().v||Router.getRoute()==='/briefing')return local();
+    const range=kind==='range',url=sliceURL(query);
+    const verify=data=>{
+      if(window.RadarData.manifest!==manifest)throw Error('changed');
       if(data?.version!==v||!data.rows||typeof data.rows!=='object'||Array.isArray(data.rows)||
          !Number.isSafeInteger(data.count)||data.count<0||
          (range?data.from!==from||data.to!==to:data.id!==id||!data.count))throw Error('mismatch');
@@ -366,14 +433,15 @@
     return reuseRequest(range?rangeRequests:companyRequests,url,()=>{
       // Let a small query finish before starting the larger static transfer.
       // An error starts the fallback immediately. The first valid result wins.
+      const early=prepared?.url===url?prepared:null;
+      const elapsed=early?Math.max(0,Date.now()-early.started):0;
       let timer,start;
       const fallback=new Promise((resolve,reject)=>{
         start=()=>{if(!start)return;start=null;Promise.resolve().then(local).then(resolve,reject);};
-        timer=setTimeout(start,range?2800:850);
+        timer=setTimeout(start,range?2800:Math.max(0,850-elapsed));
       });
-      const remote=readIndexJSON(url,'查询暂不可用',range?9500:4500,
-        {mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',
-          headers:{'X-Radar-Reader':client}},verify)
+      const pending=early?early.data:fetchSlice(url,range);
+      const remote=pending.then(verify)
         .catch(error=>{start?.();throw error;});
       return Promise.any([fallback,remote]).catch(error=>{throw error.errors[0];})
         .finally(()=>{clearTimeout(timer);start=null;});
@@ -414,7 +482,7 @@
     historyPromise=pending;
     return pending;
   }
-  function readCompany(name,requestedID){
+  function readCompany(name,requestedID,prepared){
     const manifest=window.RadarData.manifest,versions=manifest.company_history_buckets||{};
     const readArchive=async n=>{
       const canonical=A.canonical(n),matches=r=>A.canonical(r.company)===canonical;
@@ -432,7 +500,7 @@
       if(entry&&n===name&&canonical===n&&entry.name===n&&entry.id===requestedID&&
          /^dr-u-[a-f0-9]{20}$/.test(entry.id)&&!entry.aliases?.length&&
          A.archiveNames(n).length===1&&!blockedSubject(entry))
-        return publicSlice(manifest,{kind:'company',v:manifest.history_version,id:entry.id},loadBuckets);
+        return publicSlice(manifest,{kind:'company',v:manifest.history_version,id:entry.id},loadBuckets,prepared);
       return loadBuckets();
     };
     return readArchive(name).then(async own=>{
@@ -2209,7 +2277,8 @@
     const timeline=grouped.length?'<div id="radar-stream" class="radar-timeline" aria-label="历次报道与解读"></div><div data-stream-end aria-hidden="true" hidden></div>':'';
     const months=timelineMonths(grouped),multiYear=new Set(months.map(item=>item.key.slice(0,4))).size>1,contexts=new Set(screenStates.get(activeKey)?.contexts||[]);
     const monthIndex=months.length>1?'<nav id="radar-month-index" class="radar-month-index" aria-label="按月份定位">'+months.map(item=>'<button type="button" data-timeline-month="'+esc(item.key)+'" aria-label="定位'+esc(item.key==='undated'?'未标注日期':item.key.slice(0,4)+'年'+Number(item.key.slice(5))+'月')+'" aria-current="false">'+esc(item.key==='undated'?'未标注日期':(multiYear?item.key.slice(0,4)+'年 ':'')+Number(item.key.slice(5))+'月')+'</button>').join('')+'</nav>':'';
-    return '<div class="radar-company-view'+(months.length<2?' radar-single-month':'')+ '">'+profileHead(name,own,profiles)+
+    const pending=profiles===null?'<div class="rp-pending" role="status">正在读取企业资料…</div>':'';
+    return '<div class="radar-company-view'+(months.length<2?' radar-single-month':'')+ '">'+profileHead(name,own,profiles)+pending+
       '<div class="radar-company-reading-row">'+(grouped.length?'<p><strong>历次进展</strong>'+grouped.length+' 项动态'+(all.length!==grouped.length?' · '+all.length+' 条报道':'')+(originalCount?' · '+originalCount+' 篇来源':'')+(earliest&&grouped.length>1?' · 最早记录 <time>'+esc(earliest)+'</time>':'')+'</p>':'')+(window.RadarInterpretation?.control(canonical)||'')+'</div><div class="radar-company-utilities">'+
       (all.some(row=>row.identity_status==='ambiguous')?'<span>同名企业的报道分开列出</span>':'')+
       (names.length>1?'<details class="radar-company-context" data-company-context="names" '+(contexts.has('names')?'open':'')+'><summary>报道中的名称 '+names.length+'</summary><p>'+names.map(esc).join('、')+'</p>'+(entity&&A.safeURL(entity.source)?'<a href="'+esc(entity.source)+'" target="_blank" rel="noopener noreferrer">名称沿革</a>':'')+'</details>':'')+
@@ -2240,28 +2309,67 @@
     const current=()=>seq===renderSequence&&key===(location.hash||'#/');
     const mount=html=>{if(!current())return false;app.innerHTML=html;return true;};
     window.scrollTo({top:0,behavior:'instant'});
-    let profileRequest,bucket;
-    const startProfiles=()=>{
-      const name=p.name||'';
+    let profileRequest,bucket,prepared,packet,cards=null,timeline;
+    const name=p.name||'';
+    // Late profile data must not redraw an already usable history, collapse
+    // the reader's open stories or move their current reading position.
+    const updateCard=()=>{
+      const heading=app.querySelector('.radar-company-view > .radar-company-heading');
+      const status=heading?.querySelector(':scope > .rp-pending');
+      if(!status)return;
+      const canonical=A.canonical(name),own=timeline.filter(row=>A.canonical(row.company)===canonical);
+      const box=document.createElement('template');
+      box.innerHTML=profileHead(name,own,cards)+'</div>';
+      const overview=box.content.querySelector('.rp-overview');
+      const row=heading.querySelector('.radar-company-reading-row');
+      if(!row)return;
+      const before=row.getBoundingClientRect().top;
+      heading.classList.toggle('rp-card',!!overview);
+      heading.previousElementSibling.querySelector('h2').textContent=box.content.querySelector('h2').textContent;
+      if(overview)status.replaceWith(overview);else status.remove();
+      if(before<0)window.scrollBy({top:row.getBoundingClientRect().top-before,behavior:'instant'});
+    };
+    const startProfiles=(prior)=>{
+      cards=null;packet=undefined;
       mount(companyShell(name));
       bucket=profileBucket(name);
-      const request=profileRequest=readProfiles(bucket);
-      // The compact edition can prove a current match before the history
-      // download completes. Revalidate it against the complete directory.
-      request.then(cards=>{
-        if(current()&&request===profileRequest)mount(companyShell(name,false,cards));
+      const request=profileRequest=prior||readProfiles(bucket);
+      request.then(data=>{
+        if(!current()||request!==profileRequest)return;
+        packet=data;
+        if(window.RadarData.home&&(!prepared||!currentReport(name,p.entity,profileVisit)))return;
+        cards=profileCards(bucket,packet);
+        if(timeline)updateCard();else mount(companyShell(name,false,cards));
       });
     };
     try{
       const state=window.RadarData;
-      if(r==='/company')startProfiles();
+      if(r==='/company'){
+        if(!state.home&&entryCompany?.key===key&&entryCompany.day===radarLocalDay()&&
+           entryCompany.version===window.radarDirectorySources?.get(state.manifest)?.version&&
+           currentReport(name,p.entity))prepared=entryCompany;
+        entryCompany=null;
+        startProfiles(prepared&&prepared.bucket===profileBucket(name)?prepared.packet:null);
+        if(state.home&&profileVisit?.hash===key){
+          try{prepared=planCompany(state.home,profileVisit);}catch{ /* Use the complete directory. */ }
+        }
+      }
       const plainFeed=location.hash==='#/today'&&!location.search;
       if(state.home&&((!ordinaryRadarHome()&&!plainFeed)||state.home.day!==radarLocalDay())){
         if(r!=='/company')mount(Views.loading());
-        const full=await completeDirectory(state.home);
+        const home=state.home,full=await completeDirectory(home);
         if(!current())return;
         installDirectory(full);
-        if(r==='/company'&&(!full.same||bucket!==profileBucket(p.name||'')))startProfiles();
+        if(r==='/company'){
+          const same=home.day===radarLocalDay()&&
+            (full.same||window.radarDirectorySources?.get(full.manifest)?.version===home.manifest_sha256);
+          if(!same||!currentReport(name,p.entity,profileVisit))prepared=null;
+          if(!same||bucket!==profileBucket(name))startProfiles();
+          else if(packet!==undefined){
+            cards=profileCards(bucket,packet);
+            mount(companyShell(name,false,cards));
+          }
+        }
         document.title=routeTitle(r,p,state.manifest);
       }
       const m=state.manifest;
@@ -2298,10 +2406,12 @@
         if(saved){field('radar-filter-more').hidden=!saved.advanced;document.querySelector('[data-toggle-filter]').setAttribute('aria-expanded',String(saved.advanced));}
         await filter(false);return;
       }else if(r==='/company'){
-        const [records,profiles]=await Promise.all([readCompany(p.name||'',p.entity),profileRequest]);
+        const records=await readCompany(name,p.entity,prepared);
+        if(p.reading||saved?.aiOpen||saved?.scroll||p.target)await profileRequest;
         if(!current())return;
+        timeline=records;
         if(p.name)document.title=readerCopy(window.RadarObservations?.displayName(p.name)||p.name)+'｜企业档案｜寻龙雷达';
-        mount(companyPage(p.name||'',records,profiles));if(currentRows.length)showRows(true);
+        mount(companyPage(name,records,cards));if(currentRows.length)showRows(true);
         const subject=A.canonical(p.name||'');
         const articleRequest=p.reading==='1'&&m.company_interpretations?.[subject]?.has_article;
         if(articleRequest||(saved?saved.aiOpen:p.reading==='1'))autoReading=subject;
@@ -2352,8 +2462,8 @@
       });
     }catch(error){if(seq===renderSequence){
       if(r==='/company'&&p.name&&selectProfile(p.name,[])){
-        const cards=await profileRequest;
-        if(current())mount(companyShell(p.name,true,cards));
+        await profileRequest;
+        if(current())mount(companyShell(p.name,true,cards||new Map()));
         return;
       }
       mount('<div class="radar-empty" role="alert">'+esc(error.message||'内容暂时无法读取')+'<p><button class="radar-text-link" type="button" data-retry-page>重新读取</button> · '+returnAfterFailure(p,r)+'</p></div>');}}
@@ -2484,5 +2594,5 @@
     if(saved?.aiDetails){const details=document.querySelector('[data-ai-details]');if(details)details.open=true;}
     requestAnimationFrame(()=>{if(activeKey===key)restoreScreen(key,params().target);});
   }
-  window.RadarReading={readerCopy,onReadingPaint,briefingNotice,editionNotice,eventLink,companyLink,streamRow,dailyRows,readCompany,companyPage,timelineMonths,jumpTimelineMonth,replaceRoute};
+  window.RadarReading={readerCopy,onReadingPaint,briefingNotice,editionNotice,eventLink,companyLink,streamRow,dailyRows,readCompany:(name,id)=>readCompany(name,id),prepareCompany,companyPage,timelineMonths,jumpTimelineMonth,replaceRoute};
 })();
