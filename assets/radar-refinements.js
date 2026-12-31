@@ -544,7 +544,7 @@
       if(daily.date!==day||!Array.isArray(daily.targets))throw Error(error);
       return {manifest,daily,same,cacheKey:'day:'+day+':'+snapshot};
     }).catch(error=>{
-      if(error.name==='TimeoutError')throw error;
+      if(error.pinReason||error.name==='TimeoutError')throw error;
       throw Error('暂时无法读取最新一期，请检查网络后重试。');
     }).finally(()=>{pendingDirectory=null;});
     return pendingDirectory;
@@ -586,10 +586,13 @@
     }
     if(typeof version!=='string'||!/^[a-f0-9]{64}$/.test(version))return Promise.reject(Error('版本链接不正确'));
     // Old shares retain their source version; public snapshots may omit metadata.
-    const snapshot=window.RadarData.manifest?.snapshot_versions?.[day]?.[version]??version;
+    const pin=explicit&&radarPin();
+    const snapshot=pin?pinnedRelease(window.RadarData.manifest,pin):
+      window.RadarData.manifest?.snapshot_versions?.[day]?.[version]??version;
     if(typeof snapshot!=='string'||!/^[a-f0-9]{64}$/.test(snapshot))return Promise.reject(Error('版本链接不正确'));
     // Cache raw snapshots; current views and fixed shares derive separate copies.
-    return reuseRequest(dataRequests,'day:'+day+':'+snapshot,()=>readRadarJSON('./data/releases/'+day+'/'+snapshot+'.json','该期内容暂时无法读取，请稍后重试',20000)).then(project);
+    const request=reuseRequest(dataRequests,'day:'+day+':'+snapshot,()=>readRadarJSON('./data/releases/'+day+'/'+snapshot+'.json','该期内容暂时无法读取，请稍后重试',20000));
+    return pinWait(pin,request).then(project);
   };
   const originalWeeklyLoad=loadWeeklyData,originalBriefingLoad=loadBriefingData;
   loadWeeklyData=week=>reuseRequest(dataRequests,'week:'+week,()=>originalWeeklyLoad(week));
@@ -1704,7 +1707,7 @@
     return label?'<a class="'+style+'" href="#'+esc(safeBack(back))+'">← 返回'+label+'</a>':'';
   }
   function toolbar(p,day){
-    const scope=['today','week','all','custom'].includes(p.scope)?p.scope:
+    const scope=p.v?'today':['today','week','all','custom'].includes(p.scope)?p.scope:
       (p.from||p.to)?(p.date===p.from&&p.date===p.to?'today':'custom'):p.search==='all'?'all':'today';
     const custom=scope==='custom';
     const calendar=/^\d{4}-(?:0[1-9]|1[0-2])$/.test(p.calendar||'')?'<a class="radar-calendar-return" href="'+esc(routeLink('/calendar',{month:p.calendar}))+'">← 返回'+p.calendar.slice(0,4)+'年'+Number(p.calendar.slice(5))+'月日历</a>':'';
@@ -2248,9 +2251,13 @@
         restoreScreen(activeKey,target);
         if(slot&&target)stream.querySelector('.target-highlight')?.classList.add('rd-highlight');
       });
-    }catch{
+    }catch(error){
       if(!current())return;
       currentRows=[];
+      if(origin.v){
+        field('app-content').innerHTML=Views.error(error.pinReason?error.message:pinIssue('network').message);
+        return;
+      }
       const end=document.querySelector('[data-stream-end]');if(end)end.hidden=true;
       stream.innerHTML='<button class="radar-text-link" data-retry-history type="button">重新读取</button>';
       status.textContent=scope==='today'?'本期暂时无法读取，请重试。':'历史记录暂时无法读取，请重试。';
@@ -2343,7 +2350,18 @@
       });
     };
     try{
-      const state=window.RadarData;
+      const state=window.RadarData,pin=radarPin(true);
+      if(pin&&!pin.valid)throw pinIssue('format');
+      if(state.deferredDaily&&!pin){
+        const manifest=state.manifest;
+        mount(Views.loading());
+        try{
+          const daily=await loadDailyData(manifest.today,{snapshot:false,sourceVersion:manifest.daily_versions[manifest.today]});
+          if(!current())return;
+          applyRadarDaily(manifest,daily);
+        }catch{if(!current())return;manifest.dailyLoadError=true;}
+        state.deferredDaily=false;
+      }
       if(r==='/company'){
         if(!state.home&&entryCompany?.key===key&&entryCompany.day===radarLocalDay()&&
            entryCompany.version===window.radarDirectorySources?.get(state.manifest)?.version&&
@@ -2357,7 +2375,7 @@
       const plainFeed=location.hash==='#/today'&&!location.search;
       if(state.home&&((!ordinaryRadarHome()&&!plainFeed)||state.home.day!==radarLocalDay())){
         if(r!=='/company')mount(Views.loading());
-        const home=state.home,full=await completeDirectory(home);
+        const home=state.home,full=await pinWait(pin,completeDirectory(home));
         if(!current())return;
         installDirectory(full);
         if(r==='/company'){
@@ -2402,6 +2420,7 @@
       }else if(r==='/')mount(Views.home(m));
       else if(r==='/calendar')mount(Views.calendar(m,p.month));
       else if(r==='/today'){
+        if(pin)pinnedRelease(m,pin);
         const day=p.date||m.today;mount((!p.date&&!p.search?editionNotice({...m,dailyLoadError:false}):'')+toolbar(p,day));
         if(saved){field('radar-filter-more').hidden=!saved.advanced;document.querySelector('[data-toggle-filter]').setAttribute('aria-expanded',String(saved.advanced));}
         await filter(false);return;
@@ -2461,6 +2480,7 @@
         if(autoReading&&!window.RadarComponents?.openReading(autoReading)){pendingReadingRestore={key,saved};window.RadarInterpretation?.open(autoReading);}
       });
     }catch(error){if(seq===renderSequence){
+      if(error.pinReason){mount(Views.error(error.message));return;}
       if(r==='/company'&&p.name&&selectProfile(p.name,[])){
         await profileRequest;
         if(current())mount(companyShell(p.name,true,cards||new Map()));
