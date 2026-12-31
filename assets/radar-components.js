@@ -1,4 +1,4 @@
-/* Contextual mobile reading, transactional facets and an archived-month wheel. */
+/* Contextual mobile reading, transactional facets and a native month picker. */
 (function(){
   'use strict';
   const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -177,23 +177,30 @@
     while(cursor.toISOString().slice(0,7)<=keys.at(-1)){result.push(cursor.toISOString().slice(0,7));cursor.setUTCMonth(cursor.getUTCMonth()+1);}
     return result.reverse();
   }
-  async function openMonth(source){
-    if(session||opening)return;opening=true;
-    try{
-      const s=await makeSheet('month','选择收录月份',source,true),months=archivedMonths();s.month=Router.getQueryParams().month||window.RadarData.manifest.today.slice(0,7);
-      s.frame.querySelector('.radar-sheet-eyebrow').textContent='收录日历';
-      const picker=document.createElement('ion-picker');picker.mode='ios';picker.className='radar-month-wheel';
-      const column=document.createElement('ion-picker-column');column.setAttribute('aria-label','收录月份');column.value=s.month;
-      months.forEach(key=>{const option=document.createElement('ion-picker-column-option');option.value=key;option.textContent=key.slice(0,4)+'年'+Number(key.slice(5))+'月';column.append(option);});picker.append(column);s.body.append(picker);
-      s.footer.innerHTML='<button type="button" class="radar-sheet-primary" data-month-apply>查看所选月份</button>';
-      const update=()=>{
-        const stats=window.RadarHistory.calendarStats(window.RadarData.manifest.available_dates,s.month);
-        s.frame.querySelector('.radar-sheet-meta').textContent=stats.days+' 天有收录 · '+stats.total+' 条动态'+(stats.risks?'（含 '+stats.risks+' 条风险）':'');
-        s.footer.querySelector('button').textContent='查看 '+s.month.slice(0,4)+'年'+Number(s.month.slice(5))+'月';
-      };
-      column.addEventListener('ionChange',event=>{s.month=String(event.detail.value);update();});update();await s.present;
-    }catch(error){if(error.name!=='AbortError'&&source.isConnected){const select=document.createElement('select');select.setAttribute('aria-label','选择收录月份');for(const key of archivedMonths()){const option=document.createElement('option');option.value=key;option.textContent=key;select.append(option);}select.value=Router.getQueryParams().month||window.RadarData.manifest.today.slice(0,7);select.addEventListener('change',()=>Router.navigate('/calendar?month='+select.value));source.replaceWith(select);}}
-    finally{opening=false;}
+  // Keep the month switch immediately usable even if the optional sheet
+  // library is offline. One native selection takes effect on confirmation.
+  function enableMonth(date){
+    const label=document.createElement('label'),select=document.createElement('select');
+    label.className='radar-open-month';
+    label.style.position='relative';
+    label.innerHTML='<span>'+esc(date.textContent)+'</span><small>切换</small>';
+    select.dataset.openMonth='';
+    select.setAttribute('aria-label','选择收录月份');
+    select.style.cssText='position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px';
+    const current=document.querySelector('.radar-calendar-grid time')?.dateTime?.slice(0,7);
+    const months=archivedMonths();
+    if(current&&!months.includes(current)){months.push(current);months.sort().reverse();}
+    for(const key of months){
+      const stats=H.calendarStats(window.RadarData.manifest.available_dates,key);
+      const text=key.slice(0,4)+'年'+Number(key.slice(5))+'月 · '+stats.days+'天 · '+stats.total+'条'+(stats.risks?'（含风险'+stats.risks+'条）':'');
+      select.add(new Option(text,key,key===current,key===current));
+    }
+    select.onfocus=()=>label.style.outline='2px solid currentColor';
+    select.onblur=()=>label.style.outline='';
+    select.onchange=()=>{
+      if(select.isConnected&&Router.getRoute()==='/calendar'&&months.includes(select.value))Router.navigate('/calendar?month='+select.value);
+    };
+    label.append(select);date.replaceWith(label);
   }
   function enhance(){
     mountFrame=0;
@@ -205,7 +212,7 @@
       button.textContent=select.value||'全部领域';button.dataset.active=String(!!select.value);select.hidden=true;select.after(button);
     }
     const date=document.querySelector('.radar-calendar-heading>div>p');
-    if(date){const button=document.createElement('button');button.type='button';button.className='radar-open-month';button.dataset.openMonth='';button.setAttribute('aria-label','选择收录月份');button.setAttribute('aria-haspopup','dialog');button.innerHTML='<span>'+esc(date.textContent)+'</span><small>切换</small>';date.replaceWith(button);}
+    if(date)enableMonth(date);
   }
   document.addEventListener('click',event=>{
     const source=event.target.closest('a'),ai=event.target.closest('[data-ai-reading]');
@@ -213,7 +220,6 @@
     if(articleName&&window.RadarData.manifest?.company_interpretations?.[H.canonical(articleName)]?.has_article&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();event.stopImmediatePropagation();Router.navigate('/topic?'+new URLSearchParams({company:H.canonical(articleName),back:location.hash.slice(1)}));return;}
     if((handles(source)||ai)&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();event.stopImmediatePropagation();openCompany(ai||source,!!ai);return;}
     if(event.target.closest('[data-open-facets]')){event.preventDefault();openFacets(event.target.closest('[data-open-facets]'));return;}
-    if(event.target.closest('[data-open-month]')){event.preventDefault();openMonth(event.target.closest('[data-open-month]'));return;}
     if(!session)return;
     if(event.target.closest('[data-sheet-close]'))closeSheet();
     const step=event.target.closest('[data-reader-step]');if(step&&!step.disabled)fillCompany(session,session.index+Number(step.dataset.readerStep));
@@ -221,7 +227,6 @@
     if(event.target.closest('[data-reader-full]'))closeSheet(session.fromCompany?null:session.queue[session.index].route);
     const facet=event.target.closest('[data-facet]');if(facet){session.draft=facet.dataset.facet;session.body.querySelectorAll('[data-facet]').forEach(button=>button.setAttribute('aria-pressed',String(button===facet)));session.updateCount();}
     if(event.target.closest('[data-facet-apply]')){const p=new URLSearchParams(location.hash.split('?')[1]);p.delete('_sheet');session.draft?p.set('sector',session.draft):p.delete('sector');closeSheet('/observations?'+p);}
-    if(event.target.closest('[data-month-apply]'))closeSheet('/calendar?month='+session.month);
   },true);
   window.addEventListener('popstate',event=>{if(session&&event.state?.radarSheet!==session.token)session.modal.dismiss();});
   window.addEventListener('hashchange',event=>{

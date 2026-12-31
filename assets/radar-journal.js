@@ -42,7 +42,10 @@
   const companyName=x=>x.company||x.company_name||'';
   const canonical=x=>H.canonical(x)||x;
   const readerProgress=x=>O.readerProgress?O.readerProgress(x):x;
-  const companyPath=name=>href('/company',{name:canonical(name),back:location.hash.slice(1)});
+  function companyPath(name){
+    const entity=window.RadarProfile?.archiveID?.(name);
+    return href('/company',{name:canonical(name),...(entity?{entity}:{}),back:location.hash.slice(1)});
+  }
   const roleOf=x=>roles.some(([role])=>x.role===role)?x.role:'unresolved';
   function archiveChanges(){
     const m=window.RadarData?.manifest,today=isoDay(m?.today),edition=m?.summary?.today?.fullEdition;
@@ -147,7 +150,7 @@
   const updateNotice=()=>'<div class="radar-research-update" data-research-update role="status" hidden><span>观察已更新</span><button type="button" data-observation-refresh>查看新内容 →</button></div>';
   const previewTitle=x=>x.presentation?.headline||x.article?.title||x.question||x.display_name||x.company;
   const previewDeck=(x,topic)=>x.presentation?.summary?.text||deckOf(x,topic);
-  function picture(x,kind){const im=imageOf(x);return im?'<img class="journal-picture '+kind+'" src="'+im.src+'" alt="'+im.alt+'" width="1200" height="720" '+(kind==='journal-cover'?'fetchpriority="high"':'loading="lazy"')+' decoding="async">':'';}
+  function picture(x,kind){const im=imageOf(x);return im?'<img class="journal-picture '+kind+'" src="'+im.src+'" alt="'+im.alt+'" width="1200" height="720" loading="lazy" fetchpriority="low" decoding="async">':'';}
   function storyCard(entry,topic,feature,withImage){
     const {x,index,info}=entry,im=withImage?picture(x,feature?'journal-cover':'journal-thumb'):'';
     const update=topic&&Number(x.revision)>1?x.presentation?.update_summary:null;
@@ -246,6 +249,16 @@
     };
     const changes=archiveChanges();
     const items=all.filter(x=>x.article&&matches(x)).map((x,index)=>({x,index,info:infoFor(x,changes,topic)}));
+    // Keep the original indices for existing deep links. Only the displayed
+    // order changes when the whole query is a company name or known alias.
+    const exact=new Set();
+    if(q&&!topic){
+      const normalized=v=>String(v||'').normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ');
+      const wanted=normalized(q);
+      for(const {x} of items){
+        if([x.company,x.display_name,...(x.aliases||[]),...(H.archiveNames?.(x.company)||[])].some(name=>normalized(name)===wanted))exact.add(x);
+      }
+    }
     const pending=topic?[]:all.filter(x=>!x.article&&matches(x));
     const target=/^journal-entry-\d+$/.test(p.target||'')?items[Number(p.target.slice(14))]:null;
     const recent=/^journal-recent-\d+$/.test(p.target||'')?items[Number(p.target.slice(15))]:null;
@@ -264,6 +277,10 @@
       const overview=!q,pairs=overview?pairedResearch(items):new Map();
       const remaining=items.filter(e=>!pairs.has(canonical(e.x.company)));
       const groups=roles.map(([role,label])=>({role,label,entries:remaining.filter(e=>roleOf(e.x)===role).sort(recentFirst)})).filter(g=>g.entries.length);
+      if(exact.size){
+        for(const g of groups)g.entries.sort((a,b)=>Number(exact.has(b.x))-Number(exact.has(a.x)));
+        groups.sort((a,b)=>Number(exact.has(b.entries[0].x))-Number(exact.has(a.entries[0].x)));
+      }
       const known=new Set(items.map(e=>canonical(e.x.company)));
       const leads=O.leadCandidates?.(value)||value.companies.filter(c=>c.role==='local_potential'&&c.has_reading===false);
       const progress=[...pending,...leads.filter(c=>!q||(O.matches?O.matches(c,q):matches(c)))].filter(c=>{
@@ -296,7 +313,12 @@
       stories+=leadList(progress,p);
       if(q&&!items.length&&(progress.length||reports.length))stories+='<div class="journal-empty">'+inNews(p.q)+'</div>';
     }
-    if(jump)requestAnimationFrame(()=>document.getElementById(jump)?.scrollIntoView({behavior:'instant',block:'start'}));
+    if(jump){
+      const key=location.hash;
+      requestAnimationFrame(()=>{
+        if(location.hash===key)document.getElementById(jump)?.scrollIntoView({behavior:'instant',block:'start'});
+      });
+    }
     return '<section class="journal-hub" id="journal-top">'+(!topic?'<h1 class="radar-sr-only">企业观察</h1>':'')+toolbar+updateNotice()+
       (q?'<p class="journal-search-result">“'+esc(p.q)+'”'+(items.length?' · '+items.length+' 篇研究':'')+(reports.length?' · '+reports.length+' 条动态':progressCount?' · '+progressCount+' 家有进展':'')+'<a href="'+(topic?'#/observations?view=topics':'#/observations')+'">清除搜索</a></p>':'')+stories+'</section>';
   };
@@ -361,7 +383,20 @@
       });
     }
   });
+  // A deep-link target is a landing point, not an instruction to keep jumping
+  // there. Leaving the list must save the reader's actual position, including
+  // after manual scrolling or switching sections. Preserve queries and filters.
+  function releaseLandingPoint(){
+    if(Router.getRoute()!=='/observations')return;
+    const query=new URLSearchParams(location.hash.split('?')[1]||'');
+    if(!query.has('target')&&!query.has('role'))return;
+    query.delete('target');query.delete('role');
+    window.RadarReading.replaceRoute('#/observations'+(query.toString()?'?'+query:''));
+  }
   document.addEventListener('click',e=>{
+    if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.button===0&&e.target.closest('.journal-hub a[href^="#/"]')){
+      releaseLandingPoint();
+    }
     const summaries=e.target.closest('[data-journal-summaries]');
     if(summaries){
       const role=summaries.dataset.journalSummaries,group=summaries.closest('.journal-group');

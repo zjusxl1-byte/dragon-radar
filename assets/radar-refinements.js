@@ -36,7 +36,18 @@
     if(id)q.set('entity',id);
     return '#/company?'+q;
   }
-  window.RadarProfile={canOpen,href:profileURL};
+  // Resolve only a single published subject. One archive can use both widths
+  // of parentheses for a legal name. Require the directory to list every
+  // spelling; a short brand, related company or reading group is not a match.
+  const archiveSpelling=s=>s.replace(/（/g,'(').replace(/）/g,')');
+  function archiveID(name){
+    const entry=owner(name);
+    if(!entry||entry.name!==name||!/^dr-u-[a-f0-9]{20}$/.test(entry.id)||
+       blockedSubject(entry)||A.canonical(name)!==name||A.archiveNames(name).length!==1||
+       entry.aliases?.some(a=>typeof a!=='string'||archiveSpelling(a)!==archiveSpelling(name)||owner(a)!==entry))return;
+    return entry.id;
+  }
+  window.RadarProfile={canOpen,href:profileURL,archiveID};
   // Each visit owns its request and its result. Never reuse a card from an
   // earlier day, tab or failed response. Archive aliases use the publisher's
   // key, not a wider reading group assembled by the client.
@@ -295,7 +306,8 @@
       saveScreen();
       return;
     }
-    if((tab&&path==='/')||anchor.closest?.('.radar-calendar-view')){
+    if((tab&&path==='/')||anchor.closest?.('.radar-calendar-view')||
+       (path==='/topic'&&anchor.matches?.('.journal-story-link'))){
       const saved=screenStates.get(anchor.hash);if(saved)saved.scroll=0;
     }
     if(path==='/company'&&new URLSearchParams(query).get('reading')==='1'){
@@ -380,7 +392,7 @@
     if(!report||report.reading_group||tap&&A.archiveNames(name).length!==1)return;
     const url=sliceURL({kind:'company',v:home.manifest.history_version,id});
     return {key:location.hash,version:home.manifest_sha256,day:home.day,url,started:Date.now(),
-      data:fetchSlice(url,false).catch(()=>null)};
+      data:fetchSlice(url,false).catch(error=>error)};
   }
   // A direct link can prepare the same query from a freshly verified home.
   // Discard it across navigation and only consume it on the matching edition.
@@ -412,7 +424,7 @@
       for(const [name,rows] of Object.entries(data.rows)){
         const entry=owner(name);
         if(!entry||(entry.name!==name&&!entry.aliases?.includes(name))||!Array.isArray(rows)||!rows.length||
-           (!range&&(entry.id!==id||entry.name!==name)))throw Error('unknown_entity');
+           (!range&&(entry.id!==id||archiveSpelling(entry.name)!==archiveSpelling(name))))throw Error('unknown_entity');
         for(const row of rows){
           const day=row?.date;
           if(!Number.isFinite(publicDay(day))||row.company_entity_id!==entry.id||
@@ -441,8 +453,11 @@
         timer=setTimeout(start,range?2800:Math.max(0,850-elapsed));
       });
       const pending=early?early.data:fetchSlice(url,range);
-      const remote=pending.then(verify)
-        .catch(error=>{start?.();throw error;});
+      const remote=pending.then(data=>{if(data instanceof Error)throw data;return verify(data);})
+        .catch(error=>{
+          if(!range&&error?.status===409)companyConflict?.(manifest,id);
+          start?.();throw error;
+        });
       return Promise.any([fallback,remote]).catch(error=>{throw error.errors[0];})
         .finally(()=>{clearTimeout(timer);start=null;});
     },range?2:32); // Retain at most two multi-day results on a phone.
@@ -484,23 +499,51 @@
   }
   function readCompany(name,requestedID,prepared){
     const manifest=window.RadarData.manifest,versions=manifest.company_history_buckets||{};
+    const readBucket=key=>reuseRequest(companyRequests,key+':'+versions[key],()=>{
+      const digest=versions[key],message='企业记录暂时无法读取，请重试';
+      const decode=publicationID(digest)&&window.crypto?.subtle&&typeof TextDecoder==='function'?async response=>{
+        const bytes=await response.arrayBuffer();
+        if(await radarDigest(bytes)!==digest){companyConflict?.(manifest,null,key);throw Error(message);}
+        return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+      }:undefined;
+      return readIndexJSON('./data/companies/'+key+'.json?v='+encodeURIComponent(digest),message,7500,undefined,decode).then(A.rows);
+    });
+    // Keep both verified publisher IDs separate when retrieving the two
+    // archives. Never generalise this to legacy reading groups.
+    if(A.verifiedPair?.(name)){
+      const pair=[['纬钛机器人','dr-u-389f9667b0077c2463f5'],['纬钛','dr-u-f3dc1c3be588bfa8fb9d']];
+      const names=A.archiveNames(name);
+      const valid=pair.some(([n,id])=>n===name&&(requestedID===undefined||requestedID===id))&&
+        names.length===2&&pair.every(([n,id])=>{
+          const e=owner(n);
+          return names.includes(n)&&e?.name===n&&e.id===id&&!e.aliases?.length&&
+            !blockedSubject(e)&&publicationID(versions[A.bucket(n)]);
+        });
+      if(valid)return Promise.all(pair.map(([n,id])=>{
+        const exact=rows=>{
+          const result=rows.filter(row=>row.company===n);
+          if(!result.length||result.some(row=>row.company_entity_id!==id||blockedSubject(row)))
+            throw Error('企业记录已更新，请重新读取。');
+          return result;
+        };
+        return publicSlice(manifest,{kind:'company',v:manifest.history_version,id},
+          ()=>readBucket(A.bucket(n)).then(exact),prepared).then(exact);
+      })).then(groups=>A.orderHistory(groups.flat()));
+    }
     const readArchive=async n=>{
       const canonical=A.canonical(n),matches=r=>A.canonical(r.company)===canonical;
       const keys=[...new Set(A.archiveNames(n).map(A.bucket))];
       if(historyRows&&!window.RadarData.manifest.history_search_version)return historyRows.filter(matches);
       if(keys.some(k=>!versions[k]))return (await readHistory()).filter(matches);
       const loadBuckets=async()=>{
-        const groups=await Promise.all(keys.map(key=>reuseRequest(companyRequests,key+':'+versions[key],()=>
-          readIndexJSON('./data/companies/'+key+'.json?v='+encodeURIComponent(versions[key]),'企业记录暂时无法读取，请重试',20000).then(A.rows))));
+        const groups=await Promise.all(keys.map(readBucket));
         return A.orderHistory(groups.flat().filter(matches));
       };
-      // Keep aliases, reading groups, conflicting names and related reports
-      // on the original bucket path. A route parameter alone proves nothing.
-      const entry=owner(n);
-      if(entry&&n===name&&canonical===n&&entry.name===n&&entry.id===requestedID&&
-         /^dr-u-[a-f0-9]{20}$/.test(entry.id)&&!entry.aliases?.length&&
-         A.archiveNames(n).length===1&&!blockedSubject(entry))
-        return publicSlice(manifest,{kind:'company',v:manifest.history_version,id:entry.id},loadBuckets,prepared);
+      // Old shares may lack an ID. Resolve them only from this edition's
+      // exact directory entry, never from the text of a search or return URL.
+      const id=n===name&&archiveID(n);
+      if(id&&(requestedID===undefined||id===requestedID))
+        return publicSlice(manifest,{kind:'company',v:manifest.history_version,id},loadBuckets,prepared);
       return loadBuckets();
     };
     return readArchive(name).then(async own=>{
@@ -513,22 +556,61 @@
       return A.orderHistory([...own,{...other[0],reader_related_to:own[0].company_entity_id}]);
     });
   }
+  // Only the active unpinned profile may stage a replacement. Keep the old
+  // exact bucket eligible while checking a newer history and its daily issue.
+  let companyConflict;
+  async function companyEdition(name,id,prepared,current){
+    const m=window.RadarData.manifest,entry=owner(name);
+    if(!publicationID(m.history_version)||!entry||entry.name!==name||blockedSubject(entry)||
+       (id!==undefined&&id!==entry.id)||params().v||!Promise.any)
+      return {records:await readCompany(name,id,prepared)};
+    let retire,stop,started=false;
+    const replacement=new Promise((yes,no)=>{
+      stop=no;
+      retire=companyConflict=(source,subject,key)=>{
+        if(companyConflict!==retire||source!==m||!current())return;
+        const names=A.archiveNames(name);
+        if(!names.some(n=>subject?owner(n)?.id===subject:A.bucket(n)===key))return;
+        started=true;
+        companyConflict=null;
+        completeDirectory({},{history:m.history_version}).then(full=>{
+          const entries=full.manifest.reading_entities.filter(e=>e.id===entry.id||
+            [e.name,...(e.aliases||[])].some(n=>keyName(n)===keyName(name)));
+          if(entries.length!==1||entries[0].name!==name||entries[0].id!==entry.id||blockedSubject(entries[0]))
+            throw Error('changed_subject');
+          return {full};
+        }).then(yes,no);
+      };
+    });
+    const exact=readCompany(name,id,prepared).then(records=>({records}),error=>{
+      if(!started)stop(error);
+      throw error;
+    });
+    try{return await Promise.any([exact,replacement]);}
+    catch(error){throw error.errors?.[0]||error;}
+    finally{if(companyConflict===retire)companyConflict=null;stop(Error('complete'));}
+  }
   // The home manifest is deliberately partial. Share one in-flight upgrade
   // between tab taps; only the still-active route may install its result.
   let pendingDirectory;
-  function completeDirectory(home){
-    if(!pendingDirectory)pendingDirectory=readRadarManifest(async response=>{
+  function completeDirectory(home,retired){
+    if(!retired&&pendingDirectory)return pendingDirectory;
+    const directory=readRadarManifest(async (response,packet)=>{
+      const edition=retired&&packet?packet:home;
       const bytes=await response.arrayBuffer();
       const manifest=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
       if(!radarManifestOK(manifest))throw Error('暂时无法读取雷达目录');
+      if(retired?.history){
+        if(!publicationID(manifest.history_version)||manifest.history_version===retired.history)throw Error('stale_history');
+      }else if(retired&&(!manifest.observations?.version||manifest.observations.version===retired))throw Error('stale_observations');
       const day=manifest.today,source=manifest.daily_versions?.[day],snapshot=radarSnapshot(manifest,day,source);
       const error='暂时无法读取最新一期，请重试。';
       if(typeof source!=='string'||!/^[a-f0-9]{64}$/.test(source)||
          typeof snapshot!=='string'||!/^[a-f0-9]{64}$/.test(snapshot))throw Error(error);
       const same=await radarDigest(bytes)===home.manifest_sha256&&day===home.day&&
         source===home.source_version&&snapshot===home.snapshot_sha256;
-      return {manifest,day,snapshot,same};
-    }).then(async({manifest,day,snapshot,same})=>{
+      return {manifest,day,snapshot,same,edition};
+    },!!retired).then(async({manifest,day,snapshot,same,edition:home})=>{
       // Keep the directory change flag. The daily bytes can be reused only
       // when they still match the exact release named by this directory.
       const error='暂时无法读取最新一期，请重试。';
@@ -536,7 +618,7 @@
         snapshot===home.snapshot_sha256&&typeof home.daily_json==='string'&&
         await radarDigest(home.daily_json)===snapshot;
       const daily=reuse?JSON.parse(home.daily_json):await readRadarJSON(
-        './data/releases/'+day+'/'+snapshot+'.json',error,20000,{cache:'no-store'},async response=>{
+        './data/releases/'+day+'/'+snapshot+'.json',error,retired?5000:20000,{cache:'no-store'},async response=>{
           const bytes=await response.arrayBuffer();
           if(await radarDigest(bytes)!==snapshot)throw Error(error);
           return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
@@ -546,14 +628,21 @@
     }).catch(error=>{
       if(error.pinReason||error.name==='TimeoutError')throw error;
       throw Error('暂时无法读取最新一期，请检查网络后重试。');
-    }).finally(()=>{pendingDirectory=null;});
-    return pendingDirectory;
+    });
+    if(retired)return directory;
+    return pendingDirectory=directory.finally(()=>{pendingDirectory=null;});
   }
   function installDirectory(full){
     installRadarEdition(full.manifest,full.daily);
     dataRequests.set(full.cacheKey,Promise.resolve(full.daily));
     window.RadarData.home=null;
   }
+  // A replacement is staged off-screen. No late request may change the
+  // directory used by a different route or a fixed daily share.
+  window.RadarReadingRefresh={
+    stage:retired=>completeDirectory({},retired),
+    install:installDirectory
+  };
   // The ordinary feed can show this page's verified, immutable day immediately.
   // Never cache that projection as a full directory. A change to either side
   // of the pair requires a new projection before any other route can use it.
@@ -648,7 +737,7 @@
     const groups=['本期首见','持续跟踪',...(keys.has('首见待核')?['首见待核']:[])];
     const list=groups.map(k=>'<span>'+k+' <b>'+(keys.get(k)?.length||0)+'</b></span>').join('');
     const content=groups.map(k=>keys.has(k)?'<h4>'+k+'</h4><ul>'+keys.get(k).join('')+'</ul>':'').join('');
-    const directory='<details class="rd-brief"><summary><b>入选企业</b>'+list+'</summary><p>按当前档案的首次收录日期分组。点击企业名查看历次进展。</p>'+content+
+    const directory='<details class="rd-brief" data-brief-id="'+esc(id)+'"><summary><b>入选企业</b>'+list+'</summary><p>按当前档案的首次收录日期分组。点击企业名查看历次进展。</p>'+content+
       '<a href="'+esc(routeLink('/today',{search:'all',from,to}))+'">浏览同期全部动态 →</a></details>';
     const start=html.indexOf('<div class="h-[2px] w-full bg-red-600');
     return start<0?directory+html:html.slice(0,start)+directory+html.slice(start);
@@ -721,6 +810,78 @@
       return {title:name+'产品进入'+where,why:diagnostics?'与'+abroad[1]+'合作，下一步看医院能否常规使用。':'与'+abroad[1]+'达成合作。',part};
     }
     return null;
+  }
+  // Editorial summaries belong to this exact edition. An earlier share may
+  // reuse a card ID for a different fact, so never attach by ID alone.
+  const reviewedItems={
+  "2026-12-31-132672152f7704040a5c251a": [
+    "鸿石智能",
+    "dr-u-4c9b1d9ad2bcba2b1795",
+    "https://mp.weixin.qq.com/s/hkt1A_J4zSkYP28qXjCXbQ",
+    "鸿石智能微显示芯片项目获德清官方列为杭州产业配套"
+  ],
+  "2026-12-31-a795d8f915864b8452225e1f": [
+    "诺视科技",
+    "dr-u-6e8b6b603dbf3edd4a0a",
+    "https://mp.weixin.qq.com/s/hkt1A_J4zSkYP28qXjCXbQ",
+    "诺视科技微显示芯片项目获德清官方列为杭州产业配套"
+  ],
+  "2026-12-31-cb414d46bd4308107487f564": [
+    "烟雨半导体",
+    "dr-u-9c4d526c27d19da254b2",
+    "https://mp.weixin.qq.com/s/hkt1A_J4zSkYP28qXjCXbQ",
+    "烟雨半导体微显示芯片项目获德清官方列为杭州产业配套"
+  ],
+  "2026-12-31-dad8374b50316e054f8354a5": [
+    "引力国际",
+    "dr-u-a2d4804fd3b5b8abc735",
+    "https://mp.weixin.qq.com/s/XvHnqCL4d05ru8l25mVXww",
+    "引力国际（中国）总部正式落户杭州滨江"
+  ],
+  "2026-12-31-3ed059589ec2cc24535e539e": [
+    "杭州具身智能中试基地科技有限公司",
+    "dr-u-713ad460b3b1beca44ef",
+    "https://mp.weixin.qq.com/s/rh0kPcvsGpIZ4WvYMFxFow",
+    "滨江中试基地已搭建40多个应用场景"
+  ],
+  "2026-12-31-b9ff5082a40bab9269c7a88d": [
+    "纬钛",
+    "dr-u-f3dc1c3be588bfa8fb9d",
+    "https://mp.weixin.qq.com/s/tO5X8cY4jFyA0eJbgMBvbw",
+    "纬钛实现五指视触觉传感器量产供货"
+  ],
+  "2026-12-31-0b66de24189b8ab2b5b77f25": [
+    "纬钛",
+    "dr-u-f3dc1c3be588bfa8fb9d",
+    "https://mp.weixin.qq.com/s/tO5X8cY4jFyA0eJbgMBvbw",
+    "纬钛视触觉传感器通过小米手机产线概念验证"
+  ],
+  "2026-12-31-ef2ac1808e0fbca58b140e41": [
+    "纬钛机器人",
+    "dr-u-389f9667b0077c2463f5",
+    "https://mp.weixin.qq.com/s/tO5X8cY4jFyA0eJbgMBvbw",
+    "纬钛机器人发布视触觉数采手套VT-TacGlove"
+  ]
+};
+  function reviewedDay(r,day){
+    if(day!=='2026-12-31'||r._radarSnapshot||r.identity_conflict||r.identity_status==='ambiguous'||params().v)return false;
+    const m=window.RadarData.manifest,source=m?.daily_versions?.[day];
+    if(source!=='f851daebe081bef41f1236850cb291f80719bdc90473124520b2f134e26dd98d'||radarSnapshot(m,day,source)!=='f016ca7934de33d34a0f2452ef6de8ac6fcbdcb2dadc110ac8d24a338709ddc0')return false;
+    const item=reviewedItems[r.id];
+    return Array.isArray(item)&&item[0]===rowName(r)&&item[1]===r.company_entity_id&&item[2]===r.link&&item[3]===r.event_headline;
+  }
+  function projectLinks(rows){
+    return '<span style="display:inline-flex;flex-wrap:wrap;gap:0 .65em;font-size:16px">'+
+      rows.map(row=>profileLink(row,rowName(row))).join('')+'</span>';
+  }
+  function commonDisplay(r,day){
+    return reviewedDay(r,day)&&r.link==='https://mp.weixin.qq.com/s/hkt1A_J4zSkYP28qXjCXbQ'&&
+      ['鸿石智能','诺视科技','烟雨半导体'].includes(rowName(r))&&
+      r.event_headline===rowName(r)+'微显示芯片项目获德清官方列为杭州产业配套';
+  }
+  function pairedRow(r){
+    const name=rowName(r);
+    return !r._radarSnapshot&&!blockedSubject(r)&&A.verifiedPair(name)&&owner(name)?.id===r.company_entity_id;
   }
   function readerIndex(records,day,edition){
     const index=new Map(),groups=new Map();
@@ -895,7 +1056,22 @@
         if(/非遗知识图谱/.test(headline)&&/协同标注/.test(desc))short='知识图谱';
         if(/浙江非遗数字平台建设/.test(headline+desc))short='省级平台';
         if(/带宽设计值/.test(headline))short='芯片带宽设计值';
-        index.set(A.anchor(r),{lane,feature,name:readerCopy(name),sector:publicField(sector)?sector:'',
+        let reviewed=false;
+        if(reviewedDay(r,day)){
+          if(raw==='纬钛机器人'&&r.id==='2026-12-31-ef2ac1808e0fbca58b140e41'&&desc.includes('指尖')&&desc.includes('轨迹')){
+            why='手套同步记录五指受力、滑移和手部轨迹，可搭配头戴设备采集第一人称画面。';reviewed=true;
+          }
+          if(r.id==='2026-12-31-dad8374b50316e054f8354a5'&&raw==='引力国际'&&desc.includes('150人')&&desc.includes('社交营销')){
+            why='据引力传媒介绍，团队已超过 150 人，为大疆、传音等品牌提供海外社交营销服务。';reviewed=true;
+          }
+          if(r.id==='2026-12-31-3ed059589ec2cc24535e539e'&&desc.includes('免费租借')&&desc.includes('开放部分数据')){
+            why='企业可免费租借机器人本体，利用基地提供的测试场景和部分开放数据，减少自建测试线的投入。';reviewed=true;
+          }
+          if(commonDisplay(r,day)){
+            why='微显示芯片位于显示设备上游，报道未披露具体采购方或交付记录。';reviewed=true;
+          }
+        }
+        index.set(A.anchor(r),{lane,feature,reviewed,name:readerCopy(name),sector:publicField(sector)?sector:'',
           headline:readerCopy(headline),short,why:readerCopy(why||evidence),lead,reason,before:readerCopy(before)});
       }
     }
@@ -920,7 +1096,7 @@
     const all=[...d.all,...tracked].map((p,i)=>({...p,
       local:p.conflict||p.row.geography?.geography_status==='conflict'?p.local:
         p.local==='subject'||p.local==='link'?p.local:p.row.hz_focus?.area||p.local,
-      subject:p.conflict?'conflict:'+i:'subject:'+(p.row.reading_group||p.entity)}));
+      subject:p.conflict?'conflict:'+i:'subject:'+(pairedRow(p.row)?A.archiveNames(company(p.row))[0]:p.row.reading_group||p.entity)}));
     function bySubject(items){
       const groups=new Map();
       for(const item of items){
@@ -1024,7 +1200,8 @@
       const ranked=[...news].sort((a,b)=>priority(a)-priority(b)||order(a,b));
       const articles=new Set();
       for(const group of bySubject(ranked)){
-        const p=group.find(q=>note(q).lane==='first'||note(q).lane==='follow')||group[0];
+        const p=group.find(q=>pairedRow(q.row)&&company(q.row)===A.archiveNames(company(q.row))[0])||
+          group.find(q=>note(q).lane==='first'||note(q).lane==='follow')||group[0];
         const lane=note(p).lane;
         const item={p,group,choice:choices.get(p.subject)?.p===p?choices.get(p.subject):null};
         if(lane==='first')main.push(item);
@@ -1097,7 +1274,19 @@
       return first?(first.choice?.change||introduction(first)?.title||note(first.p).headline||label(first.p.row)):'';
     }
     function cover({main,follow,references,other,watch}){
-      const chosenBySubject=chosen();
+      const chosenBySubject=chosen(),companyCount=main.length;
+      // A shared sentence names three independent projects. Keep each profile,
+      // event anchor and evidence. No other company from the article qualifies.
+      const joint=main.filter(x=>commonDisplay(x.p.row,day));
+      if(joint.length===3&&new Set(joint.map(x=>company(x.p.row))).size===3){
+        joint[0]={...joint[0],group:joint.flatMap(x=>x.group),members:joint.map(x=>x.p)};
+        let first=true;
+        main=main.flatMap(x=>{
+          if(!commonDisplay(x.p.row,day))return [x];
+          if(!first)return [];
+          first=false;return [joint[0]];
+        });
+      }
       // These glyphs distinguish sections. They are not controls or quality marks.
       const icons={
         first:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12 20 4"/>',
@@ -1121,12 +1310,12 @@
         ].find(([re])=>re.test(sector));
         return shape?'<svg class="rd-sign" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="'+shape[1]+'"/></svg>':'';
       }
-      function story({p,group,choice,portfolio},mode=''){
+      function story({p,group,choice,portfolio,members},mode=''){
         const r=p.row,raw=company(r),g=note(p),name=g.name||readerCopy(raw);
         const profile=p.conflict?'':profileHref(r);
         const lead=introduction({p,group,choice});
         const concise=choice&&!choice.part&&g.why&&(g.reason||r.event_type==='融资');
-        const title=readerCopy(lead?.title||(concise?g.headline:choice?.change)||g.headline||label(r));
+        const title=members?'德清三家微显示芯片项目为杭州视觉智能产业配套':readerCopy(lead?.title||(concise?g.headline:choice?.change)||g.headline||label(r));
         const strip=t=>{
           const prefix=t.startsWith(raw)?raw:t.startsWith(name)?name:'';
           const rest=t.slice(prefix.length).trim();
@@ -1140,7 +1329,7 @@
         const submitted=edition.reader_context?.focus||(!past&&data.summary?.today?.reviewed_focus);
         const stale=!choice&&Array.isArray(submitted)&&submitted.length&&
           (!chosenBySubject.size||submitted.some(f=>group.some(item=>item.row.id&&item.row.id===f?.card_id)));
-        const why=stale?'':lead?.why||(concise?g.why:choice?.basis)||g.why;
+        const why=members?'德清县相关部门在同一次采访中提到这三家上游企业，未披露具体采购方或交付记录。':g.reviewed?g.why:stale?'':lead?.why||(concise?g.why:choice?.basis)||g.why;
         const fact=r.event_desc||r.reason||'';
         const firstFact=fact.match(/^([^。！？]{6,66}[。！？])(?!但|不过|尚|仍|实际|其中|然而|未|该结果)/)?.[1];
         const summary=why&&why!==action&&why!==title?why:fact&&fact!==title&&fact!==action&&mode!=='watch'?(firstFact&&!title.includes(firstFact.slice(0,-1))?firstFact:fact):'';
@@ -1194,7 +1383,7 @@
         const relatedPast=g.lane==='follow'&&A.relatedReport?.(r);
         const prior=g.before||(relatedPast&&relatedPast.day<day?monthDay(relatedPast.day)+' · '+relatedPast.title:'');
         const context=prior&&g.lane==='follow'&&!portfolio?'<span class="rd-before">'+esc(prior)+'</span>':'';
-        const industry=sector?'<span class="rd-industry">'+subjectIcon(g.sector)+sector+'</span>':'';
+        const industry=sector&&!members?'<span class="rd-industry">'+subjectIcon(g.sector)+sector+'</span>':'';
         const copy=esc(readerCopy(publicDetail(r,summary)));
         const angle=copy;
         const cue=earlierCoverage(r)+sourceCue(r,name);
@@ -1202,7 +1391,7 @@
         const contextLine=otherNews.map(x=>note(x).headline||label(x.row)).filter(h=>h&&/仅此一家|唯一获评/.test(h)).slice(0,1)
           .map(h=>'<span class="rd-related-fact">'+esc(readerCopy(h.replace(/^.*?入选/,'入选')))+'</span>').join('');
         return '<article class="rd-story" data-focus-event="'+esc(A.anchor(r))+'">'+
-          '<div class="rd-identity"><strong>'+profileLink(r,name,false,profile)+'</strong>'+industry+imprint+'</div>'+
+          '<div class="rd-identity"><strong>'+(members?projectLinks(members.map(x=>x.row)):profileLink(r,name,false,profile))+'</strong>'+industry+imprint+'</div>'+
           '<details><summary><h3 title="'+esc(readerCopy(raw))+'" aria-label="'+esc(readerCopy(title))+'">'+
           (action?'<span class="rd-action">'+headingText+'</span>':'')+'</h3>'+
           (summary?'<span class="rd-angle">'+angle+'</span>':'')+contextLine+stamp+context+relatedFacts+
@@ -1216,7 +1405,7 @@
       const leads=main.length?'<div class="rd-leads"><div class="rd-hero">'+story(main[0])+'</div>'+
         (main.length>1?'<div class="rd-side">'+main.slice(1,3).map(s=>story(s)).join('')+'</div>':'')+'</div>'+
         (main.length>3?'<div class="rd-rest">'+main.slice(3).map(s=>story(s)).join('')+'</div>':''):'';
-      return '<section class="rd-digest rd-cover rd-dispatch">'+intro+heading('first',title,date,first&&!d.retrospective?main.length+' 家':'')+risks+leads+
+      return '<section class="rd-digest rd-cover rd-dispatch">'+intro+heading('first',title,date,first&&!d.retrospective?companyCount+' 家':'')+risks+leads+
         (!all.length&&!risks?empty:'')+'<div class="rd-further">'+section(follow,'follow','持续关注')+
         section(references,'reference','行业参照')+section([...other,...watch],'watch','相关报道','background')+'</div></section>';
     }
@@ -1381,7 +1570,7 @@
     for(const row of rows){
       const name=row.company||row.company_name;
       if(!name)continue;
-      if(!['product','research_team','institution'].includes(row.subject_type))names.add(row.company_entity_id||A.canonical(row.canonical_name||name));
+      if(!['product','research_team','institution'].includes(row.subject_type))names.add(pairedRow(row)?streamSubject(row):row.company_entity_id||A.canonical(row.canonical_name||name));
       if(records)for(const field of new Set(A.sectors(row)))topics.set(field,(topics.get(field)||0)+1);
       const day=/^\d{4}-\d{2}-\d{2}$/.test(row.date)?row.date:'';
       if(!byDate.has(day))byDate.set(day,[]);
@@ -1780,6 +1969,7 @@
   }
   function streamSubject(row){
     const name=row.company_name||row.company||row.canonical_name;
+    if(pairedRow(row))return A.archiveNames(name)[0];
     return row.reading_group||row.company_entity_id||A.archiveNames(name)[0];
   }
   function articleGroup(row){
@@ -1788,6 +1978,7 @@
     if(row.identity_conflict||row.identity_status==='ambiguous'||row.kind==='risk'||/风险|负面/.test(row.event_type||''))return '';
     const url=A.safeURL(row.link).split('#')[0];
     const subject=streamSubject(row);
+    if(commonDisplay(row,row.date))return JSON.stringify([row.date,url,'shared-display-projects',streamSection(row)]);
     return url&&subject?JSON.stringify([row.date,row.published_date||'',url,subject,streamSection(row)]):'';
   }
   function streamSection(row){
@@ -1832,7 +2023,7 @@
     let matches=records;
     if(archive.company){
       const name=readerCopy(A.canonical(archive.company));
-      matches=matches.filter(row=>readerCopy(A.canonical(row.canonical_name||row.company))===name||readerCopy(A.relatedReport(row)?.name||'')===name||streamNotes.get(rowKey(row))?.name===archive.company);
+      matches=matches.filter(row=>(pairedRow(row)&&A.archiveNames(rowName(row)).includes(name))||readerCopy(A.canonical(row.canonical_name||row.company))===name||readerCopy(A.relatedReport(row)?.name||'')===name||streamNotes.get(rowKey(row))?.name===archive.company);
       archive.company='';
     }
     if(streamNotes.size&&archive.sector){
@@ -1872,6 +2063,8 @@
     const departure=window.RadarInteractions?.takeDeparture(activeKey);
     const state={scroll:departure??(window.scrollY||0),count:visibleCount,aiOpen:document.querySelector('[data-ai-reading]')?.getAttribute('aria-expanded')==='true',aiDetails:!!document.querySelector('[data-ai-details]')?.open&&document.querySelector('[data-ai-details]')?.dataset.targetOpen!=='false',open:[...document.querySelectorAll('[data-event-details][open]')].filter(x=>x.dataset.targetOpen!=='false').map(x=>x.dataset.eventDetails),contexts:[...document.querySelectorAll('[data-company-context][open]')].map(x=>x.dataset.companyContext),advanced:field('radar-filter-more')?!field('radar-filter-more').hidden:false};
     state.origin=screenStates.get(activeKey)?.origin;
+    const directory=document.querySelector('.rd-brief');
+    if(directory)state.openBrief=directory.open?directory.dataset.briefId:null;
     if(document.querySelector('.rd-cover')){
       state.issue=document.querySelector('.rd-issue-date time')?.dateTime;
       state.stories=[...document.querySelectorAll('.rd-story[data-focus-event] > details[open]')].map(el=>el.parentElement.dataset.focusEvent);
@@ -1890,6 +2083,11 @@
   }
   function restoreScreen(key,target){
     const state=screenStates.get(key);
+    if(Router.getRoute()==='/briefing'&&state?.openBrief){
+      const directory=document.querySelector('.rd-brief');
+      if(directory?.dataset.briefId===state.openBrief)directory.open=true;
+      else return; // A new default issue never inherits another issue's offset.
+    }
     if(Router.getRoute()==='/'){
       const back=document.querySelector('.rd-issue .rd-return'),origin=reportOrigins.get(key);
       if(back&&origin){back.href=origin;back.textContent='← 返回历次进展';back.closest('.rd-issue').classList.add('rd-from-archive');}
@@ -2006,10 +2204,12 @@
         return {...note,why:streamPreview(row).why};
       });
       if(group.length>1){
-        const note=notes[0],name=readerCopy(note.name||r.company||r.company_name||'');
+        const note=notes[0],shared=group.every(item=>commonDisplay(item,item.date));
+        const name=pairedRow(r)?A.archiveNames(rowName(r))[0]:readerCopy(note.name||r.company||r.company_name||'');
+        const byline=shared?projectLinks(group):profileLink(group.find(x=>rowName(x)===name)||r,name);
         const sector=publicField(note.sector)?'<span class="rd-event-sector">'+esc(note.sector)+'</span>':'';
         html+='<div class="rd-event-story" role="group" aria-label="'+esc(name)+'">'+
-          '<div class="rd-flash-owner"><strong class="rd-event-name">'+profileLink(r,name)+'</strong>'+sector+
+          '<div class="rd-flash-owner"><strong class="rd-event-name">'+byline+'</strong>'+(shared?'':sector)+
           storyMeta(r,A.eventTiming(r,r.date),note.lane)+'</div>';
       }
       for(const [j,row] of group.entries()){
@@ -2017,6 +2217,10 @@
         // A shared source gets one prominent reason and compact sibling
         // headlines. Every sibling keeps its own anchor and original facts.
         const reading={...note,compact:j>0,why:j?'':note.why,before:!j&&params().lane==='follow'?note.before:''};
+        if(group.length>1&&commonDisplay(row,row.date)){
+          reading.headline=j?rowName(row)+'的项目资料':'德清微显示芯片项目与杭州产业配套';
+          reading.short=j?reading.headline:'';
+        }
         const open=opened.has(rowKey(row))||A.anchor(row)===target||generateSafeId(row.company)===target;
         html+=streamRow(row,open,false,false,reading,group.length>1);
       }
@@ -2106,7 +2310,7 @@
     if(status){
       const lane=field('radar-lanes').querySelector('[aria-pressed="true"]')?.dataset.streamLane??entryLane(params());
       const companies=count===rows.length&&count&&(lane==='first'||lane==='follow')
-        ?new Set(rows.slice(0,count).map(r=>r.reading_group||r.company_entity_id||streamSubject(r))).size:0;
+        ?new Set(rows.slice(0,count).map(streamSubject)).size:0;
       const prefix=companies?companies+' 家 · ':'';
       status.textContent=namesCount===rows.length&&namesCount?'名称匹配 '+namesCount+' 条':prefix+rows.length+' 条';
       const clock=field('radar-history-filter')?.querySelector('.rd-stream-clock');
@@ -2264,7 +2468,8 @@
     }finally{if(current())form.removeAttribute('aria-busy');}
   }
   function companyPage(name,records,profiles){
-    const canonical=A.canonical(name),own=records.filter(r=>A.canonical(r.company)===canonical);
+    const canonical=A.canonical(name),own=records.filter(r=>A.canonical(r.company)===canonical||
+      (pairedRow(r)&&A.archiveNames(r.company).includes(name)));
     const peer=own.length===1&&A.relatedReport(own[0]);
     const all=peer?records.filter(r=>own.includes(r)||(r.reader_related_to===own[0].company_entity_id&&
       A.relatedReport(r)?.entity===own[0].company_entity_id)):own,grouped=A.grouped(all);
@@ -2444,18 +2649,24 @@
         if(saved){field('radar-filter-more').hidden=!saved.advanced;document.querySelector('[data-toggle-filter]').setAttribute('aria-expanded',String(saved.advanced));}
         await filter(false);return;
       }else if(r==='/company'){
-        const records=await readCompany(name,p.entity,prepared);
+        const page=await companyEdition(name,p.entity,prepared,current);
+        if(!current())return;
+        if(page.full){
+          installDirectory(page.full);
+          startProfiles();
+        }
+        const records=page.records||await readCompany(name,p.entity);
         if(p.reading||saved?.aiOpen||saved?.scroll||p.target)await profileRequest;
         if(!current())return;
         timeline=records;
         if(p.name)document.title=readerCopy(window.RadarObservations?.displayName(p.name)||p.name)+'｜企业档案｜寻龙雷达';
         mount(companyPage(name,records,cards));if(currentRows.length)showRows(true);
         const subject=A.canonical(p.name||'');
-        const articleRequest=p.reading==='1'&&m.company_interpretations?.[subject]?.has_article;
+        const articleRequest=p.reading==='1'&&state.manifest.company_interpretations?.[subject]?.has_article;
         if(articleRequest||(saved?saved.aiOpen:p.reading==='1'))autoReading=subject;
       }else if(r==='/observations'||r==='/topic'){
-        mount(window.RadarObservations.loading());const observations=await window.RadarObservations.read();if(seq!==renderSequence)return;
-        mount(r==='/topic'?window.RadarObservations.topic(observations,p):window.RadarObservations.hub(observations,p,!p.view&&!p.q?excluded=>watchDirectory(m,excluded):''));
+        mount(window.RadarObservations.loading());const observations=await window.RadarObservations.read(current);if(!current())return;
+        mount(r==='/topic'?window.RadarObservations.topic(observations,p):window.RadarObservations.hub(observations,p,!p.view&&!p.q?excluded=>watchDirectory(state.manifest,excluded):''));
       }else if(r==='/weekly'){
         const weeks=m.available_weeks||[],week=weeks.includes(p.week)?p.week:m.current_week;
         const back=/^\/observations(?:\?|$)/.test(p.back||'')?p.back:'/observations';

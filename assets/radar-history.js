@@ -56,7 +56,21 @@
     ['dr-u-96b633282978f7f3aaad','dr-u-a306d23045ae78e95c91'],
     ['dr-u-72bad812e257de2b629c','dr-u-9ca120a340344bca1435']
   ];
+  // Same registered company in the two independently published profiles.
+  // Join the timelines only. Each original name still selects its own card,
+  // reading, citations and share. Never infer a link from the short name.
+  const publicPair=[['纬钛机器人','dr-u-389f9667b0077c2463f5'],['纬钛','dr-u-f3dc1c3be588bfa8fb9d']];
+  function verifiedPair(name){
+    if(!publicPair.some(([n])=>n===name))return false;
+    if(typeof Router!=='undefined'&&(Router.getRoute?.()==='/briefing'||Router.getQueryParams?.()?.v))return false;
+    const index=identities();
+    return publicPair.every(([n,id])=>{
+      const e=index.get(nameKey(n));
+      return e?.name===n&&e.id===id&&e.identity_status==='unresolved'&&!e.identity_conflict&&!e.aliases?.length;
+    });
+  }
   function archiveNames(name){
+    if(verifiedPair(name))return publicPair.map(([n])=>n);
     const m=window.RadarData?.manifest||{},edition=m.summary?.today?.fullEdition;
     const namesIndex=identities();
     if(joinedManifest!==m.reading_entities||joinedEdition!==edition){
@@ -91,7 +105,7 @@
   function canonical(name){
     // The government briefing retains its own original directory and links.
     if(typeof Router!=='undefined'&&Router.getRoute?.()==='/briefing')return archiveName(name);
-    return archiveNames(name)[0];
+    return verifiedPair(name)?name:archiveNames(name)[0];
   }
   // The 20 August report explicitly states the short name and the new
   // company name. Bind only these two published events for continuity.
@@ -480,6 +494,6 @@
     const from=d.toISOString().slice(0,10);d.setUTCDate(d.getUTCDate()+6);return {from,to:d.toISOString().slice(0,10)};
   }
   function safeURL(link){try{const u=new URL(link);return /^https?:$/.test(u.protocol)?u.href:'';}catch{return '';}}
-  window.RadarHistory={region,canonical,archiveNames,firstDay,sectors,rows,search,anchor,grouped,weekRange,safeURL,bucket,formatDate,currentRow,currentDaily,orderDaily,orderHistory,eventKey,
+  window.RadarHistory={region,canonical,archiveNames,verifiedPair,firstDay,sectors,rows,search,anchor,grouped,weekRange,safeURL,bucket,formatDate,currentRow,currentDaily,orderDaily,orderHistory,eventKey,
     eventTiming,editionOrder,featured,digest,discovery,relatedReport,roundup,localEvidence,calendarStats,expectedBriefing,shanghaiClock};
 })();

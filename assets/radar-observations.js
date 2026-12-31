@@ -85,55 +85,92 @@
   const validIndex=e=>e?.path==='data/observations.json'&&/^[a-f0-9]{64}$/.test(e.version||'');
   // A successful response is usable only after the whole published version
   // validates. The shared transport stops the slower request, including its body.
-  async function download(entry){
+  async function download(entry,onConflict){
     const path='./'+entry.path+'?v='+entry.version, message='暂时无法读取观察文章，请重试。';
     const decode=async response=>{
       if(!response.ok)throw Error(message);
       let value;
       if(window.crypto?.subtle&&typeof radarDigest==='function'){
         const bytes=await response.arrayBuffer();
-        if(await radarDigest(bytes)!==entry.version)throw Error('观察文章已更新，请重试。');
+        if(await radarDigest(bytes)!==entry.version){onConflict?.();throw Error('观察文章已更新，请重试。');}
         value=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
       }else value=await response.json();
       if(value?.schema!=='radar-observations-v1'||!Array.isArray(value.companies)||!Array.isArray(value.topics))throw Error(message);
       return value;
     };
-    if(typeof readRadarJSON==='function')return readRadarJSON(path,message,8500,
+    decode.onConflict=onConflict;
+    if(typeof readRadarJSON==='function')return readRadarJSON(path,message,7000,
       {credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'},decode);
     const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),8500);
     try{return await decode(await fetch(path,{signal:ctl.signal}));}finally{clearTimeout(timer);}
   }
   // Fetch only on a real reading route. While the full directory is being
   // verified, hold the response apart from the shared reader state.
+  // Run once per unresolved version. A CDN may still have a valid exact
+  // copy. Let it win until a complete replacement is also ready, never mix.
+  function requestEdition(entry){
+    const refresh=window.RadarReadingRefresh;
+    if(!refresh||!window.crypto?.subtle||!Promise.any)return download(entry).then(value=>({value}));
+    let start,stop;
+    const next=new Promise((yes,no)=>{
+      stop=no;
+      start=()=>{
+        if(!start)return;
+        start=null;
+        refresh.stage(entry.version).then(async full=>{
+          const updated=full.manifest.observations;
+          if(!validIndex(updated)||updated.version===entry.version)throw Error('stale_version');
+          return {full,value:await download(updated)};
+        }).then(yes,no);
+      };
+    });
+    const exact=download(entry,()=>start?.()).then(value=>({value}),error=>{
+      if(start){start=null;stop(error);}
+      throw error;
+    });
+    return Promise.any([exact,next]).catch(e=>{throw e.errors?.[0]||e;})
+      .finally(()=>{if(start){start=null;stop(Error('complete'));}});
+  }
   let ahead=null;
   function beginArticleRoute(){
     const state=window.RadarData,entry=state?.manifest?.observations;
     if(!state?.home||!['/observations','/topic'].includes(Router.getRoute())||
         !validIndex(entry)||!window.crypto?.subtle||typeof radarDigest!=='function'||ahead?.version===entry.version)return;
-    const request=download(entry);
+    const request=requestEdition(entry);
     request.catch(()=>{}); // The user may switch tabs before consuming this request.
     ahead={version:entry.version,request};
   }
   window.addEventListener('hashchange',beginArticleRoute);
-  function read(){
+  async function read(current){
     const state=window.RadarData,entry=state.manifest?.observations;
-    if(!entry)return Promise.resolve({companies:[],topics:[]});
-    if(!validIndex(entry))return Promise.reject(Error('暂时无法读取观察文章，请刷新后重试。'));
+    if(!entry)return {companies:[],topics:[]};
+    if(!validIndex(entry))throw Error('暂时无法读取观察文章，请刷新后重试。');
     if(version!==entry.version){version=entry.version;pending=null;data=null;}
     if(!pending){
       const prepared=!state.home&&ahead?.version===entry.version?ahead.request:null;
       ahead=null;
-      const source=prepared||download(entry);
-      const request=source.then(value=>{
-        if(pending===request){data=value;watchUpdates();}
-        return value;
-      }).catch(error=>{
-        if(pending===request)pending=null;
-        throw Error(error.name==='TimeoutError'?'观察加载较慢，其他栏目仍可使用。':'暂时无法读取观察文章，请重试。');
-      });
-      pending=request;
+      pending=prepared||requestEdition(entry);
     }
-    return pending;
+    const request=pending;
+    try{
+      const {value,full}=await request;
+      // Pointer-down is only a prefetch. Switch both documents in the active
+      // render, after checking the route again, even on repeated rapid taps.
+      if(pending===request&&state.manifest?.observations?.version===entry.version){
+        if(full){
+          if(!current?.())return value;
+          window.RadarReadingRefresh.install(full);
+          version=full.manifest.observations.version;
+          nextManifest=updateCandidate=null;
+          pending=Promise.resolve({value});
+        }
+        data=value;watchUpdates();
+      }
+      return value;
+    }catch(error){
+      if(pending===request)pending=null;
+      throw Error(error.name==='TimeoutError'?'观察加载较慢，其他栏目仍可使用。':'暂时无法读取观察文章，请重试。');
+    }
   }
   // Begin the existing single-flight request as the reader selects the tab.
   function prepareReading(event){
