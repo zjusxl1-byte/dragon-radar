@@ -461,10 +461,13 @@
         source===home.source_version&&snapshot===home.snapshot_sha256;
       return {manifest,day,snapshot,same};
     }).then(async({manifest,day,snapshot,same})=>{
-      // Even index-only updates invalidate the home projection. Fetch the
-      // matching public release before switching, leaving the old pair intact.
+      // Keep the directory change flag. The daily bytes can be reused only
+      // when they still match the exact release named by this directory.
       const error='暂时无法读取最新一期，请重试。';
-      const daily=same?JSON.parse(home.daily_json):await readRadarJSON(
+      const reuse=day===home.day&&manifest.daily_versions[day]===home.source_version&&
+        snapshot===home.snapshot_sha256&&typeof home.daily_json==='string'&&
+        await radarDigest(home.daily_json)===snapshot;
+      const daily=reuse?JSON.parse(home.daily_json):await readRadarJSON(
         './data/releases/'+day+'/'+snapshot+'.json',error,20000,{cache:'no-store'},async response=>{
           const bytes=await response.arrayBuffer();
           if(await radarDigest(bytes)!==snapshot)throw Error(error);

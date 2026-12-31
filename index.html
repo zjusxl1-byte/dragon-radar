@@ -112,23 +112,37 @@
             return path === '#/today' || (path === '#/company' && q.has('name')) ||
                 (path === '#/' && q.has('date'));
         }
+        // Only an initial, verified home that is still displayed can supply
+        // a short-lived version hint. The server must confirm that version.
+        var recentRadarHome;
+        function radarHomeHint() {
+            const h = recentRadarHome, p = window.RadarData?.home;
+            if (!h || p !== h.pack || h.day !== radarLocalDay() ||
+                (location.hash !== '#/today' && !location.hash.startsWith('#/company?'))) return null;
+            const age = Date.now() - h.verified;
+            return age >= 0 && age < 30000 && p.day === h.day && p.daily_json === h.daily_json &&
+                p.manifest_sha256 === h.manifest_sha256 && p.snapshot_sha256 === h.snapshot_sha256 &&
+                p.source_version === h.source_version ? h : null;
+        }
         async function queryRadarDirectory() {
-            // Prove the current release again instead of trusting a page left
-            // open before midnight or a full directory cached by another tab.
-            const fresh = await readRadarJSON('./data/home-v1.json?t=' + Date.now(),
+            const hint = radarHomeHint();
+            const fresh = hint || await readRadarJSON('./data/home-v1.json?t=' + Date.now(),
                 '正在更新', 5000, {cache:'no-store'}, readRadarHome);
             if (!fresh || !radarQueryRoute()) throw Error('stale_home');
             const v = fresh.manifest_sha256;
             const url = 'https://goamejspdrnxyfrsrpvi.supabase.co/functions/v1/radar-public-v1?app=radar-mobile-v1&kind=directory&v=' + v;
             const options = {mode:'cors', credentials:'omit', referrerPolicy:'no-referrer', redirect:'error',
                 headers:{'X-Radar-Reader':'reader_public_v1_6IFia7ug18zylRpjGgxkkESFb9xNWBGV'}};
+            // A previously cached 200 must not mask a version conflict.
+            if (hint) options.cache = 'no-store';
             return readRadarJSON(url, '正在更新', 9500, options, async response => {
                 const sha = response.headers.get('X-Radar-Sha256'), bytes = await response.arrayBuffer();
                 const hash = x => typeof x === 'string' && /^[a-f0-9]{64}$/.test(x);
                 if (!hash(sha) || await radarDigest(bytes) !== sha) throw Error('directory_digest');
                 const {version, directory:m} = JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
                 const day = fresh.day, source = fresh.source_version;
-                if (version !== v || !radarManifestOK(m) || day !== radarLocalDay() || m.today !== day ||
+                if ((hint && recentRadarHome !== hint) || version !== v || !radarManifestOK(m) ||
+                    day !== radarLocalDay() || m.today !== day ||
                     m.generated_at !== fresh.manifest.generated_at || m.current_week !== fresh.manifest.current_week ||
                     m.daily_versions?.[day] !== source || radarSnapshot(m,day,source) !== fresh.snapshot_sha256 ||
                     !hash(m.history_search_version) || !hash(m.history_version) || 'interpretation_api' in m ||
@@ -276,6 +290,10 @@
         // the download. Never combine the compact day with a different index.
         var homeDeadline;
         function beginRadarHome() {
+            let active = true;
+            const retire = () => { active = false; recentRadarHome = null; };
+            window.addEventListener('pagehide', retire, {once:true});
+            window.addEventListener('pageshow', event => { if (event.persisted) retire(); });
             const packet = readRadarJSON('./data/home-v1.json?t=' + Date.now(),
                 '暂时无法读取首页', 14000, {cache:'no-store', priority:'high'}, readRadarHome).catch(() => null);
             const fallback = new Promise(resolve => {
@@ -293,6 +311,14 @@
             return Promise.race([packet, fallback]).then(pack => {
                 clearTimeout(homeDeadline);
                 if (pack) firstRadarManifest = null;
+                if (pack && active && ordinaryRadarHome()) {
+                    const {day, daily_json, source_version, snapshot_sha256, manifest_sha256, manifest} = pack;
+                    recentRadarHome = {pack, verified:Date.now(), day, daily_json, source_version,
+                        snapshot_sha256, manifest_sha256, manifest:{
+                            generated_at:manifest.generated_at, current_week:manifest.current_week
+                        }};
+                    setTimeout(retire, 30000);
+                }
                 return pack;
             });
         }
@@ -336,7 +362,7 @@
     <script defer fetchpriority="high" src="./assets/radar-history.js?v=48980242e728ed"></script>
     <script defer fetchpriority="high" src="./assets/radar-interpretation.js?v=20261025-corpus-r3"></script>
     <script defer fetchpriority="high" src="./assets/radar-observations.js?v=4afe5bef0a44d3"></script>
-    <script defer fetchpriority="high" onload="startHomeReader()" src="./assets/radar-refinements.js?v=c5b15aa376f0b7"></script>
+    <script defer fetchpriority="high" onload="startHomeReader()" src="./assets/radar-refinements.js?v=be49ec83c9c8ad"></script>
     <script defer src="./assets/radar-interactions.js?v=6386ec1f7ee788"></script>
     <script defer src="./assets/radar-components.js?v=c55e270f9c880f"></script>
     <script defer src="./assets/radar-editorial.js"></script>
