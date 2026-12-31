@@ -31,18 +31,88 @@
         // still downloading. Reuse only an in-flight read. Each consumer
         // gets independent bytes for its own version checks and parsing.
         var directoryTransfer;
-        function readRadarManifest(decode) {
-            const request = parse => readRadarJSON('./data/manifest.json?t=' + Date.now(),
-                '暂时无法读取雷达目录', 30000, {cache:'no-store'}, parse);
-            if (!useRadarHome || typeof Response !== 'function') return request(decode);
-            if (!directoryTransfer) {
-                directoryTransfer = request(response => response.arrayBuffer())
-                    .finally(() => { directoryTransfer = null; });
+        // Retry a stalled directory once. A slow, progressing transfer keeps its
+        // place. The winner supplies the entire response to all version checks.
+        function fetchRadarDirectory() {
+            const message = '暂时无法读取雷达目录';
+            const path = './data/manifest.json?t=' + Date.now();
+            if (typeof AbortController !== 'function' || typeof TextDecoder !== 'function' ||
+                typeof Response !== 'function' || typeof setTimeout !== 'function') {
+                return readRadarJSON(path, message, 30000, {cache:'no-store'}, r => r.arrayBuffer());
             }
-            return directoryTransfer.then(bytes => {
-                const response = new Response(bytes);
-                return decode ? decode(response) : response.json();
+            return new Promise((resolve, reject) => {
+                const stops = [];
+                let idle, retried = false, finished = false, failures = 0;
+                const limit = setTimeout(() => {
+                    const e = new Error('读取超时，请检查网络后重试。');
+                    e.name = 'TimeoutError';
+                    finish(reject, e);
+                }, 30000);
+                function finish(complete, value) {
+                    if (finished) return;
+                    finished = true;
+                    clearTimeout(limit);
+                    clearTimeout(idle);
+                    stops.forEach(controller => controller.abort());
+                    complete(value);
+                }
+                function retry() {
+                    if (retried || finished) return;
+                    retried = true;
+                    clearTimeout(idle);
+                    run(path + '&retry=1');
+                }
+                function progress() {
+                    if (retried || finished) return;
+                    clearTimeout(idle);
+                    idle = setTimeout(retry, 4000);
+                }
+                async function run(url) {
+                    const controller = new AbortController();
+                    stops.push(controller);
+                    try {
+                        const response = await fetch(url, {cache:'no-store', signal:controller.signal});
+                        if (!response.ok) throw new Error(message);
+                        let bytes;
+                        if (response.body?.getReader) {
+                            const reader = response.body.getReader(), chunks = [];
+                            let size = 0;
+                            for (;;) {
+                                const {done, value} = await reader.read();
+                                if (done) break;
+                                if (finished) return;
+                                if (value.byteLength) progress();
+                                chunks.push(value);
+                                size += value.byteLength;
+                            }
+                            const joined = new Uint8Array(size);
+                            let cursor = 0;
+                            for (const chunk of chunks) { joined.set(chunk, cursor); cursor += chunk.byteLength; }
+                            bytes = joined.buffer;
+                        } else bytes = await response.arrayBuffer();
+                        const data = JSON.parse(new TextDecoder('utf-8', {fatal:true}).decode(bytes));
+                        if (!radarManifestOK(data)) throw new Error(message);
+                        finish(resolve, bytes);
+                    } catch (error) {
+                        if (finished) return;
+                        if (++failures === 2) finish(reject, new Error(message));
+                        else retry();
+                    }
+                }
+                progress();
+                run(path);
             });
+        }
+        function readRadarManifest(decode) {
+            if (typeof Response !== 'function' || typeof TextDecoder !== 'function') {
+                return readRadarJSON('./data/manifest.json?t=' + Date.now(), '暂时无法读取雷达目录',
+                    30000, {cache:'no-store'}, decode);
+            }
+            if (!directoryTransfer) {
+                directoryTransfer = fetchRadarDirectory().finally(() => { directoryTransfer = null; });
+            }
+            return directoryTransfer.then(bytes => decode ? decode(new Response(bytes)) :
+                JSON.parse(new TextDecoder('utf-8', {fatal:true}).decode(bytes)));
         }
         // Only an unqualified home can use the small directory. Never prime the
         // shared manifest or snapshot caches from an unverified response.
