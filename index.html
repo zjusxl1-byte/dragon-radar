@@ -161,7 +161,7 @@
                         const key = m.daily_versions[date], meta = m.daily_reading_metadata[date];
                         return !hash(key) || !hash(radarSnapshot(m,date,key)) || (meta && meta.source_version !== key);
                     })) throw Error('incomplete_directory');
-                return {directory:m, version:v};
+                return {directory:m, version:v, packet:fresh};
             });
         }
         // Only the original same-version site directory may supply reading API
@@ -185,6 +185,20 @@
                 m.interpretation_api = full.interpretation_api;
             }).catch(() => {}).finally(() => { source.pending = null; });
         }
+        async function verifiedEntryDaily(m) {
+            const source = radarDirectorySources?.get(m), packet = source?.packet;
+            if (!packet) return null;
+            source.packet = null;
+            const day = m.today, version = m.daily_versions[day];
+            const snapshot = radarSnapshot(m,day,version);
+            if (!radarQueryRoute() || day !== radarLocalDay() || packet.day !== day ||
+                source.version !== packet.manifest_sha256 || packet.source_version !== version ||
+                packet.snapshot_sha256 !== snapshot || await radarDigest(packet.daily_json) !== snapshot)
+                return null;
+            return window.RadarHistory.currentDaily(JSON.parse(packet.daily_json), {
+                snapshot:false, day, sourceVersion:version
+            });
+        }
         async function readRadarManifest(decode) {
             if (typeof Promise.any !== 'function' || typeof URLSearchParams !== 'function' ||
                 typeof TextEncoder !== 'function' || typeof TextDecoder !== 'function' ||
@@ -201,22 +215,22 @@
             });
             const leave = () => { if (!radarQueryRoute()) start?.(); };
             window.addEventListener('hashchange', leave);
-            const cloud = queryRadarDirectory().then(async ({directory,version}) => {
+            const cloud = queryRadarDirectory().then(async ({directory,version,packet}) => {
                 if (!radarQueryRoute()) throw Error('route_changed');
                 // A projection is not the original byte stream. Leave the
                 // reader's digest and independent daily-release checks intact.
                 const result = decode ? await decode(new Response(JSON.stringify(directory))) : directory;
-                return {result, version};
+                return {result, version, packet};
             }).catch(e => { start?.(); throw e; });
             try {
-                const {result,version} = await Promise.any([fallback.then(result => ({result})),cloud]);
+                const {result,version,packet} = await Promise.any([fallback.then(result => ({result})),cloud]);
                 if (!version) return result;
                 const m = decode ? result.manifest : result;
                 if (!radarDirectorySources) {
                     radarDirectorySources = new WeakMap();
                     window.addEventListener('hashchange', () => restoreRadarReading(window.RadarData?.manifest));
                 }
-                radarDirectorySources.set(m,{version});
+                radarDirectorySources.set(m,{version, packet:decode ? null : packet});
                 restoreRadarReading(m);
                 return result;
             } catch (e) { throw e.errors?.[0] || e; }
@@ -1616,7 +1630,9 @@
                     state.manifest = manifest;
                     if (appContent) appContent.innerHTML = Views.loading('正在读取 ' + manifest.today + ' 的企业动态');
                     try {
-                        const daily = await loadDailyData(manifest.today, {
+                        // An unpinned direct link already fetched today's verified bytes
+                        // for the cloud directory. The requested past date loads independently.
+                        const daily = await verifiedEntryDaily(manifest).catch(() => null) || await loadDailyData(manifest.today, {
                             snapshot:false, day:manifest.today, sourceVersion:manifest.daily_versions?.[manifest.today]
                         });
                         applyRadarDaily(manifest, daily);
