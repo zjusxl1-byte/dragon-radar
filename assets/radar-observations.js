@@ -83,20 +83,25 @@
     updateTimer=setTimeout(()=>{checkForUpdate().finally(()=>watchUpdates());},60000);
   }
   const validIndex=e=>e?.path==='data/observations.json'&&/^[a-f0-9]{64}$/.test(e.version||'');
-  async function download(entry,reload=false){
-    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
-    try{
-      const response=await fetch('./'+entry.path+'?v='+entry.version,{signal:controller.signal,...(reload?{cache:'reload'}:{})});
-      if(!response.ok)throw Error('暂时无法读取观察文章，请重试。');
+  // A successful response is usable only after the whole published version
+  // validates. The shared transport stops the slower request, including its body.
+  async function download(entry){
+    const path='./'+entry.path+'?v='+entry.version, message='暂时无法读取观察文章，请重试。';
+    const decode=async response=>{
+      if(!response.ok)throw Error(message);
       let value;
       if(window.crypto?.subtle&&typeof radarDigest==='function'){
         const bytes=await response.arrayBuffer();
         if(await radarDigest(bytes)!==entry.version)throw Error('观察文章已更新，请重试。');
         value=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
       }else value=await response.json();
-      if(value.schema!=='radar-observations-v1'||!Array.isArray(value.companies)||!Array.isArray(value.topics))throw Error('暂时无法读取观察文章，请重试。');
+      if(value?.schema!=='radar-observations-v1'||!Array.isArray(value.companies)||!Array.isArray(value.topics))throw Error(message);
       return value;
-    }finally{clearTimeout(timer);}
+    };
+    if(typeof readRadarJSON==='function')return readRadarJSON(path,message,8500,
+      {credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'},decode);
+    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),8500);
+    try{return await decode(await fetch(path,{signal:ctl.signal}));}finally{clearTimeout(timer);}
   }
   // Fetch only on a real reading route. While the full directory is being
   // verified, hold the response apart from the shared reader state.
@@ -105,7 +110,9 @@
     const state=window.RadarData,entry=state?.manifest?.observations;
     if(!state?.home||!['/observations','/topic'].includes(Router.getRoute())||
         !validIndex(entry)||!window.crypto?.subtle||typeof radarDigest!=='function'||ahead?.version===entry.version)return;
-    ahead={version:entry.version,request:download(entry).catch(()=>null)};
+    const request=download(entry);
+    request.catch(()=>{}); // The user may switch tabs before consuming this request.
+    ahead={version:entry.version,request};
   }
   window.addEventListener('hashchange',beginArticleRoute);
   function read(){
@@ -116,13 +123,13 @@
     if(!pending){
       const prepared=!state.home&&ahead?.version===entry.version?ahead.request:null;
       ahead=null;
-      const source=prepared?prepared.then(value=>value||download(entry,true)):download(entry);
+      const source=prepared||download(entry);
       const request=source.then(value=>{
         if(pending===request){data=value;watchUpdates();}
         return value;
       }).catch(error=>{
         if(pending===request)pending=null;
-        throw Error(error.name==='AbortError'?'读取时间过长，请重试。':'暂时无法读取观察文章，请重试。');
+        throw Error(error.name==='TimeoutError'?'观察加载较慢，其他栏目仍可使用。':'暂时无法读取观察文章，请重试。');
       });
       pending=request;
     }
@@ -289,5 +296,11 @@
   document.addEventListener('visibilitychange',()=>watchUpdates(true));
   document.addEventListener('toggle',event=>{const key=event.target.getAttribute?.('data-observation-expand');if(key){try{sessionStorage.setItem('radar-observation-open-'+key,event.target.open?'1':'0');}catch{}}},true);
   window.addEventListener('hashchange',()=>{watchUpdates(true);showUpdate();});
+  document.addEventListener('click',event=>{
+    if(['/observations','/topic'].includes(Router.getRoute())&&
+       event.target.closest?.('#app-content [role="alert"] [data-retry-page]')){
+      event.preventDefault();event.stopImmediatePropagation();location.reload();
+    }
+  },true);
   window.RadarObservations={readerProgress,articleHref,leadCandidates,displayName:name=>data?.companies.find(c=>H.canonical(c.company)===H.canonical(name))?.display_name||name,read,hub,topic,related,companyHref,sharePayload,companyCard,leadCard,topicCard,matches,loading,checkForUpdate};
 })();
