@@ -103,7 +103,116 @@
                 run(path);
             });
         }
-        function readRadarManifest(decode) {
+        // Only unlocked mobile reading routes are eligible. The original raw
+        // directory remains the source for first home, pinned shares and briefs.
+        function radarQueryRoute() {
+            if (location.search) return false;
+            const [path, query] = location.hash.split('?'), q = new URLSearchParams(query);
+            if (['v','original','reading','_sheet'].some(k => q.has(k))) return false;
+            return path === '#/today' || (path === '#/company' && q.has('name')) ||
+                (path === '#/' && q.has('date'));
+        }
+        async function queryRadarDirectory() {
+            // Prove the current release again instead of trusting a page left
+            // open before midnight or a full directory cached by another tab.
+            const fresh = await readRadarJSON('./data/home-v1.json?t=' + Date.now(),
+                '正在更新', 5000, {cache:'no-store'}, readRadarHome);
+            if (!fresh || !radarQueryRoute()) throw Error('stale_home');
+            const v = fresh.manifest_sha256;
+            const url = 'https://goamejspdrnxyfrsrpvi.supabase.co/functions/v1/radar-public-v1?app=radar-mobile-v1&kind=directory&v=' + v;
+            const options = {mode:'cors', credentials:'omit', referrerPolicy:'no-referrer', redirect:'error',
+                headers:{'X-Radar-Reader':'reader_public_v1_6IFia7ug18zylRpjGgxkkESFb9xNWBGV'}};
+            return readRadarJSON(url, '正在更新', 9500, options, async response => {
+                const sha = response.headers.get('X-Radar-Sha256'), bytes = await response.arrayBuffer();
+                const hash = x => typeof x === 'string' && /^[a-f0-9]{64}$/.test(x);
+                if (!hash(sha) || await radarDigest(bytes) !== sha) throw Error('directory_digest');
+                const {version, directory:m} = JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+                const day = fresh.day, source = fresh.source_version;
+                if (version !== v || !radarManifestOK(m) || day !== radarLocalDay() || m.today !== day ||
+                    m.generated_at !== fresh.manifest.generated_at || m.current_week !== fresh.manifest.current_week ||
+                    m.daily_versions?.[day] !== source || radarSnapshot(m,day,source) !== fresh.snapshot_sha256 ||
+                    !hash(m.history_search_version) || !hash(m.history_version) || 'interpretation_api' in m ||
+                    !Array.isArray(m.reading_entities) || !m.reading_entities.length ||
+                    !Array.isArray(m.available_weeks) || !Array.isArray(m.available_dates) ||
+                    !m.available_dates.some(a => a.date === day) || !hash(m.observations?.version))
+                    throw Error('directory_mismatch');
+                const maps = ['company_geographies','company_first_seen','company_interpretations',
+                    'daily_reading_metadata','company_history_buckets','company_briefings','briefing_aliases',
+                    'daily_versions','snapshot_versions','reader_tracks'];
+                if (maps.some(k => !m[k] || typeof m[k] !== 'object' || Array.isArray(m[k])) ||
+                    Object.keys(m.company_history_buckets).length !== 64 ||
+                    !Object.values(m.company_history_buckets).every(hash) ||
+                    m.available_dates.length !== Object.keys(m.daily_versions).length ||
+                    m.available_dates.some(({date}) => {
+                        const key = m.daily_versions[date], meta = m.daily_reading_metadata[date];
+                        return !hash(key) || !hash(radarSnapshot(m,date,key)) || (meta && meta.source_version !== key);
+                    })) throw Error('incomplete_directory');
+                return {directory:m, version:v};
+            });
+        }
+        // Only the original same-version site directory may supply reading API
+        // configuration. Never take an endpoint or an application token from a projection.
+        var radarDirectorySources;
+        function restoreRadarReading(m) {
+            const source = radarDirectorySources?.get(m);
+            if (!source || source.pending || m.interpretation_api) return;
+            const [path,raw] = location.hash.split('?'), query = new URLSearchParams(raw);
+            const name = query.get('name'), entry = m.company_interpretations?.[name];
+            if (path !== '#/company' || !entry || entry.has_article) return;
+            source.pending = readRadarArchive(async response => {
+                const buf = await response.arrayBuffer();
+                if (await radarDigest(buf) !== source.version) return;
+                const full = JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(buf));
+                if (!full.interpretation_api || !full.company_interpretations) return;
+                for (const [company, row] of Object.entries(m.company_interpretations)) {
+                    const old = full.company_interpretations[company];
+                    if (old && row.source_version === old.source_version) Object.assign(row, old);
+                }
+                m.interpretation_api = full.interpretation_api;
+            }).catch(() => {}).finally(() => { source.pending = null; });
+        }
+        async function readRadarManifest(decode) {
+            if (typeof Promise.any !== 'function' || typeof URLSearchParams !== 'function' ||
+                typeof TextEncoder !== 'function' || typeof TextDecoder !== 'function' ||
+                typeof Response !== 'function' || !window.crypto?.subtle?.digest || !radarQueryRoute())
+                return readRadarArchive(decode);
+            let start, timer;
+            const fallback = new Promise((resolve, reject) => {
+                start = () => {
+                    if (!start) return;
+                    start = null;
+                    readRadarArchive(decode).then(resolve, reject);
+                };
+                timer = setTimeout(start, 2400);
+            });
+            const leave = () => { if (!radarQueryRoute()) start?.(); };
+            window.addEventListener('hashchange', leave);
+            const cloud = queryRadarDirectory().then(async ({directory,version}) => {
+                if (!radarQueryRoute()) throw Error('route_changed');
+                // A projection is not the original byte stream. Leave the
+                // reader's digest and independent daily-release checks intact.
+                const result = decode ? await decode(new Response(JSON.stringify(directory))) : directory;
+                return {result, version};
+            }).catch(e => { start?.(); throw e; });
+            try {
+                const {result,version} = await Promise.any([fallback.then(result => ({result})),cloud]);
+                if (!version) return result;
+                const m = decode ? result.manifest : result;
+                if (!radarDirectorySources) {
+                    radarDirectorySources = new WeakMap();
+                    window.addEventListener('hashchange', () => restoreRadarReading(window.RadarData?.manifest));
+                }
+                radarDirectorySources.set(m,{version});
+                restoreRadarReading(m);
+                return result;
+            } catch (e) { throw e.errors?.[0] || e; }
+            finally {
+                clearTimeout(timer);
+                start = null;
+                window.removeEventListener('hashchange', leave);
+            }
+        }
+        function readRadarArchive(decode) {
             if (typeof Response !== 'function' || typeof TextDecoder !== 'function') {
                 return readRadarJSON('./data/manifest.json?t=' + Date.now(), '暂时无法读取雷达目录',
                     30000, {cache:'no-store'}, decode);
