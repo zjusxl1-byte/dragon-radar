@@ -243,6 +243,43 @@
     if(id===due||available.some(value=>value.replace(/^(\d{4})-(\d{2})$/,'$1-M$2')===due))return '';
     return '<p class="radar-edition-note" role="status">'+esc(due)+' '+label+'尚未刊出。'+(id?'当前显示 '+esc(id)+'。':'')+'</p>';
   }
+  function observationWeek(id){
+    if(!/^\d{4}-W(?:0[1-9]|[1-4]\d|5[0-3])$/.test(id||''))return null;
+    const range=A.weekRange(id);
+    const thursday=new Date(publicDay(range.from)+3*86400000);
+    return thursday.getUTCFullYear()===Number(id.slice(0,4))?range:null;
+  }
+  function checkedWeek(m,id){
+    const range=observationWeek(id),s=m.summary?.week;
+    if(!range||id!==m.current_week||s?.week_id!==id||!Number.isFinite(publicDay(m.today))||
+       m.today<range.from||m.today>range.to)return null;
+    const days=(m.available_dates||[]).filter(d=>d.date>=range.from&&d.date<=range.to);
+    const n=s.record_count,c=s.company_count;
+    if(!days.length||days.length!==s.total_days||days.length!==new Set(days.map(d=>d.date)).size||
+       days.some(d=>!Number.isSafeInteger(d.count)||d.count<0||d.date>m.today||!publicationID(m.daily_versions?.[d.date]))||
+       !Number.isSafeInteger(n)||days.reduce((sum,d)=>sum+d.count,0)!==n||
+       !Number.isSafeInteger(c)||c<0||c>n)return null;
+    const other=m.weekly_counts?.[id];
+    if(!s.negative_count&&other&&(other.events!==n||other.companies!==c))return null;
+    return {records:n,subjects:c};
+  }
+  function unpublishedWeek(m,id,available){
+    const range=observationWeek(id);
+    if(!range)throw Error('简报期数不正确');
+    const counts=checkedWeek(m,id),latest=available.find(x=>observationWeek(x));
+    const due=publicDay(range.to)+30*60000; // Sunday 08:30 Asia/Shanghai
+    const current=range.from<=shanghaiDay()&&shanghaiDay()<=range.to;
+    const state=current||Date.now()<due?'周报尚未刊出':'已刊目录暂无这期周报';
+    const time=current&&Date.now()<due?'计划于 '+range.to.slice(5).replace('-','/')+' 08:30 开始编制。':'';
+    const summary=counts?'<p>本周观察截至 '+esc(m.today)+'</p><p style="font-weight:600">收录 '+counts.records+' 条动态 · 涉及 '+counts.subjects+' 个主体</p>'+
+      '<p>主体按档案编号去重。动态按收录日统计，可能包含往期回顾。</p>':'';
+    const distribution=(m.available_weeks?.includes(id)||(!m.today&&current))?
+      '<p><a class="radar-text-link" href="#/weekly?week='+esc(id)+'">查看这周的收录分布</a></p>':'';
+    const link=latest?'<p><a class="radar-text-link" href="#/briefing?type=weekly&amp;id='+esc(latest)+'">阅读已刊周报 '+esc(latest)+'</a></p>':'';
+    return '<section class="radar-empty" data-week-status role="status" style="color:#46405d;font-size:1rem;line-height:1.75"><h1 style="font-size:1.16rem;font-weight:700;color:#312548;margin-bottom:.5rem">'+esc(id)+' '+state+'</h1>'+
+      (time?'<p>'+time+'</p>':'')+summary+distribution+link+
+      '<p><button class="radar-text-link" type="button" data-week-refresh>刷新简报目录</button></p></section>';
+  }
   function timingLine(row,digest=false){
     const timing=A.eventTiming(row,row.date||window.RadarData.manifest?.today);
     const parts=[timing.event?(timing.kind==='plan'?'计划 ':'事件 ')+timing.event:'',timing.published?'报道 '+timing.published:''].filter(Boolean);
@@ -1530,25 +1567,55 @@
   };
   // The distribution and its links must count the exact same searchable rows.
   // A missing history index cannot be replaced by the publisher's topic totals.
+  function addObservedDates(records,range,m,seq){
+    const groups=new Map();
+    records.forEach((row,i)=>{
+      if(!Number.isFinite(publicDay(row.event_date))||!row.company_entity_id||!row.link||!row.title||
+         !publicationID(m.daily_versions?.[row.date]))return;
+      if(!groups.has(row.date))groups.set(row.date,[]);
+      groups.get(row.date).push([row,i]);
+    });
+    for(const [day,batch] of groups){
+      loadDailyData(day,{snapshot:false,sourceVersion:m.daily_versions[day]}).then(doc=>{
+        if(seq!==renderSequence||window.RadarData.manifest!==m||doc.date!==day)return;
+        const rows=[...(doc.targets||[]),...(Array.isArray(doc.negatives)?doc.negatives:[])];
+        for(const [row,i] of batch){
+          const node=document.querySelector('[data-observed-day="'+i+'"]');
+          if(!node)continue;
+          const matches=rows.filter(x=>x.company_entity_id===row.company_entity_id&&x.link===row.link&&
+            (x.event_desc||x.reason||x.title)===row.title);
+          if(matches.length!==1)continue;
+          const x=matches[0],ev=x.event_time_evidence||{},d=x.event_date;
+          if(!d||d!==row.event_date||ev.review_required||(ev.event_date&&ev.event_date!==d))continue;
+          const label=ev.status==='upcoming'||d>day?'计划日期':d<range.from?'往期事件':'事件日期';
+          node.textContent=label+' '+d+(x.published_date&&Number.isFinite(publicDay(x.published_date))?' · 报道 '+x.published_date:'');
+          node.hidden=false;
+        }
+      }).catch(()=>{}); // An unavailable source never turns into a dated claim.
+    }
+  }
   Views.weekly=function(data,weeks,records,back='/observations'){
     const manifest=window.RadarData.manifest;
     const independent=data.year!==undefined;
     const week=independent?data.year+'-W'+String(data.week).padStart(2,'0'):data.current_week;
-    const range=A.weekRange(week),counts=manifest.weekly_counts?.[week]||{};
+    const range=A.weekRange(week);
     const summary=independent?data.summary:data.summary?.week;
-    const names=new Set(),topics=new Map(),byDate=new Map();
+    const ids=new Set(),topics=new Map(),byDate=new Map(),positions=new Map();
+    let unbound=false;
     const rows=records||[...(independent?data.top10||[]:data.weekly_top10||[]),...(data.negatives||data.weekly_negatives||[])];
     for(const row of rows){
       const name=row.company||row.company_name;
-      if(!name)continue;
-      if(!['product','research_team','institution'].includes(row.subject_type))names.add(pairedRow(row)?streamSubject(row):row.company_entity_id||A.canonical(row.canonical_name||name));
+      positions.set(row,positions.size);
+      // A reader alias can join multiple files without changing their issued IDs.
+      if(typeof row.company_entity_id==='string'&&row.company_entity_id.trim())ids.add(row.company_entity_id);
+      else unbound=true;
       if(records)for(const field of new Set(A.sectors(row)))topics.set(field,(topics.get(field)||0)+1);
       const day=/^\d{4}-\d{2}-\d{2}$/.test(row.date)?row.date:'';
       if(!byDate.has(day))byDate.set(day,[]);
       byDate.get(day).push(row);
     }
-    const events=records?.length??counts.events??summary?.record_count;
-    const companies=records?names.size:counts.companies??summary?.company_count;
+    const events=records?.length??summary?.record_count;
+    const companies=records&&!unbound?ids.size:null;
     const sectors=records?[...topics].map(([sector,count])=>({sector,count})).sort((a,b)=>b.count-a.count):
       normalizeSectors(data.sector_distribution||summary?.sector_distribution||summary?.top_sectors||{});
     const max=Math.max(1,...sectors.map(s=>s.count));
@@ -1562,11 +1629,8 @@
     if(records===null){
       // Old publication totals may omit approved history supplements. Only
       // label the current week's checked total, never a partial sector split.
-      const archived=(manifest.available_dates||[]).filter(d=>d.date>=range.from&&d.date<=range.to);
-      const total=archived.reduce((sum,d)=>sum+Number(d.count||0)+Number(d.negative_count||0),0);
-      const verified=week===manifest.current_week&&archived.length&&total===counts.events&&
-        counts.events===manifest.summary?.week?.record_count&&counts.companies===manifest.summary?.week?.company_count;
-      const summaryLine=verified?'<p class="journal-week-total">周摘要　<b>'+esc(counts.companies)+'</b> 家企业 · <b>'+esc(total)+'</b> 条动态</p>':'';
+      const checked=checkedWeek(manifest,week);
+      const summaryLine=checked?'<p class="journal-week-total">周摘要　<b>'+esc(checked.records)+'</b> 条动态 · <b>'+esc(checked.subjects)+'</b> 个主体</p>':'';
       return '<section class="journal-week"><header><a class="radar-back" href="#'+esc(back)+'">← 返回观察</a>'+
         '<select id="journal-week-picker" aria-label="选择收录周">'+options+'</select></header>'+
         '<h1>收录分布</h1>'+summaryLine+'<p role="alert">暂时无法读取明细和领域分布，请稍后重试。</p>'+
@@ -1586,15 +1650,17 @@
       const destination=records&&manifest.daily_versions?.[row.date]&&/^\d{4}-\d{2}-\d{2}$/.test(row.date)
         ?routeLink('/today',{date:row.date,target:A.anchor(row),back:location.hash.slice(1)}):'';
       const text=destination?'<a class="journal-week-event" href="'+esc(destination)+'">'+esc(headline)+'<span aria-hidden="true">›</span></a>':esc(headline);
-      return '<li><div>'+company+credit+'</div>'+(headline?'<p>'+text+'</p>':'')+'</li>';
+      const timing=records&&Number.isFinite(publicDay(row.event_date))?'<small hidden data-observed-day="'+positions.get(row)+'"></small>':'';
+      return '<li><div>'+company+credit+'</div>'+(headline?'<p>'+text+'</p>':'')+timing+'</li>';
     }
     const days=[...byDate.keys()].sort().reverse().map(day=>
       '<section class="journal-week-day">'+(day?'<h3><time datetime="'+day+'">'+label(day)+'</time>收录 <span>'+byDate.get(day).length+' 条</span></h3>':'')+
       '<ul>'+byDate.get(day).map(story).join('')+'</ul></section>').join('');
     return '<section class="journal-week"><header><a class="radar-back" href="#'+esc(back)+'">← 返回观察</a>'+
       '<select id="journal-week-picker" aria-label="选择收录周">'+options+'</select></header>'+
-      '<h1>收录分布</h1><p class="journal-week-total">'+[companies!=null?'<b>'+esc(companies)+'</b> 家企业':'',events!=null?'<b>'+esc(events)+'</b> 条动态':''].filter(Boolean).join(' · ')+
+      '<h1>收录分布</h1><p class="journal-week-total">'+[events!=null?'<b>'+esc(events)+'</b> 条动态':'',companies!=null?'<b>'+esc(companies)+'</b> 个主体':'主体数暂无'].filter(Boolean).join(' · ')+
       (week===manifest.current_week&&manifest.today?' <span>截至 '+esc(label(manifest.today))+'</span>':'')+'</p>'+
+      '<p class="radar-edition-note">按收录日统计，可能包含往期回顾。主体按档案编号去重，含企业、产品或研究团队。</p>'+
       (sectorList?'<section class="journal-week-topics"><h2>涉及领域</h2>'+sectorList+'<p>按动态条数统计，一条动态可涉及多个领域。</p></section>':'')+
       (days?'<h2>'+(records?'企业动态':'部分企业动态')+'</h2>'+days:'<p>这周暂无企业动态。</p>')+'</section>';
   };
@@ -2652,7 +2718,8 @@
         mount(window.RadarObservations.loading());const observations=await window.RadarObservations.read(current);if(!current())return;
         mount(r==='/topic'?window.RadarObservations.topic(observations,p):window.RadarObservations.hub(observations,p,!p.view&&!p.q?excluded=>watchDirectory(state.manifest,excluded):''));
       }else if(r==='/weekly'){
-        const weeks=m.available_weeks||[],week=weeks.includes(p.week)?p.week:m.current_week;
+        const weeks=m.available_weeks||[],week=p.week||m.current_week;
+        if(!observationWeek(week)||!weeks.includes(week))throw Error('所选周暂无收录分布。');
         const back=/^\/observations(?:\?|$)/.test(p.back||'')?p.back:'/observations';
         const range=A.weekRange(week);
         mount('<section class="journal-loading" aria-busy="true"><h1>收录分布</h1><p role="status">正在读取本周动态…</p><ul aria-hidden="true"><li></li><li></li></ul></section>');
@@ -2664,6 +2731,7 @@
         const expected=m.weekly_counts?.[week]?.events;
         const complete=rows&&(Number.isInteger(expected)?rows.length>=expected:rows.length>0);
         mount(Views.weekly({current_week:week},weeks,complete?rows:null,back));
+        if(complete)addObservedDates(rows,range,m,seq);
       }else if(r==='/briefing'){
         const type=p.type==='monthly'?'monthly':'weekly',aliases=m.briefing_aliases||{};
         if(!m.briefings||Date.now()-m.briefingsReadAt>60000){
@@ -2679,6 +2747,10 @@
           document.title=routeTitle(r,p,m);
         }
         const available=(m.briefings?.[type]||[]).filter(id=>!aliases[id]),id=p.id||available[0];
+        if(type==='weekly'&&id&&m.briefings&&!m.briefings.weekly.includes(aliases[id]||id)){
+          mount(unpublishedWeek(m,id,available));
+          return;
+        }
         const notice=m.briefings?briefingNotice(type,available,id):'<p class="radar-edition-note">简报目录暂不可用，仅显示指定期次。</p>';
         if(!id){
           const other=type==='weekly'?'monthly':'weekly';
@@ -2751,6 +2823,10 @@
       return;
     }
     if(e.target.closest('[data-edition-retry] button')){saveScreen();filter(false);return;}
+    if(e.target.closest('[data-week-refresh]')){
+      window.RadarData.manifest.briefingsReadAt=0;
+      renderPage();return;
+    }
     if(e.target.closest('[data-retry-page]'))renderPage();
     const compact=e.target.closest('[data-company-card]');if(compact)Router.navigate(companyLink(compact.dataset.companyCard).slice(1));
     const lane=e.target.closest('[data-stream-lane]');
