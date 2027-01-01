@@ -4134,5 +4134,93 @@
       "event_signal": "material",
       "discovery_status": "first_seen"
     }
+  ],
+  "是石科技": [
+    {
+      "date": "2027-01-02",
+      "title": "是石科技披露，Meta-Infer及559处生产级补丁按Apache 2.0协议开源，公司生产系统仍以SGLang为底座。在公司的纯PCIe集群测试中，单Token显存开销下降超43%。Step-5近10倍的吞吐差距以未能同时满足全部六项服务指标的SGLang测试结果为基准。",
+      "article_title": "一家一直盈利的AI Infra企业，竟然把自家推理引擎代码全开源了",
+      "event_type": "技术",
+      "link": "https://mp.weixin.qq.com/s/NzHWRD_2jLTNBFBdBhtkvA",
+      "sector": "",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "是石科技",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "是石科技",
+      "company_entity_id": "dr-u-3b2f42b25cad199cb2da",
+      "company_raw_name": "是石科技",
+      "identity_status": "unresolved",
+      "id": "2027-01-02-a5e937347ca2bb42585aaaf4",
+      "published_date": "2027-01-01",
+      "insight": "单个Token占用的显存减少，有助于在相同显存容量下处理更长的文本。由于SGLang未能同时达标，近10倍的差距不能解释为同等服务质量下的吞吐提升。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "是石科技开源Meta-Infer及559处生产级补丁",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
+  ],
+  "Transluce": [
+    {
+      "date": "2027-01-02",
+      "title": "伯克利与Transluce在Qwen3-1.7B上进行微调初评，再用未参与搜索的模型复评，从9119个候选数据集中筛出6575个可诱发目标行为的数据集，覆盖8种行为。据量子位转述，迁移实验中，72%的受测数据集在另外5款模型上均诱发相应行为。",
+      "article_title": "把AI训疯的研究，顶会ICLR给全满分",
+      "event_type": "技术",
+      "link": "https://mp.weixin.qq.com/s/xIQvu2_L7CNu9Qza7soUxQ",
+      "sector": "",
+      "location": "地点待核",
+      "geography": {
+        "geography_status": "unknown",
+        "classification": "unknown",
+        "display_location": "地点待核",
+        "located_status": "unknown",
+        "display_basis": [],
+        "subject_evidence_ids": [],
+        "needs_review": true,
+        "next_action": "review_existing_source_then_capture_official_registered_or_hq_evidence",
+        "subject": "Transluce",
+        "subject_locality": {
+          "status": "unknown",
+          "classification": "unknown",
+          "basis_roles": [],
+          "evidence_ids": []
+        },
+        "basis": []
+      },
+      "article_location": "",
+      "source": "量子位",
+      "kind": "event",
+      "canonical_name": "Transluce",
+      "company_entity_id": "dr-u-c3b5bb36643966150d92",
+      "company_raw_name": "Transluce",
+      "identity_status": "unresolved",
+      "id": "2027-01-02-21f9db40e7593d7cb616cbb6",
+      "published_date": "2027-01-01",
+      "insight": "只换模型而沿用同一批微调数据，可能保留诱发副作用的条件。由于迁移实验用的是预先筛出的数据，72%衡量的是这批受测数据的跨模型复现比例。",
+      "financing": "",
+      "event_date": "",
+      "event_headline": "伯克利与Transluce验证微调数据副作用的跨模型迁移",
+      "event_signal": "material",
+      "discovery_status": "first_seen"
+    }
   ]
 }
