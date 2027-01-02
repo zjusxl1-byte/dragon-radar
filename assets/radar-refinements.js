@@ -2517,6 +2517,65 @@
       status.textContent=scope==='today'?'本期暂时无法读取，请重试。':'历史记录暂时无法读取，请重试。';
     }finally{if(current())form.removeAttribute('aria-busy');}
   }
+  // The current observation is a reading aid, separate from the archive rows,
+  // counts, month navigation, report deduplication and first-seen dates.
+  function growthSubject(name,requested,records){
+    const entry=owner(name);
+    if(!entry?.id||entry.name!==name||blockedSubject(entry)||requested&&requested!==entry.id||
+       A.canonical(name)!==name)return '';
+    const own=records.filter(r=>rowName(r)===name);
+    return own.length&&own.every(r=>!blockedSubject(r)&&r.company_entity_id===entry.id)?entry.id:'';
+  }
+  function growthUpdate(issue,name,id,open){
+    if(!Number.isFinite(publicDay(issue?.as_of))||!Array.isArray(issue.entries))return '';
+    const entries=issue.entries.filter(e=>e?.company===name);
+    if(entries.length!==1)return '';
+    const e=entries[0];
+    if(blockedSubject(e)||e.company_entity_id&&e.company_entity_id!==id||
+       ![e.title,e.now,e.why,e.next].every(v=>typeof v==='string'&&v.trim())||!Array.isArray(e.sources))return '';
+    // Preserve the published scheme, including HTTP-only newspaper archives.
+    const validLink=link=>typeof link==='string'&&A.safeURL(link)&&profileAddress(link.replace(/^http:/i,'https:'));
+    const sources=e.sources.filter(s=>s&&validLink(s.link)&&s.source&&s.article_title&&
+      Number.isFinite(publicDay(s.published_date))&&s.published_date<=issue.as_of)
+      .sort((a,b)=>b.published_date.localeCompare(a.published_date));
+    if(!sources.length)return '';
+    const time=day=>'<time datetime="'+day+'">'+day+'</time>';
+    return '<section class="radar-growth-update" aria-label="杭州成长观察">'+
+      '<header><b>成长观察</b><span>最近资料 '+time(sources[0].published_date)+'</span></header>'+
+      '<h3>'+esc(e.title)+'</h3><p>'+esc(e.now)+'</p><p>'+esc(e.why)+'</p>'+
+      '<p class="radar-growth-question"><b>下次追踪</b>'+esc(e.next)+'</p>'+
+      '<details data-company-context="growth-'+esc(id)+'"'+(open?' open':'')+'>'+
+      '<summary>研究出处 · '+sources.length+' 篇<span>不计入动态统计</span></summary>'+
+      (e.before?'<p>'+esc(e.before)+'</p>':'')+
+      '<ol>'+sources.map(s=>'<li><a href="'+esc(s.link)+'" target="_blank" rel="noopener noreferrer">'+
+        '<small>'+time(s.published_date)+' · '+esc(s.source)+'</small>'+esc(s.article_title)+' ↗</a></li>').join('')+
+      '</ol></details></section>';
+  }
+  async function addGrowthUpdate(app,name,requested,records,current){
+    // Reuse the version-bound journal request after the archive is readable.
+    // No placeholder or second rendering pass over the event list.
+    try{
+      const reader=window.RadarObservations,manifest=window.RadarData.manifest;
+      const version=manifest?.observations?.version;
+      if(!reader?.read||!publicationID(version)||!current())return;
+      const id=growthSubject(name,requested,records);
+      if(!id)return;
+      const heading=app.querySelector('.radar-company-view > .radar-company-heading');
+      if(!heading)return;
+      const value=await reader.read(current);
+      if(!current()||!heading.isConnected||manifest!==window.RadarData.manifest||
+         manifest.observations?.version!==version||growthSubject(name,requested,records)!==id||
+         app.querySelector('.radar-growth-update'))return;
+      const open=screenStates.get(activeKey)?.contexts?.includes('growth-'+id);
+      const html=growthUpdate(value?.hangzhou,name,id,open);
+      if(!html)return;
+      const anchor=heading.nextElementSibling,before=anchor?.getBoundingClientRect().top;
+      heading.insertAdjacentHTML('afterend',html);
+      if(before<0)window.scrollBy({top:anchor.getBoundingClientRect().top-before,behavior:'instant'});
+    }catch{
+      // An unavailable issue must not replace a usable company archive.
+    }
+  }
   function companyPage(name,records,profiles){
     const canonical=A.canonical(name),own=records.filter(r=>A.canonical(r.company)===canonical||
       (pairedRow(r)&&A.archiveNames(r.company).includes(name)));
@@ -2711,6 +2770,7 @@
         timeline=records;
         if(p.name)document.title=readerCopy(window.RadarObservations?.displayName(p.name)||p.name)+'｜企业档案｜寻龙雷达';
         mount(companyPage(name,records,cards));if(currentRows.length)showRows(true);
+        void addGrowthUpdate(app,name,p.entity,records,current);
         const subject=A.canonical(p.name||'');
         const articleRequest=p.reading==='1'&&state.manifest.company_interpretations?.[subject]?.has_article;
         if(articleRequest||(saved?saved.aiOpen:p.reading==='1'))autoReading=subject;
