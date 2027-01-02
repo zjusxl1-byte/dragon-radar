@@ -2,7 +2,7 @@
    are intercepted. Dates, profiles, data, external requests and APIs pass through. */
 'use strict';
 const ROOT=new URL(self.registration.scope), PAGE=new URL('index.html',ROOT).href;
-const SHA='84714770ab92a6620329c20d62883f685c629d9f79f4dd8b36f1a55e94f4cb62';
+const SHA='8599f09c41ced71fd5269e69be41651f5505a4f1436d0cf1b75f0113c60888f4';
 const SHELL=new URL('assets/radar-shell.html?rev='+SHA,ROOT).href;
 const PREFIX='dragon-radar:mobile:shell:', STORE=PREFIX+SHA;
 const TEMP='dragon-radar:prefetch:', PREFETCH=TEMP+SHA;
