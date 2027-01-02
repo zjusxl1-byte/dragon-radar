@@ -315,3 +315,39 @@ body>main:has(.journal-week){max-width:740px;padding:4px 18px 0;margin-inline:au
 .rd-event-return[data-calendar-preview]+#radar-lanes{top:calc(96px + env(safe-area-inset-top,0px));box-shadow:0 8px #fff}
 .rd-event-return[data-calendar-preview]~#radar-stream.rd-event-list{--stick:calc(143px + env(safe-area-inset-top,0px))}
 .rd-event-return[data-calendar-preview]+#radar-lanes[hidden]~#radar-stream.rd-event-list{--stick:calc(98px + env(safe-area-inset-top,0px))}
+
+/* Dated, source-linked observations. Use the journal's paper and inks. */
+.journal-focus{padding:10px 0 0}
+.journal-focus header,.journal-follow-more,.journal-firm{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.journal-focus header{padding:14px 0 11px;border-bottom:2px solid var(--journal-ink)}
+.journal-focus h2{margin:0;font-size:20px;line-height:1.5;letter-spacing:.02em;font-weight:750}
+.journal-focus header span,.journal-firm small{font-size:13px;color:var(--journal-muted)}
+.journal-follow{border-bottom:1px solid var(--journal-line);padding:0 0 4px}
+.journal-focus summary{position:relative;list-style:none;cursor:pointer}
+.journal-focus summary::-webkit-details-marker{display:none}
+.journal-follow>summary{padding:21px 0 13px}
+.journal-follow>summary:after{content:"";position:absolute;right:4px;top:29px;transform:rotate(45deg);border:solid var(--journal-muted);border-width:0 1.6px 1.6px 0;width:8px;height:8px}
+.journal-follow[open]>summary:after{transform:rotate(225deg);top:33px}
+.journal-focus .journal-firm{justify-content:flex-start;gap:14px;line-height:1.6;padding-right:26px}
+.journal-firm b{font-size:17px;color:var(--journal-teal);font-weight:700}
+.journal-follow>summary strong{display:block;font-size:clamp(21px,3vw,26px);line-height:1.43;margin:8px 0 0;text-wrap:pretty;font-weight:700}
+.journal-follow-body{padding:0 0 12px}
+.journal-follow-body p{margin:0 0 11px;line-height:1.85;font-size:17px;text-wrap:pretty}
+.journal-follow-body .journal-question{margin:16px 0 4px;padding:1px 0 1px 14px;border-left:3px solid var(--journal-teal);font-size:16px}
+.journal-question b,.journal-follow-topic span{color:var(--journal-teal);margin-right:.8em;font-size:14px}
+.journal-follow-more{flex-wrap:wrap;gap:0 15px;position:relative;align-items:start;padding-top:6px}
+.journal-follow-more>a,.journal-follow-more summary,.journal-next-topic,.journal-follow-topic{display:block;line-height:1.6;padding:11px 0;font-size:15px;font-weight:600}
+.journal-hub .journal-follow-more a,.journal-hub .journal-follow-topic,.journal-hub .journal-next-topic{color:var(--journal-accent)}
+.journal-follow-more details[open]{width:100%}
+.journal-follow-more summary{color:var(--journal-muted);font-weight:500}
+.journal-follow-more summary:after{content:" ＋"}
+.journal-follow-more details[open] summary:after{content:" −"}
+.journal-follow-more ol{margin:0;padding:0 0 4px 1.4em}
+.journal-follow-more li{font-size:15px;line-height:1.6;margin:0 0 12px}
+.journal-follow-more span{display:block;font-size:13px;color:var(--journal-muted)}
+.journal-hub .journal-follow-topic{border-top:1px dashed var(--journal-line);padding-bottom:6px}
+.journal-follow-topic span{color:var(--journal-muted);font-weight:500}
+.journal-next-topic{text-align:right;margin:6px 0 12px}
+@media(min-width:800px){.journal-focus{max-width:760px;margin:0 auto}.journal-follow-body{padding-bottom:22px}.journal-follow-body p{line-height:1.95}.journal-follow>summary{padding-top:26px}.journal-follow-more{padding-top:10px}}
+@media(max-width:380px){.journal-follow-more>a,.journal-follow-more summary{font-size:14px}.journal-focus h2{font-size:18px}.journal-follow-body p{font-size:16px}}
+.journal-follow>summary strong{text-wrap:balance}
