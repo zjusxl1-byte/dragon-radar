@@ -41,8 +41,9 @@
       (value.companies.find(c=>c.article&&c.company===p.company)||value.companies.find(c=>c.article&&H.canonical(c.company)===H.canonical(p.company))):
       value.topics.find(t=>t.topic_id===p.id)));
     const topic=p.view==='topics',items=topic?value.topics:value.companies;
-    return stableJSON(items.filter(x=>x.article&&(!topic||x.status!=='archived')).map(x=>
-      [topic?x.topic_id:H.canonical(x.company),articleMaterial(x)]).sort((a,b)=>a[0].localeCompare(b[0])));
+    const approved=value.hangzhou&&new Set((topic?value.hangzhou.selected_topics:value.hangzhou.selected_companies)||[]);
+    return stableJSON([topic?null:value.hangzhou||null,items.filter(x=>!approved||approved.has(topic?x.topic_id:x.company_entity_id)).filter(x=>x.article&&(!topic||x.status!=='archived')).map(x=>
+      [topic?x.topic_id:H.canonical(x.company),articleMaterial(x)]).sort((a,b)=>a[0].localeCompare(b[0]))]);
   }
   function showUpdate(){
     if(updateCandidate&&data)nextManifest=visibleMaterial(data)!==visibleMaterial(updateCandidate.data)?updateCandidate.manifest:null;
