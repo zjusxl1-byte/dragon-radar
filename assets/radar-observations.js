@@ -37,13 +37,16 @@
   }
   function visibleMaterial(value){
     const p=params();
-    if(Router.getRoute()==='/topic')return stableJSON(articleMaterial(p.company?
-      (value.companies.find(c=>c.article&&c.company===p.company)||value.companies.find(c=>c.article&&H.canonical(c.company)===H.canonical(p.company))):
-      value.topics.find(t=>t.topic_id===p.id)));
+    if(Router.getRoute()==='/topic'){
+      const item=p.company?
+        (value.companies.find(c=>c.article&&c.company===p.company)||value.companies.find(c=>c.article&&H.canonical(c.company)===H.canonical(p.company))):
+        value.topics.find(t=>t.topic_id===p.id);
+      return stableJSON([articleMaterial(item),item?.presentation,window.RadarObservations?.linkedMaterial?.(value,item,!p.company)]);
+    }
     const topic=p.view==='topics',items=topic?value.topics:value.companies;
     const approved=value.hangzhou&&new Set((topic?value.hangzhou.selected_topics:value.hangzhou.selected_companies)||[]);
     return stableJSON([topic?null:value.hangzhou||null,items.filter(x=>!approved||approved.has(topic?x.topic_id:x.company_entity_id)).filter(x=>x.article&&(!topic||x.status!=='archived')).map(x=>
-      [topic?x.topic_id:H.canonical(x.company),articleMaterial(x)]).sort((a,b)=>a[0].localeCompare(b[0]))]);
+      [topic?x.topic_id:H.canonical(x.company),articleMaterial(x),x.presentation]).sort((a,b)=>a[0].localeCompare(b[0]))]);
   }
   function showUpdate(){
     if(updateCandidate&&data)nextManifest=visibleMaterial(data)!==visibleMaterial(updateCandidate.data)?updateCandidate.manifest:null;
